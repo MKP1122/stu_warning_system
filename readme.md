@@ -20,8 +20,6 @@ student_warning_system/
 ├── rule_based_engine.py     # 方法一：产生式规则推理引擎
 ├── knowledge_graph.py       # 方法二：知识图谱推理 + 路径查询演示
 ├── analysis.py              # 分析模块：方法对比/行业案例/局限与未来
-├── output/
-│   └── inference_results.json # 推理结果输出
 └── readme.md                # 本文件
 ```
 

@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+{% block title %}{{ student.name }} · 学业预警系统{% endblock %}
+{% block content %}
+  <section class="glass">
+    <a class="back" href="{{ url_for('dashboard') }}">← 返回总览</a>
+    <h1 style="margin-top:8px;">{{ student.name }}（{{ sid }}）</h1>
+    <div class="level-row">
+      <div class="level-chip" style="background:{{ rule_color }}">规则法：{{ warning_levels[rule.level] }}</div>
+      <div class="level-chip" style="background:{{ kg_color }}">图谱法：{{ warning_levels[kg.level] }}</div>
+    </div>
+    <div class="info-grid">
+      <div><span>绩点</span><b>{{ student.gpa }}</b></div>
+      <div><span>缺勤率</span><b>{{ (student.absence_rate * 100) | round | int }}%</b></div>
+      <div><span>挂科门数</span><b>{{ student.failed_courses }}</b></div>
+      <div><span>挂科学分</span><b>{{ student.failed_credits }}</b></div>
+      <div><span>成绩趋势</span><b>{{ '下滑' if student.trend == 'declining' else '平稳' }}</b></div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h2>各科成绩</h2>
+    <table class="tbl">
+      <thead><tr><th>课程</th><th>成绩</th><th>状态</th></tr></thead>
+      <tbody>
+        {% for c, sc in student.courses.items() %}
+        <tr>
+          <td>{{ c }}</td>
+          <td>{{ sc }}</td>
+          <td>{% if sc < 60 %}<span class="badge" style="background:#e94560">不及格</span>{% else %}<span class="badge" style="background:#3ddc97">及格</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two-col">
+    <section class="glass">
+      <h2>方法一：产生式规则命中</h2>
+      {% if rule.fired_rules %}
+      <ul class="rule-list">
+        {% for fr in rule.fired_rules %}
+        <li><b>[{{ fr.rule_id }}]</b> {{ fr.description }}
+          <div class="ev">证据：{{ fr.evidence | join('，') }}</div></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p>未命中任何预警规则，学业状态正常。</p>{% endif %}
+    </section>
+
+    <section class="glass">
+      <h2>方法二：知识图谱触发路径</h2>
+      {% if kg.triggered %}
+      <ul class="rule-list">
+        {% for t in kg.triggered %}
+        <li><b>[{{ t.rule }}]</b> {{ t.reason }}
+          <div class="ev">路径：{{ t.path }}</div></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p>无风险路径，学业正常。</p>{% endif %}
+    </section>
+  </div>
+
+  <section class="glass">
+    <h2>推理路径图（知识图谱可视化）</h2>
+    <p class="hint">节点：学生 / 课程 / 成绩等级 / 风险属性；红色连线表示挂科与先修风险传导，橙色虚线表示先修要求传导。</p>
+    <div id="graph" class="graph-box"></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>window.__SID__ = "{{ sid }}";</script>
+  <script src="{{ url_for('static', filename='graph.js') }}"></script>
+{% endblock %}

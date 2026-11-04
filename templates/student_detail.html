@@ -1,0 +1,169 @@
+{% extends "layout.html" %}
+{% block title %}{{ student.name }} · 学业预警系统{% endblock %}
+{% block content %}
+  <section class="glass">
+    <a class="back" href="{{ url_for('dashboard') }}">← 返回总览</a>
+    <h1 style="margin-top:8px;">{{ student.name }}（{{ sid }}）</h1>
+    <div class="level-row">
+      <div class="level-chip" style="background:{{ res_color }}">归结演绎：{{ warning_levels[res.level] }}</div>
+      <div class="level-chip" style="background:{{ ds_color }}">D-S法：{{ warning_levels[ds.level] }}</div>
+      <div class="level-chip" style="background:{{ bn_color }}">贝叶斯网络：{{ warning_levels[bn.level] }}</div>
+    </div>
+    <div class="info-grid">
+      <div><span>绩点</span><b>{{ student.gpa }}</b></div>
+      <div><span>缺勤率</span><b>{{ (student.absence_rate * 100) | round | int }}%</b></div>
+      <div><span>挂科门数</span><b>{{ student.failed_courses }}</b></div>
+      <div><span>挂科学分</span><b>{{ student.failed_credits }}</b></div>
+      <div><span>成绩趋势</span><b>{{ '下滑' if student.trend == 'declining' else '平稳' }}</b></div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h2>各科成绩</h2>
+    <table class="tbl">
+      <thead><tr><th>课程</th><th>成绩</th><th>状态</th></tr></thead>
+      <tbody>
+        {% for c, sc in student.courses.items() %}
+        <tr>
+          <td>{{ c }}</td>
+          <td>{{ sc }}</td>
+          <td>{% if sc < 60 %}<span class="badge" style="background:#e94560">不及格</span>{% else %}<span class="badge" style="background:#3ddc97">及格</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="glass">
+    <h2>方法一：归结演绎推理（确定性）</h2>
+    <p class="hint">将预警规则与学生事实表示为一阶谓词逻辑子句集，对"该生属于某预警等级"这一结论取反后做<b>反证法归结</b>：若导出空子句 □，则原结论得证。下列为优化版（支持集策略 + 单位优先 + 重言式消去）找到的证明路径。</p>
+
+    <h3>① 推理路径（证明步骤）</h3>
+    {% if res.proof %}
+    <ol class="proof-steps">
+      {% for s in res.proof %}
+      <li><span class="pname">[{{ s.name }}]</span> {{ s.parent_a }} ⊗ {{ s.parent_b }} ⇒ <b class="resolvent">{{ s.resolvent }}</b></li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p>未找到证明路径（该生不满足任何预警规则，学业状态正常）。</p>
+    {% endif %}
+
+    <h3>② 确定性推理优化前后对比</h3>
+    <table class="tbl">
+      <thead><tr><th>版本</th><th>迭代次数</th><th>搜索空间(唯一子句数)</th><th>运行时间</th></tr></thead>
+      <tbody>
+        <tr><td>基础版（穷举归结）</td><td>{{ res.baseline.iterations }}</td><td>{{ res.baseline.search_space }}</td><td>{{ res.baseline.runtime_ms }} ms</td></tr>
+        <tr><td>优化版（支持集+单位优先）</td><td><b style="color:{{ res_color }}">{{ res.optimized.iterations }}</b></td><td><b style="color:{{ res_color }}">{{ res.optimized.search_space }}</b></td><td><b style="color:{{ res_color }}">{{ res.optimized.runtime_ms }} ms</b></td></tr>
+      </tbody>
+    </table>
+    <p class="hint">优化版通过"支持集策略"只保留与待证结论相关的归结、"单位优先"尽早导出空子句、"重言式消去"裁剪冗余子句，迭代次数与搜索空间较基础版显著下降（整体约 {{ (res.baseline.iterations / res.optimized.iterations) | round(1) }}× 压缩）。</p>
+  </section>
+
+  <section class="glass">
+    <h2>归结证明树（反证法可视化）</h2>
+    <p class="hint">根节点为结论的否定经归结最终导出的空子句 □；向下展开为各类公理化规则（R_*）与学生事实（Fact:*）。红色边框为 □（证明成功）。</p>
+    <div id="graph" class="graph-box"></div>
+  </section>
+
+  <section class="glass">
+    <h2>方法二：不确定性推理（D-S 证据理论）</h2>
+    <p class="hint">把 GPA、缺勤率、挂科、成绩趋势作为 4 个独立证据源，各自给出基本信度分配 mass，再用 Dempster 组合规则融合，得到对红/黄/蓝/正常各等级的信度 Bel、似真度 Pl 与 pignistic 概率。这是确定性方法无法表达的"概率化风险"。</p>
+
+    <div class="level-row">
+      <div class="level-chip" style="background:{{ ds_color }}">D-S 融合结论：{{ warning_levels[ds.level] }}</div>
+    </div>
+
+    <h3>① 各证据源基本信度分配（mass）</h3>
+    <table class="tbl">
+      <thead><tr><th>证据源</th><th>依据</th><th>基本信度分配</th></tr></thead>
+      <tbody>
+        {% for src in ds.sources %}
+        <tr>
+          <td>{{ src.name }}</td>
+          <td>{{ src.desc }}</td>
+          <td>{% for k, v in src.mass.items() %}<span class="mass">{{ k }}: {{ v }}</span> {% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>② 融合后整体 mass（Dempster 组合）</h3>
+    <p>{% for k, v in ds.combined.items() %}<span class="mass">{{ k }}: {{ v }}</span> {% endfor %}</p>
+
+    <h3>③ 信度 / 似真度 / pignistic 概率</h3>
+    <table class="tbl">
+      <thead><tr><th>预警等级</th><th>信度 Bel</th><th>似真度 Pl</th><th>pignistic</th></tr></thead>
+      <tbody>
+        {% for lvl in ['RED', 'YELLOW', 'BLUE', 'NORMAL'] %}
+        <tr>
+          <td><span class="badge" style="background:{{ level_colors[lvl] }}">{{ warning_levels[lvl] }}</span></td>
+          <td>{{ ds.belief[lvl] }}</td>
+          <td>{{ ds.plausibility[lvl] }}</td>
+          <td>{{ ds.pignistic[lvl] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="hint">决策规则：取 pignistic 概率最高的等级（平局时偏向更严重预警）。本例最终判定为 <b style="color:{{ ds_color }}">{{ warning_levels[ds.level] }}</b>。</p>
+  </section>
+
+  <section class="glass">
+    <h2>方法三：不确定性推理（贝叶斯网络）</h2>
+    <p class="hint">以"预警等级"为根节点、"绩点 / 缺勤率 / 挂科 / 成绩趋势"为证据节点构成朴素贝叶斯网络。先从 <b>{{ bn.sample_size }}</b> 条历史样本（data.py 中额外加入的训练数据）中统计出<b>先验 P(等级)</b>与<b>似然 P(特征|等级)</b>（条件概率表 CPT），再对当前学生做后验推断 P(等级|证据)。</p>
+
+    <div class="level-row">
+      <div class="level-chip" style="background:{{ bn_color }}">贝叶斯网络结论：{{ warning_levels[bn.level] }}</div>
+    </div>
+
+    <h3>① 该学生证据离散化</h3>
+    <table class="tbl">
+      <thead><tr><th>绩点</th><th>缺勤率</th><th>挂科</th><th>成绩趋势</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>{{ {'low':'低','mid':'中','high':'高'}[bn.evidence.gpa_band] }}</td>
+          <td>{{ {'low':'低','mid':'中','high':'高'}[bn.evidence.absence_band] }}</td>
+          <td>{{ {'f0':'0门','f1':'1门','f2plus':'≥2门'}[bn.evidence.failed_band] }}</td>
+          <td>{{ '下滑' if bn.evidence.trend == 'declining' else '平稳' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>② 先验 P(等级) 与 后验 P(等级|证据)</h3>
+    <table class="tbl">
+      <thead><tr><th>预警等级</th><th>先验 P</th><th>后验 P(等级|证据)</th></tr></thead>
+      <tbody>
+        {% for lvl in ['RED', 'YELLOW', 'BLUE', 'NORMAL'] %}
+        <tr>
+          <td><span class="badge" style="background:{{ level_colors[lvl] }}">{{ warning_levels[lvl] }}</span></td>
+          <td>{{ bn.prior[lvl] }}</td>
+          <td><b style="color:{{ level_colors[lvl] }}">{{ bn.posterior[lvl] }}</b></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>③ 各证据在"判定等级"下的似然贡献</h3>
+    <table class="tbl">
+      <thead><tr><th>证据</th><th>取值</th><th>在红下</th><th>在黄下</th><th>在蓝下</th><th>在正常下</th></tr></thead>
+      <tbody>
+        {% for c in bn.contributions %}
+        <tr>
+          <td>{{ {'gpa_band':'绩点','absence_band':'缺勤率','failed_band':'挂科','trend':'成绩趋势'}[c.feature] }}</td>
+          <td>{{ {'low':'低','mid':'中','high':'高','f0':'0门','f1':'1门','f2plus':'≥2门','stable':'平稳','declining':'下滑'}[c.band] }}</td>
+          <td>{{ c.probs.RED }}</td>
+          <td>{{ c.probs.YELLOW }}</td>
+          <td>{{ c.probs.BLUE }}</td>
+          <td>{{ c.probs.NORMAL }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="hint">推断公式（朴素贝叶斯）：P(等级|证据) ∝ P(等级) × Π P(特征=取值 | 等级)。本例最终判定为 <b style="color:{{ bn_color }}">{{ warning_levels[bn.level] }}</b>。</p>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>window.__SID__ = "{{ sid }}";</script>
+  <script src="{{ url_for('static', filename='graph.js') }}"></script>
+{% endblock %}

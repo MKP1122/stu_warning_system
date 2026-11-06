@@ -12,7 +12,8 @@ import io
 import contextlib
 from flask import Flask, render_template, jsonify
 
-from data import STUDENTS, WARNING_LEVELS
+from data.students import STUDENTS
+from data.warnings import WARNING_LEVELS
 from resolution_engine import run_resolution_inference, proof_to_graph
 from uncertainty_reasoning import run_ds_inference
 from bayesian_network import run_bn_inference

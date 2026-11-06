@@ -15,7 +15,9 @@
 注：本模块为“只读复用”，不改动任何确定性推理的核心算法。
 """
 
-from data import STUDENTS, WARNING_LEVELS, BAYESIAN_TRAINING_RECORDS, BN_DISCRETIZE
+from data.students import STUDENTS
+from data.warnings import WARNING_LEVELS
+from data.bayesian import BAYESIAN_TRAINING_RECORDS, BN_DISCRETIZE
 
 # 识别框架（与 D-S 一致）
 THETA = ["RED", "YELLOW", "BLUE", "NORMAL"]

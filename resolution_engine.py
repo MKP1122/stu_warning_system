@@ -63,7 +63,8 @@
 ==========================================================================
 """
 import time
-from data import STUDENTS, WARNING_LEVELS
+from data.students import STUDENTS
+from data.warnings import WARNING_LEVELS
 
 VARPREFIX = "?"          # 变量以 '?' 开头；其余为常量
 _MAX_ITER = 200000       # 安全上限，避免极端情况下死循环

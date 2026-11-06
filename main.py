@@ -11,7 +11,8 @@
 不生成任何报告文件，仅向控制台输出结果。
 """
 
-from data import STUDENTS, WARNING_LEVELS
+from data.students import STUDENTS
+from data.warnings import WARNING_LEVELS
 from resolution_engine import run_resolution_inference, optimization_compare
 from uncertainty_reasoning import run_ds_inference
 from bayesian_network import run_bn_inference

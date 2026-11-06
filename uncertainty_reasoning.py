@@ -13,7 +13,8 @@
 识别框架 Θ = {RED, YELLOW, BLUE, NORMAL}（红/黄/蓝/正常）
 """
 
-from data import STUDENTS, WARNING_LEVELS
+from data.students import STUDENTS
+from data.warnings import WARNING_LEVELS
 
 # 识别框架（frame of discernment）
 THETA = ["RED", "YELLOW", "BLUE", "NORMAL"]

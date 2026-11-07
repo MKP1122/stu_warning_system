@@ -16,12 +16,19 @@
 
 ```
 student_warning_system/
-├── main.py                  # 主程序入口（命令行推理演示 + 优化前后对比）
+├── main.py                  # 原三方法主程序入口（命令行推理演示 + 优化前后对比）
 ├── app.py                   # Flask Web 界面后端（复用现有推理模块，只读展示）
-├── data.py                  # 学生数据 / 预警等级 / 贝叶斯训练样本
+├── data/                    # 数据层（命名空间包，无 __init__.py）：students / warnings / bayesian / kg / qa
 ├── resolution_engine.py     # 方法一：归结演绎推理引擎（一阶逻辑 + 归结原理 + 优化器）
 ├── uncertainty_reasoning.py # 方法二：不确定性推理（D-S 证据理论，多源证据融合）
 ├── bayesian_network.py      # 方法三：不确定性推理（贝叶斯网络，从训练数据学 CPT 做后验推断）
+├── search/                  # 新作业 R2：graph / state / bfs / astar / mcts（三套搜索内核）
+├── optimize/                # 新作业 R3：ga.py（遗传算法优化启发式权重）
+├── ml/                      # 新作业 R5：path_value_clf.py（路径价值贝叶斯分类器，融 BN）
+├── expert/                  # 新作业 R5：rules.py（专家规则，预警结论转搜索剪枝/降权）
+├── run_r2_r3.py             # R2/R3 自检脚本（不依赖 Flask）：搜索内核对比 + GA 优化
+├── run_r5.py                # R5 自检脚本：路径价值评估器 + 专家规则注入 R2 演示
+├── 方案.md                   # 完整融合方案（R1–R7 分解 + 融合架构 + 目录 + 阶段）
 ├── templates/               # Web 界面 HTML 模板（layout / dashboard / student_detail / compare）
 ├── static/                  # Web 界面前端资源（style.css / app.js / graph.js）
 ├── requirements.txt         # Web 界面依赖（仅 flask）
@@ -103,3 +110,23 @@ D:\anacoda\python.exe app.py
 - `app.py` 直接 `import` 并调用现有 `resolution_engine` / `uncertainty_reasoning` / `bayesian_network` / `data` 模块，**未改动核心推理算法**，仅做只读展示。
 - 证明树数据由 `/api/proof/<学号>` 返回（节点 + 边 + 坐标），前端 `static/graph.js` 用 SVG 渲染。
 - 前端为纯 HTML/CSS/原生 JS，不引入任何前端框架或第三方 JS 库。
+
+## 八、新作业：知识图谱多跳推理搜索（R2–R5 融合升级）
+
+在原有三方法之外，新增「大模型推理路径搜索」作业模块，复用同一份学生学业数据，
+构成「规则专家 + 学习评估器 + 启发搜索」混合推理智能体。完整设计见 `方案.md`。
+
+- R2 状态空间与搜索内核：BFS / A* / MCTS（`search/`），支持 free / typed 双模式。
+- R3 启发函数与遗传算法优化（`search/heuristic.py`、`optimize/ga.py`）。
+- R5 路径价值贝叶斯分类器（`ml/path_value_clf.py`，融 BN）+ 专家规则（`expert/rules.py`，融预警结论），
+  以**解耦注入**方式接入 A*（价值 tie-break）与 MCTS（专家剪枝），默认不破坏原搜索正确性。
+
+运行自检（无需 Flask，使用已含依赖的 Anaconda 解释器）：
+
+```bash
+cd student_warning_system
+D:\anacoda\python.exe run_r2_r3.py --quick   # R2/R3：搜索内核对比 + GA 优化，约 2 秒
+D:\anacoda\python.exe run_r5.py             # R5：路径价值评估 + 专家规则注入 R2 演示
+```
+
+说明：新作业走 `run_r2_r3.py` / `run_r5.py` 与原有 `main.py` / `app.py` 互不污染；原有三法预警结论保持历史一致。

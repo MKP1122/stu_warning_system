@@ -62,7 +62,7 @@ class _Node:
 
 
 def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
-           seed=0, c=math.sqrt(2), stop_on_success=True, **kwargs):
+           seed=0, c=math.sqrt(2), stop_on_success=True, policy=None, **kwargs):
     """
     MCTS 主入口（与 BFS/A* 统一签名）。
 
@@ -95,8 +95,10 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
     if root_state.solved(goals, relations):
         return True, [], stats
 
-    root = _Node(root_state,
-                 untried=[nxt for _rel, nxt in root_state.expand(graph, relations)])
+    root_pairs = root_state.expand(graph, relations)
+    if policy is not None:
+        root_pairs = [a for a in root_pairs if policy.allow(root_state, a, graph)]
+    root = _Node(root_state, untried=[nx for _r, nx in root_pairs])
     stats["expanded"] = 1
 
     best = None   # (深度, path)
@@ -113,10 +115,13 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
         if node.untried:
             idx = rng.randrange(len(node.untried))
             child_state = node.untried.pop(idx)
+            child_pairs = child_state.expand(graph, relations)
+            if policy is not None:
+                child_pairs = [a for a in child_pairs
+                               if policy.allow(child_state, a, graph)]
             child = _Node(child_state, parent=node,
                           action=child_state.path[-1],
-                          untried=[nxt for _rel, nxt
-                                   in child_state.expand(graph, relations)])
+                          untried=[nx for _r, nx in child_pairs])
             node.children.append(child)
             stats["expanded"] += 1
             node = child
@@ -125,6 +130,8 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
         rollout = node.state
         while not rollout.solved(goals, relations) and rollout.hops_left > 0:
             options = rollout.expand(graph, relations)
+            if policy is not None:
+                options = [a for a in options if policy.allow(rollout, a, graph)]
             if not options:
                 break
             rollout = rng.choice(options)[1]

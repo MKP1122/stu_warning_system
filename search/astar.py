@@ -32,7 +32,7 @@ from .state import initial_state
 
 
 def search(start, goal, graph, h=None, hops=6, relations=None,
-           max_expansions=None, **kwargs):
+           max_expansions=None, value_net=None, **kwargs):
     """
     A* 主入口（与 BFS/MCTS 统一签名）。
 
@@ -63,13 +63,14 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
         return True, [], stats
 
     counter = itertools.count()
-    frontier = [(h_of(root), 0, next(counter), root)]
+    v_root = value_net(root, graph) if value_net is not None else 0.0
+    frontier = [(h_of(root), -v_root, -root.depth, next(counter), root)]
     # 去重键用 State.key() = (实体, 已访问集合)：简单路径约束下同一实体
     # 不同来路的可行动作不同，不能只按实体合并。
     seen = {root.key()}
 
     while frontier:
-        _f, _g, _order, state = heapq.heappop(frontier)
+        _f, _negv, _g, _order, state = heapq.heappop(frontier)
         stats["expanded"] += 1
         if max_expansions is not None and stats["expanded"] > max_expansions:
             break
@@ -85,8 +86,12 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
             if key in seen:
                 continue
             seen.add(key)
+            # value_net（R5 路径价值评估器）仅作 f 相等时的 tie-break，
+            # 不改变可采纳性，也不影响「可采纳 h 的 A* 与 BFS 同长」断言。
+            v = value_net(nxt, graph) if value_net is not None else 0.0
             heapq.heappush(frontier,
-                           (nxt.depth + h_of(nxt), -nxt.depth, next(counter), nxt))
+                           (nxt.depth + h_of(nxt), -v, -nxt.depth,
+                            next(counter), nxt))
             stats["max_frontier"] = max(stats["max_frontier"], len(frontier))
 
     stats["h_calls"] = h_calls[0]

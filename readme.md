@@ -24,9 +24,11 @@ student_warning_system/
 ├── bayesian_network.py      # 方法三：不确定性推理（贝叶斯网络，从训练数据学 CPT 做后验推断）
 ├── search/                  # 新作业 R2：graph / state / bfs / astar / mcts（三套搜索内核）
 ├── optimize/                # 新作业 R3：ga.py（遗传算法优化启发式权重）
+├── llm/                     # 新作业 R4：assist.py（LLM 评估器 + D-S 多视角融合 reward）
 ├── ml/                      # 新作业 R5：path_value_clf.py（路径价值贝叶斯分类器，融 BN）
 ├── expert/                  # 新作业 R5：rules.py（专家规则，预警结论转搜索剪枝/降权）
 ├── run_r2_r3.py             # R2/R3 自检脚本（不依赖 Flask）：搜索内核对比 + GA 优化
+├── run_r4.py                # R4 自检脚本：三接口 + 抗幻觉对照 + 注入 A*/MCTS 演示
 ├── run_r5.py                # R5 自检脚本：路径价值评估器 + 专家规则注入 R2 演示
 ├── 方案.md                   # 完整融合方案（R1–R7 分解 + 融合架构 + 目录 + 阶段）
 ├── templates/               # Web 界面 HTML 模板（layout / dashboard / student_detail / compare）
@@ -114,19 +116,80 @@ D:\anacoda\python.exe app.py
 ## 八、新作业：知识图谱多跳推理搜索（R2–R5 融合升级）
 
 在原有三方法之外，新增「大模型推理路径搜索」作业模块，复用同一份学生学业数据，
-构成「规则专家 + 学习评估器 + 启发搜索」混合推理智能体。完整设计见 `方案.md`。
+构成「规则专家 + 学习评估器 + LLM 评估 + 启发搜索」混合推理智能体。完整设计见 `方案.md`。
 
 - R2 状态空间与搜索内核：BFS / A* / MCTS（`search/`），支持 free / typed 双模式。
 - R3 启发函数与遗传算法优化（`search/heuristic.py`、`optimize/ga.py`）。
+- R4 LLM 辅助评估（`llm/assist.py`）：`validate_action` / `score_path` / `explain` 三接口，
+  模型**只给评估值、绝不输出答案实体**（provider 输出在接口层强制净化）；
+  三个维度的打分各作一条 D-S mass 证据，复用 `uncertainty_reasoning` 的 Dempster 组合
+  得到综合可信度（融合点 2）。默认 `MockProvider` 离线可跑、结果可复现，并提供
+  「冲突归未知 + 疑似幻觉源折扣」抗幻觉机制；`OpenAICompatibleProvider` 可接真实
+  LLM（阿里云百炼 MaaS 专属部署，见下方「R4 接真实 API」）。
 - R5 路径价值贝叶斯分类器（`ml/path_value_clf.py`，融 BN）+ 专家规则（`expert/rules.py`，融预警结论），
   以**解耦注入**方式接入 A*（价值 tie-break）与 MCTS（专家剪枝），默认不破坏原搜索正确性。
+  R4 复用同一批注入点（A* `value_net`、MCTS `policy`），并新增可选 `reward_fn` 做 reward 塑形
+  （未命中链奖励恒为 0、不触发评估；命中链按 D-S 可信度给连续奖励）；
+  R4 与 R5 可经 `CompositePolicy` 叠加。
 
 运行自检（无需 Flask，使用已含依赖的 Anaconda 解释器）：
 
 ```bash
 cd student_warning_system
 D:\anacoda\python.exe run_r2_r3.py --quick   # R2/R3：搜索内核对比 + GA 优化，约 2 秒
+D:\anacoda\python.exe run_r4.py             # R4：三接口 + D-S 抗幻觉对照 + 注入 A*/MCTS
 D:\anacoda\python.exe run_r5.py             # R5：路径价值评估 + 专家规则注入 R2 演示
 ```
 
-说明：新作业走 `run_r2_r3.py` / `run_r5.py` 与原有 `main.py` / `app.py` 互不污染；原有三法预警结论保持历史一致。
+`llm/assist.py` 也可单独运行（`D:\anacoda\python.exe llm/assist.py`）查看三接口简版演示。
+
+R4 接真实 API（阿里云百炼 MaaS 专属部署）
+
+默认自检全程离线、不消耗 token（为的是结果可复现，不是网络不通）。真实模型用
+百炼 MaaS 专属部署，端点与模型 code 已内置为默认值：
+
+```
+base URL : https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+模型 code: qwen3.8-2.4t-a95b
+```
+
+所以 PowerShell 里只需设一个密钥即可运行（密钥不写进源码、不打印明文、不落盘）：
+
+```powershell
+$env:LLM_API_KEY = "sk-1234567890abcdef"
+D:\anacoda\python.exe run_r4.py --live
+```
+
+`sk-...` 是示例串，请把双引号里整段换成控制台复制的真实 API Key；引号保留，
+尖括号 `< >`、中文说明、空格、换行都不要（尖括号只是文档里的占位符，不是要填的内容）。
+若返回 401：`No API-key provided.` 说明密钥没传进去（检查是否在同一 PowerShell 窗口设置），
+`Invalid API-key provided. (invalid_api_key)` 说明 Key 不被接受——百炼 Key 按地域/业务空间
+绑定，这个 `cn-beijing` 专属域名要用同一业务空间、北京地域、按量计费方案下创建的 Key。
+
+base URL 会自动补全 `/chat/completions`（直接 POST base 会 404，已实测）；模型 code
+按官方文档取部署成功后的 code。该专属部署**强制 `enable_thinking=True`**（传 `false`
+会 400 `invalid_parameter_error`），所以默认开启思考；`content` 为空时会自动改从
+`reasoning_content` 抽取评估 JSON，并跳过 `<think>` 段与思考过程里的示例 JSON。
+换标准 OpenAI / Ollama 端点时设 `$env:LLM_ENABLE_THINKING = "none"` 不传该参数
+（`0` = 关 / `1` = 开）。注意强制思考会多消耗 reasoning token。
+
+其它可覆盖变量：`LLM_ENDPOINT`、`LLM_MODEL`、`LLM_TIMEOUT`（默认 60 秒，强制思考
+下单次生成 reasoning 较慢，可调大）、
+`LLM_INSECURE=1`（仅当端点使用自签证书导致 `CERTIFICATE_VERIFY_FAILED` 时用，
+会关闭 TLS 校验，正常情况不要开启）。实测该端点 TLS 直连正常，无需任何证书或
+代理设置。若用本地 Ollama，把 `LLM_ENDPOINT` 设为
+`http://127.0.0.1:11434/v1/chat/completions` 即可，同样无需密钥。
+
+`--live` 会打印真实三维打分、D-S 融合结果、A* 注入效果、HTTP 调用次数与耗时，
+以及**服务端 usage 汇总的 token 用量**（输入 / 输出 / 思考 token）；配置不全或请求失败
+会给出中文诊断并以非零码退出，不会静默退回 mock。模型仍只回三个维度的数值，
+请求体只含三元组序列、不含答案实体。
+
+一次完整 `--live` 固定发 **14 次**请求（3 条评估路径 + Q1 的 A* 注入 11 次，
+相同路径走 `LLMAssistant._cache` 不再计费）。2026-11-09 真实 API 实测用量：
+**输入 2122 | 输出 5262 | 合计 7384 token，其中思考 4757（占输出 90%）**，
+单次约 152 输入 / 376 输出，末次耗时 7.5 秒。成本大头是该部署强制产生的
+reasoning token（约 340/次）与 14 次调用次数，最终答案 JSON 本身只有 25~45 token/次。
+不带 `--live` 的普通 `run_r4.py` 全程离线 mock，消耗 0 token。
+
+说明：新作业走 `run_r2_r3.py` / `run_r4.py` / `run_r5.py` 与原有 `main.py` / `app.py` 互不污染；原有三法预警结论保持历史一致。

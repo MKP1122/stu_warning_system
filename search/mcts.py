@@ -21,6 +21,9 @@ UCB 公式
     到达目标 = 1，否则 = 0。跳数预算内没到目标的分支不会立刻被彻底放弃
     （只是胜率低），但仍会因 UCB 的探索项被偶尔重试——这就是 MCTS
     相对 A* 的「非确定性」：同样输入下，结果依赖随机种子。
+    R4 可注入 reward_fn(path, won) 给命中链一个连续的可信度奖励；但
+    **未命中一律强制为 0**，这是不变量：失败链若回传正值，会抬高祖先
+    节点的 UCB 利用项，把搜索引向到不了目标的分支（循环内有兜底）。
 
 统计口径与对比
     simulations  实际用掉的模拟次数（找到解即停 ⇒ 等价于「搜索步数」）
@@ -62,7 +65,8 @@ class _Node:
 
 
 def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
-           seed=0, c=math.sqrt(2), stop_on_success=True, policy=None, **kwargs):
+           seed=0, c=math.sqrt(2), stop_on_success=True, policy=None,
+           reward_fn=None, **kwargs):
     """
     MCTS 主入口（与 BFS/A* 统一签名）。
 
@@ -73,6 +77,13 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
       stop_on_success 第一次模拟到目标就返回（True ⇒ simulations 就是「找到解的步数」）
       h               占位参数，MCTS 不使用启发式（纯随机模拟 + 统计回报）
       relations       None = free；关系序列 = typed
+      policy          R5 专家规则，签名 allow(state, action, graph) -> bool（硬剪枝）
+      reward_fn       R4 LLM+D-S reward 塑形，签名 reward(path, won) -> float。
+                      默认 None ⇒ 胜负二值奖励（原行为）。未命中时无论 reward_fn
+                      返回什么都会被强制归零（保护 UCB 不变量），因此只在命中链
+                      上调用它，也能省下失败 rollout 的评估开销。
+                      注意：stop_on_success=True 时首次命中立即返回，reward 来不及
+                      回传，塑形不生效；要观察塑形效果需置 stop_on_success=False。
 
     返回 (found, path, stats)
     """
@@ -90,6 +101,8 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
         "hops": hops,
         "seed": seed,
         "budget": budget,
+        "reward_shaping": reward_fn is not None,
+        "reward_sum": 0.0,
     }
 
     if root_state.solved(goals, relations):
@@ -101,7 +114,10 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
     root = _Node(root_state, untried=[nx for _r, nx in root_pairs])
     stats["expanded"] = 1
 
-    best = None   # (深度, path)
+    # 择优只比较「(深度, -奖励)」这两个数值，路径单独存，
+    # 不用三元组整体比较，避免 path（三元组列表）被卷进排序。
+    best_key = None    # (深度, -奖励)，越小越优
+    best_path = None
 
     for _sim in range(budget):
         stats["simulations"] += 1
@@ -138,23 +154,38 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
             stats["rollout_steps"] += 1
 
         won = rollout.solved(goals, relations)
+        # 奖励：未命中强制为 0（且不调用 reward_fn）；命中时默认 1.0，
+        # 或由 R4 的 LLM+D-S 综合可信度给出连续值。这是 UCB 不变量：
+        # 失败链若回传正值，会沿路径抬高祖先的利用项，把搜索带向死路。
+        if not won:
+            reward = 0.0
+        elif reward_fn is not None:
+            reward = float(reward_fn(list(rollout.path), True))
+        else:
+            reward = 1.0
+
         if won:
             path = list(rollout.path)
-            if best is None or len(path) < best[0]:
-                best = (len(path), path)
+            # 择优：先比深度（短优），等深时比 reward（大优，取负号翻转）。
+            # 只比较这两个数值，path 单独存，绝不卷进元组比较。
+            # reward_fn=None 时所有命中都是 1.0，退化为「最短深度优先」，
+            # 与 R2 原始行为完全一致。
+            key = (len(path), -reward)
+            if best_key is None or key < best_key:
+                best_key, best_path = key, path
             if stop_on_success:
                 stats["depth"] = len(path)
                 return True, path, stats
 
         # 4) 回传
-        reward = 1.0 if won else 0.0
+        stats["reward_sum"] += reward
         cur = node
         while cur is not None:
             cur.n += 1
             cur.w += reward
             cur = cur.parent
 
-    if best is not None:
-        stats["depth"] = best[0]
-        return True, best[1], stats
+    if best_path is not None:
+        stats["depth"] = best_key[0]
+        return True, best_path, stats
     return False, [], stats

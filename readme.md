@@ -150,7 +150,7 @@ R4 接真实 API（阿里云百炼 MaaS 专属部署）
 
 ```
 base URL : https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
-模型 code: qwen3.8-2.4t-a95b
+模型 code: deepseek-v4-pro-0813
 ```
 
 所以 PowerShell 里只需设一个密钥即可运行（密钥不写进源码、不打印明文、不落盘）：
@@ -166,15 +166,18 @@ D:\anacoda\python.exe run_r4.py --live
 `Invalid API-key provided. (invalid_api_key)` 说明 Key 不被接受——百炼 Key 按地域/业务空间
 绑定，这个 `cn-beijing` 专属域名要用同一业务空间、北京地域、按量计费方案下创建的 Key。
 
-base URL 会自动补全 `/chat/completions`（直接 POST base 会 404，已实测）；模型 code
-按官方文档取部署成功后的 code。该专属部署**强制 `enable_thinking=True`**（传 `false`
-会 400 `invalid_parameter_error`），所以默认开启思考；`content` 为空时会自动改从
-`reasoning_content` 抽取评估 JSON，并跳过 `<think>` 段与思考过程里的示例 JSON。
-换标准 OpenAI / Ollama 端点时设 `$env:LLM_ENABLE_THINKING = "none"` 不传该参数
-（`0` = 关 / `1` = 开）。注意强制思考会多消耗 reasoning token。
+base URL 会自动补全 `/chat/completions`（直接 POST base 会 404，已实测）。
+当前模型 `deepseek-v4-pro-0813` 属百炼 DeepSeek-V4 系列，**自身默认开启思考**，
+`enable_thinking` 支持 `true/false`，推理力度可用 `reasoning_effort`（low/high/max）调。
+代码默认**不传任何私有思考参数**，让模型按自身默认运行，避免换部署时踩参数校验；
+需要显式控制时设 `$env:LLM_ENABLE_THINKING`（`0` 关 / `1` 开 / `none` 不传），
+想省 token 设 `$env:LLM_REASONING_EFFORT = "low"`。
+思考内容可能出现在 `reasoning_content` 而非 `content`，解析层已做兜底：
+`content` 为空自动改从 `reasoning_content` 抽取评估 JSON，并跳过 `<think>` 段与
+思考过程里的示例 JSON。
 
-其它可覆盖变量：`LLM_ENDPOINT`、`LLM_MODEL`、`LLM_TIMEOUT`（默认 60 秒，强制思考
-下单次生成 reasoning 较慢，可调大）、
+其它可覆盖变量：`LLM_ENDPOINT`、`LLM_MODEL`、`LLM_REASONING_EFFORT`（low/high/max）、
+`LLM_TIMEOUT`（默认 60 秒，思考模式下单次生成 reasoning 较慢，可调大）、
 `LLM_INSECURE=1`（仅当端点使用自签证书导致 `CERTIFICATE_VERIFY_FAILED` 时用，
 会关闭 TLS 校验，正常情况不要开启）。实测该端点 TLS 直连正常，无需任何证书或
 代理设置。若用本地 Ollama，把 `LLM_ENDPOINT` 设为
@@ -187,8 +190,10 @@ base URL 会自动补全 `/chat/completions`（直接 POST base 会 404，已实
 
 一次完整 `--live` 固定发 **14 次**请求（3 条评估路径 + Q1 的 A* 注入 11 次，
 相同路径走 `LLMAssistant._cache` 不再计费）。2026-11-09 真实 API 实测用量：
-**输入 2122 | 输出 5262 | 合计 7384 token，其中思考 4757（占输出 90%）**，
-单次约 152 输入 / 376 输出，末次耗时 7.5 秒。成本大头是该部署强制产生的
+**输入 2122 | 输出 5262 | 合计 7384 token，其中思考 4757（占输出 90%）**（旧部署
+qwen3.8-2.4t-a95b 实测；换用 deepseek-v4-pro-0813 后需重新计量，可先设
+`$env:LLM_REASONING_EFFORT = "low"` 降低思考力度），
+单次约 152 输入 / 376 输出，末次耗时 7.5 秒。成本大头是思考模式产生的
 reasoning token（约 340/次）与 14 次调用次数，最终答案 JSON 本身只有 25~45 token/次。
 不带 `--live` 的普通 `run_r4.py` 全程离线 mock，消耗 0 token。
 

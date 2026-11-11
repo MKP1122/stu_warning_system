@@ -310,8 +310,9 @@ def run_live():
         print("      不要保留尖括号、中文说明、空格或换行；引号要保留。")
         print("")
         print("可覆盖：$env:LLM_ENDPOINT / $env:LLM_MODEL（base URL 会自动补全）。")
-        print("思考模式：默认开启（该百炼专属部署强制 enable_thinking=True）；")
-        print("          设 $env:LLM_ENABLE_THINKING = \"none\" 可不传该参数以兼容其它服务商。")
+        print("思考模式：默认不传私有参数（deepseek-v4-pro-0813 自身默认开思考）；")
+        print("          可设 $env:LLM_ENABLE_THINKING = \"0\" 关闭、\"1\" 显式开启；")
+        print("          $env:LLM_REASONING_EFFORT = \"low\" 可降低推理力度、省 token。")
         print("正常公网 API 无需证书/代理设置；超时默认 60 秒，慢时设 $env:LLM_TIMEOUT = \"120\"。")
         return 1
 
@@ -323,10 +324,11 @@ def run_live():
     print("超时    : %.0f 秒 | TLS 证书校验：%s | 思考模式：%s"
           % (provider.timeout,
              "已关闭(LLM_INSECURE)" if provider.insecure else "开启",
-             "不传参数" if provider.thinking in ("none", "skip")
+             "模型默认(开思考)" if provider.thinking in ("none", "skip", "")
              else ("关闭(False)" if provider.thinking in ("0", "false", "no", "off")
                    else "开启(True)")))
     print("说明    : 模型只回三个维度的数值，绝不输出答案实体；goal 不进入请求。")
+    print("推理力度：%s" % (provider.reasoning_effort or "模型默认(high)"))
     print("")
 
     assistant = LLMAssistant(provider=provider, graph=graph)
@@ -364,9 +366,9 @@ def run_live():
             print("      这个 cn-beijing 专属域名必须用同一业务空间、北京地域、按量计费方案下创建的 Key；")
             print("      其次检查是否仍是示例串、是否复制完整、环境变量是否与本命令在同一终端。")
         elif provider.last_api_code == "invalid_parameter_error":
-            print("诊断：请求参数被服务端拒绝。该百炼专属部署强制 enable_thinking=True，")
-            print("      当前版本已默认开启；若仍报错，试 $env:LLM_ENABLE_THINKING = \"none\"（不传该参数），")
-            print("      或检查模型 code / temperature 等是否被该部署额外限制。")
+            print("诊断：请求参数被服务端拒绝。当前默认不传任何思考参数；若仍报错，")
+            print("      检查模型 code 是否为该业务空间可用模型、temperature / reasoning_effort")
+            print("      是否被部署限制，必要时设 $env:LLM_ENABLE_THINKING = \"none\" 复核。")
         elif "No API-key" in provider.last_api_message:
             print("诊断：请求里没带密钥 → 确认 $env:LLM_API_KEY 与运行命令在同一个 PowerShell 窗口。")
         elif "CERTIFICATE" in diag.upper() or "SSL" in diag.upper():
@@ -414,7 +416,7 @@ def run_live():
             print("  其中思考 token：%d（占输出 %.0f%%）"
                   % (u["reasoning_tokens"],
                      100.0 * u["reasoning_tokens"] / max(u["completion_tokens"], 1)))
-        elif provider.thinking not in ("none", "skip", "0", "false", "no", "off"):
+        elif provider.thinking not in ("0", "false", "no", "off"):
             print("  注：思考 token 已计入输出；该端点未单列 reasoning_tokens。")
     else:
         print("Token 用量：该端点未返回 usage 字段，请以控制台账单为准。")

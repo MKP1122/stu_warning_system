@@ -67,8 +67,9 @@ LLM 来源
   LLM_ENDPOINT   base URL 或完整 /chat/completions URL；base 会自动补全
   LLM_MODEL      模型名 / 部署后的模型 code
   LLM_API_KEY    Bearer token（本地代理可留空）
-  LLM_TIMEOUT    超时秒数，默认 60（强制思考模型单次要生成 reasoning，20 秒偏紧）
-  LLM_ENABLE_THINKING  1=开思考(默认；百炼专属部署强制 True) / 0=关 / none=不传
+  LLM_TIMEOUT    超时秒数，默认 60（思考模式单次要生成 reasoning，20 秒偏紧）
+  LLM_ENABLE_THINKING  none=不传私有参数(默认，模型自身默认开思考) / 0=关 / 1=开
+  LLM_REASONING_EFFORT low / high / max = 调思考力度（可选；low 可明显省 reasoning token）
                        标准 OpenAI / Ollama 端点不认识该参数时设 none
   LLM_INSECURE   1 = 关闭 TLS 证书校验（仅自签证书端点兜底，默认开启校验）
 运行 `python run_r4.py --live` 切到真实模型；不带 --live 全程离线。
@@ -110,7 +111,7 @@ FORBIDDEN_HINTS = ("answer", "entity", "entities", "goal", "candidate",
 # 端点与模型 code 不是密钥，可内置为默认值；API key 一律由环境变量提供。
 DEFAULT_LLM_ENDPOINT = (
     "https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
-DEFAULT_LLM_MODEL = "qwen3.8-2.4t-a95b"
+DEFAULT_LLM_MODEL = "deepseek-v4-pro-0813"   # 百炼 DeepSeek-V4-Pro（带版本日期）
 
 
 def _clip(x):
@@ -235,10 +236,14 @@ class OpenAICompatibleProvider:
         self.model = (model or os.environ.get("LLM_MODEL", DEFAULT_LLM_MODEL)).strip()
         self.api_key = (api_key if api_key is not None
                         else os.environ.get("LLM_API_KEY", "").strip())
-        # 本项目使用的百炼专属部署 qwen3.8-2.4t-a95b 强制要求该参数只能为 True，
-        # 传 False 会返回 HTTP 400 invalid_parameter_error，因此默认开思考。
-        # 换用标准 OpenAI / Ollama 端点时设 LLM_ENABLE_THINKING=none 不传该参数。
-        self.thinking = os.environ.get("LLM_ENABLE_THINKING", "1").strip().lower()
+        # deepseek-v4-pro-0813 属百炼 DeepSeek-V4 系列：模型默认开启思考，
+        # enable_thinking 合法值为 true/false，推理力度可用 reasoning_effort 调。
+        # 默认不传任何私有思考参数，让模型按自身默认运行 —— 换模型/换部署都不会
+        # 再因参数取值校验（如旧部署的 restricted to True）撞 HTTP 400。
+        # 显式控制：LLM_ENABLE_THINKING=0 关 / 1 开 / none 不传（默认）。
+        self.thinking = os.environ.get("LLM_ENABLE_THINKING", "none").strip().lower()
+        # 可选推理力度：该系列支持 low / high / max（默认 high），low 可明显省 reasoning token。
+        self.reasoning_effort = os.environ.get("LLM_REASONING_EFFORT", "").strip().lower()
         try:
             self.timeout = float(timeout if timeout is not None
                                  else os.environ.get("LLM_TIMEOUT", 60))
@@ -322,12 +327,14 @@ class OpenAICompatibleProvider:
             ],
             "temperature": 0,
         }
-        if self.thinking in ("none", "skip"):
-            pass                                # 不传参数，兼容标准 OpenAI / Ollama
+        if self.thinking in ("none", "skip", ""):
+            pass                                # 默认：不传私有参数，模型按自身默认运行
         elif self.thinking in ("0", "false", "no", "off"):
             body["enable_thinking"] = False
         else:
-            body["enable_thinking"] = True      # 默认：该部署强制 True
+            body["enable_thinking"] = True
+        if self.reasoning_effort in ("low", "medium", "high", "max", "minimal", "xhigh"):
+            body["reasoning_effort"] = self.reasoning_effort
         payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -362,7 +369,7 @@ class OpenAICompatibleProvider:
             if not isinstance(text, str) or not text.strip():
                 raise ValueError(
                     "模型 content / reasoning_content 都为空，可用字段：%s；"
-                    "检查该部署的 enable_thinking 设置"
+                    "可设 LLM_ENABLE_THINKING=none 不传思考参数，或检查 reasoning_effort 取值"
                     % ",".join(sorted(message.keys())))
             # 两道关：容错抽取 JSON → 契约校验（越界字段照样拒绝）
             scores = _sanitize_scores(_normalize_scores(_extract_json(text)))

@@ -64,7 +64,7 @@
 """
 import time
 from data.students import STUDENTS
-from data.warnings import WARNING_LEVELS
+from data.warnings import LEVEL_ORDER, WARNING_LEVELS, orange_risk
 
 VARPREFIX = "?"          # 变量以 '?' 开头；其余为常量
 _MAX_ITER = 200000       # 安全上限，避免极端情况下死循环
@@ -291,6 +291,7 @@ def resolve(c1, c2):
 #
 # 阈值（与 STUDENTS 原始连续值对应）：
 #   FailMany     : failed_courses >= 2
+#   OrangeRisk   : failed_courses == 1 且 failed_credits >= 6（橙级，挂 1 门高学分课）
 #   GPAlow       : gpa < 2.5
 #   AbsentHigh   : absence_rate > 0.20
 #   TrendBad     : trend == 'declining'
@@ -299,38 +300,51 @@ def resolve(c1, c2):
 
 # 注意：结论谓词必须与 LEVEL_ORDER / WARNING_LEVELS 的键（全大写）保持一致，
 # 否则查询 Red/Yellow/Blue/Normal 与规则中的结论谓词大小写不一致，归结无法匹配。
+# 橙级插入红与黄之间：R_R2 / R_Y* / R_B* / R_N 都加 ¬OrangeRisk 前提，
+# 保证一个学生只会被一条等级规则命中（最严重优先的语义由 classify_profile 给出）。
 RULES = [
     # R_R1: FailMany(s) → RED(s)
     [Literal.neg_lit("FailMany", "?s"), Literal.pos("RED", "?s")],
-    # R_R2: GPAlow(s) ∧ AbsentHigh(s) → RED(s)
-    [Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("AbsentHigh", "?s"), Literal.pos("RED", "?s")],
-    # R_Y1: ¬FailMany(s) ∧ GPAlow(s) ∧ AbsentAny(s) → YELLOW(s)
-    [Literal.pos("FailMany", "?s"), Literal.neg_lit("GPAlow", "?s"),
-     Literal.neg_lit("AbsentAny", "?s"), Literal.pos("YELLOW", "?s")],
-    # R_Y2: ¬FailMany(s) ∧ GPAlow(s) ∧ TrendBad(s) → YELLOW(s)
-    [Literal.pos("FailMany", "?s"), Literal.neg_lit("GPAlow", "?s"),
-     Literal.neg_lit("TrendBad", "?s"), Literal.pos("YELLOW", "?s")],
-    # R_B1: ¬FailMany(s) ∧ GPAbelowAvg(s) ∧ AbsentAny(s) → BLUE(s)
-    [Literal.pos("FailMany", "?s"), Literal.neg_lit("GPAbelowAvg", "?s"),
-     Literal.neg_lit("AbsentAny", "?s"), Literal.pos("BLUE", "?s")],
-    # R_B2: ¬FailMany(s) ∧ GPAbelowAvg(s) ∧ TrendBad(s) → BLUE(s)
-    [Literal.pos("FailMany", "?s"), Literal.neg_lit("GPAbelowAvg", "?s"),
-     Literal.neg_lit("TrendBad", "?s"), Literal.pos("BLUE", "?s")],
-    # R_N: ¬FailMany(s) ∧ ¬GPAlow(s) ∧ ¬AbsentAny(s) ∧ ¬TrendBad(s) → NORMAL(s)
-    [Literal.pos("FailMany", "?s"), Literal.pos("GPAlow", "?s"),
-     Literal.pos("AbsentAny", "?s"), Literal.pos("TrendBad", "?s"),
-     Literal.pos("NORMAL", "?s")],
+    # R_R2: GPAlow(s) ∧ AbsentHigh(s) ∧ ¬OrangeRisk(s) → RED(s)
+    [Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("AbsentHigh", "?s"),
+     Literal.pos("OrangeRisk", "?s"), Literal.pos("RED", "?s")],
+    # R_O1: OrangeRisk(s) ∧ ¬FailMany(s) → ORANGE(s)
+    [Literal.neg_lit("OrangeRisk", "?s"), Literal.pos("FailMany", "?s"),
+     Literal.pos("ORANGE", "?s")],
+    # R_Y1: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAlow(s) ∧ AbsentAny(s) → YELLOW(s)
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("AbsentAny", "?s"),
+     Literal.pos("YELLOW", "?s")],
+    # R_Y2: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAlow(s) ∧ TrendBad(s) → YELLOW(s)
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("TrendBad", "?s"),
+     Literal.pos("YELLOW", "?s")],
+    # R_B1: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAbelowAvg(s) ∧ AbsentAny(s) → BLUE(s)
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.neg_lit("GPAbelowAvg", "?s"), Literal.neg_lit("AbsentAny", "?s"),
+     Literal.pos("BLUE", "?s")],
+    # R_B2: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAbelowAvg(s) ∧ TrendBad(s) → BLUE(s)
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.neg_lit("GPAbelowAvg", "?s"), Literal.neg_lit("TrendBad", "?s"),
+     Literal.pos("BLUE", "?s")],
+    # R_N: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ ¬GPAlow(s) ∧ ¬AbsentAny(s) ∧ ¬TrendBad(s) → NORMAL(s)
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.pos("GPAlow", "?s"), Literal.pos("AbsentAny", "?s"),
+     Literal.pos("TrendBad", "?s"), Literal.pos("NORMAL", "?s")],
 ]
 
 
-def _attr_predicates(sid):
-    s = STUDENTS[sid]
-    gpa = s["gpa"]
-    ab = s["absence_rate"]
-    fc = s["failed_courses"]
-    trend = s["trend"]
+def _attr_predicates(sdata):
+    """六个属性谓词的真值；sdata 可以是学生字典，也可以是学号（向后兼容）。"""
+    if isinstance(sdata, str):
+        sdata = STUDENTS[sdata]
+    gpa = sdata["gpa"]
+    ab = sdata["absence_rate"]
+    fc = sdata["failed_courses"]
+    trend = sdata["trend"]
     return {
         "FailMany": fc >= 2,
+        "OrangeRisk": orange_risk(sdata),
         "GPAlow": gpa < 2.5,
         "AbsentHigh": ab > 0.20,
         "TrendBad": trend == "declining",
@@ -339,14 +353,19 @@ def _attr_predicates(sid):
     }
 
 
-def _classify_level(sid):
-    """按一阶规则条件（与 RULES 完全对应）直接判断学生应属等级，
-    采用「最严重优先」：RED > YELLOW > BLUE > NORMAL。
-    用途：只把『确为真的等级』作为归结查询，避免对假命题做穷举式反证（否则会
-    触发组合爆炸、极慢）。真正用于判定的仍是下面的归结证明器。"""
-    a = _attr_predicates(sid)
+def classify_profile(sdata):
+    """按一阶规则条件直接判断任意学生档案应属等级（最严重优先）。
+
+    与 RULES 一一对应；接受字典，因此可以给「不在 STUDENTS 里的反事实样例」
+    定级（例如 data/warnings.py 的 ORANGE_EXAMPLE），不污染示例数据。
+    """
+    a = _attr_predicates(sdata)
     if a["FailMany"]:
         return "RED"
+    if a["GPAlow"] and a["AbsentHigh"] and not a["OrangeRisk"]:
+        return "RED"
+    if a["OrangeRisk"]:
+        return "ORANGE"
     if a["GPAlow"] and (a["AbsentAny"] or a["TrendBad"]):
         return "YELLOW"
     if a["GPAbelowAvg"] and (a["AbsentAny"] or a["TrendBad"]):
@@ -354,11 +373,19 @@ def _classify_level(sid):
     return "NORMAL"
 
 
+def _classify_level(sid):
+    """按一阶规则条件（与 RULES 完全对应）直接判断学生应属等级，
+    采用「最严重优先」：RED > ORANGE > YELLOW > BLUE > NORMAL。
+    用途：只把『确为真的等级』作为归结查询，避免对假命题做穷举式反证（否则会
+    触发组合爆炸、极慢）。真正用于判定的仍是下面的归结证明器。"""
+    return classify_profile(STUDENTS[sid])
+
+
 def build_kb():
-    """构建完整子句集：所有学生的事实（正负文字）+ 7 条一阶规则。"""
+    """构建完整子句集：所有学生的事实（正负文字）+ 8 条一阶规则（含橙级）。"""
     clauses = []  # 每个元素: {lits, name}
 
-    # 事实（每个学生 6 个属性，真为肯定文字、假为否定文字——闭世界假设下的完全实例化）
+    # 事实（每个学生 7 个属性，真为肯定文字、假为否定文字——闭世界假设下的完全实例化）
     for sid in STUDENTS:
         attrs = _attr_predicates(sid)
         for pred, val in attrs.items():
@@ -366,7 +393,8 @@ def build_kb():
             clauses.append({"lits": [lit], "name": f"Fact:{pred}({sid})={val}"})
 
     # 规则
-    rule_names = ["R_R1", "R_R2", "R_Y1", "R_Y2", "R_B1", "R_B2", "R_N"]
+    rule_names = ["R_R1", "R_R2", "R_O1", "R_Y1", "R_Y2",
+                  "R_B1", "R_B2", "R_N"]
     for name, rl in zip(rule_names, RULES):
         clauses.append({"lits": standardize(rl), "name": name})
 
@@ -620,7 +648,8 @@ def proof_to_graph(tree):
 # --------------------------------------------------------------------------
 # 6. 逐学生推理入口
 # --------------------------------------------------------------------------
-LEVEL_ORDER = ["RED", "YELLOW", "BLUE", "NORMAL"]
+# LEVEL_ORDER 由 data/warnings.py 统一提供（5 级：RED/ORANGE/YELLOW/BLUE/NORMAL），
+# 本模块不再另写一份，避免与 D-S / BN / Web 的等级顺序漂移。
 
 
 def infer_student(sid, kb=None):

@@ -68,7 +68,7 @@
 
   <section class="glass">
     <h2>方法二：不确定性推理（D-S 证据理论）</h2>
-    <p class="hint">把 GPA、缺勤率、挂科、成绩趋势作为 4 个独立证据源，各自给出基本信度分配 mass，再用 Dempster 组合规则融合，得到对红/黄/蓝/正常各等级的信度 Bel、似真度 Pl 与 pignistic 概率。这是确定性方法无法表达的"概率化风险"。</p>
+    <p class="hint">把 GPA、缺勤率、挂科、成绩趋势、挂科学分（橙级）作为 5 个独立证据源，各自给出基本信度分配 mass，再用 Dempster 组合规则融合，得到对红/橙/黄/蓝/正常各等级的信度 Bel、似真度 Pl 与 pignistic 概率。这是确定性方法无法表达的"概率化风险"。</p>
 
     <div class="level-row">
       <div class="level-chip" style="background:{{ ds_color }}">D-S 融合结论：{{ warning_levels[ds.level] }}</div>
@@ -95,7 +95,7 @@
     <table class="tbl">
       <thead><tr><th>预警等级</th><th>信度 Bel</th><th>似真度 Pl</th><th>pignistic</th></tr></thead>
       <tbody>
-        {% for lvl in ['RED', 'YELLOW', 'BLUE', 'NORMAL'] %}
+        {% for lvl in level_order %}
         <tr>
           <td><span class="badge" style="background:{{ level_colors[lvl] }}">{{ warning_levels[lvl] }}</span></td>
           <td>{{ ds.belief[lvl] }}</td>
@@ -133,7 +133,7 @@
     <table class="tbl">
       <thead><tr><th>预警等级</th><th>先验 P</th><th>后验 P(等级|证据)</th></tr></thead>
       <tbody>
-        {% for lvl in ['RED', 'YELLOW', 'BLUE', 'NORMAL'] %}
+        {% for lvl in level_order %}
         <tr>
           <td><span class="badge" style="background:{{ level_colors[lvl] }}">{{ warning_levels[lvl] }}</span></td>
           <td>{{ bn.prior[lvl] }}</td>
@@ -145,16 +145,13 @@
 
     <h3>③ 各证据在"判定等级"下的似然贡献</h3>
     <table class="tbl">
-      <thead><tr><th>证据</th><th>取值</th><th>在红下</th><th>在黄下</th><th>在蓝下</th><th>在正常下</th></tr></thead>
+      <thead><tr><th>证据</th><th>取值</th>{% for lvl in level_order %}<th>在{{ level_cn[lvl] }}下</th>{% endfor %}</tr></thead>
       <tbody>
         {% for c in bn.contributions %}
         <tr>
           <td>{{ {'gpa_band':'绩点','absence_band':'缺勤率','failed_band':'挂科','trend':'成绩趋势'}[c.feature] }}</td>
           <td>{{ {'low':'低','mid':'中','high':'高','f0':'0门','f1':'1门','f2plus':'≥2门','stable':'平稳','declining':'下滑'}[c.band] }}</td>
-          <td>{{ c.probs.RED }}</td>
-          <td>{{ c.probs.YELLOW }}</td>
-          <td>{{ c.probs.BLUE }}</td>
-          <td>{{ c.probs.NORMAL }}</td>
+          {% for lvl in level_order %}<td>{{ c.probs[lvl] }}</td>{% endfor %}
         </tr>
         {% endfor %}
       </tbody>

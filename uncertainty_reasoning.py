@@ -10,21 +10,22 @@
   每个源给出对不同预警等级（焦元）的基本信度分配 mass，
   再用 Dempster 组合规则融合，得到对每个等级的信度 Bel、似真度 Pl、pignistic 概率。
 
-识别框架 Θ = {RED, YELLOW, BLUE, NORMAL}（红/黄/蓝/正常）
+识别框架 Θ = {RED, ORANGE, YELLOW, BLUE, NORMAL}（红/橙/黄/蓝/正常，5 级）
+橙级是 2026-11-11 按真实数据集的 5 级分档新增的：新增第 5 个证据源
+「挂科学分」专门识别「挂 1 门高学分课」，其余四源保持原标定；
+当学生不满足橙级条件时该源返回 Θ（Dempster 组合的单位元），
+因此原来 5 名学生的 D-S 结论与数值不受影响。
 """
 
 from data.students import STUDENTS
-from data.warnings import WARNING_LEVELS
+from data.warnings import (LEVEL_CN as SHORT,
+                           LEVEL_ORDER as LEVEL_CODES,
+                           LEVEL_SEVERITY as LEVEL_ORDER,
+                           ORANGE_CREDIT_THRESHOLD, WARNING_LEVELS)
 
-# 识别框架（frame of discernment）
-THETA = ["RED", "YELLOW", "BLUE", "NORMAL"]
+# 识别框架（frame of discernment）：顺序与严重度集中定义在 data/warnings.py
+THETA = list(LEVEL_CODES)
 THETA_SET = frozenset(THETA)
-
-# 等级严重度（用于平局时偏向更严重的预警）
-LEVEL_ORDER = {"RED": 3, "YELLOW": 2, "BLUE": 1, "NORMAL": 0}
-
-# 单字简称，用于焦元标签
-SHORT = {"RED": "红", "YELLOW": "黄", "BLUE": "蓝", "NORMAL": "正常"}
 
 
 def _fs(*elems):
@@ -48,7 +49,7 @@ def _focal_label(fs):
     return "∨".join(SHORT[e] for e in ordered)
 
 
-# ========== 四个证据源的基本信度分配（mass functions）==========
+# ========== 五个证据源的基本信度分配（mass functions）==========
 
 def gpa_mass(gpa):
     """证据源 1：绩点（GPA）。"""
@@ -82,12 +83,14 @@ def absence_mass(absence_rate):
 
 
 def failed_mass(failed_courses, failed_credits):
-    """证据源 3：挂科情况。"""
+    """证据源 3：挂科情况。挂 1 门高学分课单列为橙级焦元。"""
     m = {}
     if failed_credits >= 10:
         m = {_fs("RED"): 0.70, _fs("RED", "YELLOW"): 0.20, THETA_SET: 0.10}
     elif failed_courses >= 2:
         m = {_fs("RED", "YELLOW"): 0.55, _fs("YELLOW"): 0.25, THETA_SET: 0.20}
+    elif failed_courses == 1 and failed_credits >= ORANGE_CREDIT_THRESHOLD:
+        m = {_fs("ORANGE"): 0.60, _fs("ORANGE", "YELLOW"): 0.25, THETA_SET: 0.15}
     elif failed_courses >= 1:
         m = {_fs("YELLOW"): 0.50, _fs("YELLOW", "BLUE"): 0.20, THETA_SET: 0.30}
     else:
@@ -105,6 +108,22 @@ def trend_mass(trend, failed_courses):
     else:
         m = {_fs("BLUE", "NORMAL"): 0.40, _fs("NORMAL"): 0.30, THETA_SET: 0.30}
     return _normalize(m), f"成绩趋势={'下滑' if trend == 'declining' else '平稳'}"
+
+
+def credit_mass(failed_courses, failed_credits):
+    """证据源 5：挂科学分（橙级专用，对应真实数据集的 5 级分档）。
+
+    挂 1 门且学分 ≥ ORANGE_CREDIT_THRESHOLD ⇒ 明确支持 ORANGE；
+    其余情况返回全框架 Θ —— 它是 Dempster 组合的单位元，等于「本源弃权」，
+    因此原有四源在 5 名示例学生上的融合结果完全不变。
+    """
+    if failed_courses == 1 and failed_credits >= ORANGE_CREDIT_THRESHOLD:
+        m = {_fs("ORANGE"): 0.80, _fs("ORANGE", "YELLOW"): 0.15, THETA_SET: 0.05}
+        desc = "挂科学分=%d ≥ %d（橙级证据）" % (failed_credits, ORANGE_CREDIT_THRESHOLD)
+    else:
+        m = {THETA_SET: 1.0}
+        desc = "挂科学分=%d（未触发橙级，本源弃权）" % failed_credits
+    return _normalize(m), desc
 
 
 # ========== Dempster 组合规则 ==========
@@ -181,25 +200,27 @@ def run_ds_inference():
     print("=" * 60)
     print("【方法三：不确定性推理 —— D-S 证据理论】")
     print("=" * 60)
-    print("识别框架 Θ = {红, 黄, 蓝, 正常}；证据源：绩点 / 缺勤率 / 挂科 / 成绩趋势")
+    print("识别框架 Θ = {红, 橙, 黄, 蓝, 正常}；证据源：绩点 / 缺勤率 / 挂科 / 成绩趋势 / 挂科学分（橙级）")
     print("=" * 60)
 
     for sid, sdata in STUDENTS.items():
-        # 1) 构造四个证据源的 mass
+        # 1) 构造五个证据源的 mass
         m_gpa, d_gpa = gpa_mass(sdata["gpa"])
         m_abs, d_abs = absence_mass(sdata["absence_rate"])
         m_fail, d_fail = failed_mass(sdata["failed_courses"], sdata["failed_credits"])
         m_trend, d_trend = trend_mass(sdata["trend"], sdata["failed_courses"])
+        m_credit, d_credit = credit_mass(sdata["failed_courses"], sdata["failed_credits"])
 
         sources = [
             ("GPA 证据", m_gpa, d_gpa),
             ("缺勤率证据", m_abs, d_abs),
             ("挂科证据", m_fail, d_fail),
             ("成绩趋势证据", m_trend, d_trend),
+            ("挂科学分证据（橙级）", m_credit, d_credit),
         ]
 
         # 2) Dempster 组合
-        combined = combine_all([m_gpa, m_abs, m_fail, m_trend])
+        combined = combine_all([m_gpa, m_abs, m_fail, m_trend, m_credit])
 
         # 3) 信度度量
         bel = {lvl: belief(combined, _fs(lvl)) for lvl in THETA}

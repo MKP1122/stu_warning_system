@@ -64,9 +64,15 @@ class _Node:
         return max(self.children, key=lambda ch: (ch.ucb(c), -len(ch.children)))
 
 
+def _emit_trace(trace, root, stats, found, path):
+    """R7 可视化：把 MCTS 内部那棵树交给记录器（trace=None 时零开销）。"""
+    if trace is not None:
+        trace.mcts_tree(root, stats, found, path)
+
+
 def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
            seed=0, c=math.sqrt(2), stop_on_success=True, policy=None,
-           reward_fn=None, **kwargs):
+           reward_fn=None, trace=None, **kwargs):
     """
     MCTS 主入口（与 BFS/A* 统一签名）。
 
@@ -84,6 +90,7 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
                       上调用它，也能省下失败 rollout 的评估开销。
                       注意：stop_on_success=True 时首次命中立即返回，reward 来不及
                       回传，塑形不生效；要观察塑形效果需置 stop_on_success=False。
+      trace           R7 的搜索树记录器（鸭子类型），None 时行为不变。
 
     返回 (found, path, stats)
     """
@@ -106,6 +113,7 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
     }
 
     if root_state.solved(goals, relations):
+        _emit_trace(trace, None, stats, True, [])
         return True, [], stats
 
     root_pairs = root_state.expand(graph, relations)
@@ -175,6 +183,7 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
                 best_key, best_path = key, path
             if stop_on_success:
                 stats["depth"] = len(path)
+                _emit_trace(trace, root, stats, True, path)
                 return True, path, stats
 
         # 4) 回传
@@ -187,5 +196,7 @@ def search(start, goal, graph, h=None, hops=6, relations=None, budget=200,
 
     if best_path is not None:
         stats["depth"] = best_key[0]
+        _emit_trace(trace, root, stats, True, best_path)
         return True, best_path, stats
+    _emit_trace(trace, root, stats, False, [])
     return False, [], stats

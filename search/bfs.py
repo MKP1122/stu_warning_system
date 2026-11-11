@@ -24,7 +24,7 @@ from .state import initial_state
 
 
 def search(start, goal, graph, h=None, hops=6, relations=None,
-           max_expansions=None, **kwargs):
+           max_expansions=None, trace=None, **kwargs):
     """
     BFS 主入口（与 A*/MCTS 统一签名）。
 
@@ -35,6 +35,7 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
       hops         : 跳数预算
       relations    : 关系序列约束（typed 模式），None 表示自由搜索
       max_expansions: 扩展节点上限（None 表示不限），用于截断爆炸分支
+      trace        : R7 搜索树可视化记录器（鸭子类型），None 时零开销、行为不变
     返回
       (found, path, stats)，path 为 [(头, 关系, 尾), ...]
     """
@@ -49,8 +50,12 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
         "depth": 0,
         "hops": hops,
     }
+    if trace is not None:
+        trace.root(root, {"algorithm": "BFS", "mode": stats["mode"]})
 
     if root.solved(goals, relations):      # 起点即目标：空路径即解
+        if trace is not None:
+            trace.finish(True, [], stats)
         return True, [], stats
 
     frontier = deque([root])
@@ -61,16 +66,27 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
     while frontier:
         state = frontier.popleft()
         stats["expanded"] += 1
+        if trace is not None:
+            trace.expand(state, {"order": stats["expanded"], "g": state.depth,
+                                 "goal": state.solved(goals, relations)})
         if max_expansions is not None and stats["expanded"] > max_expansions:
             break
 
-        for _relation, nxt in state.expand(graph, relations):
+        for relation, nxt in state.expand(graph, relations):
             stats["generated"] += 1
-            if nxt.solved(goals, relations):
+            is_goal = nxt.solved(goals, relations)
+            key = nxt.key()
+            pruned = (not is_goal) and key in visited
+            if trace is not None:
+                trace.generate(state, nxt, relation,
+                               {"g": nxt.depth, "pruned": pruned,
+                                "goal": is_goal})
+            if is_goal:
                 stats["depth"] = nxt.depth
+                if trace is not None:
+                    trace.finish(True, list(nxt.path), stats)
                 return True, list(nxt.path), stats
 
-            key = nxt.key()
             if key in visited:          # 同一 (实体, 已访问集合) 只扩展一次
                 continue
             visited.add(key)
@@ -78,4 +94,6 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
 
         stats["max_frontier"] = max(stats["max_frontier"], len(frontier))
 
+    if trace is not None:
+        trace.finish(False, [], stats)
     return False, [], stats

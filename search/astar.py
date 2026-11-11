@@ -32,11 +32,13 @@ from .state import initial_state
 
 
 def search(start, goal, graph, h=None, hops=6, relations=None,
-           max_expansions=None, value_net=None, **kwargs):
+           max_expansions=None, value_net=None, trace=None, **kwargs):
     """
     A* 主入口（与 BFS/MCTS 统一签名）。
 
     返回 (found, path, stats)；h 为 None 时即盲搜基线（Dijkstra）。
+    trace 为 R7 的可视化记录器（鸭子类型），None 时零开销、行为不变；
+    埋点里读 h 走 h_raw（不计入 h_calls），因此 stats 与无 trace 时逐位相同。
     """
     goals = set(goal)
     root = initial_state(start, hops)
@@ -47,6 +49,10 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
             return 0.0
         h_calls[0] += 1
         return float(h(state))
+
+    def h_raw(state):
+        """只给可视化用：直接查 h，不增加 h_calls 统计。"""
+        return float(h(state)) if h is not None else 0.0
 
     stats = {
         "algorithm": "A*" if h is not None else "A*(h=0)",
@@ -59,7 +65,14 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
         "h_calls": 0,
     }
 
+    if trace is not None:
+        hr = h_raw(root)
+        trace.root(root, {"algorithm": stats["algorithm"], "mode": stats["mode"],
+                          "g": 0, "h": hr, "f": hr})
+
     if root.solved(goals, relations):
+        if trace is not None:
+            trace.finish(True, [], stats)
         return True, [], stats
 
     counter = itertools.count()
@@ -72,17 +85,31 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
     while frontier:
         _f, _negv, _g, _order, state = heapq.heappop(frontier)
         stats["expanded"] += 1
+        solved = state.solved(goals, relations)
+        if trace is not None:
+            hv = h_raw(state)
+            trace.expand(state, {"order": stats["expanded"], "g": state.depth,
+                                 "h": hv, "f": state.depth + hv, "goal": solved})
         if max_expansions is not None and stats["expanded"] > max_expansions:
             break
 
-        if state.solved(goals, relations):
+        if solved:
             stats["depth"] = state.depth
             stats["h_calls"] = h_calls[0]
+            if trace is not None:
+                trace.finish(True, list(state.path), stats)
             return True, list(state.path), stats
 
-        for _relation, nxt in state.expand(graph, relations):
+        for relation, nxt in state.expand(graph, relations):
             stats["generated"] += 1
             key = nxt.key()
+            pruned = key in seen
+            if trace is not None:
+                hv = h_raw(nxt)
+                trace.generate(state, nxt, relation,
+                               {"g": nxt.depth, "h": hv,
+                                "f": nxt.depth + hv, "pruned": pruned,
+                                "goal": nxt.solved(goals, relations)})
             if key in seen:
                 continue
             seen.add(key)
@@ -95,4 +122,6 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
             stats["max_frontier"] = max(stats["max_frontier"], len(frontier))
 
     stats["h_calls"] = h_calls[0]
+    if trace is not None:
+        trace.finish(False, [], stats)
     return False, [], stats

@@ -7,8 +7,9 @@ R5-2 专家规则（融合点 4：预警规则转搜索剪枝 / 降权）
 落地「规则专家 + 学习评估器 + 启发搜索」混合架构。
 
 预警结论（与 resolution_engine / uncertainty_reasoning / bayesian_network
-完全一致，这里用 STUDENTS 数据自包含推导，避免重型 import）：
+五级口径一致，这里用 STUDENTS 数据自包含推导，避免重型 import）：
     红   RED    : 李四(2023002)、王五(2023003)
+    橙   ORANGE : 5 名示例学生中暂无（反事实样例见 data/warnings.py）
     黄   YELLOW : 赵六(2023004)
     正常 NORMAL : 张三(2023001)、钱七(2023005)
 
@@ -24,17 +25,20 @@ search 层只注入 ExpertPolicy 实例（鸭子类型），本模块不依赖 s
 """
 
 from data.students import STUDENTS
-
-RISK_ORDER = {"RED": 3, "YELLOW": 2, "BLUE": 1, "NORMAL": 0}
+from data.warnings import (LEVEL_CN as RISK_CN,
+                           LEVEL_SEVERITY as RISK_ORDER,
+                           orange_risk)
 
 
 def _risk_level_of(sid):
-    """用与三法一致的规则推导学生风险等级。"""
+    """用与三法一致的规则推导学生风险等级（5 级）。"""
     s = STUDENTS.get(sid)
     if s is None:
         return "NORMAL"
     if s["failed_courses"] >= 2 or s["gpa"] <= 1.0:
         return "RED"
+    if orange_risk(s):
+        return "ORANGE"
     if s["failed_courses"] >= 1 or s["absence_rate"] > 0.20:
         return "YELLOW"
     return "NORMAL"
@@ -42,7 +46,6 @@ def _risk_level_of(sid):
 
 # 静态风险表（构造时一次性算好，便于审计/对照）
 STUDENT_RISK = {sid: _risk_level_of(sid) for sid in STUDENTS}
-RISK_CN = {"RED": "红", "YELLOW": "黄", "BLUE": "蓝", "NORMAL": "正常"}
 
 # 不应再扩展出去的尾实体类型（属性死端）
 DEADEND_TYPES = ("成绩", "占位")

@@ -7,7 +7,7 @@
   </section>
 
   <section class="stats">
-    {% for lvl in ['RED', 'YELLOW', 'BLUE', 'NORMAL'] %}
+    {% for lvl in level_order %}
     <div class="stat-card" style="border-color:{{ level_colors[lvl] }}">
       <div class="stat-num" style="color:{{ level_colors[lvl] }}">{{ count.get(lvl, 0) }}</div>
       <div class="stat-label">{{ warning_levels[lvl] }}</div>

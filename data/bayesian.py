@@ -11,7 +11,7 @@
   absence_band: low(<0.10) / mid(0.10~0.25) / high(>0.25)
   failed_band : f0(0门) / f1(1门) / f2plus(>=2门)
   trend       : stable(平稳) / declining(下滑)
-  level       : RED / YELLOW / BLUE / NORMAL
+  level       : RED / ORANGE / YELLOW / BLUE / NORMAL（5 级）
 贝叶斯网络（朴素贝叶斯结构）从这份数据中统计出：
   先验 P(等级) 与 各证据在给定等级下的似然 P(特征|等级)，
   再对 5 名在读学生做后验推断 P(等级|证据)。
@@ -108,6 +108,20 @@ BAYESIAN_TRAINING_RECORDS = [
     {"gpa_band": "high", "absence_band": "mid", "failed_band": "f1", "trend": "stable", "level": "BLUE"},
     {"gpa_band": "high", "absence_band": "low", "failed_band": "f0", "trend": "stable", "level": "NORMAL"},
     {"gpa_band": "high", "absence_band": "low", "failed_band": "f2plus", "trend": "stable", "level": "NORMAL"},
+    # ---- 橙级样本（10 条，2026-11-11 加橙级时新增）----
+    # 对应真实数据集 5 级分档里的「橙」：其它指标尚可、但挂了 1 门高学分核心课。
+    # 特征刻意集中在 mid/low/f1/stable，避开赵六的 mid/mid/f1/stable 与
+    # 李四/王五的 f2plus，保证原来 5 名学生的后验结论不变。
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "high", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "high", "absence_band": "low", "failed_band": "f1", "trend": "stable", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "declining", "level": "ORANGE"},
+    {"gpa_band": "mid", "absence_band": "low", "failed_band": "f1", "trend": "declining", "level": "ORANGE"},
 ]
 
 # 贝叶斯网络使用的特征离散化阈值（用于将 STUDENTS 的连续值映射到上述 band）

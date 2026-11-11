@@ -13,20 +13,15 @@ import contextlib
 from flask import Flask, render_template, jsonify
 
 from data.students import STUDENTS
-from data.warnings import WARNING_LEVELS
+from data.warnings import (LEVEL_CN, LEVEL_COLORS, LEVEL_ORDER,
+                           WARNING_LEVELS)
 from resolution_engine import run_resolution_inference, proof_to_graph
 from uncertainty_reasoning import run_ds_inference
 from bayesian_network import run_bn_inference
 
 app = Flask(__name__)
 
-# 预警等级配色（与前端统一：红=重度、黄=中度、蓝=轻度、绿=正常）
-LEVEL_COLORS = {
-    "RED": "#e94560",
-    "YELLOW": "#f5a623",
-    "BLUE": "#3aa0ff",
-    "NORMAL": "#3ddc97",
-}
+# 预警等级配色直接复用 data/warnings.py 的唯一定义（5 级：红/橙/黄/蓝/正常）
 
 # 应用启动时预计算一次推理结果（静默执行，避免控制台刷屏）
 with contextlib.redirect_stdout(io.StringIO()):
@@ -37,7 +32,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 
 def compute_overview():
     """统计各预警等级人数 + 三方法一致性"""
-    count = {"RED": 0, "YELLOW": 0, "BLUE": 0, "NORMAL": 0}
+    count = {lvl: 0 for lvl in LEVEL_ORDER}
     consistent3 = 0
     total = len(STUDENTS)
     for sid in STUDENTS:
@@ -88,7 +83,8 @@ def dashboard():
                            divergences=divergences,
                            students=students,
                            level_colors=LEVEL_COLORS,
-                           warning_levels=WARNING_LEVELS)
+                           warning_levels=WARNING_LEVELS,
+                           level_order=LEVEL_ORDER, level_cn=LEVEL_CN)
 
 
 @app.route("/student/<sid>")
@@ -106,7 +102,8 @@ def student_detail(sid):
                            ds_color=LEVEL_COLORS[ds["level"]],
                            bn_color=LEVEL_COLORS[bn["level"]],
                            level_colors=LEVEL_COLORS,
-                           warning_levels=WARNING_LEVELS)
+                           warning_levels=WARNING_LEVELS,
+                           level_order=LEVEL_ORDER, level_cn=LEVEL_CN)
 
 
 @app.route("/compare")
@@ -136,7 +133,8 @@ def compare():
                            rows=rows, total=total,
                            consistent3=consistent3, consistency3=consistency3,
                            level_colors=LEVEL_COLORS,
-                           warning_levels=WARNING_LEVELS)
+                           warning_levels=WARNING_LEVELS,
+                           level_order=LEVEL_ORDER, level_cn=LEVEL_CN)
 
 
 @app.route("/api/proof/<sid>")

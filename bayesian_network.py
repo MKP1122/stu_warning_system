@@ -11,19 +11,20 @@
     * 推断：给定某学生的离散化证据，用贝叶斯公式算后验 P(等级 | 证据)
 - 两种方法都输出“概率化风险”，但建模思路不同（D-S 融合多源 mass，BN 用 CPT 链式推理），
   正好形成课程作业要求的“两种不确定性推理方法”对照。
+- 预警标签为 5 级（红/橙/黄/蓝/正常），与归结、D-S 共用 data/warnings.py 的
+  LEVEL_ORDER；橙级样本见 data/bayesian.py 末尾，来自「挂 1 门高学分课」这一分档。
 
 注：本模块为“只读复用”，不改动任何确定性推理的核心算法。
 """
 
 from data.students import STUDENTS
-from data.warnings import WARNING_LEVELS
+from data.warnings import (LEVEL_CN as SHORT,
+                           LEVEL_ORDER as THETA,
+                           LEVEL_SEVERITY as LEVEL_ORDER,
+                           WARNING_LEVELS)
 from data.bayesian import BAYESIAN_TRAINING_RECORDS, BN_DISCRETIZE
 
-# 识别框架（与 D-S 一致）
-THETA = ["RED", "YELLOW", "BLUE", "NORMAL"]
-
-# 等级严重度（用于平局时偏向更严重预警）
-LEVEL_ORDER = {"RED": 3, "YELLOW": 2, "BLUE": 1, "NORMAL": 0}
+# 识别框架（与 D-S 一致）：5 级，顺序/严重度统一来自 data/warnings.py
 
 # 证据特征及其离散取值集合（用于拉普拉斯平滑的分母 V）
 FEATURES = ["gpa_band", "absence_band", "failed_band", "trend"]
@@ -34,7 +35,6 @@ VALUE_SETS = {
     "trend": ["stable", "declining"],
 }
 
-SHORT = {"RED": "红", "YELLOW": "黄", "BLUE": "蓝", "NORMAL": "正常"}
 BAND_CN = {
     "low": "低", "mid": "中", "high": "高",
     "f0": "0门", "f1": "1门", "f2plus": "≥2门",

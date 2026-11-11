@@ -30,6 +30,7 @@ import sys
 import time
 
 from data.qa import QA_SET
+from data.warnings import LEVEL_CN as R_LABEL
 from expert.rules import build_policy
 from ml.path_value_clf import PathValueBN
 from optimize.ga import evaluate_weights, optimize
@@ -39,8 +40,6 @@ from eval import metrics as M
 from eval import report as R
 
 SEEDS = (42, 43, 44, 45, 46)
-
-R_LABEL = {"RED": "红", "YELLOW": "黄", "BLUE": "蓝", "NORMAL": "正常"}
 
 
 # --------------------------------------------------------------------------

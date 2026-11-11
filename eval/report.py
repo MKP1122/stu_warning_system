@@ -19,6 +19,7 @@ build_report() 对每一段做校验，缺任何一个要素直接抛 ValueError
 import json
 
 from . import metrics as M
+from data.warnings import LEVEL_CN
 
 
 # --------------------------------------------------------------------------
@@ -38,7 +39,7 @@ def _num(x, nd=2):
 
 
 def _lvl(code):
-    return {"RED": "红", "YELLOW": "黄", "BLUE": "蓝", "NORMAL": "正常"}.get(code, code)
+    return LEVEL_CN.get(code, code)
 
 
 # 配置的内部名 → 展示名（内部名保持稳定，报告里换中文不影响取数）

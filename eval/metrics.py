@@ -258,7 +258,11 @@ def summarize(rows):
     out = {
         "mode": rows[0]["mode"] if rows else None,
         "n": len(rows),
-        "success_rate": round(sum(1 for r in rows if r["found"]) / float(n), 4),
+        # L1 命中率按口径定义是「找到解且终点 ∈ goal」：内核的 found 只说明
+        # 它认为解了，终点是否落在 goal 由 annotate() 的 hit 独立判定。
+        # 两个判据都过才算命中，避免内核目标判定的 bug 被 100% 掩盖。
+        "success_rate": round(sum(1 for r in rows
+                                  if r["found"] and r.get("hit", True)) / float(n), 4),
         "exact_rate": round(sum(1 for r in rows if r.get("exact")) / float(n), 4),
         "avg_overlap": round(_mean([r.get("overlap", 0.0) for r in rows]) or 0.0, 4),
         "avg_expanded": round(_mean(expanded), 4),
@@ -546,8 +550,9 @@ def three_method_baseline():
     from data.students import STUDENTS
     from resolution_engine import optimization_compare, run_resolution_inference
     from uncertainty_reasoning import (THETA, THETA_SET, absence_mass,
-                                       combine_all, decide_level, failed_mass,
-                                       gpa_mass, pignistic, trend_mass)
+                                       combine_all, credit_mass, decide_level,
+                                       failed_mass, gpa_mass, pignistic,
+                                       trend_mass)
     from bayesian_network import (BAYESIAN_TRAINING_RECORDS, discretize, infer,
                                   learn_parameters)
 
@@ -562,7 +567,8 @@ def three_method_baseline():
         ma, _ = absence_mass(s["absence_rate"])
         mf, _ = failed_mass(s["failed_courses"], s["failed_credits"])
         mt, _ = trend_mass(s["trend"], s["failed_courses"])
-        comb = combine_all([mg, ma, mf, mt])
+        mc, _ = credit_mass(s["failed_courses"], s["failed_credits"])
+        comb = combine_all([mg, ma, mf, mt, mc])
         bet = pignistic(comb)
         ds_levels[sid] = decide_level(bet)
         ds_ign.append(comb.get(THETA_SET, 0.0))

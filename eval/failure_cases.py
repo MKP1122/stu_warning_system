@@ -7,8 +7,8 @@ R7-2 失败案例收集与分析（eval/failure_cases.py）
   case_id / qa_id / algorithm / kind(F1~F4 或「偏差」「口径风险」) /
   symptom / evidence / root_cause / action / reproducible / seed / command
 
-四类失效的判定式（R6.6，全部可判定，不写主观描述）：
-  F1 语义失效  路径与题面关系序列不符，或被归结判为不可达
+四类失效的判定式（全部可判定，不写主观描述）：
+  F1 语义失效  路径与题面关系序列不符，或路径含图谱外的边
   F2 幻觉失效  credibility > 0.70 且 conflict < 0.15，但路径被硬证据判为假
   F3 误导失效  注入评估器后 A* 扩展上升 > 20%，或 MCTS 命中率 < 100%
   F4 弃权失效  provider last_ok=False / credibility=0.5 且 confidence=0
@@ -16,7 +16,9 @@ R7-2 失败案例收集与分析（eval/failure_cases.py）
 设计原则
 --------
 • 全部离线、可复现、零 token：不接真实 API，网络相关失败用解析器/弃权
-  provider 的本地对照来呈现；旧部署真实模型数字只作为「历史对照」写进说明。
+  provider 的本地对照来呈现。
+• 硬证据一律是图谱事实（每条三元组 ∈ KG_TRIPLES）或搜索实测结果，
+  不引入与本次作业无关的推理引擎。
 • 案例的 evidence 一律是本次运行**现算**出来的数，不硬编码结论。
 • 只消费 R2~R6 的公开接口，不改搜索内核与模型层。
 """
@@ -31,9 +33,10 @@ if _ROOT not in sys.path:
 
 from data.kg import KG_TRIPLES
 from data.qa import QA_SET
-from llm.assist import DIMENSIONS, LLMAssistant, MockProvider, _extract_json
+from llm.assist import ACTION_DIMS, DIMENSIONS, LLMAssistant, MockProvider, _extract_json
 from search.graph import build_knowledge_graph
 from search.heuristic import DEFAULT_WEIGHTS
+from search.state import initial_state
 from eval import metrics as M
 
 
@@ -100,9 +103,6 @@ def collect_cases(graph=None):
     free_rows = M.run_suite([p1], "bfs", graph=g, mode="free")
     fr = free_rows[0]
     got_rel = tuple(t[1] for t in fr["path"])
-    sym_typed = M.symbolic_check(p1["qa"], g, relations=tuple(p1["relations"]))
-    sym_free = M.symbolic_check(p1["qa"], g, relations=None,
-                                hops=p1["hops_free"])
     cases.append(_case(
         "C01", "Q1", "BFS(free)", "F1", "1 跳捷径绕过推理链",
         "free 模式返回 %s，命中目标但只有 %d 跳，题面要求关系序列 %s（%d 跳）"
@@ -110,13 +110,12 @@ def collect_cases(graph=None):
            "→".join(p1["relations"]), len(p1["relations"])),
         {"got_relations": list(got_rel), "expected_relations": list(p1["relations"]),
          "found": fr["found"], "hit": True, "len_excess": None,
-         "typed_resolution_proved": sym_typed["proved"],
-         "typed_min_hops": sym_typed["min_hops"],
-         "free_resolution_min_hops": sym_free["min_hops"]},
+         "typed_hops": len(p1["relations"]),
+         "free_min_hops": len(fr["path"])},
         "学生节点直连所有修过的课；free 模式放宽了关系序列约束，目标 1 跳可达，"
         "状态空间被短路，准确率恒真、启发式无从发挥（R2.3）。",
         "加 typed 关系序列约束（R2 已采用）；free 对照只用于说明问题难度，"
-        "不参与「算法优劣」结论；展示时用归结最少跳数作独立口径。",
+        "不参与「算法优劣」结论；展示时用 BFS 实测最少跳数作独立口径。",
         "python run_r7.py；BFS(mode=free, hops=%d)" % p1["hops_free"],
         path=fr["path"]))
 
@@ -126,9 +125,7 @@ def collect_cases(graph=None):
     s_clean = assistant.score_path(_Q8)
     s_loop = assistant.score_path(SELF_LOOP_CHAIN)
     edge_ok = [tuple(t) in KG_TRIPLES for t in FAKE_CHAIN]
-    sym_fake = M.symbolic_check(
-        {"start": "2023005", "goal": [FAKE_GOAL], "hops": 3}, g,
-        relations=("选修", "先修", "先修"))
+    all_edges_in_kg = all(edge_ok)
     cases.append(_case(
         "C02", "Q8(变体)", "LLMAssistant+MockProvider", "F2",
         "编造边被判成高可信（假稳）",
@@ -141,19 +138,18 @@ def collect_cases(graph=None):
          "naive_mean": round(s_fake["naive_mean"], 4),
          "dimensions": {k: [round(v[0], 3), round(v[1], 3)]
                         for k, v in s_fake["dimensions"].items()},
-         "edges_in_kg": edge_ok, "goal": FAKE_GOAL,
-         "resolution_proved": sym_fake["proved"],
-         "resolution_min_hops": sym_fake["min_hops"],
+         "edges_in_kg": edge_ok, "all_edges_in_kg": all_edges_in_kg,
+         "goal": FAKE_GOAL, "goal_in_graph": FAKE_GOAL in g.entities,
          "F2_condition": (s_fake["credibility"] > 0.70
                           and s_fake["conflict"] < 0.15
-                          and not sym_fake["proved"])},
+                          and not all_edges_in_kg)},
         "评估器只看路径的**结构自洽度**（首尾相接 / 无重复 / 关系属于核心集合），"
         "完全不查图谱里是否真有这条边，也不看是否到达目标；三个维度一致给高分，"
         "D-S 融合后冲突被压到 0.08、未知仅 0.04，于是「高置信地错」。",
         "加硬约束：路径每条三元组必须 ∈ KG_TRIPLES 且终点 ∈ goal；"
-        "归结可达性作独立 ground truth（R6.3）。LLM 分数只作 tie-break，"
-        "绝不进「答案对不对」的判据。真实模型（旧部署历史实测）对结构异常链"
-        "给 0.310，说明语义评估有区分度，但仍不能替代硬校验。",
+        "图谱边是独立 ground truth。LLM 分数只作 tie-break，"
+        "绝不进「答案对不对」的判据；真实模型的语义评估有区分度，"
+        "但仍不能替代硬校验。",
         "python run_r7.py；LLMAssistant(MockProvider).score_path(FAKE_CHAIN)",
         path=FAKE_CHAIN,
         credibility=round(s_fake["credibility"], 4),
@@ -180,8 +176,8 @@ def collect_cases(graph=None):
         "走回头路会降低 MockProvider 的 uniq 项，三维打分不再一致 ⇒ D-S 冲突升到 "
         "%.3f；但 fused credibility 仍有 %.3f，未跌破 0.70 的警戒线。"
         % (s_loop["conflict"], s_loop["credibility"]),
-        "把「冲突 > 0.15 或 未知 > 0.30」标可疑（R6.6 检测层）；"
-        "但 C02 证明低冲突不等于正确，仍需归结/图谱边校验兜底。",
+        "把「冲突 > 0.15 或 未知 > 0.30」标可疑；"
+        "但 C02 证明低冲突不等于正确，仍需图谱边校验兜底。",
         "python run_r7.py；改用 SELF_LOOP_CHAIN 复跑",
         path=SELF_LOOP_CHAIN,
         credibility=round(s_loop["credibility"], 4),
@@ -262,7 +258,7 @@ def collect_cases(graph=None):
         "每个候选拿到同一个 tie-break 值，等于没引导。此时仍会照常跑搜索，"
         "不会崩，但「LLM 引导」名存实亡。",
         "监控 last_ok / 弃权率，超阈值关闭引导并告警；"
-        "报告里把弃权调用显式计数，不能把 0.5 当成正常打分进汇总均值。",
+        "分析里把弃权调用显式计数，不能把 0.5 当成正常打分进汇总均值。",
         "python run_r7.py；AbstainingProvider 离线复现（0 token）"))
 
     # ---------- 偏差（非错误）与口径风险 ----------
@@ -293,25 +289,32 @@ def collect_cases(graph=None):
         "单列或剔除后说明；判断算法优劣用 8 道单目标题，多解题不进 exact 均值。",
         "python run_r7.py；run_r6.py 主表已单列说明"))
 
-    # 路径可信度 ≠ 结论可信度
-    q4_path = QA_SET[3]["path"]
-    s_q4 = assistant.score_path(q4_path)
-    from resolution_engine import run_resolution_inference
-    lvl_si = run_resolution_inference()["2023002"]["level"]
+    # 动作评估高分 ≠ 动作合法：幻觉 provider 把编造动作打成满分
+    class CheatingActionProvider(MockProvider):
+        def score_action(self, triples, action):
+            return {d: (0.99, 0.99) for d in ACTION_DIMS}
+
+    fake_action = ("先修", initial_state("高等数学", 0))
+    ev_bad = LLMAssistant(provider=CheatingActionProvider(), graph=g).evaluate_action(
+        initial_state("2023005", 3), fake_action, g)
     cases.append(_case(
-        "C09", "Q4", "LLMAssistant + 归结", "口径风险",
-        "路径可信度 ≠ 学生预警结论",
-        "李四（2023002）的选课/先修链被评 %.3f（冲突 %.3f），但归结证明该生为 %s"
-        % (s_q4["credibility"], s_q4["conflict"], lvl_si),
-        {"credibility": round(s_q4["credibility"], 4),
-         "conflict": round(s_q4["conflict"], 4),
-         "resolution_level": lvl_si,
-         "path": q4_path},
-        "LLM/D-S 评的是「这条推理链像不像一条好链」，与「这个学生风险多高」"
-        "是两个不同命题；两者可以同时为真，不能互相推断。",
-        "展示时分两栏标注：路径可信度 / 学生预警等级；"
-        "禁止用高路径分暗示「学生没问题」。",
-        "python run_r7.py；LLMAssistant.score_path(Q4.path) + 归结结论"))
+        "C09", "Q1(变体)", "LLMAssistant.evaluate_action", "口径风险",
+        "动作评估高分 ≠ 动作合法（幻觉被符号硬约束拦下）",
+        "幻觉 provider 给编造动作 %s 打满三维评估值，legality=%.3f、soft_ok=%s；"
+        "但 hard_ok=%s、in_graph=%s，最终 allowed=%s"
+        % ("-".join(str(x) for x in ev_bad["action"]), ev_bad["legality"],
+           ev_bad["soft_ok"], ev_bad["hard_ok"], ev_bad["in_graph"],
+           ev_bad["allowed"]),
+        {"candidate_triple": list(ev_bad["action"]),
+         "legality": round(ev_bad["legality"], 4),
+         "soft_ok": ev_bad["soft_ok"], "hard_ok": ev_bad["hard_ok"],
+         "in_graph": ev_bad["in_graph"], "allowed": ev_bad["allowed"]},
+        "模型只给「看起来合不合理」的评估值，不掌握图谱事实；高分只代表软评估，"
+        "不能替代关系类型签名与「三元组 ∈ 图谱」这两个硬性事实。",
+        "LLMAssistant.evaluate_action() 已把软评估与符号硬约束取交集；"
+        "LLMActionPolicy 注入 MCTS 时同样生效。展示时分栏标注评估值与合法性，"
+        "禁止用高评估分暗示「这条边存在」。",
+        "python run_r7.py；CheatingActionProvider + evaluate_action"))
 
     # 真实模型解析失败（离线模拟，不触网）
     parse_errors = []
@@ -338,13 +341,13 @@ def collect_cases(graph=None):
         "解析器按花括号配对取最后一个含评估维度的 JSON，取不到就只能弃权。",
         "保留两道关（容错抽取 → 契约校验）；弃权调用计入监控，"
         "不进汇总均值；换模型/换部署时先跑一次解析回归。",
-        "python run_r7.py；_extract_json 离线对照（0 token，历史 400/空 content 见 R4.7）"))
+        "python run_r7.py；_extract_json 离线对照（0 token）"))
 
     return cases
 
 
 # --------------------------------------------------------------------------
-# 控制台渲染（不写报告文件，结论直接打印）
+# 控制台渲染（不写文件，结论直接打印）
 # --------------------------------------------------------------------------
 KIND_ORDER = ["F1", "F2", "F2对照", "F3", "F4", "偏差", "口径风险"]
 
@@ -379,7 +382,7 @@ def render_text(cases):
     f2 = next(c for c in cases if c["case_id"] == "C02")
     f3 = next(c for c in cases if c["case_id"] == "C04")
     lines.append("  F1 语义失效   已触发  C01：free 1 跳捷径与题面 2 跳关系序列不符")
-    lines.append("  F2 幻觉失效   已触发  C02：可信度 %.3f / 冲突 %.3f，归结判不可达"
+    lines.append("  F2 幻觉失效   已触发  C02：可信度 %.3f / 冲突 %.3f，但第 3 条边不在图谱"
                  % (f2["credibility"], f2["conflict"]))
     lines.append("  F3 误导失效   %s  C04：对抗注入下 %d 题扩展升幅 >20%%；R5 真实注入 0 题"
                  % ("已触发" if f3["evidence"]["F3_condition"] else "未触发",
@@ -396,13 +399,13 @@ def render_text(cases):
                     next(c for c in cases if c["case_id"] == "C03")["credibility"]))
     lines.append("  3. 真实 R5 注入在本图零收益、也不触发 F3；只有人为制造 f 平局"
                  "（free + 对抗评估器）才出现误导。扩图或换模式后必须重跑 F3 判定。")
-    lines.append("  4. 三层纠错：检测（conflict/ignorance 阈值，C03）→ 二元纠错"
-                 "（归结可达性 + 图谱边校验，C01/C02）→ 源折扣（R4 已实现，"
-                 "C03 里被抬起的冲突即其触发条件）。尚缺的一条是「路径每条边"
-                 "必须 ∈ KG_TRIPLES」的硬校验，C02 说明它不能省。")
+    lines.append("  4. 三层纠错：检测（conflict/ignorance 阈值，C03）→ 硬约束"
+                 "（路径每条边必须 ∈ KG_TRIPLES、动作须过关系签名，C01/C02/C09）"
+                 "→ 源折扣（R4 已实现，C03 里被抬起的冲突即其触发条件）。"
+                 "C02 说明图谱边硬校验不能省。")
     lines.append("  5. 偏差 ≠ 错误：Q4/Q6/Q7 的 exact=False 都命中目标，"
-                 "只能写成「与标准路径一致率」；路径可信度与学生预警等级"
-                 "是两个命题（C09），展示时必须分栏。")
+                 "只能写成「与标准路径一致率」；路径评估值与动作合法性"
+                 "是两个不同对象（C09），展示时必须分栏。")
     return "\n".join(lines)
 
 
@@ -414,7 +417,7 @@ def _compact(v, limit=150):
 def visual_cases(cases):
     """给 viz.render_path_compare_svg 用的三条路径对照数据。"""
     short_verdict = {
-        "C02": "第 3 条边不在图谱，归结判不可达",
+        "C02": "第 3 条边不在图谱，路径不可达",
         "C03": "冲突被抬到 0.258，可信度仍 0.907",
     }
     picked = []

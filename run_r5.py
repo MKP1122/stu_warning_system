@@ -4,10 +4,10 @@
 R5 自检与融合演示（不依赖 Flask，直接命令行跑）
 ==========================================================================
 验证两件事：
-  1. R5 两个组件本身工作正常：
-     ml.PathValueBN  —— 贝叶斯路径价值评估器（复用 BN 拉普拉斯平滑）
-     expert.ExpertPolicy —— 预警规则转搜索剪枝/降权
-  2. R5 能干净地注入 R2 的搜索内核，且不破坏 R2/R3 的正确性断言：
+  1. 作业要求 4 的两个组件本身工作正常：
+     ml.PathValueBN  —— 由成功/失败路径样本训练的路径价值分类器
+     expert.ExpertPolicy —— 轻量专家规则，对高风险分支做硬剪枝/降权
+  2. 二者能干净地注入 R2 的搜索内核，且不破坏 R2/R3 的正确性断言：
      • A* 增加 value_net 参数（仅作 f 相等时的 tie-break）
      • MCTS 增加 policy 参数（硬剪枝属性死端）
 
@@ -26,7 +26,7 @@ from search.astar import search as astar_search
 from search.mcts import search as mcts_search
 from search.heuristic import DEFAULT_WEIGHTS, make_h
 from ml.path_value_clf import PathValueBN
-from expert.rules import build_policy, STUDENT_RISK, RISK_CN
+from expert.rules import build_policy
 
 
 # ----------------------------- 表格对齐 -----------------------------
@@ -92,9 +92,7 @@ def main():
     # -------- R5 组件自检 --------
     title("【R5】组件自检")
     print("PathValueBN：", clf.summary())
-    risk_str = "  ".join("%s=%s(%s)" % (sid, STUDENTS_name(sid), RISK_CN[l])
-                         for sid, l in STUDENT_RISK.items())
-    print("学生风险表（与三法一致）：", risk_str)
+    print("ExpertPolicy：", policy.summary() if hasattr(policy, "summary") else type(policy).__name__)
 
     # 价值评估示例：标准路径 vs 一条偏离路径
     qa = QA_SET[7]  # Q8
@@ -201,11 +199,6 @@ def main():
         _s.exit(1)
     print("[OK] A*/MCTS 全部命中；价值引导与专家剪枝注入成功；"
           "MCTS+policy 同种子可复现；R5 模块装配正常。")
-
-
-def STUDENTS_name(sid):
-    from data.students import STUDENTS
-    return STUDENTS[sid]["name"]
 
 
 if __name__ == "__main__":

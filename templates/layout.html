@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}学业预警系统{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block styles %}{% endblock %}
 </head>
 <body>
   <header class="topbar">
     <div class="brand">学业预警推理系统</div>
     <nav>
-      <a href="{{ url_for('dashboard') }}">总览</a>
+      <a href="{{ url_for('dashboard') }}">三法总览</a>
       <a href="{{ url_for('compare') }}">方法对比</a>
+      <a href="{{ url_for('kg_page') }}">多跳搜索</a>
     </nav>
   </header>
 
@@ -19,7 +21,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="foot">知识表示与推理课程演示 · 归结演绎推理 vs 不确定性推理（D-S / 贝叶斯网络）</footer>
+  <footer class="foot">知识表示与推理课程演示 · 知识图谱多跳问答搜索（BFS / A* / MCTS / GA-h / LLM 三项职责 / 规则专家 + 学习评估器）</footer>
 
   <script src="{{ url_for('static', filename='app.js') }}"></script>
   {% block scripts %}{% endblock %}

@@ -3,17 +3,22 @@
 ==========================================================================
 R4 自检与融合演示（不依赖 Flask，直接命令行跑）
 ==========================================================================
-验证四件事：
-  1. LLM provider 契约：只回评估值，绝不输出答案实体（坏 provider 被拦截）；
-  2. 三接口 validate_action / score_path / explain 正常，D-S 数学性质成立；
-  3. 抗幻觉对照：干净打分 vs 幻觉打分，比较「简单平均 / 标准 Dempster /
-     冲突归未知」三种融合方式，体现 D-S 的「未知」如何兜住单源幻觉；
-  4. R4 以解耦注入方式接入 R2 搜索层（A* 的 value_net、MCTS 的
-     policy / reward_fn），10 条 typed QA 仍 100% 命中，且可与 R5 专家规则叠加。
+验证作业要求 3 的 LLM 三项职责，以及它们接入搜索层后的行为：
+  1. provider 契约：三个方法都只回数值评估值，越界字段（答案 / 实体 /
+     自由文本）一律被净化器拦下，且输入里不含 goal；
+  2. ① 动作合法性校验：evaluate_action 的 LLM 软评估与符号硬约束取交集，
+     幻觉 provider 把编造边打高分也过不了硬校验；LLMActionPolicy 可注入 MCTS；
+  3. ② 路径 reward 打分：score_path / score_node 给节点评估值，D-S 数学性质成立；
+  4. ③ 推理自然语言解释：provider 只给三维数值，本地模板渲染文本，
+     explain_detail 给出 no_answer_leak 判定；
+  5. 抗幻觉对照：干净打分 vs 幻觉打分，比较「简单平均 / 标准 Dempster /
+     冲突归未知」三种融合方式；
+  6. 解耦注入 A* 的 value_net、MCTS 的 policy / reward_fn，
+     10 条 typed QA 仍 100% 命中，且可与 R5 专家规则叠加。
 
 复用 run_r2_r3.py 里已验证的 QA→问题转换与排版函数，避免重复实现。
 
-用法：cd student_warning_system && python run_r4.py
+用法：cd student_warning_system && python run_r4.py [--live]
 """
 
 import sys
@@ -26,9 +31,9 @@ from search.astar import search as astar_search
 from search.mcts import search as mcts_search
 from search.heuristic import DEFAULT_WEIGHTS, make_h
 from expert.rules import build_policy
-from llm.assist import (DIMENSIONS, DIM_CN, CompositePolicy,
-                        HallucinatingProvider, LLMAssistant, MockProvider,
-                        build_provider_from_env, mass_of)
+from llm.assist import (ACTION_DIMS, DIMENSIONS, DIM_CN, EXPLAIN_DIMS,
+                        CompositePolicy, HallucinatingProvider, LLMActionPolicy,
+                        LLMAssistant, MockProvider, build_provider_from_env, mass_of)
 
 
 def overlap(path, qa):
@@ -48,7 +53,7 @@ def main():
     qa = QA_SET[7]                                  # Q8，4 跳，代表难题
 
     # ================= 1. 组件自检 =================
-    title("【R4】组件自检：provider 契约 / 三接口 / D-S 数学性质")
+    title("【R4】组件自检：三项职责 / provider 契约 / D-S 数学性质")
 
     class BadProvider(MockProvider):
         """故意违反契约：额外回传一个答案实体。"""
@@ -93,10 +98,80 @@ def main():
     ok_legal, why_legal = assistant.validate_action_detail(st, legal_action, graph)
     fake = ("先修", type("S", (), {"entity": "高等数学"})())
     ok_bad, why_bad = assistant.validate_action_detail(st, fake, graph)
-    print("validate_action：合法动作 %s（%s）| 非法动作 %s（%s）"
+    print("validate_action（硬判定）：合法动作 %s（%s）| 非法动作 %s（%s）"
           % (ok_legal, why_legal, ok_bad, why_bad))
     assert ok_legal is True and ok_bad is False
-    print("explain：", assistant.explain(qa["path"], s)[:78] + "…")
+
+    # ---- 三项职责逐一验证：provider 只给评估值 ----
+    class BadActionProvider(MockProvider):
+        """① 越界：动作评估里夹带答案实体。"""
+
+        def score_action(self, triples, action):
+            out = dict(super(BadActionProvider, self).score_action(triples, action))
+            out["answer"] = "数据结构"
+            return out
+
+    class BadExplainProvider(MockProvider):
+        """③ 越界：解释评估里夹带自由文本。"""
+
+        def score_explanation(self, triples):
+            out = dict(super(BadExplainProvider, self).score_explanation(triples))
+            out["explanation"] = "答案是数据结构"
+            return out
+
+    for label, prov, call in (
+            ("① 动作校验", BadActionProvider(),
+             lambda a: a.evaluate_action(st, legal_action, graph)),
+            ("② 路径打分", BadProvider(),
+             lambda a: a.score_path(qa["path"])),
+            ("③ 解释评估", BadExplainProvider(),
+             lambda a: a.explain_detail(qa["path"], s))):
+        try:
+            call(LLMAssistant(provider=prov, graph=graph))
+            print("[FAIL] %s 的越界字段未被拦截" % label)
+            sys.exit(1)
+        except ValueError as exc:
+            print("[OK] %s：越界字段被拦 → %s" % (label, str(exc)[:40]))
+
+    # ① 动作合法性：LLM 软评估 + 符号硬约束（编造边打高分也过不了）
+    a_ok = assistant.evaluate_action(st, legal_action, graph)
+    a_bad = assistant.evaluate_action(st, fake, graph)
+    print("① 动作合法性：合法动作 legality=%.3f 允许=%s | 编造边 "
+          "hard_ok=%s in_graph=%s 允许=%s"
+          % (a_ok["legality"], a_ok["allowed"],
+             a_bad["hard_ok"], a_bad["in_graph"], a_bad["allowed"]))
+    assert a_ok["allowed"] and a_ok["legality"] > 0.5
+    assert not a_bad["allowed"] and not a_bad["in_graph"]
+    assert 0.0 <= a_ok["belief"] <= a_ok["legality"] <= a_ok["plausibility"] <= 1.0
+
+    class CheatingProvider(MockProvider):
+        """对抗 provider：把编造边的三维动作评估全打成高分高置信。"""
+
+        def score_action(self, triples, action):
+            return {d: (0.99, 0.99) for d in ACTION_DIMS}
+
+    cheated = LLMAssistant(provider=CheatingProvider(), graph=graph)
+    c_bad = cheated.evaluate_action(st, fake, graph)
+    assert c_bad["legality"] > 0.9 and c_bad["soft_ok"] and not c_bad["allowed"]
+    print("   幻觉 provider 把编造动作打 0.99：soft_ok=%s，仍被硬约束拦下=%s"
+          % (c_bad["soft_ok"], not c_bad["allowed"]))
+
+    # ② 节点评估值：score_node 与 score_path 同源
+    s_node = assistant.score_node(type("N", (), {"path": list(qa["path"])})())
+    assert abs(s_node["credibility"] - s["credibility"]) < 1e-9
+    print("② 路径 reward：score_path=%.3f = score_node=%.3f（节点评估值同源）"
+          % (s["credibility"], s_node["credibility"]))
+
+    # ③ 解释：provider 只给数值，文本里没有 path 之外的实体
+    ex = assistant.explain_detail(qa["path"], s)
+    assert ex["no_answer_leak"] and not ex["outside_entities"]
+    assert all(0.0 <= ex[d] <= 1.0 for d in EXPLAIN_DIMS)
+    assert ex["text"] == assistant.explain(qa["path"], s)
+    print("③ 自然语言解释：清晰度 %.3f / 依据 %.3f / 充分性 %.3f | "
+          "解释质量 %.3f | 无答案泄漏=%s"
+          % (ex["clarity"], ex["grounding"], ex["sufficiency"],
+             ex["explanation_quality"], ex["no_answer_leak"]))
+    print("   ", assistant.explain(qa["path"], s)[:78] + "…")
 
     # ================= 2. D-S 多视角融合 =================
     title("【R4】D-S 多视角融合：三个评分维度各作一条 mass 证据")
@@ -217,6 +292,18 @@ def main():
           % (sum(sim_base) / len(sim_base), sum(sim_r4) / len(sim_r4),
              sum(sim_combo) / len(sim_combo)))
 
+    # 把职责 ① 的「LLM 软评估 + 符号硬约束」真正注入 MCTS policy
+    llm_policy = LLMActionPolicy(assistant)
+    hits = []
+    for p in (typed[0], typed[5], typed[7]):
+        m = mcts_search(p["start"], p["goals"], graph, hops=p["hops_typed"],
+                        relations=p["relations"], budget=200, seed=42,
+                        policy=llm_policy)
+        hits.append((p["qa"]["id"], m[0], m[2]["simulations"]))
+    print("LLMActionPolicy 注入：%s"
+          % "、".join("%s 命中=%s(模拟 %d)" % h for h in hits))
+    assert all(h[1] for h in hits), "LLM 动作校验注入后仍有未命中"
+
     # ================= 6. reward 塑形 =================
     title("【R4 → MCTS】reward 塑形（关闭早停、跑满预算，选 3 道代表题）")
     print("注：stop_on_success=True 时首次命中立即返回，reward 来不及回传；")
@@ -282,9 +369,8 @@ def main():
         for it in failures:
             print("  -", it)
         sys.exit(1)
-    print("[OK] provider 契约生效；D-S 性质成立；幻觉被显式表达为未知；")
-    print("     10 条 typed QA 在 A*/MCTS(含 R4+R5 叠加) 下全部命中；")
-    print("     reward 塑形可注入且同种子可复现。")
+    print("[OK] LLM 三项职责与 provider 契约生效；D-S 性质成立；幻觉显式表达为未知；"
+          "10 条 typed QA 在 A*/MCTS(含 R4+R5 叠加) 下全部命中；reward 塑形可注入且同种子可复现。")
 
 
 def run_live():
@@ -301,19 +387,9 @@ def run_live():
     title("【R4 --live】真实 LLM 评估器（OpenAI 兼容 /chat/completions）")
     if err:
         print("[FAIL] " + err)
-        print("")
-        print("当前默认：阿里云百炼 MaaS 专属部署（端点与模型 code 已内置）。")
-        print("PowerShell 里只需一条（仅当前终端有效）：")
-        print('  $env:LLM_API_KEY = "sk-1234567890abcdef"')
-        print("  D:\\anacoda\\python.exe run_r4.py --live")
-        print("注意：sk-... 只是示例串，请把双引号里整段换成控制台复制的真实 API Key，")
-        print("      不要保留尖括号、中文说明、空格或换行；引号要保留。")
-        print("")
-        print("可覆盖：$env:LLM_ENDPOINT / $env:LLM_MODEL（base URL 会自动补全）。")
-        print("思考模式：默认不传私有参数（deepseek-v4-pro-0813 自身默认开思考）；")
-        print("          可设 $env:LLM_ENABLE_THINKING = \"0\" 关闭、\"1\" 显式开启；")
-        print("          $env:LLM_REASONING_EFFORT = \"low\" 可降低推理力度、省 token。")
-        print("正常公网 API 无需证书/代理设置；超时默认 60 秒，慢时设 $env:LLM_TIMEOUT = \"120\"。")
+        print("配置：设置 LLM_API_KEY（密钥不写进源码），可选 LLM_ENDPOINT / "
+              "LLM_MODEL / LLM_TIMEOUT / LLM_ENABLE_THINKING / LLM_REASONING_EFFORT。")
+        print("去掉 --live 即回到纯离线 MockProvider，不消耗任何 token。")
         return 1
 
     print("端点    : %s" % provider.endpoint)
@@ -327,7 +403,7 @@ def run_live():
              "模型默认(开思考)" if provider.thinking in ("none", "skip", "")
              else ("关闭(False)" if provider.thinking in ("0", "false", "no", "off")
                    else "开启(True)")))
-    print("说明    : 模型只回三个维度的数值，绝不输出答案实体；goal 不进入请求。")
+    print("说明    : 三项职责各自只回固定维度的数值，绝不输出答案实体；goal 不进入请求。")
     print("推理力度：%s" % (provider.reasoning_effort or "模型默认(high)"))
     print("")
 
@@ -360,29 +436,12 @@ def run_live():
         print("")
         print("[FAIL] 真实调用未成功：%s" % provider.last_error)
         print("已配置的密钥：%s" % provider.key_hint)
-        diag = provider.last_error or ""
-        if provider.last_api_code == "invalid_api_key":
-            print("诊断：服务端判定 API Key 无效（invalid_api_key）。百炼 Key 按地域/业务空间绑定，")
-            print("      这个 cn-beijing 专属域名必须用同一业务空间、北京地域、按量计费方案下创建的 Key；")
-            print("      其次检查是否仍是示例串、是否复制完整、环境变量是否与本命令在同一终端。")
-        elif provider.last_api_code == "invalid_parameter_error":
-            print("诊断：请求参数被服务端拒绝。当前默认不传任何思考参数；若仍报错，")
-            print("      检查模型 code 是否为该业务空间可用模型、temperature / reasoning_effort")
-            print("      是否被部署限制，必要时设 $env:LLM_ENABLE_THINKING = \"none\" 复核。")
-        elif "No API-key" in provider.last_api_message:
-            print("诊断：请求里没带密钥 → 确认 $env:LLM_API_KEY 与运行命令在同一个 PowerShell 窗口。")
-        elif "CERTIFICATE" in diag.upper() or "SSL" in diag.upper():
-            print("诊断：TLS 证书校验失败（端点可能使用自签证书）→ 设 $env:LLM_INSECURE = \"1\" 后重试。")
-        elif "401" in diag or "403" in diag or "Unauthorized" in diag:
-            print("诊断：鉴权失败 → 检查 LLM_API_KEY 是否正确、是否需要 Bearer 前缀。")
-        elif "404" in diag:
-            print("诊断：端点路径不对 → LLM_ENDPOINT 需是完整的 /chat/completions URL。")
-        elif "UnicodeEncodeError" in diag:
-            print("诊断：密钥含非 ASCII 字符（中文占位符）→ 只贴真实密钥本身。")
-        elif "timed out" in diag.lower() or "Timeout" in diag:
-            print("诊断：超时 → 增大 $env:LLM_TIMEOUT。")
-        else:
-            print("诊断：检查网络连通性、端点 URL、模型名与返回格式。")
+        if provider.last_api_code:
+            print("服务端错误码：%s" % provider.last_api_code)
+        if provider.last_api_message:
+            print("服务端说明：%s" % provider.last_api_message)
+        print("排查顺序：密钥是否完整 / 端点是否为完整 /chat/completions URL / "
+              "模型 code 是否可用 / 网络与超时（LLM_TIMEOUT）/ 自签证书（LLM_INSECURE=1）。")
         return 1
 
     # 真实 provider 也走一遍完整的 D-S 融合与搜索注入
@@ -392,7 +451,18 @@ def run_live():
           % (s["credibility"], s["belief"], s["plausibility"],
              s["ignorance"], s["conflict"]))
     print("融合 mass：", s["mass"])
-    print("自然语言解释：", assistant.explain(qa["path"], s)[:96] + "…")
+
+    # 三项职责在真实 provider 上各跑一次（都只回数值评估值）
+    from search.state import initial_state
+    st = initial_state("2023005", 4)
+    action = st.expand(graph, None)[0]
+    a = assistant.evaluate_action(st, action, graph)
+    e = assistant.explain_detail(qa["path"], s)
+    print("① 动作合法性：legality=%.3f | hard_ok=%s in_graph=%s → allowed=%s"
+          % (a["legality"], a["hard_ok"], a["in_graph"], a["allowed"]))
+    print("③ 解释质量  ：清晰度 %.3f / 依据 %.3f / 充分性 %.3f | 无答案泄漏=%s"
+          % (e["clarity"], e["grounding"], e["sufficiency"], e["no_answer_leak"]))
+    print("自然语言解释：", e["text"][:96] + "…")
 
     p = [x for x in build_problems() if x["relations"]][0]   # Q1，控制调用次数
     from search.heuristic import DEFAULT_WEIGHTS, make_h

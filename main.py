@@ -1,110 +1,128 @@
 # -*- coding: utf-8 -*-
 """
-学生学业预警推理系统 - 主程序（命令行演示）
-三种推理方法：
-  ① 归结演绎推理（确定性）—— 一阶谓词逻辑 + 归结原理（含优化前后对比）
-  ② D-S 证据理论（不确定性）—— 多源证据融合
-  ③ 贝叶斯网络（不确定性）—— 朴素贝叶斯后验推断
+==========================================================================
+知识图谱多跳问答搜索 · 一键自检入口
+==========================================================================
+默认行为（python main.py）
+  以子进程依次串联 R2~R7 五个分阶段自检脚本，真实执行各自的断言；
+  控制台只打摘要与每阶段结论行，任一阶段失败即以非零码退出。
 
-本程序为推理引擎的命令行演示：依次跑三种推理方法，展示归结证明路径与优化前后
-量化对比、三种方法结论一致性汇总。叙述性内容（行业案例、局限与未来方向）不在此处，
-不生成任何报告文件，仅向控制台输出结果。
+可选参数
+  --quick       GA 8 代、随机 400 组，快速回归（默认 20 代 / 2000 组）
+  --live        把 --live 透传给 run_r6.py，启用真实 LLM（需 LLM_API_KEY）
+
+设计约束
+  • 不改任何推理 / 搜索 / 评价模块，自检脚本原样调用（子进程，隔离干净）；
+  • 默认离线 mock、不触网、0 token，结果可复现；
+  • 本入口只做自检编排与控制台摘要，不生成实验报告文件（报告由他人编写）。
+
+Web 演示：python app.py → http://127.0.0.1:5000/kg
 """
 
-from data.students import STUDENTS
-from data.warnings import WARNING_LEVELS
-from resolution_engine import run_resolution_inference, optimization_compare
-from uncertainty_reasoning import run_ds_inference
-from bayesian_network import run_bn_inference
+import os
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# (阶段名, 脚本, 附加参数)；按依赖顺序排：R7 生成 SVG 后 /kg 页面才能展示
+STAGES = [
+    ("R2/R3 状态空间 + BFS/A*/MCTS + GA", "run_r2_r3.py", ()),
+    ("R4 LLM 三项职责 + 抗幻觉", "run_r4.py", ()),
+    ("R5 路径价值分类器 + 专家规则", "run_r5.py", ()),
+    ("R6 四指标对比 + 三段式分析", "run_r6.py", ()),
+    ("R7 搜索树 SVG + 失败案例", "run_r7.py", ()),
+]
 
 
-def show_resolution():
-    print("\n" + "=" * 64)
-    print("【方法一：归结演绎推理（确定性）】")
-    print("=" * 64)
-    res = run_resolution_inference()
-    for sid, r in res.items():
-        o, b = r["optimized"], r["baseline"]
-        print(f"\n学生 {r['name']}（{sid}） → 归结结论：{r['level_name']}")
-        print(f"  优化版  迭代={o['iterations']:<6} 搜索空间={o['search_space']:<5} 耗时={o['runtime_ms']} ms")
-        print(f"  基础版  迭代={b['iterations']:<6} 搜索空间={b['search_space']:<5} 耗时={b['runtime_ms']} ms")
-        print(f"  证明步骤（{len(r['proof'])} 步）：")
-        for i, s in enumerate(r["proof"], 1):
-            print(f"    {i}. [{s['name']}] {s['parent_a']} ⊗ {s['parent_b']} ⇒ {s['resolvent']}")
-    return res
+# --------------------------------------------------------------------------
+# 工具
+# --------------------------------------------------------------------------
+def _short(text, limit=88):
+    s = " ".join(str(text).split())
+    return s if len(s) <= limit else s[:limit - 1] + "…"
 
 
-def show_optimization():
-    print("\n" + "=" * 64)
-    print("【确定性推理优化前后对比（迭代 / 搜索空间）】")
-    print("=" * 64)
-    cmp = optimization_compare()
-    print(f"{'学生':<8}{'结论':<12}{'基础迭代':<10}{'优化迭代':<10}{'基础空间':<10}{'优化空间':<10}")
-    for row in cmp["rows"]:
-        print(f"{row['name']:<8}{row['level']:<12}{row['base_iter']:<10}{row['opt_iter']:<10}"
-              f"{row['base_space']:<10}{row['opt_space']:<10}")
-    print("-" * 64)
-    print(f"{'合计':<8}{'':<12}{cmp['sum_base_iter']:<10}{cmp['sum_opt_iter']:<10}"
-          f"{cmp['sum_base_space']:<10}{cmp['sum_opt_space']:<10}")
-    if cmp["sum_base_iter"]:
-        print(f"\n迭代次数压缩比：{cmp['sum_base_iter'] / max(cmp['sum_opt_iter'], 1):.2f}× | "
-              f"搜索空间压缩比：{cmp['sum_base_space'] / max(cmp['sum_opt_space'], 1):.2f}×")
+def _tail(output, fallback=""):
+    """从子脚本输出里挑最有信息量的一行（优先 [OK] 断言行）写进摘要。"""
+    lines = [l.strip() for l in output.splitlines() if l.strip()]
+    ok = [l for l in lines if "[OK]" in l]
+    chosen = ok[-1] if ok else (lines[-1] if lines else fallback)
+    return _short(chosen.replace("[OK] ", ""))
 
 
-def show_consistency(res_results, ds_results, bn_results):
-    print("\n" + "=" * 64)
-    print("【三种推理方法结论对比】")
-    print("=" * 64)
-    print(f"{'学生':<8}{'归结演绎':<14}{'D-S证据':<14}{'贝叶斯网络':<14}{'一致性':<8}")
-    consistent3 = 0
-    total = len(STUDENTS)
-    for sid in STUDENTS:
-        rl = res_results[sid]["level"]
-        dl = ds_results[sid]["level"]
-        bl = bn_results[sid]["level"]
-        if rl == dl == bl:
-            consistent3 += 1
-            mark = "✓ 一致"
-        else:
-            mark = "✗ 有差异"
-        print(f"{STUDENTS[sid]['name']:<8}{WARNING_LEVELS[rl]:<14}{WARNING_LEVELS[dl]:<14}"
-              f"{WARNING_LEVELS[bl]:<14}{mark:<8}")
-    print("-" * 64)
-    print(f"三法结论完全一致：{consistent3}/{total} = {consistent3 / total * 100:.0f}%")
+def _run_stage(stage, quick=False, live=False):
+    """跑一个自检脚本（子进程 + 同解释器 + UTF-8 输出），返回检查结果 dict。"""
+    name, script, extra = stage
+    args = [sys.executable, os.path.join(ROOT, script), *extra]
+    if quick and script in ("run_r2_r3.py", "run_r6.py"):
+        args.append("--quick")
+    if live and script == "run_r6.py":
+        args.append("--live")
+
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONPATH"] = ROOT + os.pathsep + env.get("PYTHONPATH", "")
+
+    t0 = time.time()
+    proc = subprocess.run(args, cwd=ROOT, env=env, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace")
+    seconds = time.time() - t0
+    output = proc.stdout or ""
+    err = proc.stderr or ""
+    ok = (proc.returncode == 0)
+    return {
+        "name": script + (" --quick" if "--quick" in args else "")
+                        + (" --live" if "--live" in args else ""),
+        "stage": name, "ok": ok, "seconds": seconds,
+        "tail": _tail(output, "无输出") if ok else _short(err.splitlines()[-1]
+                                                      if err.splitlines() else "退出码 %d" % proc.returncode),
+        "output": output,
+    }
+
+
+def run_checks(quick=False, live=False):
+    """串联五个自检脚本，控制台只打摘要；完整输出留在内存里备查。"""
+    print("=" * 74)
+    print("知识图谱多跳问答搜索 · 一键自检（R2–R7）")
+    print("状态空间 / BFS·A*·MCTS / GA-h / LLM 三职责 / ML+规则 / 对比分析")
+    print("默认离线 mock，0 token")
+    print("=" * 74)
+    checks = []
+    for i, stage in enumerate(STAGES, 1):
+        r = _run_stage(stage, quick=quick, live=live)
+        checks.append(r)
+        flag = "OK  " if r["ok"] else "FAIL"
+        print("  [%d/%d] %-38s %s  %5.2fs"
+              % (i, len(STAGES), _short(r["stage"], 38), flag, r["seconds"]))
+        print("        %s" % r["tail"])
+        if not r["ok"]:
+            tail = "\n".join((r["output"] or "").splitlines()[-12:])
+            print("        ---- 失败输出末尾 ----")
+            for line in tail.splitlines():
+                print("        " + line)
+    return checks
 
 
 def main():
-    print("=" * 64)
-    print("  学生学业预警推理系统 · 知识表示与推理课程演示")
-    print("=" * 64)
-    print("  ① 归结演绎推理（确定性）  ② D-S 证据理论（不确定性）  ③ 贝叶斯网络（不确定性）")
+    argv = sys.argv[1:]
+    quick = "--quick" in argv
+    live = "--live" in argv
 
-    # 方法一：归结演绎推理
-    res_results = show_resolution()
+    checks = run_checks(quick=quick, live=live)
 
-    # 确定性推理优化前后对比
-    show_optimization()
-
-    # 方法二：D-S 证据理论
-    print("\n" + "=" * 64)
-    print("【方法二：D-S 证据理论（不确定性）】")
-    print("=" * 64)
-    ds_results = run_ds_inference()
-
-    # 方法三：贝叶斯网络
-    print("\n" + "=" * 64)
-    print("【方法三：贝叶斯网络（不确定性）】")
-    print("=" * 64)
-    bn_results = run_bn_inference()
-
-    # 三方法一致性汇总
-    show_consistency(res_results, ds_results, bn_results)
-
-    print("\n" + "=" * 64)
-    print("演示完成！如需查看图形化界面，请运行：python app.py")
-    print("（浏览器打开 http://127.0.0.1:5000 ）")
-    print("=" * 64)
+    failed = [c for c in checks if not c["ok"]]
+    print("\n" + "=" * 74)
+    if failed:
+        print("[FAIL] %d/%d 个自检脚本未通过：%s"
+              % (len(failed), len(checks), "、".join(c["name"] for c in failed)))
+        return 1
+    print("[OK] %d/%d 个分阶段自检全部通过。" % (len(checks), len(checks)))
+    print("      Web 演示：python app.py → http://127.0.0.1:5000/kg")
+    print("=" * 74)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

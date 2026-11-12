@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
-R6-2 报告层：三段式分析的组装与渲染（eval/report.py）
+R6-2 分析层：三段式对比分析的组装与渲染（eval/report.py）
 ==========================================================================
 职责边界
 --------
 • 只把 metrics.py 算出来的数字组织成「现象 / 机制 / 证据 / 边界 / 结论」
   五要素，并渲染成控制台文本或 JSON。
 • **不写文件、不画图、不跑搜索**（图归 R7 的 viz，文件由调用方决定）。
-• 所有结论文字都由数据算出，不写死数字：换一张图 / 换一批题，报告自动跟着变。
+• 所有结论文字都由数据算出，不写死数字：换一张图 / 换一批题，分析自动跟着变。
+• 这里的「三段式分析」是作业要求 5 的分析内容，不是另行交付的实验报告。
 
 五要素是硬约束
 --------------
@@ -19,7 +20,6 @@ build_report() 对每一段做校验，缺任何一个要素直接抛 ValueError
 import json
 
 from . import metrics as M
-from data.warnings import LEVEL_CN
 
 
 # --------------------------------------------------------------------------
@@ -38,11 +38,7 @@ def _num(x, nd=2):
     return "—" if x is None else ("%.*f" % (nd, x))
 
 
-def _lvl(code):
-    return LEVEL_CN.get(code, code)
-
-
-# 配置的内部名 → 展示名（内部名保持稳定，报告里换中文不影响取数）
+# 配置的内部名 → 展示名（内部名保持稳定，展示层换中文不影响取数）
 LABELS = {
     "bfs": "BFS",
     "astar_blind": "A*(h=0) 盲搜",
@@ -134,7 +130,6 @@ def _part1(data):
         "本次没出事是 typed 把长度钉死兜住了，不是 h 本身安全（E4 专门验证）。",
     ]
 
-    free_q1 = (data.get("free") or {}).get("q1_min_hops")
     bianjie = [
         "收益 ∝ 分支因子 × 深度。分支很小时 h 反而更贵：%s 这几题的扩展数不降反升"
         "（算 h + 堆排序的固定开销压过剪枝收益）。"
@@ -143,17 +138,14 @@ def _part1(data):
         % ("、".join("%s(%d→%d)" % (q["id"], q["b"], q["a"]) for q in sorted(
             better, key=lambda q: q["delta"])[:2]),
             max((-q["delta"] for q in better), default=0)),
-        "free 模式下分支因子更大，但目标常 1 跳可达（归结独立验证：free 口径 Q1 最少跳数 = %s），"
-        "问题本身没难度 ⇒ 收益同时受「问题难度」限制，不能只看分支因子。"
-        % (free_q1 if free_q1 is not None else "待补"),
+        "free 模式下分支因子更大，但目标常 1 跳可达，问题本身没难度 ⇒ 收益同时"
+        "受「问题难度」限制，不能只看分支因子。",
     ]
 
     jielun = (
         "在本图 typed 设定下，启发式是**扩展节点维度的净收益**（%s → %s，约 %.1f×），"
         "准确率维度无收益（本就 %s），路径一致性维度有小幅代价（%s → %s）。"
         "所以 R6 必须分维度报：把三个维度压成一句「整体提升」会掩盖取舍。"
-        "与融合点 5 对齐：搜索的「启发式 vs 盲搜」与归结的「优化版 vs 基础版」是同一种叙事——"
-        "用领域知识换搜索空间；两者的压缩比并列报告，但不宣称量级相同。"
         % (_num(blind["avg_expanded"]), _num(fixed["avg_expanded"]),
            blind["avg_expanded"] / max(fixed["avg_expanded"], 1e-9),
            _pct(fixed["success_rate"]),
@@ -336,10 +328,10 @@ def _part3(data):
         "图小 + typed ⇒ LLM 引导当前零收益，这要写成结论、不是写成「待优化」。",
         "触发条件是「存在 f 相等且语义不同的候选」，本图几乎没有；要验证引导收益，"
         "得去 free 模式或更大图（E2 / E8）。",
-        "真实 provider 每次状态扩展发一次请求（Q1 一次 A* 即 14 次 HTTP / 7384 token），"
-        "收益为 0 时性价比为 0 —— 这句实话必须进报告。",
-        "真实模型数字属旧部署（qwen3.8-2.4t-a95b）；2026-11-11 已换 deepseek-v4-pro-0813，"
-        "新模型需 --live 重跑后更新，引用时标注实验条件。",
+        "真实 provider 每个被评估的节点都要发一次请求，收益为 0 时性价比也为 0"
+        "—— 这句实话必须写进分析。",
+        "默认离线 MockProvider 可复现；换真实模型需 --live 重跑并标注实验条件，"
+        "离线数字不能冒充真实模型结论。",
     ]
 
     # 结论里的「自环」数字优先用实测（真实模型 / mock），没有真实模型就明写待补
@@ -388,8 +380,6 @@ def build_report(data):
             "part3": _part3(data),
         },
         "failures": data.get("failures", []),
-        "symbolic": data.get("symbolic", []),
-        "baseline": data.get("baseline"),
     }
     return report
 
@@ -441,10 +431,10 @@ def _render_part(title, part):
 
 
 def render_text(report, show_failures=True):
-    """控制台渲染（main_kg.py 直接调用）。"""
+    """控制台渲染三段式分析（run_r6.py 直接调用）。"""
     meta = report["meta"]
     print("=" * 78)
-    print("R6 对比实验报告（指标口径 · 实验矩阵 · 三段式分析）")
+    print("R6 对比实验分析（指标口径 · 实验矩阵 · 三段式讨论）")
     print("=" * 78)
     if meta:
         print("图谱：%s 三元组 / %s 实体 / %s 关系 | 题目 %s 条（多解 %s 条）| "
@@ -452,32 +442,6 @@ def render_text(report, show_failures=True):
               % (meta.get("triples"), meta.get("entities"), meta.get("relations"),
                  meta.get("n_problems"), meta.get("n_multi"),
                  meta.get("seeds"), meta.get("llm")))
-
-    sym = report.get("symbolic") or []
-    if sym:
-        ok = sum(1 for s in sym if s.get("agree_with_bfs"))
-        print("符号校验（归结可达性）：%d/%d 与 BFS 最少跳数一致；"
-              "迭代 %d 次 / 搜索空间 %d / 合计 %s ms"
-              % (ok, len(sym), sum(s["iterations"] for s in sym),
-                 max(s["search_space"] for s in sym),
-                 _num(sum(s["runtime_ms"] for s in sym), 1)))
-
-    base = report.get("baseline")
-    if base:
-        rl = base["resolution"]["levels"]
-        names = list(rl.keys())
-        print("三法基线：归结 %d/%d 迭代压缩 %.1f×｜D-S 平均未知 %.3f｜"
-              "BN 平均后验最大值 %.3f"
-              % (base["resolution"]["base_iter"], base["resolution"]["opt_iter"],
-                 base["resolution"]["iter_ratio"],
-                 base["ds"]["ignorance_mean"], base["bn"]["confidence_mean"]))
-        print("三法全一致 %d/%d；分歧：%s"
-              % (base["agreement"]["all3"], base["agreement"]["n"],
-                 "、".join("%s（归结%s / D-S%s / BN%s）"
-                          % (d["name"], _lvl(d["resolution"]), _lvl(d["ds"]), _lvl(d["bn"]))
-                          for d in base["agreement"]["diff"]) or "无"))
-        print("⚠ 结论以规则集为准：分歧是 D-S 的 BPA 分档更「软」造成的，不是执行错误"
-              "（见 R6.2 对照基线注）")
     print()
 
     _render_part("① 启发式为什么优于盲目搜索", report["parts"]["part1"])

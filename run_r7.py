@@ -1,25 +1,21 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
-R7 阶段自检：搜索树可视化案例 + 失败案例分析
+R7 阶段自检：搜索树可视化样例 + 失败案例分析
 ==========================================================================
-一条命令产出 R7 的两类输出物，**不生成报告文件、不写日志、不触网**：
+一条命令产出作业要求 6 的两类输出物，**不写日志、不触网、不生成报告文件**：
 
-  1. 5 级预警贯通检查（加橙级后的回归，反事实样例三法都判 ORANGE）
-  2. 搜索树可视化案例 → viz/cases/*.svg
+  1. 搜索树可视化样例 → viz/cases/*.svg
        case1  BFS 盲搜 vs A* 固定 h（Q8，展示启发式剪枝）
        case2  A*(h=0) vs A*(固定 h)（Q1，逐节点 f=g+h 与扩展顺序）
        case3  MCTS 树（Q8，budget=14，N / W / UCB 与 rollout）
        case4  失败案例路径对照（干净链 / 编造边 / 自环链的可信度）
-  3. 失败案例分析（R6.7 的 F1~F4 + 偏差 + 口径风险，控制台打印）
+  2. 失败案例分析（F1~F4 + 偏差 + 口径风险，控制台打印）
 
 用法：python run_r7.py
 """
 
-import contextlib
-import io
 import os
-import sys
 import xml.etree.ElementTree as ET
 
 from eval import failure_cases as FC
@@ -37,67 +33,7 @@ OUT_DIR = os.path.join(ROOT, "viz", "cases")
 
 
 # --------------------------------------------------------------------------
-# 1. 5 级预警贯通检查（加橙级）
-# --------------------------------------------------------------------------
-def check_five_levels():
-    """原 5 人结论不变 + 反事实样例三法都能判出橙级。"""
-    from data.bayesian import BAYESIAN_TRAINING_RECORDS
-    from data.students import STUDENTS
-    from data.warnings import LEVEL_ORDER, ORANGE_EXAMPLE
-    from bayesian_network import discretize, infer, learn_parameters
-    from resolution_engine import classify_profile, run_resolution_inference
-    from uncertainty_reasoning import (absence_mass, combine_all, credit_mass,
-                                       decide_level, failed_mass, gpa_mass,
-                                       pignistic, trend_mass)
-
-    def ds_level(s):
-        c = combine_all([
-            gpa_mass(s["gpa"])[0], absence_mass(s["absence_rate"])[0],
-            failed_mass(s["failed_courses"], s["failed_credits"])[0],
-            trend_mass(s["trend"], s["failed_courses"])[0],
-            credit_mass(s["failed_courses"], s["failed_credits"])[0],
-        ])
-        return decide_level(pignistic(c))
-
-    prior, likelihood, n = learn_parameters(BAYESIAN_TRAINING_RECORDS)
-
-    def bn_level(s):
-        return infer(prior, likelihood, discretize(s))[3]
-
-    with contextlib.redirect_stdout(io.StringIO()):
-        res = run_resolution_inference()
-
-    expect_res = {"2023001": "NORMAL", "2023002": "RED", "2023003": "RED",
-                  "2023004": "YELLOW", "2023005": "NORMAL"}
-    expect_ds = dict(expect_res, **{"2023002": "YELLOW", "2023004": "BLUE"})
-    rows = []
-    for sid, s in STUDENTS.items():
-        r, d, b = res[sid]["level"], ds_level(s), bn_level(s)
-        rows.append((s["name"], r, d, b))
-        assert r == expect_res[sid] and b == expect_res[sid], \
-            "%s 归结/BN 结论被改坏：%s / %s" % (sid, r, b)
-        assert d == expect_ds[sid], "%s D-S 结论被改坏：%s" % (sid, d)
-
-    o = ORANGE_EXAMPLE
-    orange = (classify_profile(o), ds_level(o), bn_level(o))
-    assert orange == ("ORANGE", "ORANGE", "ORANGE"), \
-        "橙级反事实样例未能三法贯通：%s" % (orange,)
-
-    print("=" * 78)
-    print("① 5 级预警贯通检查（加橙级回归）")
-    print("=" * 78)
-    print("  等级顺序：%s ｜ BN 训练样本 %d 条" % (" > ".join(LEVEL_ORDER), n))
-    print("  %-6s %-8s %-8s %-8s" % ("姓名", "归结", "D-S", "BN"))
-    for name, r, d, b in rows:
-        print("  %-6s %-8s %-8s %-8s" % (name, r, d, b))
-    print("  原 5 人三法结论与历史一致（3/5 全一致，李四/赵六为既有分歧）")
-    print("  反事实橙级样例（挂 1 门 6 学分课、GPA 2.6、缺勤 8%、趋势平稳）：")
-    print("    归结=%s ｜ D-S=%s ｜ BN=%s  ← 三法都能判出橙级" % orange)
-    print()
-
-
-# --------------------------------------------------------------------------
-# 2. 搜索树可视化案例
+# 1. 搜索树可视化案例
 # --------------------------------------------------------------------------
 def _typed(p):
     return tuple(p["relations"]), p["hops_typed"]
@@ -177,16 +113,14 @@ def build_failure_visual(cases):
 
 
 # --------------------------------------------------------------------------
-# 3. 主流程
+# 2. 主流程
 # --------------------------------------------------------------------------
 def main():
     graph = build_knowledge_graph()
     problems = M.load_problems()
 
-    check_five_levels()
-
     print("=" * 78)
-    print("② 搜索树可视化案例（真实内核 trace → SVG）")
+    print("① 搜索树可视化案例（真实内核 trace → SVG）")
     print("=" * 78)
     made = build_visual_cases(graph, problems)
     cases = FC.collect_cases(graph)
@@ -210,9 +144,9 @@ def main():
     print(FC.render_text(cases))
     print()
     print("=" * 78)
-    print("[OK] R7 完成：5 级回归通过；4 个 SVG 案例已生成且 XML 合法；"
+    print("[OK] R7 完成：4 个搜索树 SVG 样例已生成且 XML 合法；"
           "%d 条失败/偏差案例全部带现算证据" % len(cases))
-    print("     输出目录：%s（无报告文件、无日志、0 token）" % OUT_DIR)
+    print("     输出目录：%s（无日志、无报告文件、0 token）" % OUT_DIR)
     print("=" * 78)
 
 

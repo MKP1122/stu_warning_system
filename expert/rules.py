@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
-R5-2 专家规则（融合点 4：预警规则转搜索剪枝 / 降权）
+R5-2 轻量专家规则：对高风险推理分支做硬约束
 ==========================================================================
-复用原三法（归结 / D-S / 贝叶斯）的预警结论，将其转成搜索时的约束，
-落地「规则专家 + 学习评估器 + 启发搜索」混合架构。
+作业要求 4 的「规则专家系统」一侧：把领域里确定无疑的结构性先验写成
+规则，在搜索展开时挡住高风险分支，与学习评估器、启发式搜索共同组成
+「规则专家 + 学习评估器 + 启发搜索」混合架构。
 
-预警结论（与 resolution_engine / uncertainty_reasoning / bayesian_network
-五级口径一致，这里用 STUDENTS 数据自包含推导，避免重型 import）：
-    红   RED    : 李四(2023002)、王五(2023003)
-    橙   ORANGE : 5 名示例学生中暂无（反事实样例见 data/warnings.py）
-    黄   YELLOW : 赵六(2023004)
-    正常 NORMAL : 张三(2023001)、钱七(2023005)
+规则来源只用图谱 / 学生档案可判定事实（用 STUDENTS 数据自包含推导，
+不依赖任何推理引擎）：成绩 / 占位等属性节点是死端，不应再扩展；
+学生档案的风险档位只作为先验权重，不参与答案判定。
 
 两类约束（供 search 层调用）：
   • 硬约束 allow(state, action, graph) -> bool
@@ -31,7 +29,7 @@ from data.warnings import (LEVEL_CN as RISK_CN,
 
 
 def _risk_level_of(sid):
-    """用与三法一致的规则推导学生风险等级（5 级）。"""
+    """由学生档案的规则条件推导风险档位，仅作专家先验收权重。"""
     s = STUDENTS.get(sid)
     if s is None:
         return "NORMAL"
@@ -92,7 +90,7 @@ def build_policy(graph):
 def demo():
     from search.graph import build_knowledge_graph
     graph = build_knowledge_graph()
-    print("学生风险表（与三法一致）：")
+    print("专家先验（风险档位）：")
     for sid, lvl in STUDENT_RISK.items():
         print("  %s %s -> %s" % (sid, STUDENTS[sid]["name"], RISK_CN[lvl]))
     policy = build_policy(graph)

@@ -11,15 +11,13 @@ R6 阶段自检：对比实验（eval/metrics.py + eval/report.py）
   E5 R5 注入     A*(+value_net) / MCTS(+policy)
   E6 抗幻觉      4 种融合 × 干净 / 幻觉（Q8 标准路径）
   E7 LLM 区分度  标准链 / 2 跳前缀 / 自环异常（默认 mock，--live 走真实 API）
-  符号校验       10 题 typed 归结可达性 vs BFS 最少跳数（融合点 1）
 
 断言（R6.9）：
   1. 各配置全部命中且不超过跳数预算
-  2. 归结可达性与 BFS 最少跳数逐题一致
-  3. typed 下长度冗余 ≡ 0；free 下 ≥ 0
-  4. MCTS 同种子可复现，且报 5 seeds 的均值与极差
-  5. 消融到全零权重时，A* 与盲搜的扩展数逐题相同（口径自洽）
-  6. 三段式每段五要素齐全（缺则 build_report 抛错）
+  2. typed 下长度冗余 ≡ 0；free 下 ≥ 0
+  3. MCTS 同种子可复现，且报 5 seeds 的均值与极差
+  4. 消融到全零权重时，A* 与盲搜的扩展数逐题相同（口径自洽）
+  5. 三段式分析每段五要素齐全（缺则 build_report 抛错）
 
 用法：python run_r6.py [--quick] [--live]
   --quick   GA 8 代、随机搜索 400 组，用于快速回归（默认 20 代 / 2000 组）
@@ -30,7 +28,6 @@ import sys
 import time
 
 from data.qa import QA_SET
-from data.warnings import LEVEL_CN as R_LABEL
 from expert.rules import build_policy
 from ml.path_value_clf import PathValueBN
 from optimize.ga import evaluate_weights, optimize
@@ -87,9 +84,12 @@ def _llm_tables(graph, live=False):
 # --------------------------------------------------------------------------
 # 主流程
 # --------------------------------------------------------------------------
-def main():
-    quick = "--quick" in sys.argv
-    live = "--live" in sys.argv
+def main(quick=None, live=None):
+    """跑完整实验矩阵。quick / live 显式传值时优先于命令行参数（供 collect_silent 复用）。"""
+    if quick is None:
+        quick = "--quick" in sys.argv
+    if live is None:
+        live = "--live" in sys.argv
     t_start = time.time()
 
     graph = build_knowledge_graph()
@@ -103,28 +103,6 @@ def main():
     print("图谱 %d 三元组 / %d 实体 / %d 关系 | 题目 %d 条（typed %d）"
           % (gsum["triples"], gsum["entities"], gsum["relations"],
              len(problems), len(typed)))
-
-    # ---------------- 原三法基线（对照列） ----------------
-    print("\n[基线] 原三法量化基线……")
-    baseline = M.three_method_baseline()
-    rl, dl, bl = baseline["resolution"]["levels"], baseline["ds"]["levels"], baseline["bn"]["levels"]
-    for name in rl:
-        print("  %-4s 归结 %-6s | D-S %-6s | BN %-6s %s"
-              % (name, R_LABEL.get(rl[name], rl[name]), R_LABEL.get(dl[name], dl[name]),
-                 R_LABEL.get(bl[name], bl[name]),
-                 "" if rl[name] == dl[name] == bl[name] else "← 有分歧"))
-    print("  归结 优化 vs 基础：迭代 %d→%d（%.1f×）| 搜索空间 %d→%d（%.1f×）| %.1f→%.1f ms"
-          % (baseline["resolution"]["base_iter"], baseline["resolution"]["opt_iter"],
-             baseline["resolution"]["iter_ratio"],
-             baseline["resolution"]["base_space"], baseline["resolution"]["opt_space"],
-             baseline["resolution"]["space_ratio"],
-             baseline["resolution"]["base_ms"], baseline["resolution"]["opt_ms"]))
-    print("  D-S 平均未知 %.3f / 平均置信 %.3f | BN 训练 %d 条 / 平均后验最大值 %.3f"
-          % (baseline["ds"]["ignorance_mean"], baseline["ds"]["confidence_mean"],
-             baseline["bn"]["sample_size"], baseline["bn"]["confidence_mean"]))
-    print("  三法全一致 %d/%d；分歧 %d 例"
-          % (baseline["agreement"]["all3"], baseline["agreement"]["n"],
-             len(baseline["agreement"]["diff"])))
 
     # ---------------- R3：先训 GA（后面要用它的权重） ----------------
     qa_train = [dict(p["qa"], relations=p["relations"], hops=p["hops_typed"])
@@ -201,7 +179,7 @@ def main():
     print("  出现绕路的题：%s" % ("、".join(detour) or "无"))
 
     # ---------------- E5 R5 注入 ----------------
-    print("\n[E5] R5 注入（融合点 3 / 4）……")
+    print("\n[E5] R5 注入（路径价值分类器 + 专家规则）……")
     clf = PathValueBN(graph).fit(QA_SET, graph)
     inject = {
         "astar_value": M.evaluate(problems, "astar", graph,
@@ -233,23 +211,10 @@ def main():
         real = ("%.3f" % llm_real[i]["credibility"]) if llm_real else "待补"
         print("  %-12s mock %.3f | 真实 %s" % (row["path"], row["credibility"], real))
 
-    # ---------------- 符号校验（融合点 1） ----------------
-    print("\n[符号] 归结可达性校验（typed 10 题）……")
-    symbolic = M.symbolic_suite(problems, graph, mode="typed")
-    ok_sym = sum(1 for s in symbolic if s["agree_with_bfs"])
-    print("  %d/%d 与 BFS 最少跳数一致 | 迭代 %d | 搜索空间 %d"
-          % (ok_sym, len(symbolic), sum(s["iterations"] for s in symbolic),
-             max(s["search_space"] for s in symbolic)))
-    free_q1 = M.symbolic_check(problems[0]["qa"], graph, relations=None,
-                               hops=problems[0]["hops_free"])
-    print("  free 口径 Q1 最少跳数 = %s（R2.3 所说「1 跳捷径」的独立证明）"
-          % free_q1["min_hops"])
-
     # ---------------- 汇总数据 ----------------
     all_fixed = M.evaluate(problems, "astar", graph, weights=DEFAULT_WEIGHTS)
     all_ga = M.evaluate(problems, "astar", graph, weights=w_ga)
     free_data = {k: M.summarize(v) for k, v in free_rows.items()}
-    free_data["q1_min_hops"] = free_q1["min_hops"]
     free_data["detour_ids"] = detour
 
     data = {
@@ -275,8 +240,6 @@ def main():
         },
         "all": {"fixed": M.summarize(all_fixed), "ga": M.summarize(all_ga)},
         "llm": {"mock": llm_mock, "real": llm_real, "fusion": fusion},
-        "symbolic": symbolic,
-        "baseline": baseline,
         "failures": M.failure_rows(main_rows["astar_fixed"]),
     }
 
@@ -293,13 +256,6 @@ def main():
                 failures.append("%s %s 未命中" % (name, r["id"]))
             elif len(r["path"]) > r["hops"]:
                 failures.append("%s %s 超过跳数预算" % (name, r["id"]))
-
-    for s in symbolic:
-        if not s["proved"]:
-            failures.append("%s 归结未能证明可达" % s["id"])
-        elif not s["agree_with_bfs"]:
-            failures.append("%s 归结最少跳数 %s ≠ BFS %s"
-                            % (s["id"], s["min_hops"], s["bfs_hops"]))
 
     for r in main_rows["astar_fixed"]:
         if r["len_excess"] not in (None, 0, 0.0):
@@ -338,14 +294,34 @@ def main():
         for item in failures:
             print("   -", item)
         sys.exit(1)
-    print("[OK] %d 个配置全部命中；归结与 BFS 逐题一致；typed 冗余恒 0；"
-          "MCTS 同种子可复现；消融自洽；报告五要素齐全"
+    print("[OK] %d 个配置全部命中；typed 冗余恒 0；MCTS 同种子可复现；"
+          "消融自洽；三段式分析五要素齐全"
           % (len(main_rows) + len(ablation) + len(free_rows) + len(inject)))
     print("耗时 %.2f s" % (time.time() - t_start))
 
-    # ---------------- 打印报告 ----------------
+    # ---------------- 打印三段式分析 ----------------
     print()
     R.render_text(report)
+    # 返回同一份数据，供 main.py / /kg 页面复用；命令行调用方忽略返回值，行为不变。
+    return {"data": data, "report": report}
+
+
+def collect_silent(quick=False, live=False):
+    """
+    静默跑一遍 R6 全量实验，返回 {"data", "report", "output"}。
+
+    直接调用 main()，不另写一份组装逻辑 —— 网页与控制台拿到的数字和
+    `python run_r6.py` 逐位一致，避免口径漂移。断言仍由 main() 执行，
+    失败时照样抛 SystemExit，不会被静默吞掉。
+    """
+    import contextlib
+    import io
+
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        result = main(quick=quick, live=live)
+    result["output"] = buf.getvalue()
+    return result
 
 
 if __name__ == "__main__":

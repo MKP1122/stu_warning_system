@@ -1,80 +1,63 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
-R4 LLM 辅助评估（融合点 2：D-S 融合 LLM 多视角 reward）
+R4 LLM 辅助评估：作业要求 3 的三项职责
 ==========================================================================
-作业约束：大模型**只给评估值，绝不输出答案实体**。本模块在接口层就做了强制：
-provider 只能回传三个维度的 (评分, 置信度) 数值，任何含实体/答案语义的
-字段都会被 _sanitize_scores() 直接拒绝。provider 的输入只有三元组序列，
-不单独传入 goal、也不要求模型判断答案对错——任务是评价「这条链像不像
-一条好推理」。模型没有任何实体类输出，因此不构成答案泄漏。
+硬约束：**模型不能直接输出答案，只能给搜索树节点的评估值**。
+provider 的三个方法都只回「维度名 → (评分, 置信度)」的数值二元组，
+任何含实体 / 答案 / 自由文本语义的字段都会被 _sanitize_scores() 拒绝；
+输入只有已走三元组（动作评估额外给一个候选动作），不单独传 goal，
+也不要求模型判断答案对错。
 
-三个公开接口
-------------
-  validate_action(state, action, graph) -> bool
-      判断某跳是否语义合法。规则不是写死的，而是由图谱三元组统计出
-      「每种关系允许的头实体类型 → 尾实体类型」签名，数据驱动。
-  score_path(path) -> dict
-      LLM 对路径给三个维度（逻辑自洽 / 简洁无冗余 / 语义相关）的打分，
-      每个维度转成一条 D-S mass 证据，用 Dempster 组合规则融合成综合可信度。
-  explain(path) -> str
-      把推理链转成自然语言（模板生成，不补全、不推断答案）。
+  ① 动作合法性校验   evaluate_action(state, action, graph) -> dict
+     provider.score_action() 给「语义合法性 / 类型匹配 / 目标推进」三维评估值，
+     经 D-S 融合成 legality；再与**不依赖 LLM 的符号硬校验**（关系类型签名
+     + 三元组 ∈ 图谱）取交集才放行。软评估 + 硬约束双层：幻觉 provider 把
+     编造边打成高分也过不了硬校验。LLMActionPolicy 把该判定注入 MCTS；
+     validate_action()/allow() 仍返回原来的布尔硬判定（数值口径不变）。
 
-为什么用 D-S 兜 LLM 幻觉（本模块的核心设计）
+  ② 路径 reward 打分  score_path(path) / score_node(state) -> dict
+     provider.score_path() 给「逻辑自洽 / 简洁无冗余 / 语义相关」三维评估值，
+     D-S 融合成综合可信度，作为搜索树节点评估值；经 __call__ 注入 A* 的
+     value_net（f 相等时 tie-break），经 reward() 注入 MCTS 的 reward_fn。
+
+  ③ 推理自然语言解释  explain(path, score) -> str / explain_detail() -> dict
+     provider.score_explanation() 给「链清晰度 / 事实依据 / 充分性」三维评估值，
+     由本地模板把这些**数值**连同已有三元组渲染成自然语言。模型不生成自由
+     文本（防夹带答案），解释里的实体全部来自 path，逐跳可追溯；
+     explain_detail() 同时返回评估值与 no_answer_leak（无答案泄漏）判定。
+
+D-S 证据融合：把 LLM 幻觉表达成「未知」
 ------------------------------------------
-识别框架从原项目的 Θ={红,橙,黄,蓝,正常} 换成路径评价的 Ω={GOOD, BAD}：
-  {GOOD} 支持这条路径、{BAD} 反对、Ω 表示「我不知道 / 弃权」。
+识别框架 Ω={GOOD, BAD}：{GOOD} 支持这条路径、{BAD} 反对、Ω 表示弃权。
 每个维度的 (score s, confidence c) 转成
   m({GOOD}) = s·c,  m({BAD}) = (1−s)·c,  m(Ω) = 1−c
 模型没把握时质量落到 Ω，而不是被硬归一成支持或反对。
 
-组合提供两种模式，便于 R6 做抗幻觉对照：
-  • dempster：标准 Dempster 归一化，直接复用 uncertainty_reasoning.combine_two。
+  • dempster：标准 Dempster 归一化（复用 uncertainty_reasoning.combine_two），
     高冲突下会放大极端证据（Zadeh 悖论），一个幻觉维度就能把结论带偏。
-  • yager（默认）：在**同一 Dempster 交集规则**基础上，把冲突质量
-    (1−K) 归入 Ω 而不是归一化掉。维度互相矛盾时结论退向「未知」，
-    而不是被最吵的那个证据绑架。
-  • 源折扣（与 yager 联用，默认开）：若某维度打分与其余维度严重不一致，
-    判定该证据源疑似幻觉，按 Shafer 折扣把它的一部分质量转入 Ω。
-    标准 Dempster 模式不启用折扣，以便如实展示高冲突下的 Zadeh 悖论。
+  • yager（默认）：在同一 Dempster 交集规则基础上把冲突质量归入 Ω，
+    维度互相矛盾时结论退向「未知」而不是被最吵的证据绑架。
+  • 源折扣（与 yager 联用，默认开）：离群证据源按 Shafer 折扣转入 Ω。
+    标准 Dempster 模式不启用折扣，便于对照高冲突下的失真。
 
-复用原项目资产
+与搜索层的解耦
 --------------
-  uncertainty_reasoning.combine_two / belief / plausibility 直接调用；
-  combine_all 与 pignistic 不能直接用——前者以学生预警 Θ 作单位元，
-  后者固定遍历 4 个预警等级，故这里给出路径框架专用的 pignistic。
-
-与搜索层的解耦（与 R5 同一套风格）
-----------------------------------
-本模块不 import search 包。LLMAssistant 以鸭子类型同时适配三个注入点：
-  __call__(state, graph)          → A* 的 value_net（f 相等时 tie-break）
-  allow(state, action, graph)     → MCTS 的 policy（语义硬剪枝）
-  reward(path, won)               → MCTS 的 reward_fn（reward 塑形，可选）
-CompositePolicy 可把 R4 语义校验与 R5 专家剪枝叠加。
+本模块不 import search 包。LLMAssistant 以鸭子类型适配三个注入点：
+  __call__(state, graph)      → A* 的 value_net
+  allow(state, action, graph) → MCTS 的 policy（符号硬判定）
+  reward(path, won)           → MCTS 的 reward_fn
+CompositePolicy 可把 LLM 语义校验与专家剪枝叠加。
 
 LLM 来源
 --------
-默认 MockProvider：纯确定性、零依赖、可复现，保证离线也能跑完整实验，
-且不破坏 R2/R3 的「同种子结果一致」断言。
-
-真实 LLM 通过 OpenAICompatibleProvider 接入。本项目默认使用阿里云百炼 MaaS
-专属部署（端点与模型 code 已内置，非密钥），因此只需设置密钥即可：
-  $env:LLM_API_KEY = "sk-1234567890abcdef"   然后  python run_r4.py --live
-上面 sk-... 只是示例串，请把双引号里整段换成控制台复制的真实 API Key，
-不要保留尖括号、中文说明、空格或换行；密钥不写进源码、不打印明文。
-
-可覆盖的环境变量（密钥绝不写进源码）：
-  LLM_ENDPOINT   base URL 或完整 /chat/completions URL；base 会自动补全
-  LLM_MODEL      模型名 / 部署后的模型 code
-  LLM_API_KEY    Bearer token（本地代理可留空）
-  LLM_TIMEOUT    超时秒数，默认 60（思考模式单次要生成 reasoning，20 秒偏紧）
-  LLM_ENABLE_THINKING  none=不传私有参数(默认，模型自身默认开思考) / 0=关 / 1=开
-  LLM_REASONING_EFFORT low / high / max = 调思考力度（可选；low 可明显省 reasoning token）
-                       标准 OpenAI / Ollama 端点不认识该参数时设 none
-  LLM_INSECURE   1 = 关闭 TLS 证书校验（仅自签证书端点兜底，默认开启校验）
-运行 `python run_r4.py --live` 切到真实模型；不带 --live 全程离线。
-provider 会记录 last_ok / last_error / last_latency / calls，明确区分
-「真的调通了」和「静默退化成弃权」，不再让网络失败假扮成评估结论。
+默认 MockProvider：纯确定性、零依赖、可复现，保证离线也能跑完整实验。
+真实 LLM 通过 OpenAICompatibleProvider 接入（OpenAI 兼容 /chat/completions），
+配置全部走环境变量：LLM_ENDPOINT / LLM_MODEL / LLM_API_KEY / LLM_TIMEOUT /
+LLM_ENABLE_THINKING / LLM_REASONING_EFFORT / LLM_INSECURE；密钥不写进源码、
+不打印明文。python run_r4.py --live 才真正发请求；不带 --live 全程离线。
+provider 记录 last_ok / last_error / calls，明确区分「真的调通了」与
+「静默退化成弃权」，不让网络失败假扮成评估结论。
 """
 
 import json
@@ -100,18 +83,27 @@ F_GOOD = frozenset((GOOD,))
 F_BAD = frozenset((BAD,))
 OMEGA = frozenset((GOOD, BAD))
 
-DIMENSIONS = ("logic", "concise", "relevance")
-DIM_CN = {"logic": "逻辑自洽", "concise": "简洁无冗余", "relevance": "语义相关"}
+# 三项职责各自的评估维度。provider 对每个维度只回 (评分, 置信度) 两个数值。
+DIMENSIONS = ("logic", "concise", "relevance")                    # ② 路径 reward
+ACTION_DIMS = ("legality", "type_fit", "progress")                # ① 动作合法性
+EXPLAIN_DIMS = ("clarity", "grounding", "sufficiency")            # ③ 自然语言解释
+DIM_CN = {"logic": "逻辑自洽", "concise": "简洁无冗余", "relevance": "语义相关",
+          "legality": "语义合法性", "type_fit": "类型匹配", "progress": "目标推进",
+          "clarity": "链清晰度", "grounding": "事实依据", "sufficiency": "充分性"}
+ALL_DIMS = DIMENSIONS + ACTION_DIMS + EXPLAIN_DIMS
 
-# provider 输出中不允许出现的语义：模型不得给答案、实体或路径补全
+# provider 输出中不允许出现的语义：模型不得给答案、实体、路径补全或自由文本。
+# 三项职责共用这一份黑名单，保证「只给搜索树节点评估值」是接口层的硬约束。
 FORBIDDEN_HINTS = ("answer", "entity", "entities", "goal", "candidate",
-                   "next", "final", "result")
+                   "next", "final", "result", "text", "explanation",
+                   "narrative", "reasoning", "content", "sentence",
+                   "conclusion", "response", "label")
 
 # 本项目当前使用的真实 LLM：阿里云百炼 MaaS 专属部署。
 # 端点与模型 code 不是密钥，可内置为默认值；API key 一律由环境变量提供。
 DEFAULT_LLM_ENDPOINT = (
     "https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
-DEFAULT_LLM_MODEL = "deepseek-v4-pro-0813"   # 百炼 DeepSeek-V4-Pro（带版本日期）
+DEFAULT_LLM_MODEL = "deepseek-v4.1-flash"     # 百炼 DeepSeek-V4.1-Flash
 
 
 def _clip(x):
@@ -132,11 +124,17 @@ def _label(fs):
 
 class MockProvider:
     """
-    默认评估器：用路径自身的结构特征模拟 LLM 的多视角打分。
+    默认评估器：用路径自身的结构特征模拟 LLM 的三组多视角打分。
 
-    完全确定性、不联网、不随机，因此同一路径永远得到同一组分数，
+    三个方法一一对应作业要求 3 的三项职责，都只回「维度名 → (评分, 置信度)」：
+      score_path(triples)            → ② 路径 reward（DIMENSIONS）
+      score_action(triples, action)  → ① 动作合法性（ACTION_DIMS）
+      score_explanation(triples)     → ③ 解释充分性（EXPLAIN_DIMS）
+
+    完全确定性、不联网、不随机，因此同一输入永远得到同一组分数，
     R2/R3 的可复现性断言不会被 LLM 环节破坏。
-    注意：输入只有三元组序列，**没有 goal**，模型无从知道答案。
+    注意：输入只有三元组序列（动作评估额外给一个候选三元组），
+    **没有 goal**，模型无从知道答案。
     """
 
     CORE_RELATIONS = ("选修", "先修", "包含知识点", "属于课程",
@@ -168,25 +166,68 @@ class MockProvider:
             "relevance": (relevance, 0.75 if core > 0.99 else 0.50),
         }
 
+    def score_action(self, triples, action):
+        """① 只评价「把候选动作接在链尾」是否合理；action=(头, 关系, 尾)。"""
+        t = [tuple(x) for x in triples]
+        h, rel, tail = tuple(action)
+        # 首尾相接：候选头必须等于链尾（空链时等于起始实体）
+        connected = 1.0 if (t[-1][2] if t else h) == h else 0.0
+        # 简单路径：新尾实体不应回到已访问实体
+        visited = ({t[0][0]} | {x[2] for x in t}) if t else set()
+        fresh = 0.0 if (tail in visited or tail == h) else 1.0
+        core = 1.0 if rel in self.CORE_RELATIONS else 0.4
+        return {
+            "legality": (0.5 * connected + 0.3 * core + 0.2 * fresh,
+                         0.85 if connected > 0.99 else 0.50),
+            "type_fit": (0.6 * connected + 0.4 * core, 0.80),
+            "progress": (0.6 * fresh + 0.4 * connected, 0.75),
+        }
+
+    def score_explanation(self, triples):
+        """③ 只评价「这条链能否被解释清楚」，绝不生成解释文字。"""
+        t = [tuple(x) for x in triples]
+        if not t:
+            return {d: (0.5, 0.0) for d in EXPLAIN_DIMS}
+        continuity = (sum(1 for i in range(len(t) - 1)
+                          if t[i][2] == t[i + 1][0]) / max(len(t) - 1, 1))
+        core = sum(1 for x in t if x[1] in self.CORE_RELATIONS) / float(len(t))
+        return {
+            "clarity": (0.6 * continuity + 0.4 * core, 0.85),
+            "grounding": (0.55 + 0.45 * core, 0.80),
+            "sufficiency": (min(1.0, 0.45 + 0.18 * len(t)), 0.75),
+        }
+
 
 class HallucinatingProvider(MockProvider):
     """
     模拟 LLM 幻觉：对某一个维度给出极端错误且「异常自信」的打分。
 
-    只用于 R6 的抗幻觉对照实验，默认路径不会用到它。
+    dim 可取 ALL_DIMS 中任一维度，因此三项职责都能做抗幻觉对照；
+    只用于 R6 的抗幻觉实验，默认路径不会用到它。
     """
 
     def __init__(self, dim="relevance", score=0.02, confidence=0.95):
-        if dim not in DIMENSIONS:
-            raise ValueError("幻觉维度必须是 %s" % (DIMENSIONS,))
+        if dim not in ALL_DIMS:
+            raise ValueError("幻觉维度必须是 %s" % (ALL_DIMS,))
         self.dim = dim
         self.score = _clip(score)
         self.confidence = _clip(confidence)
 
-    def score_path(self, triples):
-        out = dict(super(HallucinatingProvider, self).score_path(triples))
-        out[self.dim] = (self.score, self.confidence)
+    def _inject(self, out):
+        if self.dim in out:
+            out[self.dim] = (self.score, self.confidence)
         return out
+
+    def score_path(self, triples):
+        return self._inject(dict(super(HallucinatingProvider, self).score_path(triples)))
+
+    def score_action(self, triples, action):
+        return self._inject(dict(
+            super(HallucinatingProvider, self).score_action(triples, action)))
+
+    def score_explanation(self, triples):
+        return self._inject(dict(
+            super(HallucinatingProvider, self).score_explanation(triples)))
 
 
 def normalize_endpoint(raw):
@@ -211,20 +252,36 @@ class OpenAICompatibleProvider:
     """
     真实 LLM 接口（OpenAI 兼容 /chat/completions，默认不启用）。
 
-    契约：模型**只回三个维度的数值 JSON**，任何实体/答案类字段在接口层
-    被 _sanitize_scores 拦下。配置走环境变量，API key 不写进源码。
+    契约：三个方法都只回「固定维度 → 两个数值」的 JSON，任何实体/答案/
+    自由文本字段在接口层被 _sanitize_scores 拦下。配置走环境变量，
+    API key 不写进源码。三项职责共用 _evaluate() 这一个调用通道。
 
     网络/证书/解析异常退化为「完全弃权」(c=0)，既不编造答案也不阻断搜索；
     但会同时置 last_error，上层可用 last_ok 明确判断是否真的调通了模型，
     避免把「请求失败」误读成「模型认为这条路径不可信」。
     """
 
-    PROMPT = (
+    PATH_PROMPT = (
         "你是推理路径评估器。只根据给出的三元组序列，评估这条推理链本身的质量。"
         "严格只输出 JSON：{\"logic\":[评分,置信度],\"concise\":[评分,置信度],"
         "\"relevance\":[评分,置信度]}，每个数在 0 到 1 之间。"
         "禁止输出答案实体、禁止补全路径、禁止输出任何解释文字。"
     )
+    ACTION_PROMPT = (
+        "你是搜索树动作评估器。只根据已走三元组与一个候选动作，评估把该动作"
+        "接在链尾是否合理。严格只输出 JSON：{\"legality\":[评分,置信度],"
+        "\"type_fit\":[评分,置信度],\"progress\":[评分,置信度]}，"
+        "每个数在 0 到 1 之间。禁止输出答案实体、禁止补全后继动作、"
+        "禁止输出任何解释文字。"
+    )
+    EXPLAIN_PROMPT = (
+        "你是推理链解释质量评估器。只根据给出的三元组序列，评估这条链是否"
+        "可被清晰解释。严格只输出 JSON：{\"clarity\":[评分,置信度],"
+        "\"grounding\":[评分,置信度],\"sufficiency\":[评分,置信度]}，"
+        "每个数在 0 到 1 之间。禁止输出答案实体、禁止生成解释文字、"
+        "禁止输出任何自由文本。"
+    )
+    PROMPT = PATH_PROMPT              # 兼容旧引用
 
     def __init__(self, endpoint=None, model=None, api_key=None, timeout=None,
                  insecure=None):
@@ -236,8 +293,8 @@ class OpenAICompatibleProvider:
         self.model = (model or os.environ.get("LLM_MODEL", DEFAULT_LLM_MODEL)).strip()
         self.api_key = (api_key if api_key is not None
                         else os.environ.get("LLM_API_KEY", "").strip())
-        # deepseek-v4-pro-0813 属百炼 DeepSeek-V4 系列：模型默认开启思考，
-        # enable_thinking 合法值为 true/false，推理力度可用 reasoning_effort 调。
+        # deepseek-v4.1-flash：百炼 DeepSeek-V4.1 系列模型；该系列 enable_thinking
+        # 合法值为 true/false，推理力度可用 reasoning_effort 调。
         # 默认不传任何私有思考参数，让模型按自身默认运行 —— 换模型/换部署都不会
         # 再因参数取值校验（如旧部署的 restricted to True）撞 HTTP 400。
         # 显式控制：LLM_ENABLE_THINKING=0 关 / 1 开 / none 不传（默认）。
@@ -302,11 +359,12 @@ class OpenAICompatibleProvider:
         k = self.api_key
         return "%s…%s（长度 %d）" % (k[:4], k[-4:], len(k)) if len(k) > 10 else "(已设置)"
 
-    def _abstain(self):
-        """完全弃权：三个维度置信度都给 0 ⇒ 全部质量落到 Ω(未知)。"""
-        return {d: (0.5, 0.0) for d in DIMENSIONS}
+    def _abstain(self, dims=DIMENSIONS):
+        """完全弃权：各维度置信度都给 0 ⇒ 全部质量落到 Ω(未知)。"""
+        return {d: (0.5, 0.0) for d in dims}
 
-    def score_path(self, triples):
+    def _evaluate(self, prompt, user_obj, dims):
+        """三项职责共用的调用通道：只放行 dims 指定维度的数值，其余一律拒绝。"""
         self.calls += 1
         self.last_ok = False
         self.last_error = None
@@ -316,14 +374,14 @@ class OpenAICompatibleProvider:
         self.last_api_code = ""
         if not self.configured:
             self.last_error = "缺少环境变量 LLM_ENDPOINT / LLM_MODEL"
-            return self._abstain()
+            return self._abstain(dims)
 
         body = {
             "model": self.model,
             "messages": [
-                {"role": "system", "content": self.PROMPT},
+                {"role": "system", "content": prompt},
                 {"role": "user", "content": json.dumps(
-                    [list(x) for x in triples], ensure_ascii=False)},
+                    user_obj, ensure_ascii=False)},
             ],
             "temperature": 0,
         }
@@ -372,12 +430,13 @@ class OpenAICompatibleProvider:
                     "可设 LLM_ENABLE_THINKING=none 不传思考参数，或检查 reasoning_effort 取值"
                     % ",".join(sorted(message.keys())))
             # 两道关：容错抽取 JSON → 契约校验（越界字段照样拒绝）
-            scores = _sanitize_scores(_normalize_scores(_extract_json(text)))
+            obj = _extract_json(text, dims)
+            scores = _sanitize_scores(_normalize_scores(obj, dims), dims)
             self.last_ok = True
-            return {d: scores[d] for d in DIMENSIONS}
+            return {d: scores[d] for d in dims}
         except urllib.error.HTTPError as exc:
             # HTTP 错误必须读响应体：urllib 默认只给 "HTTP Error 401"，
-            # 而百炼会把「没带 key」与「key 无效」写在 error.message / error.code 里。
+            # 而服务端会把「没带 key」与「key 无效」写在 error.message 里。
             if self.last_latency is None:
                 self.last_latency = time.time() - t0
             self.last_http_status = exc.code
@@ -393,12 +452,31 @@ class OpenAICompatibleProvider:
             except Exception:
                 pass
             self.last_error = "HTTP %d: %s%s" % (exc.code, exc.reason, detail)
-            return self._abstain()
+            return self._abstain(dims)
         except Exception as exc:
             if self.last_latency is None:
                 self.last_latency = time.time() - t0
             self.last_error = "%s: %s" % (type(exc).__name__, str(exc)[:220])
-            return self._abstain()
+            return self._abstain(dims)
+
+    # ---- ② 路径 reward 打分 ----
+    def score_path(self, triples):
+        return self._evaluate(self.PATH_PROMPT,
+                              {"triples": [list(x) for x in triples]},
+                              DIMENSIONS)
+
+    # ---- ① 动作合法性校验（候选动作之外不含 goal）----
+    def score_action(self, triples, action):
+        return self._evaluate(self.ACTION_PROMPT,
+                              {"triples": [list(x) for x in triples],
+                               "action": list(action)},
+                              ACTION_DIMS)
+
+    # ---- ③ 解释质量评估（不生成解释文字）----
+    def score_explanation(self, triples):
+        return self._evaluate(self.EXPLAIN_PROMPT,
+                              {"triples": [list(x) for x in triples]},
+                              EXPLAIN_DIMS)
 
 
 def validate_api_key(key):
@@ -448,10 +526,27 @@ _DIM_ALIASES = {
     "logic": ("逻辑自洽", "逻辑", "logical", "coherence"),
     "concise": ("简洁无冗余", "简洁", "simplicity", "brevity"),
     "relevance": ("语义相关", "相关", "语义", "relevant", "related"),
+    "legality": ("语义合法性", "合法性", "validity", "legal"),
+    "type_fit": ("类型匹配", "类型", "type", "type_match"),
+    "progress": ("目标推进", "推进", "advance", "progress_score"),
+    "clarity": ("链清晰度", "清晰度", "clear", "clearness"),
+    "grounding": ("事实依据", "依据", "evidence", "support"),
+    "sufficiency": ("充分性", "充分", "sufficient", "adequacy"),
 }
 
 
-def _extract_json(text):
+def _dim_keys(dims):
+    """某组维度的合法键名（英文维名 + 中文名 + 别名），供 JSON 抽取使用。"""
+    keys = set()
+    for d in dims:
+        keys.add(d)
+        keys.add(DIM_CN.get(d, ""))
+        keys.update(_DIM_ALIASES.get(d, ()))
+    keys.discard("")
+    return keys
+
+
+def _extract_json(text, dims=DIMENSIONS):
     s = text.strip()
     # 部分部署模型把 <think>...</think> 思考段混进正文，先剥掉。
     if "<think>" in s and "</think>" in s:
@@ -483,8 +578,7 @@ def _extract_json(text):
     if not candidates:
         raise ValueError("模型回复中没有可解析的 JSON 对象")
 
-    dim_keys = {"logic", "concise", "relevance",
-                "逻辑自洽", "简洁无冗余", "语义相关", "逻辑", "简洁", "相关"}
+    dim_keys = {str(k).lower() for k in _dim_keys(dims)}
     def has_dims(obj):
         return isinstance(obj, dict) and bool(
             {str(k).lower() for k in obj.keys()} & dim_keys)
@@ -492,12 +586,14 @@ def _extract_json(text):
     return (good or candidates)[-1]
 
 
-def _normalize_scores(obj):
+def _normalize_scores(obj, dims=None):
     """补上中文/别名维度键；保留原键，让 _sanitize_scores 的越界检查继续生效。"""
     if not isinstance(obj, dict):
         raise TypeError("模型回复必须是 JSON 对象")
     out = dict(obj)
     for dim, aliases in _DIM_ALIASES.items():
+        if dims is not None and dim not in dims:
+            continue
         if dim in out:
             continue
         for a in aliases:
@@ -509,12 +605,12 @@ def _normalize_scores(obj):
 
 # ================= provider 输出净化（模型不给答案的硬保证）=================
 
-def _sanitize_scores(raw):
+def _sanitize_scores(raw, dims=DIMENSIONS):
     """
-    只放行三个维度的数值 (score, confidence)，丢弃/拒绝其它一切内容。
+    只放行 dims 指定维度的数值 (score, confidence)，丢弃/拒绝其它一切内容。
 
-    这一步是 R4 的边界：即使某个 provider 想回传答案实体，也会在这里
-    被拦下，never reaches 搜索层。
+    三项职责共用这一道边界：即使某个 provider 想回传答案实体或自由文本，
+    也会在这里被拦下，never reaches 搜索层。
     """
     if not isinstance(raw, dict):
         raise TypeError("provider 必须返回 dict，收到 %s" % type(raw).__name__)
@@ -524,7 +620,7 @@ def _sanitize_scores(raw):
             raise ValueError("provider 不得输出答案/实体类字段：%s" % key)
 
     out = {}
-    for dim in DIMENSIONS:
+    for dim in dims:
         val = raw.get(dim, (0.5, 0.0))
         if isinstance(val, dict):
             s, c = val.get("score", 0.5), val.get("confidence", 0.5)
@@ -551,13 +647,13 @@ def mass_of(score, confidence):
     return {F_GOOD: s * c, F_BAD: (1.0 - s) * c, OMEGA: 1.0 - c}
 
 
-def discount_outlier(scores, masses, gap=0.60, lam=0.70):
+def discount_outlier(scores, masses, dims=DIMENSIONS, gap=0.60, lam=0.70):
     """
     证据源可靠性处理：找出疑似幻觉维度并做 Shafer 折扣。
 
     判据：某维度评分与「其余维度评分的中位数」差距超过 gap，说明它和
     其它视角严重不一致——单个幻觉源的典型特征。干净路径上三维度分歧
-    通常只有零点几（如简洁性略低），不会触发。
+    通常只有零点几（如简洁性略低），不会触发。三项职责各自的维度组共用。
 
     折扣：m'(A) = (1−lam)·m(A)，m'(Ω) += lam。质量总和仍为 1，
     被折掉的部分全部变成「未知」，不会凭空变成支持或反对。
@@ -566,7 +662,7 @@ def discount_outlier(scores, masses, gap=0.60, lam=0.70):
     """
     if len(masses) < 3:
         return list(masses), None
-    vals = [scores[d][0] for d in DIMENSIONS]
+    vals = [scores[d][0] for d in dims]
     bad_i, worst = None, 0.0
     for i in range(len(vals)):
         others = sorted(vals[j] for j in range(len(vals)) if j != i)
@@ -586,7 +682,7 @@ def discount_outlier(scores, masses, gap=0.60, lam=0.70):
         d = {A: v * (1.0 - lam) for A, v in m.items()}
         d[OMEGA] = d.get(OMEGA, 0.0) + lam
         out.append(d)
-    return out, DIMENSIONS[bad_i]
+    return out, dims[bad_i]
 
 
 def _dempster_raw(m1, m2):
@@ -621,7 +717,7 @@ def combine_path_masses(masses, conflict_to_ignorance=True):
     """
     融合多条证据源。返回 (combined_mass, max_conflict)。
 
-    不用 uncertainty_reasoning.combine_all：它以学生预警 Θ 作单位元，
+    不用 uncertainty_reasoning.combine_all：它假定的是另一个识别框架，
     放到路径二元框架上会把所有焦元判成冲突。这里从第一条证据起两两组合，
     规则本身仍是 Dempster（见 _combine_step）。
     """
@@ -651,11 +747,14 @@ def path_pignistic(m):
 
 class LLMAssistant:
     """
-    R4 辅助智能体。一个实例以鸭子类型适配 A*/MCTS 的三个注入点。
+    R4 辅助智能体：作业要求 3 的三项职责 + A*/MCTS 三个注入点。
+
+      evaluate_action() / score_path() / explain_detail()  → 三项职责
+      __call__() / allow() / reward()                      → 搜索层注入
     """
 
     def __init__(self, provider=None, graph=None, conflict_to_ignorance=True,
-                 source_discount=True):
+                 source_discount=True, action_threshold=0.35):
         self.provider = provider or MockProvider()
         self.graph = graph
         self.conflict_to_ignorance = bool(conflict_to_ignorance)
@@ -663,20 +762,86 @@ class LLMAssistant:
         # 标准 Dempster 模式保持原样，便于对照高冲突下的失真。
         self.source_discount = bool(source_discount) and self.conflict_to_ignorance
         self.mode = "yager" if self.conflict_to_ignorance else "dempster"
+        # ① 软评估放行阈值：LLM 可信度低于它即视为「该动作不可信」。
+        self.action_threshold = float(action_threshold)
         self.signatures = {}
+        self._triple_set = set()
         self._cache = {}
         if graph is not None:
             self._build_signatures(graph)
 
-    # ---- 数据驱动的动作合法性签名 ----
+    # ---- 数据驱动的符号硬校验（不依赖 LLM）----
     def _build_signatures(self, graph):
-        """从三元组统计每种关系允许出现的 (头类型, 尾类型) 组合。"""
+        """统计每种关系允许出现的 (头类型, 尾类型) 组合，并缓存真实三元组集合。"""
         sig = defaultdict(set)
         for h, r, t in graph.triples:
             sig[r].add((graph.type_of(h), graph.type_of(t)))
         self.signatures = dict(sig)
+        self._triple_set = set(graph.triples)
 
-    # ---- 接口 1：动作合法性校验 ----
+    # ---- 三项职责共用的 D-S 融合 ----
+    def _fuse(self, scores, dims):
+        """把一组 (评分, 置信度) 融合成节点评估值；三个职责口径完全一致。"""
+        masses = [mass_of(scores[d][0], scores[d][1]) for d in dims]
+        discounted = None
+        if self.source_discount:
+            masses, discounted = discount_outlier(scores, masses, dims=dims)
+        combined, conflict = combine_path_masses(
+            masses, conflict_to_ignorance=self.conflict_to_ignorance)
+        betp = path_pignistic(combined)
+        return {
+            "credibility": betp[GOOD],                       # 综合可信度（喂搜索层）
+            "belief": belief(combined, F_GOOD),              # Bel(可信)
+            "plausibility": plausibility(combined, F_GOOD),  # Pl(可信)
+            "ignorance": combined.get(OMEGA, 0.0),           # 保留的「未知」
+            "conflict": conflict,                            # 多源最大冲突
+            "naive_mean": sum(scores[d][0] for d in dims) / len(dims),
+            "dimensions": dict(scores),
+            "discounted": discounted,                        # 被折扣的疑似幻觉维度
+            "mass": {_label(A): round(v, 4) for A, v in combined.items() if v > 1e-9},
+            "mode": self.mode,
+        }
+
+    @staticmethod
+    def _abstain_scores(dims):
+        """老 provider 只实现 score_path 时，另两项职责全维度弃权（不编造评估值）。"""
+        return {d: (0.5, 0.0) for d in dims}
+
+    # ---- 职责 ①：动作合法性校验（LLM 软评估 + 符号硬约束）----
+    def evaluate_action(self, state, action, graph=None):
+        """
+        对一个候选动作给出搜索树节点评估值，并给出最终是否放行的判定。
+
+        provider 只看 (已走三元组, 候选动作三元组)，返回 ACTION_DIMS 三维数值；
+        D-S 融合得到 legality。放行需同时满足三层：
+          hard_ok   关系类型签名（不依赖 LLM 的符号校验）
+          in_graph  候选三元组确实存在于图谱（挡住 LLM 编造的边）
+          soft_ok   LLM 融合可信度不低于阈值
+        因此幻觉 provider 即使把编造边打成高分，也过不了硬约束。
+        """
+        graph = graph or self.graph
+        rel, nxt = action
+        cand = (state.entity, rel, nxt.entity)
+        triples = tuple(tuple(x) for x in state.path)
+        fn = getattr(self.provider, "score_action", None)
+        raw = fn(triples, cand) if fn is not None else self._abstain_scores(ACTION_DIMS)
+        scores = _sanitize_scores(raw, ACTION_DIMS)
+        fused = self._fuse(scores, ACTION_DIMS)
+
+        hard_ok = bool(self.validate_action(state, action, graph))
+        in_graph = bool(graph is None or cand in self._triple_set)
+        soft_ok = bool(fused["credibility"] >= self.action_threshold)
+        fused.update({
+            "legality": fused["credibility"],
+            "hard_ok": hard_ok,
+            "in_graph": in_graph,
+            "soft_ok": soft_ok,
+            "allowed": hard_ok and in_graph and soft_ok,
+            "action": cand,
+        })
+        return fused
+
+    # ---- 原有的布尔硬判定（数值口径不变，供 MCTS policy 使用）----
     def validate_action(self, state, action, graph=None):
         """
         判断 (relation, next_state) 这一跳是否语义合法。
@@ -704,7 +869,7 @@ class LLMAssistant:
         reason = "合法" if ok else "关系「%s」不允许 %s→%s" % (rel, pair[0], pair[1])
         return ok, reason
 
-    # ---- 接口 2：多视角打分 + D-S 融合 ----
+    # ---- 职责 ②：路径 reward 打分（搜索树节点评估值）----
     def score_path(self, path, graph=None):
         """
         对一条（可能是部分）推理路径给出综合可信度。
@@ -716,42 +881,69 @@ class LLMAssistant:
         if triples in self._cache:
             return self._cache[triples]
 
-        raw = self.provider.score_path(triples)
-        scores = _sanitize_scores(raw)
-        masses = [mass_of(scores[d][0], scores[d][1]) for d in DIMENSIONS]
-        discounted = None
-        if self.source_discount:
-            masses, discounted = discount_outlier(scores, masses)
-        combined, conflict = combine_path_masses(
-            masses, conflict_to_ignorance=self.conflict_to_ignorance)
-        betp = path_pignistic(combined)
-
-        result = {
-            "credibility": betp[GOOD],                       # 综合可信度（喂搜索层）
-            "belief": belief(combined, F_GOOD),              # Bel(可信)
-            "plausibility": plausibility(combined, F_GOOD),  # Pl(可信)
-            "ignorance": combined.get(OMEGA, 0.0),           # 保留的「未知」
-            "conflict": conflict,                            # 多源最大冲突
-            "naive_mean": sum(scores[d][0] for d in DIMENSIONS) / len(DIMENSIONS),
-            "dimensions": dict(scores),
-            "discounted": discounted,                        # 被折扣的疑似幻觉维度
-            "mass": {_label(A): round(v, 4) for A, v in combined.items() if v > 1e-9},
-            "mode": self.mode,
-            "hops": len(triples),
-        }
+        scores = _sanitize_scores(self.provider.score_path(triples), DIMENSIONS)
+        result = self._fuse(scores, DIMENSIONS)
+        result["hops"] = len(triples)
         self._cache[triples] = result
         return result
 
-    # ---- 接口 3：自然语言解释 ----
-    def explain(self, path, score=None):
-        """把推理链转成文字；只复述已有三元组，不推断、不补全答案。"""
-        steps = ["%s —[%s]→ %s" % (h, r, t) for h, r, t in path]
+    def score_node(self, state, graph=None):
+        """② 的「节点」视角：对搜索树节点当前已走路径打分，与 score_path 同源。"""
+        return self.score_path(state.path, graph)
+
+    # ---- 职责 ③：推理自然语言解释（模型只给评估值，文本由本地模板生成）----
+    def explain_detail(self, path, score=None, graph=None):
+        """
+        provider.score_explanation() 给 EXPLAIN_DIMS 三维数值，D-S 融合成
+        解释质量；文本由本地模板把这些**数值**与已有三元组渲染成自然语言。
+
+        no_answer_leak 为 True 当且仅当：provider 输出里没有自由文本字段，
+        且解释文本没有出现 path 之外的图谱实体（模型没夹带答案/实体）。
+        """
+        triples = tuple(tuple(x) for x in path)
+        fn = getattr(self.provider, "score_explanation", None)
+        raw = fn(triples) if fn is not None else self._abstain_scores(EXPLAIN_DIMS)
+        scores = _sanitize_scores(raw, EXPLAIN_DIMS)
+        fused = self._fuse(scores, EXPLAIN_DIMS)
+        text = self._render_explanation(triples, scores, fused, score)
+
+        # 无答案泄漏判定：净化器已挡住禁用字段，这里再核对文本里的实体来源
+        no_free_text = all(not isinstance(v, str) for v in raw.values())
+        path_entities = {x[0] for x in triples} | {x[2] for x in triples}
+        g = graph or self.graph
+        outside = []
+        if g is not None:
+            outside = [e for e in g.entities
+                       if e not in path_entities and e in text]
+        fused.update({
+            "text": text,
+            "clarity": scores["clarity"][0],
+            "grounding": scores["grounding"][0],
+            "sufficiency": scores["sufficiency"][0],
+            "explanation_quality": fused["credibility"],
+            "no_answer_leak": bool(no_free_text and not outside),
+            "entities_from_path": sorted(path_entities),
+            "outside_entities": outside,
+        })
+        return fused
+
+    def _render_explanation(self, triples, scores, fused, score):
+        """只复述 path 里的三元组 + provider 给的数值，不推断、不补全答案。"""
+        steps = ["%s —[%s]→ %s" % (h, r, t) for h, r, t in triples]
         text = "推理链：" + "；".join(steps) if steps else "推理链：空"
+        detail = "；".join("%s %.2f" % (DIM_CN[d], scores[d][0])
+                          for d in EXPLAIN_DIMS)
+        text += "。解释质量评估（模型只给数值）：%s；融合可信度 %.3f" % (
+            detail, fused["credibility"])
         if score is not None:
-            text += "。综合可信度 %.3f（未知 %.3f，冲突 %.3f，%s 融合）" % (
+            text += "；路径 reward %.3f（未知 %.3f，冲突 %.3f，%s 融合）" % (
                 score["credibility"], score["ignorance"], score["conflict"],
                 "冲突归未知" if self.conflict_to_ignorance else "标准 Dempster")
         return text
+
+    def explain(self, path, score=None):
+        """兼容旧调用：返回职责 ③ 渲染出的自然语言（数值来自 provider）。"""
+        return self.explain_detail(path, score)["text"]
 
     # ---- A* 注入点：value_net(state, graph) ----
     def __call__(self, state, graph=None):
@@ -780,6 +972,21 @@ class LLMAssistant:
         return 0.5 + 0.5 * cred
 
 
+class LLMActionPolicy:
+    """
+    把职责 ① 的评估值接入 MCTS policy：软评估 + 硬约束双层放行。
+
+    默认的 LLMAssistant.allow() 仍是不依赖 LLM 的布尔硬判定，用于保证
+    R2~R6 数值口径稳定；需要让 LLM 真正参与剪枝时改用本类。
+    """
+
+    def __init__(self, assistant):
+        self.assistant = assistant
+
+    def allow(self, state, action, graph=None):
+        return self.assistant.evaluate_action(state, action, graph)["allowed"]
+
+
 class CompositePolicy:
     """把多个 policy 的 allow 做逻辑与，用于「R4 语义校验 + R5 专家剪枝」叠加。"""
 
@@ -798,24 +1005,42 @@ def demo():
     graph = build_knowledge_graph()
     assistant = LLMAssistant(graph=graph)
     qa = QA_SET[7]
+    print("三项职责自检（默认 MockProvider，离线可跑；模型只给评估值）")
+
+    # ① 动作合法性校验：合法动作 vs 编造动作
+    st = initial_state("2023005", 4)
+    legal = st.expand(graph, None)[0]
+    fake = ("先修", type("S", (), {"entity": "高等数学"})())
+    a_ok = assistant.evaluate_action(st, legal, graph)
+    a_bad = assistant.evaluate_action(st, fake, graph)
+    print("  ① evaluate_action: 合法动作 legality=%.3f 允许=%s | 编造边 "
+          "hard_ok=%s in_graph=%s 允许=%s"
+          % (a_ok["legality"], a_ok["allowed"],
+             a_bad["hard_ok"], a_bad["in_graph"], a_bad["allowed"]))
+    assert a_ok["allowed"] and not a_bad["allowed"], "编造边必须被硬约束拦下"
+
+    # ② 路径 reward 打分
     s = assistant.score_path(qa["path"])
-    print("三接口自检（默认 MockProvider，离线可跑）")
-    print("  score_path    : credibility=%.3f  Bel=%.3f  Pl=%.3f  未知=%.3f  冲突=%.3f"
+    print("  ② score_path     : credibility=%.3f  Bel=%.3f  Pl=%.3f  未知=%.3f  冲突=%.3f"
           % (s["credibility"], s["belief"], s["plausibility"],
              s["ignorance"], s["conflict"]))
-    print("  融合后 mass   :", s["mass"])
-    st = initial_state("2023005", 4)
-    bad = ("先修", type("S", (), {"entity": "高等数学"})())
-    ok, why = assistant.validate_action_detail(st, bad, graph)
-    print("  validate_action（学生→先修→课程）:", ok, why)
-    print("  explain      :", assistant.explain(qa["path"], s))
+    print("    融合后 mass    :", s["mass"])
+
+    # ③ 推理自然语言解释
+    e = assistant.explain_detail(qa["path"], s)
+    print("  ③ explain_detail : 清晰度 %.3f 依据 %.3f 充分性 %.3f | "
+          "解释质量 %.3f | 无答案泄漏=%s"
+          % (e["clarity"], e["grounding"], e["sufficiency"],
+             e["explanation_quality"], e["no_answer_leak"]))
+    print("    解释文本       :", e["text"][:80] + "…")
+    assert e["no_answer_leak"], "解释里不得出现 path 之外的实体"
 
     noisy = LLMAssistant(provider=HallucinatingProvider(), graph=graph)
     sn = noisy.score_path(qa["path"])
-    print("  幻觉对照      : 干净 credibility=%.3f → 幻觉 %.3f（简单平均 %.3f → %.3f）"
+    print("  幻觉对照        : 干净 credibility=%.3f → 幻觉 %.3f（简单平均 %.3f → %.3f）"
           % (s["credibility"], sn["credibility"],
              s["naive_mean"], sn["naive_mean"]))
-    print("  疑似幻觉源    :", s["discounted"], "→", sn["discounted"],
+    print("  疑似幻觉源      :", s["discounted"], "→", sn["discounted"],
           "；幻觉下未知 %.3f → %.3f" % (s["ignorance"], sn["ignorance"]))
 
 

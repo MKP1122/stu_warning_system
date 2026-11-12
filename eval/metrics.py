@@ -23,13 +23,6 @@ A* 的 expanded 是出堆状态数，MCTS 的 simulations 是博弈轮次，**�
 相减**。需要横向比时用 work_unit()（图搜索 = expanded + generated，
 MCTS = expanded + rollout_steps），并且只用于量级比较。
 
-符号校验（融合点 1）
---------------------
-symbolic_check() 把三元组编成一组一阶子句（事实 E/3 + 链规则 T_k 或 A_k），
-用 resolution_engine.prove() 反证「k 跳内是否可达」。它不依赖 BFS/A*/MCTS
-的任何代码，因此是搜索层之外的**独立 ground truth**：搜索说找到、归结说
-不可达，就是搜索层或编码有 bug。
-
 公开接口
 --------
   load_problems()            复用 run_r2_r3.build_problems，口径唯一
@@ -37,10 +30,8 @@ symbolic_check() 把三元组编成一组一阶子句（事实 E/3 + 链规则 T
   summarize() / redundancy() 四指标汇总
   work_unit()                搬运当量
   paired_delta()             逐题配对差（胜 / 负 / 平）
-  symbolic_check()           归结可达性（typed / free 两种口径）
-  symbolic_suite()           对一整套题做符号校验并和 BFS 比对
   llm_table() / fusion_table()  LLM 打分与抗幻觉对照
-  failure_rows()             失败案例（R6.7 字段）
+  failure_rows()             失败案例字段
 """
 
 import time
@@ -347,136 +338,7 @@ def per_query_delta(rows_a, rows_b, metric="expanded"):
 
 
 # --------------------------------------------------------------------------
-# 4. 符号校验（融合点 1）：归结可达性
-# --------------------------------------------------------------------------
-def _fact_clauses(triples):
-    """每条三元组一个单位子句 E(头, 关系, 尾)。"""
-    from resolution_engine import Literal
-    return [{"lits": [Literal.pos("E", h, r, t)],
-             "name": "E:%s-%s->%s" % (h, r, t)} for h, r, t in triples]
-
-
-def _typed_kb(triples, relations):
-    """
-    typed 口径的子句集（链从左往右拼，第 k 条边必须用 r_k）：
-        T1(x,z) ← E(x,r1,z)
-        Tk(x,z) ← T(k-1)(x,y) ∧ E(y,r_k,z)
-    T_k 的语义 = 「从 x 出发、恰好按 r1..rk 走 k 跳能到 z」。
-    变量以 '?' 开头（resolution_engine 的 VARPREFIX），每条会被自动标准分离名。
-    """
-    from resolution_engine import Literal
-    k_max = len(relations)
-    kb = _fact_clauses(triples)
-    kb.append({"lits": [Literal.neg_lit("E", "?x", relations[0], "?z"),
-                        Literal.pos("T1", "?x", "?z")], "name": "R_T1"})
-    for k in range(2, k_max + 1):
-        kb.append({"lits": [
-            Literal.neg_lit("T%d" % (k - 1), "?x", "?y"),
-            Literal.neg_lit("E", "?y", relations[k - 1], "?z"),
-            Literal.pos("T%d" % k, "?x", "?z"),
-        ], "name": "R_T%d" % k})
-    return kb
-
-
-def _free_kb(triples, k_max):
-    """
-    free 口径的子句集（任意关系，不钉序列）：
-        AnyEdge(x,y) ← E(x,r,y)
-        A1(x,z) ← AnyEdge(x,z)
-        Ak(x,z) ← A(k-1)(x,y) ∧ AnyEdge(y,z)
-    """
-    from resolution_engine import Literal
-    kb = _fact_clauses(triples)
-    kb.append({"lits": [Literal.neg_lit("E", "?x", "?r", "?y"),
-                        Literal.pos("AnyEdge", "?x", "?y")], "name": "R_AE"})
-    kb.append({"lits": [Literal.neg_lit("AnyEdge", "?x", "?z"),
-                        Literal.pos("A1", "?x", "?z")], "name": "R_A1"})
-    for k in range(2, k_max + 1):
-        kb.append({"lits": [
-            Literal.neg_lit("A%d" % (k - 1), "?x", "?y"),
-            Literal.neg_lit("AnyEdge", "?y", "?z"),
-            Literal.pos("A%d" % k, "?x", "?z"),
-        ], "name": "R_A%d" % k})
-    return kb
-
-
-def _prove_one(pred, start, goal, kb):
-    from resolution_engine import Literal, prove
-    _ok, _steps, metrics, _tree = prove(
-        Literal.pos(pred, start, goal), mode="optimized", kb=kb,
-        record_proof=False)
-    return metrics
-
-
-def symbolic_check(qa, graph=None, relations=None, hops=None, triples=None):
-    """
-    用归结反证「按题面关系序列能否从 start 走到 goal」。
-
-    relations 给出 ⇒ typed 口径，一次证明 T_k（k = 序列长度）；
-    relations 为 None ⇒ free 口径，k 从 1 递增到 hops，首次证明成功即最少跳数。
-
-    返回 {proved, min_hops, goal, iterations, search_space, runtime_ms, mode}。
-    口径统一用 optimized（支持集 + 单位优先）：baseline 在本项目已证明更慢，
-    195 条事实下更不划算。
-    """
-    graph = graph or get_graph()
-    triples = triples if triples is not None else graph.triples
-    start = qa["start"]
-    goals = list(qa["goal"])
-
-    if relations is not None:
-        k = len(relations)
-        kb = _typed_kb(triples, relations)
-        for g in goals:
-            m = _prove_one("T%d" % k, start, g, kb)
-            if m["proved"]:
-                return {"mode": "typed", "proved": True, "min_hops": k,
-                        "goal": g, "iterations": m["iterations"],
-                        "search_space": m["search_space"],
-                        "runtime_ms": m["runtime_ms"]}
-        m = _prove_one("T%d" % k, start, goals[0], kb)
-        return {"mode": "typed", "proved": False, "min_hops": None,
-                "goal": None, "iterations": m["iterations"],
-                "search_space": m["search_space"],
-                "runtime_ms": m["runtime_ms"]}
-
-    hops = hops if hops is not None else qa["hops"]
-    total_iter, total_space, total_ms = 0, 0, 0.0
-    for k in range(1, hops + 1):
-        kb = _free_kb(triples, k)
-        for g in goals:
-            m = _prove_one("A%d" % k, start, g, kb)
-            total_iter += m["iterations"]
-            total_space = max(total_space, m["search_space"])
-            total_ms += m["runtime_ms"]
-            if m["proved"]:
-                return {"mode": "free", "proved": True, "min_hops": k,
-                        "goal": g, "iterations": total_iter,
-                        "search_space": total_space,
-                        "runtime_ms": round(total_ms, 4)}
-    return {"mode": "free", "proved": False, "min_hops": None, "goal": None,
-            "iterations": total_iter, "search_space": total_space,
-            "runtime_ms": round(total_ms, 4)}
-
-
-def symbolic_suite(problems, graph=None, mode="typed"):
-    """对一整套题做符号校验，并与 BFS 最少跳数逐题比对。"""
-    graph = graph or get_graph()
-    optim = optimums_for(problems, mode, graph)
-    rows = []
-    for p in problems:
-        relations = p["relations"] if mode == "typed" else None
-        hops = p["hops_typed"] if relations else p["hops_free"]
-        r = symbolic_check(p["qa"], graph, relations=relations, hops=hops)
-        r["id"] = p["qa"]["id"]
-        r["bfs_hops"] = optim.get(p["qa"]["id"])
-        r["agree_with_bfs"] = bool(r["proved"] and r["min_hops"] == r["bfs_hops"])
-        rows.append(r)
-    return rows
-
-
-# --------------------------------------------------------------------------
-# 5. LLM 相关：打分表与抗幻觉对照
+# 4. LLM 相关：打分表与抗幻觉对照
 # --------------------------------------------------------------------------
 def llm_table(assistant, paths):
     """对若干条路径打分（paths = [(名字, 三元组列表), ...]）。"""
@@ -535,91 +397,7 @@ def fusion_table(path, graph=None):
 
 
 # --------------------------------------------------------------------------
-# 6. 原三法基线（融合点 1 / 5 的对照列）
-# --------------------------------------------------------------------------
-def three_method_baseline():
-    """
-    原三法的量化基线，供 R6 对照表使用：
-
-      归结  —— 优化版 vs 基础版的迭代 / 搜索空间 / 耗时，以及 5 名学生等级
-      D-S   —— 每名学生的 pignistic 分布、未知质量、决策等级
-      BN    —— 每名学生的后验分布、决策等级、训练样本数
-
-    只调用各模块的纯函数（learning / 组合 / 决策），不触发它们的打印逻辑。
-    """
-    from data.students import STUDENTS
-    from resolution_engine import optimization_compare, run_resolution_inference
-    from uncertainty_reasoning import (THETA, THETA_SET, absence_mass,
-                                       combine_all, credit_mass, decide_level,
-                                       failed_mass, gpa_mass, pignistic,
-                                       trend_mass)
-    from bayesian_network import (BAYESIAN_TRAINING_RECORDS, discretize, infer,
-                                  learn_parameters)
-
-    # ---- 归结 ----
-    res = run_resolution_inference()
-    cmp_ = optimization_compare()
-
-    # ---- D-S ----
-    ds_levels, ds_ign, ds_conf = {}, [], []
-    for sid, s in STUDENTS.items():
-        mg, _ = gpa_mass(s["gpa"])
-        ma, _ = absence_mass(s["absence_rate"])
-        mf, _ = failed_mass(s["failed_courses"], s["failed_credits"])
-        mt, _ = trend_mass(s["trend"], s["failed_courses"])
-        mc, _ = credit_mass(s["failed_courses"], s["failed_credits"])
-        comb = combine_all([mg, ma, mf, mt, mc])
-        bet = pignistic(comb)
-        ds_levels[sid] = decide_level(bet)
-        ds_ign.append(comb.get(THETA_SET, 0.0))
-        ds_conf.append(max(bet.values()))
-
-    # ---- BN ----
-    prior, likelihood, n = learn_parameters(BAYESIAN_TRAINING_RECORDS)
-    bn_levels, bn_max = {}, []
-    for sid, s in STUDENTS.items():
-        _u, post, _c, level = infer(prior, likelihood, discretize(s))
-        bn_levels[sid] = level
-        bn_max.append(max(post.values()))
-
-    def _by_name(levels):
-        return {STUDENTS[sid]["name"]: levels[sid] for sid in levels}
-
-    agree = {"res_ds": 0, "res_bn": 0, "all3": 0, "n": len(STUDENTS), "diff": []}
-    for sid, s in STUDENTS.items():
-        a, b, c = res[sid]["level"], ds_levels[sid], bn_levels[sid]
-        agree["res_ds"] += int(a == b)
-        agree["res_bn"] += int(a == c)
-        agree["all3"] += int(a == b == c)
-        if not (a == b == c):
-            agree["diff"].append({"name": s["name"], "resolution": a,
-                                  "ds": b, "bn": c})
-
-    return {
-        "resolution": {
-            "levels": _by_name({sid: res[sid]["level"] for sid in res}),
-            "base_iter": cmp_["sum_base_iter"], "opt_iter": cmp_["sum_opt_iter"],
-            "iter_ratio": round(cmp_["sum_base_iter"] / max(cmp_["sum_opt_iter"], 1), 2),
-            "base_space": cmp_["sum_base_space"], "opt_space": cmp_["sum_opt_space"],
-            "space_ratio": round(cmp_["sum_base_space"] / max(cmp_["sum_opt_space"], 1), 2),
-            "base_ms": cmp_["sum_base_time"], "opt_ms": cmp_["sum_opt_time"],
-        },
-        "ds": {
-            "levels": _by_name(ds_levels),
-            "ignorance_mean": round(_mean(ds_ign), 4),
-            "confidence_mean": round(_mean(ds_conf), 4),
-        },
-        "bn": {
-            "levels": _by_name(bn_levels),
-            "sample_size": n,
-            "confidence_mean": round(_mean(bn_max), 4),
-        },
-        "agreement": agree,
-    }
-
-
-# --------------------------------------------------------------------------
-# 7. 失败案例（R6.7 字段）
+# 5. 失败案例字段
 # --------------------------------------------------------------------------
 def failure_rows(rows):
     """

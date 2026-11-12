@@ -9,9 +9,13 @@
 本文件不改动任何核心算法，仅做聚合展示。
 """
 import io
+import os
 import contextlib
-from flask import Flask, render_template, jsonify
+import threading
+from flask import (Flask, abort, render_template, jsonify,
+                   send_from_directory)
 
+from eval import deliverables as D
 from data.students import STUDENTS
 from data.warnings import (LEVEL_CN, LEVEL_COLORS, LEVEL_ORDER,
                            WARNING_LEVELS)
@@ -146,6 +150,32 @@ def api_proof(sid):
     if not tree:
         return jsonify({"nodes": [], "edges": []})
     return jsonify(proof_to_graph(tree))
+
+
+# --------------------------------------------------------------------------
+# 新作业（R1–R7）：知识图谱多跳推理搜索演示页
+# 数据由 eval/deliverables.build_dashboard() 汇总，与 run_r6.collect_silent() 同源，
+# 进程内缓存一次；本文件只加路由与模板，不改动任何推理 / 评价代码。
+# --------------------------------------------------------------------------
+_KG_LOCK = threading.Lock()
+
+
+@app.route("/kg")
+def kg_page():
+    with _KG_LOCK:
+        dashboard = D.build_dashboard()
+    return render_template("kg.html", d=dashboard)
+
+
+@app.route("/kg/case/<name>")
+def kg_case(name):
+    """返回 run_r7.py 生成的搜索树 SVG；文件名走白名单，杜绝路径穿越。"""
+    allowed = {item[0] for item in D.SVG_CASES}
+    if name not in allowed:
+        abort(404)
+    case_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "viz", "cases")
+    return send_from_directory(case_dir, name, mimetype="image/svg+xml")
 
 
 if __name__ == "__main__":

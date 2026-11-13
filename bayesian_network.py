@@ -6,13 +6,15 @@
 - 第一种（uncertainty_reasoning.py）是 D-S 证据理论，把各指标当作“独立证据源”做 mass 融合；
 - 本模块用经典的“朴素贝叶斯网络”从另一视角做概率化预警：
     * 结构：预警等级（根节点）→ 4 个证据节点（绩点 / 缺勤率 / 挂科 / 成绩趋势）
-    * 参数：从 data.BAYESIAN_TRAINING_RECORDS 这份历史样本中学出
-            先验 P(等级) 与 似然 P(特征=某取值 | 等级)（条件概率表 CPT）
+    * 参数：从 4424 名真实学生中学出（见 ``build_training_records``）——特征是离散化后的
+            绩点/缺勤率/挂科/趋势，标签是本项目规则在真实学生上判出的档位（把规则口径
+            蒸馏成概率模型）；按学号 4/5 训练、1/5 留出，避免全量自评。
+            先验 P(等级) 与 似然 P(特征=某取值 | 等级) 全部由样本统计 + 拉普拉斯平滑得到。
     * 推断：给定某学生的离散化证据，用贝叶斯公式算后验 P(等级 | 证据)
 - 两种方法都输出“概率化风险”，但建模思路不同（D-S 融合多源 mass，BN 用 CPT 链式推理），
   正好形成课程作业要求的“两种不确定性推理方法”对照。
 - 预警标签为 5 级（红/橙/黄/蓝/正常），与归结、D-S 共用 data/warnings.py 的
-  LEVEL_ORDER；橙级样本见 data/bayesian.py 末尾，来自「挂 1 门高学分课」这一分档。
+  LEVEL_ORDER；橙级由「挂 1 门高学分课」这一分档产生（见 data/warnings.py）。
 
 注：本模块为“只读复用”，不改动任何确定性推理的核心算法。
 """
@@ -22,7 +24,7 @@ from data.warnings import (LEVEL_CN as SHORT,
                            LEVEL_ORDER as THETA,
                            LEVEL_SEVERITY as LEVEL_ORDER,
                            WARNING_LEVELS)
-from data.bayesian import BAYESIAN_TRAINING_RECORDS, BN_DISCRETIZE
+from data.bayesian import BN_DISCRETIZE
 
 # 识别框架（与 D-S 一致）：5 级，顺序/严重度统一来自 data/warnings.py
 
@@ -121,43 +123,78 @@ def infer(prior, likelihood, evidence):
     return unnorm, posterior, contributions, best
 
 
-def run_bn_inference():
-    """运行贝叶斯网络不确定性推理，返回所有学生的推断结果。"""
-    prior, likelihood, n = learn_parameters(BAYESIAN_TRAINING_RECORDS)
+def build_training_records():
+    """从 4424 名真实学生里抽训练样本：离散特征 + 本项目规则判出的档位作为标签。
 
-    print("=" * 60)
-    print("【方法四：不确定性推理 —— 贝叶斯网络（朴素贝叶斯）】")
-    print("=" * 60)
-    print(f"训练数据（历史样本）规模：{n} 条；结构：预警等级 → 绩点/缺勤率/挂科/成绩趋势")
-    print("先验 P(等级)：",
-          "  ".join(f"{SHORT[l]}={prior[l]:.3f}" for l in THETA))
-    print("=" * 60)
+    按学号末位 4/5 训练、1/5 留出：留出样本不参与 CPT 估计，避免「用自己
+    的标签训练、再自己评自己」。标签用规则档位而不是数据集自带标注，是为了
+    让 BN 学的是本项目统一口径，三种方法（规则 / D-S / BN）才能横向对比。
+    """
+    from resolution_engine import classify_profile
+
+    records = []
+    for sid, sdata in STUDENTS.items():
+        if int(sid[1:]) % 5 == 0:      # 留出集
+            continue
+        rec = discretize(sdata)
+        rec["level"] = classify_profile(sdata)
+        records.append(rec)
+    return records
+
+
+#: 训练样本（模块加载时一次性算好，4424 人的离散化 + 规则判定约 0.1 秒）
+BAYESIAN_TRAINING_RECORDS = build_training_records()
+
+
+def infer_one(sdata, prior, likelihood, n=len(BAYESIAN_TRAINING_RECORDS), sid=None):
+    """对单个学生做贝叶斯后验推断，返回可序列化结果（Web 详情页与批量共用）。"""
+    evidence = discretize(sdata)
+    unnorm, posterior, contributions, level = infer(prior, likelihood, evidence)
+    return {
+        "sid": sid,
+        "name": sdata.get("name", sid),
+        "level": level,
+        "level_name": WARNING_LEVELS[level],
+        "sample_size": n,
+        "prior": {lvl: round(prior[lvl], 4) for lvl in THETA},
+        "posterior": {lvl: round(posterior[lvl], 4) for lvl in THETA},
+        "evidence": evidence,
+        "contributions": contributions,
+    }
+
+
+def run_bn_inference(sids=None, verbose=True):
+    """运行贝叶斯网络不确定性推理，返回 sid -> 推断结果（默认全部学生）。"""
+    prior, likelihood, n = learn_parameters(BAYESIAN_TRAINING_RECORDS)
+    if sids is None:
+        sids = list(STUDENTS.keys())
+
+    if verbose:
+        print("=" * 60)
+        print("【方法四：不确定性推理 —— 贝叶斯网络（朴素贝叶斯）】")
+        print("=" * 60)
+        print(f"训练样本：{n} 条（留出 1/5）；结构：预警等级 → 绩点/缺勤率/挂科/成绩趋势")
+        print("先验 P(等级)：",
+              "  ".join(f"{SHORT[l]}={prior[l]:.3f}" for l in THETA))
+        print("=" * 60)
 
     results = {}
-    for sid, sdata in STUDENTS.items():
-        evidence = discretize(sdata)
-        unnorm, posterior, contributions, level = infer(prior, likelihood, evidence)
+    for sid in sids:
+        sdata = STUDENTS[sid]
+        r = infer_one(sdata, prior, likelihood, n=n, sid=sid)
+        results[sid] = r
 
-        results[sid] = {
-            "name": sdata["name"],
-            "level": level,
-            "level_name": WARNING_LEVELS[level],
-            "sample_size": n,
-            "prior": {lvl: round(prior[lvl], 4) for lvl in THETA},
-            "posterior": {lvl: round(posterior[lvl], 4) for lvl in THETA},
-            "evidence": evidence,
-            "contributions": contributions,
-        }
-
-        print(f"\n学生：{sdata['name']}（学号：{sid}）")
-        print(f"  离散化证据："
-              + "，".join(f"{f.split('_')[0]}={BAND_CN[evidence[f]]}" for f in FEATURES))
-        print(f"  后验 P(等级|证据)："
-              + "  ".join(f"{SHORT[l]}={posterior[l]:.3f}" for l in THETA))
-        print(f"  → 贝叶斯网络推理结果：{WARNING_LEVELS[level]}")
+        if verbose:
+            print(f"\n学生：{sdata['name']}（学号：{sid}）")
+            print(f"  离散化证据："
+                  + "，".join(f"{f.split('_')[0]}={BAND_CN[r['evidence'][f]]}" for f in FEATURES))
+            print(f"  后验 P(等级|证据)："
+                  + "  ".join(f"{SHORT[l]}={r['posterior'][l]:.3f}" for l in THETA))
+            print(f"  → 贝叶斯网络推理结果：{r['level_name']}")
 
     return results
 
 
 if __name__ == "__main__":
-    run_bn_inference()
+    # 4424 人逐个打印太长，命令行自测只取前 5 名；Web 端也只按需算单生
+    run_bn_inference(sids=list(STUDENTS)[:5])

@@ -5,6 +5,7 @@
 在一份自建的课程领域知识图谱上，把 2~4 跳问答建模成状态空间搜索，实现 BFS / A* / MCTS 三套内核，用遗传算法优化启发函数 h(n)，引入 LLM 作为搜索辅助（只给节点评估值），叠加「规则专家系统 + 学习评估器 + 启发搜索」混合架构，并做四指标对比实验与三段式分析。
 
 - 图谱与问答：`data/kg.py`（195 三元组 / 87 实体 / 9 关系）、`data/qa.py`（Q1~Q10，2/3/4 跳）
+- 预警数据：`data/students_real.json`（4424 名真实学生，UCI #697，见第七节）、`data/students.py`
 - 默认全程离线 `MockProvider`，0 token、结果可复现；`--live` 才请求真实 LLM
 - 交付物：代码、`/kg` Web 演示页、`viz/cases/*.svg` 搜索树样例、失败案例分析
 
@@ -52,8 +53,12 @@ python run_r7.py
 ```
 student_warning_system/
 ├── main.py                  # 一键自检入口（只做编排与控制台摘要）
-├── app.py                   # Flask 后端：/kg 演示页 + 学生信息只读页
+├── app.py                   # Flask 后端：三法总览 / 学生详情 / 方法对比 / 数据集 / /kg
+├── data/students_real.json  # 4424 名真实学生（由 tools/ 脚本从 Excel 生成）
+├── data/students.py         # STUDENTS（4424 真实）+ DEMO_STUDENTS（5 图谱锚点）
+├── data/warnings.py         # 5 级等级定义（唯一定义）
 ├── data/kg.py, qa.py        # 图谱三元组 / 10 条多跳问答（唯一数据源）
+├── tools/import_students_xlsx.py  # Excel → JSON 的导入脚本（字段映射 + 缺字段补齐）
 ├── search/                  # 状态空间与三套内核：state / graph / bfs / astar / mcts / heuristic
 ├── optimize/ga.py           # 遗传算法优化 h(n) 的四维权重
 ├── llm/assist.py            # LLM 三项职责 + D-S 证据融合 + provider 契约
@@ -67,6 +72,7 @@ student_warning_system/
 ├── run_r2_r3.py ~ run_r7.py # 五个分阶段自检脚本
 ├── 方案.md                   # 完整方案与实验记录
 ├── templates/kg.html        # /kg 演示页
+├── templates/dataset.html   # 数据集口径页（来源 / 分布 / 交叉表 / 字段映射）
 ├── static/kg.css            # /kg 演示页样式
 └── readme.md                # 本文件
 ```
@@ -102,9 +108,34 @@ python app.py
 
 `/kg` 页面包含任务要求对照、状态空间定义、四指标主表、三段式分析、GA / 消融 / 抗幻觉表、4 个搜索树 SVG、失败案例。数据来自 `eval/deliverables.build_dashboard()`，它内部调用 `run_r6.collect_silent()`，与 `python run_r6.py` 控制台逐位一致；进程内缓存一次，刷新不重跑实验。
 
-`/kg/case/<文件名>` 以白名单方式返回 `viz/cases/` 下的 SVG，防路径穿越。前端为纯 HTML/CSS，无第三方 JS 框架。其余路由 `/`、`/student/<学号>`、`/compare` 为只读的学生信息展示页。
+`/kg/case/<文件名>` 以白名单方式返回 `viz/cases/` 下的 SVG，防路径穿越。前端为纯 HTML/CSS，无第三方 JS 框架。
 
-## 七、真实 LLM（可选）
+## 七、学业预警页与真实数据集
+
+```bash
+python app.py
+# 总览      http://127.0.0.1:5000/           （4424 人，分页 50/页，可按等级/专业/关键字筛选）
+# 学生详情  http://127.0.0.1:5000/student/U00001（三法结论 + 归结证明树 + D-S 证据 + BN 后验）
+# 方法对比  http://127.0.0.1:5000/compare
+# 数据集    http://127.0.0.1:5000/dataset     （来源、分布、口径交叉表、字段映射）
+```
+
+数据来源：`Predict Students' Dropout and Academic Success`（UCI #697，4424 名学生、17 个专业、CC BY 4.0）。原始 Excel 由 `tools/import_students_xlsx.py` 转成 `data/students_real.json`，映射规则与缺字段补齐口径全部写在导出文件的 `meta` 里，页面上也逐条列出：
+
+| 项目字段 | 来源 / 补法 |
+|----------|-------------|
+| `gpa` | 两学期平均分 ÷ 5（0~20 分制 → 4.0 制，10 分及格 ↔ 2.0） |
+| `failed_courses` | 二学期未通过门数（最近学期）；两学期合计另存 `failed_courses_total` |
+| `failed_credits` | 课程目录学分求和（原表无学分，按专业课程目录补齐） |
+| `absence_rate` | 0.6×(1−二学期通过率) + 0.4×未参加考核占比（原表无考勤） |
+| `courses` | 按专业课程目录 + 学期均分 + 挂科门数还原，条数与挂科门数一致 |
+| `name` | 源数据不含姓名，按学号确定性生成脱敏化名 |
+
+`dataset_level`（原表按通过率/学期均分/欠费判的等级）与 `outcome`（辍学/仍在读/已毕业）只做口径对照与规则校验，绝不进入推理：`/dataset` 页给出两套口径的 5×5 交叉表（一致率约 50%）、以及「本项目等级 × 真实辍学率」（红色档 64.2% vs 正常档 7.1%）。
+
+规模约定：4424 人全量跑一次归结证明要几分钟，因此 Web 端启动时只预计算**等级**（规则判档 + D-S 判决 + BN 判决，约 1.5 秒），归结证明与证据明细只在学生详情页按需计算并缓存；知识图谱仍只用 `DEMO_STUDENTS` 的 5 名示例学生，保证 2~4 跳问答的 195 条三元组口径不变。
+
+## 八、真实 LLM（可选）
 
 默认自检全程离线、0 token。要接真实模型，设置环境变量后运行 `python run_r4.py --live` 或 `python run_r6.py --live`：
 
@@ -115,7 +146,7 @@ python run_r4.py --live
 
 可覆盖变量：`LLM_ENDPOINT`（base URL 会自动补全 `/chat/completions`）、`LLM_MODEL`、`LLM_TIMEOUT`、`LLM_ENABLE_THINKING`、`LLM_REASONING_EFFORT`、`LLM_INSECURE`（仅自签证书端点）。密钥不写进源码、不打印明文。解析层对 ````json` 围栏、`<think>` 段、中文维度名、`reasoning_content` 做了容错；请求失败会显式报错并弃权，不会静默退回 mock。`/kg` 页面固定使用离线 mock 口径，避免真实模型随机性污染演示数字。
 
-## 八、输出物与口径
+## 九、输出物与口径
 
 - 搜索树 SVG：`python run_r7.py` 生成 4 个文件到 `viz/cases/`，记录三套内核的真实搜索 trace
 - 失败案例：`eval/failure_cases.py` 收集 10 条案例，F1 语义失效 / F2 幻觉失效 / F3 误导失效 / F4 弃权失效 + 偏差 / 口径风险，硬证据一律是图谱事实或搜索实测

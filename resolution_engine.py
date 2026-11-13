@@ -59,7 +59,11 @@
     • 基础版（未优化）：穷举所有子句对归结，仅做重复子句去重。
     • 优化版：① 支持集策略(Set-of-Support) ② 单位优先(Unit Preference)
               ③ 重言式消去 ④ 包含消去(Subsumption) ⑤ 知识库化简(纯文字消去)
+              ⑥ 线性归结(SLD)：派生子句只与原始公理/事实归结（规则都是 Horn 子句，
+                 该限制不损失完备性，却能砍掉「派生子句 × 派生子句」的冗余归结）
   并量化为：迭代次数 / 运行时间 / 搜索空间 三项指标做前后对比。
+  注：知识库规模随学生数线性增长，而 ①⑥ 把「单生一次证明」从 O(子句数²) 降到
+  只与公理集相关的线性量级，因此 4424 人也能按需逐个证明（见 build_kb 的切片说明）。
 ==========================================================================
 """
 import time
@@ -331,6 +335,18 @@ RULES = [
     [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
      Literal.pos("GPAlow", "?s"), Literal.pos("AbsentAny", "?s"),
      Literal.pos("TrendBad", "?s"), Literal.pos("NORMAL", "?s")],
+    # R_N2: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAlow(s) ∧ ¬AbsentAny(s) ∧ ¬TrendBad(s) → NORMAL(s)
+    #   4424 人真实数据里有一批「绩点 < 2.5 但无挂科、无缺勤、趋势平稳」的学生，
+    #   classify_profile 的兜底把它们判为正常；若规则集不覆盖这一类，反证法就永远
+    #   导不出空子句（会跑到迭代上限）。R_N2 把这条兜底显式写成规则。
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.neg_lit("GPAlow", "?s"), Literal.pos("AbsentAny", "?s"),
+     Literal.pos("TrendBad", "?s"), Literal.pos("NORMAL", "?s")],
+    # R_N3: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ ¬GPAbelowAvg(s) → NORMAL(s)
+    #   绩点已达线（≥3.0）时，缺勤/趋势不再把等级抬到黄蓝（蓝级要求 GPAbelowAvg），
+    #   因此这一类同样是正常；缺少这条规则时，绩点高但缺勤的学生也会证不出来。
+    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
+     Literal.pos("GPAbelowAvg", "?s"), Literal.pos("NORMAL", "?s")],
 ]
 
 
@@ -381,12 +397,22 @@ def _classify_level(sid):
     return classify_profile(STUDENTS[sid])
 
 
-def build_kb():
-    """构建完整子句集：所有学生的事实（正负文字）+ 8 条一阶规则（含橙级）。"""
+def build_kb(sids=None):
+    """构建子句集：指定学生的事实（正负文字）+ 10 条一阶规则（含橙级与正常兜底）。
+
+    ``sids=None`` 时把全部学生的事实都编进知识库；也可以只传一个学号列表。
+    生产路径（``infer_student`` / ``optimization_compare``）一律按学生切片：
+    10 条规则都是一元谓词、只出现一个学生常量 ?s，因此「别的学生的事实」在
+    本生的任何归结证明里都不会被用到——切片后子句集缩小到 7×n+8，结论与
+    全量知识库完全一致，却避免了 4424 人全量知识库下 O(N²) 的子句对爆炸。
+    """
     clauses = []  # 每个元素: {lits, name}
 
+    if sids is None:
+        sids = STUDENTS.keys()
+
     # 事实（每个学生 7 个属性，真为肯定文字、假为否定文字——闭世界假设下的完全实例化）
-    for sid in STUDENTS:
+    for sid in sids:
         attrs = _attr_predicates(sid)
         for pred, val in attrs.items():
             lit = Literal.pos(pred, sid) if val else Literal.neg_lit(pred, sid)
@@ -394,7 +420,7 @@ def build_kb():
 
     # 规则
     rule_names = ["R_R1", "R_R2", "R_O1", "R_Y1", "R_Y2",
-                  "R_B1", "R_B2", "R_N"]
+                  "R_B1", "R_B2", "R_N", "R_N2", "R_N3"]
     for name, rl in zip(rule_names, RULES):
         clauses.append({"lits": standardize(rl), "name": name})
 
@@ -505,14 +531,18 @@ def prove(query, mode="optimized", kb=None, record_proof=True):
             heapq.heappush(agenda, (len(clauses[cid]["lits"]), _order, cid))
             _order += 1
 
-        for cid in range(len(clauses)):
+        # 线性归结（SLD 风格）：派生子句只与「原始公理 / 事实」归结，不再与
+        # 其它派生子句互相归结。本知识库的 10 条规则都是「至多一个正文字」的
+        # Horn 子句、事实都是单位子句，SLD 归结对 Horn 知识库是完备的；派生子句
+        # 之间互归结只会产生与证明无关的冗余式（组合爆炸的主要来源）。
+        n_axioms = len(clauses)
+        for cid in range(n_axioms):
             if clauses[cid]["support"]:
                 _push(cid)
         while agenda:
             _, _, ci = heapq.heappop(agenda)
             c = clauses[ci]
-            n = len(clauses)  # 固定本次扫描范围，避免对已生成的子句重复解析
-            for cj in range(n):
+            for cj in range(n_axioms):
                 if ci == cj:
                     continue
                 # 支持集条件已由 ci 满足（ci 在支持集），无需再判断 cj
@@ -655,7 +685,8 @@ def proof_to_graph(tree):
 def infer_student(sid, kb=None):
     """用归结演绎推断某学生的预警等级（先按规则条件选定待证等级，再归结证明）。"""
     if kb is None:
-        kb = build_kb()
+        # 只编入本生事实：规则是一元的，别生事实参与不到本生的证明里
+        kb = build_kb([sid])
     target = _classify_level(sid)
     query = Literal.pos(target, sid)
     # 优化版：给出证明路径 / 步骤 / 指标
@@ -676,25 +707,38 @@ def infer_student(sid, kb=None):
     return result
 
 
-def run_resolution_inference():
-    """对全部学生做归结演绎推理，返回 sid -> 结果字典。"""
-    kb = build_kb()
+def run_resolution_inference(sids=None, verbose=False):
+    """对指定学生（默认全部）做归结演绎推理，返回 sid -> 结果字典。
+
+    注意：这里会对每个学生跑「优化版 + 基础版」两遍归结，4424 人约数秒；
+    Web 端只在需要看证明的学生详情页调用 ``infer_student``，不在启动时全量跑。
+    """
+    if sids is None:
+        sids = list(STUDENTS.keys())
     out = {}
-    for sid in STUDENTS:
-        out[sid] = infer_student(sid, kb=kb)
+    for sid in sids:
+        out[sid] = infer_student(sid, kb=build_kb([sid]))
+        if verbose and len(out) % 500 == 0:
+            print("  归结推理进度：%d/%d" % (len(out), len(sids)))
     return out
 
 
 # --------------------------------------------------------------------------
 # 7. 优化前后对比（批量量化：迭代次数/运行时间/搜索空间）
 # --------------------------------------------------------------------------
-def optimization_compare():
-    """对全部学生『确为真的等级』查询，分别用基础版/优化版归结，汇总量化对比。"""
-    kb = build_kb()
+def optimization_compare(sids=None):
+    """对指定学生（默认全部）『确为真的等级』查询，分别用基础版/优化版归结，汇总量化对比。
+
+    每个学生都按自己的事实切一份知识库（见 build_kb 的说明），因此这里的
+    迭代次数 / 搜索空间是「单个学生一次证明」的量级，可直接横向比较。
+    """
+    if sids is None:
+        sids = list(STUDENTS.keys())
     rows = []
     sum_base_iter = sum_base_space = sum_base_time = 0
     sum_opt_iter = sum_opt_space = sum_opt_time = 0
-    for sid in STUDENTS:
+    for sid in sids:
+        kb = build_kb([sid])
         target = _classify_level(sid)
         q = Literal.pos(target, sid)
         _, _, b, _ = prove(q, mode="baseline", kb=kb, record_proof=False)
@@ -722,19 +766,28 @@ if __name__ == "__main__":
     print("=" * 64)
     print("  归结演绎推理（确定性推理）自测")
     print("=" * 64)
-    res = run_resolution_inference()
+    # 4424 名学生逐个跑「基础版 + 优化版」要几分钟，命令行自测只抽 6 名代表
+    # （按等级各取 1~2 名）；Web 端也只在该生详情页按需证明。
+    sample = []
+    seen_level = {}
+    for sid, s in STUDENTS.items():
+        lvl = classify_profile(s)
+        if seen_level.get(lvl, 0) < 2:
+            sample.append(sid)
+            seen_level[lvl] = seen_level.get(lvl, 0) + 1
+    res = run_resolution_inference(sample)
     for sid, r in res.items():
         print(f"\n学生 {r['name']}（{sid}） → 归结结论：{r['level_name']}")
         print(f"  优化版 迭代={r['optimized']['iterations']} 搜索空间={r['optimized']['search_space']} 耗时={r['optimized']['runtime_ms']}ms")
         print(f"  基础版 迭代={r['baseline']['iterations']} 搜索空间={r['baseline']['search_space']} 耗时={r['baseline']['runtime_ms']}ms")
         print(f"  证明步骤（{len(r['proof'])} 步）：")
-        for i, s in enumerate(r["proof"], 1):
-            print(f"    {i}. [{s['name']}] {s['parent_a']} ⊗ {s['parent_b']} ⇒ {s['resolvent']}")
+        for i, sp in enumerate(r["proof"], 1):
+            print(f"    {i}. [{sp['name']}] {sp['parent_a']} ⊗ {sp['parent_b']} ⇒ {sp['resolvent']}")
 
     print("\n" + "=" * 64)
-    print("  优化前后对比汇总")
+    print("  优化前后对比汇总（同一批代表学生）")
     print("=" * 64)
-    cmp = optimization_compare()
+    cmp = optimization_compare(sample)
     print(f"{'学生':<8}{'结论':<12}{'基础迭代':<10}{'优化迭代':<10}{'基础空间':<10}{'优化空间':<10}")
     for row in cmp["rows"]:
         print(f"{row['name']:<8}{row['level']:<12}{row['base_iter']:<10}{row['opt_iter']:<10}{row['base_space']:<10}{row['opt_space']:<10}")

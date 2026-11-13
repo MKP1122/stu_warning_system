@@ -90,11 +90,11 @@ def build_policy(graph):
 def demo():
     from search.graph import build_knowledge_graph
     graph = build_knowledge_graph()
-    print("专家先验（风险档位）：")
-    for sid, lvl in STUDENT_RISK.items():
+    print("专家先验（风险档位，4424 名真实学生中抽样 10 条）：")
+    for sid, lvl in list(STUDENT_RISK.items())[:10]:
         print("  %s %s -> %s" % (sid, STUDENTS[sid]["name"], RISK_CN[lvl]))
     policy = build_policy(graph)
-    # 演示硬约束：构造一个到「成绩」节点的动作
+    # 演示硬约束：构造一个到「成绩」节点的动作（起点用图谱里的示例学生）
     from search.state import initial_state
     st = initial_state("2023005", 4)
     fake_action = ("成绩", type("S", (), {"entity": "高等数学:95"})())

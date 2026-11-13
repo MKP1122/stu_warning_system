@@ -4,22 +4,39 @@
   <section class="glass">
     <a class="back" href="{{ url_for('dashboard') }}">← 返回总览</a>
     <h1 style="margin-top:8px;">{{ student.name }}（{{ sid }}）</h1>
+    <p class="hint">{{ student.major }} · {{ student.gender }} · {{ student.age }} 岁 · {{ student.study_mode }} · 入学成绩 {{ student.admission_grade }} ·
+      学费{% if student.fees_paid == '是' %}已缴清{% else %}欠缴{% endif %} · 数据集标注：<b style="color:{{ level_colors[student.dataset_level] }}">{{ student.dataset_level_raw }}</b> · 真实结局：{{ student.outcome }}</p>
     <div class="level-row">
       <div class="level-chip" style="background:{{ res_color }}">归结演绎：{{ warning_levels[res.level] }}</div>
       <div class="level-chip" style="background:{{ ds_color }}">D-S法：{{ warning_levels[ds.level] }}</div>
       <div class="level-chip" style="background:{{ bn_color }}">贝叶斯网络：{{ warning_levels[bn.level] }}</div>
     </div>
     <div class="info-grid">
-      <div><span>绩点</span><b>{{ student.gpa }}</b></div>
-      <div><span>缺勤率</span><b>{{ (student.absence_rate * 100) | round | int }}%</b></div>
-      <div><span>挂科门数</span><b>{{ student.failed_courses }}</b></div>
+      <div><span>绩点（÷5 换算）</span><b>{{ student.gpa }}</b></div>
+      <div><span>缺勤率（代理）</span><b>{{ (student.absence_rate * 100) | round | int }}%</b></div>
+      <div><span>挂科门数（本学期）</span><b>{{ student.failed_courses }}</b></div>
       <div><span>挂科学分</span><b>{{ student.failed_credits }}</b></div>
       <div><span>成绩趋势</span><b>{{ '下滑' if student.trend == 'declining' else '平稳' }}</b></div>
     </div>
   </section>
 
   <section class="glass">
-    <h2>各科成绩</h2>
+    <h2>数据集原始口径</h2>
+    <p class="hint">以下字段来自原数据集，只作对照、不参与推理：预警等级与原表规则（二学期通过率 / 学期平均分 / 欠费）一致，本项目三法用的是另一套规则口径。</p>
+    <div class="info-grid">
+      <div><span>一学期平均分</span><b>{{ student.sem1_avg }}</b></div>
+      <div><span>二学期平均分</span><b>{{ student.sem2_avg }}</b></div>
+      <div><span>一学期通过率</span><b>{{ (student.sem1_pass_rate * 100) | round(1) }}%</b></div>
+      <div><span>二学期通过率</span><b>{{ (student.sem2_pass_rate * 100) | round(1) }}%</b></div>
+      <div><span>两学期未通过合计</span><b>{{ student.failed_courses_total }} 门</b></div>
+    </div>
+    <p class="hint">原表标注理由：{{ student.dataset_reason }}</p>
+  </section>
+
+  <section class="glass">
+    <h2>各科成绩（当学期）</h2>
+    {% if student.courses %}
+    <p class="hint">原数据集只有学期均分与通过门数、没有课程级成绩，这里按专业课程目录、学期均分与挂科门数还原，条数与「挂科门数」严格一致。</p>
     <table class="tbl">
       <thead><tr><th>课程</th><th>成绩</th><th>状态</th></tr></thead>
       <tbody>
@@ -32,6 +49,9 @@
         {% endfor %}
       </tbody>
     </table>
+    {% else %}
+    <p>该生本学期无选课记录（源数据选课数为 0）。</p>
+    {% endif %}
   </section>
 
   <section class="glass">
@@ -110,7 +130,7 @@
 
   <section class="glass">
     <h2>方法三：不确定性推理（贝叶斯网络）</h2>
-    <p class="hint">以"预警等级"为根节点、"绩点 / 缺勤率 / 挂科 / 成绩趋势"为证据节点构成朴素贝叶斯网络。先从 <b>{{ bn.sample_size }}</b> 条历史样本（data.py 中额外加入的训练数据）中统计出<b>先验 P(等级)</b>与<b>似然 P(特征|等级)</b>（条件概率表 CPT），再对当前学生做后验推断 P(等级|证据)。</p>
+    <p class="hint">以"预警等级"为根节点、"绩点 / 缺勤率 / 挂科 / 成绩趋势"为证据节点构成朴素贝叶斯网络。先从 <b>{{ bn.sample_size }}</b> 条真实学生样本（按学号 4/5 训练、1/5 留出）中统计出<b>先验 P(等级)</b>与<b>似然 P(特征|等级)</b>（条件概率表 CPT），再对当前学生做后验推断 P(等级|证据)。</p>
 
     <div class="level-row">
       <div class="level-chip" style="background:{{ bn_color }}">贝叶斯网络结论：{{ warning_levels[bn.level] }}</div>

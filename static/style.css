@@ -52,10 +52,11 @@ h1 { margin: 0 0 6px; font-size: 24px; }
 h2 { margin: 0 0 14px; font-size: 18px; color: #fff; }
 p { color: var(--muted); line-height: 1.6; margin: 6px 0; }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
 .stat-card { border-left: 4px solid; border-radius: 14px; padding: 16px; text-align: center; }
-.stat-num { font-size: 34px; font-weight: 800; }
+.stat-num { font-size: 30px; font-weight: 800; }
 .stat-label { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.stat-pct { color: var(--muted); font-size: 12px; margin-top: 2px; }
 
 .consistency { font-size: 15px; color: var(--muted); }
 .big { font-size: 30px; font-weight: 800; color: var(--accent); }
@@ -101,6 +102,22 @@ h3 { margin: 18px 0 10px; font-size: 15px; color: var(--text); border-left: 3px 
 .proof-steps .pname { color: var(--accent); font-weight: 700; margin-right: 6px; }
 .proof-steps .resolvent { color: #fff; }
 .back { color: var(--muted); text-decoration: none; font-size: 13px; }
+
+/* ---- 列表页：筛选 / 分页 / 交叉表 ---- */
+a { color: #6fb2ff; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 16px; }
+.filters select, .filters input {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+  color: var(--text); border-radius: 10px; padding: 7px 10px; font-size: 13px;
+}
+.filters input { min-width: 200px; }
+.filters input::placeholder { color: var(--muted); }
+.btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.pager { display: flex; gap: 16px; align-items: center; justify-content: center; margin-top: 18px; color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.tbl code, p code { background: rgba(255, 255, 255, 0.08); border-radius: 6px; padding: 1px 6px; font-size: 12px; }
+.crosstab .diag { background: rgba(61, 220, 151, 0.14); font-weight: 700; }
 
 .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; }
 

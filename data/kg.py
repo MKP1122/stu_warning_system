@@ -11,7 +11,7 @@ COURSE_PREREQUISITES：多级先修 DAG（种子），保留原名以兼容引�
 KG_TRIPLES：由上述关系派生的知识图谱三元组 (头实体, 关系, 尾实体)。
 其它 TEACHERS / MAJORS / KNOWLEDGE_POINTS 为新增实体关系，用于丰富多跳问答。
 """
-from .students import STUDENTS
+from .students import DEMO_STUDENTS
 
 # ===================== 课程多级先修 DAG =====================
 # 键为课程，值为其先修课程列表（空列表表示无先修，为基础课）。
@@ -71,8 +71,10 @@ KNOWLEDGE_POINTS = {
 # ===================== 构建三元组 KG_TRIPLES =====================
 KG_TRIPLES = []
 
-# 学生选课 + 成绩（来自 students.py）
-for _sid, _s in STUDENTS.items():
+# 学生选课 + 成绩（只取 5 名图谱示例学生，见 data/students.py 的说明：
+# 4424 名真实学生全部入图会产生 5 万余条学生-课程边，把课程节点出度抬到数千，
+# 2~4 跳搜索的动作空间会被噪声边淹没，因此图谱保留 5 个锚点学生）
+for _sid, _s in DEMO_STUDENTS.items():
     for _course, _score in _s["courses"].items():
         KG_TRIPLES.append((_sid, "选修", _course))
         KG_TRIPLES.append((_sid, "成绩", f"{_course}:{_score}"))

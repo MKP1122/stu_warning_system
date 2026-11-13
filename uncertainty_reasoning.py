@@ -11,10 +11,9 @@
   再用 Dempster 组合规则融合，得到对每个等级的信度 Bel、似真度 Pl、pignistic 概率。
 
 识别框架 Θ = {RED, ORANGE, YELLOW, BLUE, NORMAL}（红/橙/黄/蓝/正常，5 级）
-橙级是 2026-11-11 按真实数据集的 5 级分档新增的：新增第 5 个证据源
-「挂科学分」专门识别「挂 1 门高学分课」，其余四源保持原标定；
-当学生不满足橙级条件时该源返回 Θ（Dempster 组合的单位元），
-因此原来 5 名学生的 D-S 结论与数值不受影响。
+橙级按真实数据集的 5 级分档设计：第 5 个证据源「挂科学分」专门识别「挂 1 门
+高学分课」，其余四源保持原标定；当学生不满足橙级条件时该源返回 Θ
+（Dempster 组合的单位元），等于本源弃权，不会稀释其它四源的证据。
 """
 
 from data.students import STUDENTS
@@ -115,7 +114,7 @@ def credit_mass(failed_courses, failed_credits):
 
     挂 1 门且学分 ≥ ORANGE_CREDIT_THRESHOLD ⇒ 明确支持 ORANGE；
     其余情况返回全框架 Θ —— 它是 Dempster 组合的单位元，等于「本源弃权」，
-    因此原有四源在 5 名示例学生上的融合结果完全不变。
+    因此不影响其余四源对非橙级学生的融合结果。
     """
     if failed_courses == 1 and failed_credits >= ORANGE_CREDIT_THRESHOLD:
         m = {_fs("ORANGE"): 0.80, _fs("ORANGE", "YELLOW"): 0.15, THETA_SET: 0.05}
@@ -193,73 +192,88 @@ def decide_level(betp):
     return best
 
 
-def run_ds_inference():
-    """运行 D-S 不确定性推理，返回所有学生的融合结果。"""
+def infer_one(sdata, sid=None):
+    """对单个学生做 D-S 融合，返回可序列化结果（Web 详情页与批量推理共用）。
+
+    不打印任何东西；调用方决定是否展示。
+    """
+    # 1) 构造五个证据源的 mass
+    m_gpa, d_gpa = gpa_mass(sdata["gpa"])
+    m_abs, d_abs = absence_mass(sdata["absence_rate"])
+    m_fail, d_fail = failed_mass(sdata["failed_courses"], sdata["failed_credits"])
+    m_trend, d_trend = trend_mass(sdata["trend"], sdata["failed_courses"])
+    m_credit, d_credit = credit_mass(sdata["failed_courses"], sdata["failed_credits"])
+
+    sources = [
+        ("GPA 证据", m_gpa, d_gpa),
+        ("缺勤率证据", m_abs, d_abs),
+        ("挂科证据", m_fail, d_fail),
+        ("成绩趋势证据", m_trend, d_trend),
+        ("挂科学分证据（橙级）", m_credit, d_credit),
+    ]
+
+    # 2) Dempster 组合
+    combined = combine_all([m_gpa, m_abs, m_fail, m_trend, m_credit])
+
+    # 3) 信度度量
+    bel = {lvl: belief(combined, _fs(lvl)) for lvl in THETA}
+    pl = {lvl: plausibility(combined, _fs(lvl)) for lvl in THETA}
+    betp = pignistic(combined)
+
+    # 4) 决策
+    level = decide_level(betp)
+
+    # 5) 组装可序列化结果（焦元转为可读标签）
+    sources_out = []
+    for name, mm, desc in sources:
+        sources_out.append({
+            "name": name,
+            "desc": desc,
+            "mass": {_focal_label(k): round(v, 3) for k, v in mm.items()},
+        })
+    combined_out = {_focal_label(k): round(v, 3)
+                    for k, v in combined.items() if v > 1e-6}
+
+    return {
+        "sid": sid,
+        "name": sdata.get("name", sid),
+        "level": level,
+        "level_name": WARNING_LEVELS[level],
+        "sources": sources_out,
+        "combined": combined_out,
+        "belief": {lvl: round(bel[lvl], 3) for lvl in THETA},
+        "plausibility": {lvl: round(pl[lvl], 3) for lvl in THETA},
+        "pignistic": {lvl: round(betp[lvl], 3) for lvl in THETA},
+    }
+
+
+def run_ds_inference(sids=None, verbose=True):
+    """运行 D-S 不确定性推理，返回 sid -> 融合结果（默认全部学生）。"""
+    if sids is None:
+        sids = list(STUDENTS.keys())
     results = {}
 
-    print("=" * 60)
-    print("【方法三：不确定性推理 —— D-S 证据理论】")
-    print("=" * 60)
-    print("识别框架 Θ = {红, 橙, 黄, 蓝, 正常}；证据源：绩点 / 缺勤率 / 挂科 / 成绩趋势 / 挂科学分（橙级）")
-    print("=" * 60)
+    if verbose:
+        print("=" * 60)
+        print("【方法三：不确定性推理 —— D-S 证据理论】")
+        print("=" * 60)
+        print("识别框架 Θ = {红, 橙, 黄, 蓝, 正常}；证据源：绩点 / 缺勤率 / 挂科 / 成绩趋势 / 挂科学分（橙级）")
+        print("=" * 60)
 
-    for sid, sdata in STUDENTS.items():
-        # 1) 构造五个证据源的 mass
-        m_gpa, d_gpa = gpa_mass(sdata["gpa"])
-        m_abs, d_abs = absence_mass(sdata["absence_rate"])
-        m_fail, d_fail = failed_mass(sdata["failed_courses"], sdata["failed_credits"])
-        m_trend, d_trend = trend_mass(sdata["trend"], sdata["failed_courses"])
-        m_credit, d_credit = credit_mass(sdata["failed_courses"], sdata["failed_credits"])
+    for sid in sids:
+        sdata = STUDENTS[sid]
+        r = infer_one(sdata, sid)
+        results[sid] = r
 
-        sources = [
-            ("GPA 证据", m_gpa, d_gpa),
-            ("缺勤率证据", m_abs, d_abs),
-            ("挂科证据", m_fail, d_fail),
-            ("成绩趋势证据", m_trend, d_trend),
-            ("挂科学分证据（橙级）", m_credit, d_credit),
-        ]
-
-        # 2) Dempster 组合
-        combined = combine_all([m_gpa, m_abs, m_fail, m_trend, m_credit])
-
-        # 3) 信度度量
-        bel = {lvl: belief(combined, _fs(lvl)) for lvl in THETA}
-        pl = {lvl: plausibility(combined, _fs(lvl)) for lvl in THETA}
-        betp = pignistic(combined)
-
-        # 4) 决策
-        level = decide_level(betp)
-
-        # 5) 组装可序列化结果（焦元转为可读标签）
-        sources_out = []
-        for name, mm, desc in sources:
-            sources_out.append({
-                "name": name,
-                "desc": desc,
-                "mass": {_focal_label(k): round(v, 3) for k, v in mm.items()},
-            })
-        combined_out = {_focal_label(k): round(v, 3)
-                        for k, v in combined.items() if v > 1e-6}
-
-        results[sid] = {
-            "name": sdata["name"],
-            "level": level,
-            "level_name": WARNING_LEVELS[level],
-            "sources": sources_out,
-            "combined": combined_out,
-            "belief": {lvl: round(bel[lvl], 3) for lvl in THETA},
-            "plausibility": {lvl: round(pl[lvl], 3) for lvl in THETA},
-            "pignistic": {lvl: round(betp[lvl], 3) for lvl in THETA},
-        }
-
-        # 命令行输出
-        print(f"\n学生：{sdata['name']}（学号：{sid}）")
-        print(f"  融合后 pignistic：",
-              "  ".join(f"{SHORT[l]}={betp[l]:.2f}" for l in THETA))
-        print(f"  → D-S 推理结果：{WARNING_LEVELS[level]}")
+        if verbose:
+            print(f"\n学生：{sdata['name']}（学号：{sid}）")
+            print(f"  融合后 pignistic：",
+                  "  ".join(f"{SHORT[l]}={r['pignistic'][l]:.2f}" for l in THETA))
+            print(f"  → D-S 推理结果：{r['level_name']}")
 
     return results
 
 
 if __name__ == "__main__":
-    run_ds_inference()
+    # 4424 人逐个打印太长，命令行自测只取前 5 名；Web 端也只按需算单生
+    run_ds_inference(sids=list(STUDENTS)[:5])

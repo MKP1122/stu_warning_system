@@ -22,7 +22,15 @@ R5-2 轻量专家规则：对高风险推理分支做硬约束
 search 层只注入 ExpertPolicy 实例（鸭子类型），本模块不依赖 search 包。
 """
 
-from data.students import STUDENTS
+import os
+import sys
+
+# 允许 `python expert/rules.py` 单独跑 demo（与作为包被 import 时行为一致）
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+
+from data.students import KG_QA_STAR, KG_QA_STAR_NAME, STUDENTS
 from data.warnings import (LEVEL_CN as RISK_CN,
                            LEVEL_SEVERITY as RISK_ORDER,
                            orange_risk)
@@ -96,11 +104,11 @@ def demo():
     policy = build_policy(graph)
     # 演示硬约束：构造一个到「成绩」节点的动作（起点用图谱里的示例学生）
     from search.state import initial_state
-    st = initial_state("2023005", 4)
+    st = initial_state(KG_QA_STAR, 4)
     fake_action = ("成绩", type("S", (), {"entity": "高等数学:95"})())
     print("到「成绩」死端动作是否被允许：", policy.allow(st, fake_action, graph))
-    print("枢纽降权示例（钱七节点出度大）：%.2f"
-          % policy.priority(st, ("选修", type("S", (), {"entity": "钱七"})()), graph))
+    print("枢纽降权示例（QA 锚点学生出度大）：%.2f"
+          % policy.priority(st, ("选修", type("S", (), {"entity": KG_QA_STAR_NAME})()), graph))
 
 
 if __name__ == "__main__":

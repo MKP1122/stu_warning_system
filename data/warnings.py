@@ -5,8 +5,8 @@
 严重度递减：RED 红 > ORANGE 橙 > YELLOW 黄 > BLUE 蓝 > NORMAL 正常
 橙级来自真实数据集（UCI 4424 人学业预警表）的 5 级分档：红 1308 / 橙 527 /
 黄 894 / 蓝 1223 / 正常 472。项目现已接入这 4424 名真实学生（data/students.py
-的 STUDENTS，来源与字段口径见 /dataset 页）；知识图谱另保留 5 名示例学生
-（DEMO_STUDENTS）作为多跳问答的锚点。橙级通过「反事实样例」ORANGE_EXAMPLE
+的 STUDENTS，来源与字段口径见 /dataset 页）；知识图谱从这批真实学生里分层抽样接入 12 名
+（KG_STUDENTS）作为多跳问答的锚点。橙级通过「反事实样例」ORANGE_EXAMPLE
 验证三法都可达，不需要额外造数据。
 
 所有等级字典 / 顺序 / 简称 / 配色都从这里导，避免 6 处各写一份造成漂移：
@@ -16,7 +16,7 @@
   bayesian_network.py    朴素贝叶斯标签与平局规则
   expert/rules.py        R5 专家风险表
   app.py / templates/    Web 配色与等级列表
-  eval/ · run_r6.py      报告里的中文标签
+  eval/ · experiments.py  报告里的中文标签
 
 橙级判定（与真实数据集「橙」等价的分档语义）
     挂 1 门高学分课程（failed_credits >= 6）且未达红色阈值。

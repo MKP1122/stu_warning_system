@@ -25,7 +25,7 @@ MCTS = expanded + rollout_steps），并且只用于量级比较。
 
 公开接口
 --------
-  load_problems()            复用 run_r2_r3.build_problems，口径唯一
+  load_problems()            复用 eval/problems.build_problems，口径唯一
   evaluate() / run_suite()   跑一个配置（+ 自动标注 L1/L2/L3 与长度冗余）
   summarize() / redundancy() 四指标汇总
   work_unit()                搬运当量
@@ -57,11 +57,11 @@ def get_graph():
 
 def load_problems():
     """
-    题目编码直接复用 run_r2_r3.build_problems()：hops 与 relations 只有
-    一处定义，R6 不另写一份，防止口径漂移。
-    （run_r2_r3.py 顶层只有函数定义，main() 在 __main__ 保护下，import 无副作用。）
+    题目编码直接复用 eval/problems.build_problems()：hops 与 relations 只有
+    一处定义，实验与评价共用，防止口径漂移。
+    （eval/problems.py 顶层只有函数定义，import 无副作用。）
     """
-    from run_r2_r3 import build_problems
+    from .problems import build_problems
     return build_problems()
 
 
@@ -432,7 +432,7 @@ def failure_rows(rows):
             "qa_id": r["id"], "algorithm": r["label"], "kind": kind,
             "symptom": symptom, "root_cause": root, "action": action,
             "path": r["path"], "seed": r["seed"],
-            "reproducible": "python run_r6.py",
+            "reproducible": "python experiments.py",
         })
     for i, c in enumerate(out, 1):
         c["case_id"] = "C%02d" % i

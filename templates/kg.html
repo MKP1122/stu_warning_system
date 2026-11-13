@@ -11,9 +11,9 @@
       → 规则专家 + 学习评估器 + 启发搜索混合架构 → 四指标对比实验
     </p>
     <p style="margin-top:10px">
-      <span class="kg-tag">R1–R7 全流程</span>
+      <span class="kg-tag">建模→搜索→GA优化→LLM→混合架构→对比</span>
       <span class="kg-tag ok">默认离线 mock · 0 token</span>
-      <span class="kg-tag warn">数据与 run_r6 同源</span>
+      <span class="kg-tag warn">数据与 experiments 同源</span>
     </p>
     <div class="kg-metrics">
       <div class="kg-metric"><b>{{ d.meta.triples }}</b><span>三元组</span></div>
@@ -24,12 +24,12 @@
       <div class="kg-metric"><b>{{ d.cases|length }}</b><span>失败 / 偏差案例</span></div>
     </div>
     <div class="kg-note">
-      本页所有实验数字来自 <code>run_r6.collect_silent()</code>，与 <code>python run_r6.py</code>
+      本页所有实验数字来自 <code>experiments.collect_silent()</code>，与 <code>python experiments.py</code>
       控制台输出逐位一致；
       进程内只计算一次，刷新页面不会重跑实验。问答分布（按 typed 关系序列实算）：{{ d.meta.hops }}，
       其中多解题 {{ d.meta.n_multi }} 条；Q7 标准路径是分叉树，线性化后按 2 跳计。
       LLM 默认使用 MockProvider（可复现、零成本），真实模型需设 <code>LLM_API_KEY</code>
-      并运行 <code>run_r6.py --live</code>。
+      并运行 <code>experiments.py --live</code>。
     </div>
   </section>
 
@@ -39,7 +39,7 @@
       <summary>任务要求 → 实现落点对照表（{{ d.requirements|length }} 项）</summary>
       <div class="kg-scroll">
         <table class="tbl compact">
-          <thead><tr><th>序号</th><th>任务要求</th><th>实现模块</th><th>自检脚本</th><th>状态</th></tr></thead>
+          <thead><tr><th>序号</th><th>任务要求</th><th>实现模块</th><th>核心代码</th><th>状态</th></tr></thead>
           <tbody>
           {% for r in d.requirements %}
             <tr><td>{{ r[0] }}</td><td class="wrap">{{ r[1] }}</td><td>{{ r[2] }}</td>
@@ -77,7 +77,7 @@
 
   <!-- ============ 主对比表 ============ -->
   <section class="glass">
-    <h2>对比实验：四指标主表（typed，10 题）</h2>
+    <h2>对比实验：四指标主表（typed，{{ d.meta.n_problems }} 题）</h2>
     <div class="kg-scroll">
       <table class="tbl compact">
         <thead><tr>{% for c in d.main_columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
@@ -94,7 +94,7 @@
       口径说明：L1 命中 = 找到解且终点属于 goal；L2 一致 = 三元组序列与标准路径逐位相同；
       L3 重合 = 边集重合度。typed 下 L1 恒为 100% 是题面钉死关系与跳数造成的恒真，
       区分度在 L2 / L3，「偏差」不等于「错误」。A* 的扩展节点与 MCTS 的模拟次数量纲不同，
-      不可直接相减；搬运当量只作量级参考。MCTS 为 {{ d.meta.seeds }} 五种子均值，其余配置为 10 题。
+      不可直接相减；搬运当量只作量级参考。MCTS 为 {{ d.meta.seeds }} 五种子均值，其余配置为 {{ d.meta.n_problems }} 题。
     </div>
   </section>
 
@@ -159,7 +159,7 @@
     </div>
 
     <div class="glass">
-      <h2>启发式消融（typed，10 题）</h2>
+      <h2>启发式消融（typed，{{ d.meta.n_problems }} 题）</h2>
       <table class="tbl compact">
         <thead><tr>{% for c in d.ablation_columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
         <tbody>{% for r in d.ablation_rows %}<tr>{% for c in r %}<td class="num">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
@@ -184,17 +184,19 @@
   <!-- ============ 搜索树可视化 ============ -->
   <section class="glass">
     <h2>搜索树可视化样例（真实内核 trace → SVG）</h2>
-    <p class="hint">由 <code>python run_r7.py</code> 生成，记录三套内核的真实搜索过程，不是事后复刻。图较宽，可在框内横向拖动，或点「查看原图」。</p>
+    <p class="hint">由 <code>python generate_deliverables.py</code> 生成，记录三套内核的真实搜索过程，不是事后复刻。搜索树 SVG 分辨率很大（真实内核展开），页内只放缩略预览，<strong>点击卡片在新标签页查看高清全图</strong>。</p>
     <div class="kg-svg-grid">
       {% for s in d.svg_cases %}
       <div class="kg-svg">
         <h3>{{ loop.index }}. {{ s.title }}</h3>
         <p>{{ s.desc }}</p>
         {% if s.exists %}
-        <div class="frame"><img src="{{ url_for('kg_case', name=s.file) }}" alt="{{ s.title }}" loading="lazy"></div>
-        <a class="open" href="{{ url_for('kg_case', name=s.file) }}" target="_blank" rel="noopener">在新标签查看原图 ↗</a>
+        <a class="kg-svg-link" href="{{ url_for('kg_case', name=s.file) }}" target="_blank" rel="noopener" title="在新标签页打开全图">
+          <img class="thumb" src="{{ url_for('kg_case', name=s.file) }}" alt="{{ s.title }}" loading="lazy">
+          <span class="open-hint">在新标签页打开全图 ↗</span>
+        </a>
         {% else %}
-        <p class="kg-missing">尚未生成：运行 <code>python run_r7.py</code> 后刷新本页。</p>
+        <p class="kg-missing">尚未生成：运行 <code>python generate_deliverables.py</code> 后刷新本页。</p>
         {% endif %}
       </div>
       {% endfor %}
@@ -227,8 +229,8 @@
   </section>
 
   <p class="kg-footnote">
-    一键自检：<code>python main.py</code>（加 <code>--quick</code> 可快速回归）；
-    搜索树 SVG 由 <code>python run_r7.py</code> 生成；Web 演示：<code>python app.py</code> → <code>/kg</code>。
+    一键交付物：<code>python generate_deliverables.py</code>（生成 results/ 三文件夹与网页 SVG）；
+    搜索树 SVG 由其生成；Web 演示：<code>python app.py</code> → <code>/kg</code>。
   </p>
 
 {% endblock %}

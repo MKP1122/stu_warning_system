@@ -55,7 +55,7 @@ LLM 来源
 真实 LLM 通过 OpenAICompatibleProvider 接入（OpenAI 兼容 /chat/completions），
 配置全部走环境变量：LLM_ENDPOINT / LLM_MODEL / LLM_API_KEY / LLM_TIMEOUT /
 LLM_ENABLE_THINKING / LLM_REASONING_EFFORT / LLM_INSECURE；密钥不写进源码、
-不打印明文。python run_r4.py --live 才真正发请求；不带 --live 全程离线。
+不打印明文。python experiments.py --live 才真正发请求；不带 --live 全程离线。
 provider 记录 last_ok / last_error / calls，明确区分「真的调通了」与
 「静默退化成弃权」，不让网络失败假扮成评估结论。
 """
@@ -999,6 +999,7 @@ class CompositePolicy:
 
 def demo():
     from data.qa import QA_SET
+    from data.students import KG_QA_STAR
     from search.graph import build_knowledge_graph
     from search.state import initial_state
 
@@ -1008,7 +1009,7 @@ def demo():
     print("三项职责自检（默认 MockProvider，离线可跑；模型只给评估值）")
 
     # ① 动作合法性校验：合法动作 vs 编造动作
-    st = initial_state("2023005", 4)
+    st = initial_state(KG_QA_STAR, 4)
     legal = st.expand(graph, None)[0]
     fake = ("先修", type("S", (), {"entity": "高等数学"})())
     a_ok = assistant.evaluate_action(st, legal, graph)

@@ -1,27 +1,27 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
-交付物汇总层（R8）：/kg 演示页所用的同一份实验数据
+交付物汇总层：/kg 演示页所用的同一份实验数据
 ==========================================================================
 职责边界
 --------
-• 只消费 R2~R7 的既有函数，**不修改、不重写任何推理或实验口径**：
-  实验数字直接来自 `run_r6.collect_silent()`（它内部调用 run_r6.main()），
+• 只消费实验模块与既有函数，**不修改、不重写任何推理或实验口径**：
+  实验数字直接来自 `experiments.collect_silent()`（它内部调用 experiments.main()），
   失败案例来自 `eval/failure_cases.collect_cases()`。
 • 只负责一件输出：/kg 演示页所需的结构化数据 dict。
-• 不生成实验报告文件（实验报告由他人编写）。
+• 不生成实验报告文件（实验报告由 generate_deliverables.py 产出）。
 
 复用口径
 --------
-run_r6.py 的 main(quick, live) 与 collect_silent() 是本模块唯一的数字来源，
-保证 /kg 页面与 `python run_r6.py` 控制台逐位一致，不重写任何实验口径。
+experiments.py 的 main(quick, live) 与 collect_silent() 是本模块唯一的数字来源，
+保证 /kg 页面与 `python experiments.py` 控制台逐位一致，不重写任何实验口径。
 """
 
 import os
 from collections import Counter
 from functools import lru_cache
 
-from run_r6 import collect_silent
+from experiments import collect_silent
 from eval import failure_cases as FC
 from eval import metrics as M
 from eval import report as R
@@ -29,10 +29,10 @@ from eval import report as R
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CASES_DIR = os.path.join(ROOT, "viz", "cases")
 
-# R7 的 4 个搜索树 / 失败路径可视化案例（由 python run_r7.py 生成）
+# 4 个搜索树 / 失败路径可视化案例（由 generate_deliverables.py 生成）
 SVG_CASES = [
     ("case1_bfs_vs_astar_q8.svg", "BFS 盲搜 vs A* 固定 h（Q8，4 跳）",
-     "灰虚线框为被剪掉的后继，红边为解路径；并排看启发式少扩展了哪些分支"),
+     "灰虚线框为被剪掉的后继，红边为解路径；上下对照看启发式少扩展了哪些分支"),
     ("case2_astar_fgh_q1.svg", "A*(h=0) vs A*(固定 h)（Q1）",
      "逐节点标注 f=g+h 与 #n 出堆顺序，展示 h 如何改变前沿排序"),
     ("case3_mcts_tree_q8.svg", "MCTS 搜索树（Q8，14 次模拟）",
@@ -43,14 +43,14 @@ SVG_CASES = [
 
 # 任务要求 → 实现落点（/kg 首页任务对照表）
 REQUIREMENT_ROWS = [
-    ("1", "领域图谱 + 2~4 跳问答", "data/kg.py、data/qa.py", "run_r2_r3.py", "已完成"),
-    ("2", "状态空间建模 + BFS / A* / MCTS", "search/state.py、graph.py、bfs.py、astar.py、mcts.py", "run_r2_r3.py", "已完成"),
-    ("3", "启发函数 h(n) + 遗传算法优化", "search/heuristic.py、optimize/ga.py", "run_r2_r3.py", "已完成"),
-    ("4", "LLM 动作合法性 / 路径 reward / 自然语言解释（只给节点评估值）", "llm/assist.py（D-S 融合 + 符号硬校验）", "run_r4.py", "已完成"),
-    ("5", "ML 路径价值分类器 + 专家规则混合架构", "ml/path_value_clf.py、expert/rules.py", "run_r5.py", "已完成"),
-    ("6", "对比实验与四指标分析", "eval/metrics.py、eval/report.py", "run_r6.py", "已完成"),
-    ("7", "搜索树可视化 + 失败案例分析", "viz/search_tree_viz.py、eval/failure_cases.py", "run_r7.py", "已完成"),
-    ("8", "代码 / Web 演示页 / 可视化 / 失败案例交付", "main.py、eval/deliverables.py、app.py 的 /kg", "python main.py", "已完成"),
+    ("1", "领域图谱 + 2~4 跳问答", "data/kg.py、data/qa.py", "data/kg.py（构图）", "已完成"),
+    ("2", "状态空间建模 + BFS / A* / MCTS", "search/state.py、graph.py、bfs.py、astar.py、mcts.py", "search/*（内核）", "已完成"),
+    ("3", "启发函数 h(n) + 遗传算法优化", "search/heuristic.py、optimize/ga.py", "optimize/ga.py（GA）", "已完成"),
+    ("4", "LLM 动作合法性 / 路径 reward / 自然语言解释（只给节点评估值）", "llm/assist.py（D-S 融合 + 符号硬校验）", "llm/assist.py", "已完成"),
+    ("5", "ML 路径价值分类器 + 专家规则混合架构", "ml/path_value_clf.py、expert/rules.py", "ml/path_value_clf.py、expert/rules.py", "已完成"),
+    ("6", "对比实验与四指标分析", "eval/metrics.py、eval/report.py", "experiments.py", "已完成"),
+    ("7", "搜索树可视化 + 失败案例分析", "viz/search_tree_viz.py、eval/failure_cases.py", "generate_deliverables.py", "已完成"),
+    ("8", "代码 / Web 演示页 / 可视化 / 失败案例交付", "eval/deliverables.py、app.py 的 /kg", "app.py（/kg 演示）", "已完成"),
 ]
 
 
@@ -81,12 +81,12 @@ def _one_line(text, limit=None):
 
 
 # --------------------------------------------------------------------------
-# 结构化数据（main.py 与 app.py 共用，进程内缓存一次）
+# 结构化数据（app.py 的 /kg 页面共用，进程内缓存一次）
 # --------------------------------------------------------------------------
 @lru_cache(maxsize=2)
 def build_dashboard(quick=False):
     """
-    跑一遍 R6 全量实验并汇总交付物数据。默认离线 mock、0 token、结果可复现。
+    跑一遍全量实验并汇总交付物数据。默认离线 mock、0 token、结果可复现。
     返回 dict；同一个进程内多次调用命中缓存（/kg 页面首次访问后不再重算）。
     """
     result = collect_silent(quick=quick, live=False)

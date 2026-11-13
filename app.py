@@ -18,8 +18,8 @@ import os
 import threading
 from collections import Counter
 
-from flask import (Flask, abort, render_template, jsonify,
-                   send_from_directory, request)
+from flask import (Flask, abort, render_template, jsonify, redirect,
+                   send_from_directory, request, url_for)
 
 from eval import deliverables as D
 from data.students import DATASET_META, STUDENTS
@@ -134,9 +134,17 @@ def _row(sid):
 
 
 # --------------------------------------------------------------------------
-# 总览
+# 入口重定向：多跳搜索（知识图谱实验）作为首页
 # --------------------------------------------------------------------------
 @app.route("/")
+def index():
+    return redirect(url_for("kg_page"))
+
+
+# --------------------------------------------------------------------------
+# 学业预警总览（含三方法口径对比）
+# --------------------------------------------------------------------------
+@app.route("/overview")
 def dashboard():
     page = request.args.get("page", 1, type=int)
     level = request.args.get("level", "")
@@ -192,25 +200,6 @@ def _detail(sid):
     return res, ds, bn
 
 
-@app.route("/compare")
-def compare():
-    page = request.args.get("page", 1, type=int)
-    page_sids, page, pages, matched = _paginate(_SORTED_SIDS, page)
-    rows = []
-    for sid in page_sids:
-        r = _row(sid)
-        r["match"] = r["res_level"] == r["ds_level"] == r["bn_level"]
-        rows.append(r)
-    return render_template("compare.html",
-                           rows=rows, total=TOTAL,
-                           consistent3=_CONSISTENT3,
-                           consistency3=round(_CONSISTENT3 / TOTAL * 100, 1),
-                           page=page, pages=pages, matched=matched,
-                           level_colors=LEVEL_COLORS,
-                           warning_levels=WARNING_LEVELS,
-                           level_order=LEVEL_ORDER, level_cn=LEVEL_CN)
-
-
 # --------------------------------------------------------------------------
 # 数据集页：来源、字段口径、两套口径的分布与交叉表
 # --------------------------------------------------------------------------
@@ -245,7 +234,7 @@ def api_proof(sid):
 
 # --------------------------------------------------------------------------
 # 知识图谱多跳推理搜索演示页
-# 数据由 eval/deliverables.build_dashboard() 汇总，与 run_r6.collect_silent() 同源，
+# 数据由 eval/deliverables.build_dashboard() 汇总，与 experiments.collect_silent() 同源，
 # 进程内缓存一次；本文件只加路由与模板，不改动任何推理 / 评价代码。
 # --------------------------------------------------------------------------
 _KG_LOCK = threading.Lock()
@@ -260,7 +249,7 @@ def kg_page():
 
 @app.route("/kg/case/<name>")
 def kg_case(name):
-    """返回 run_r7.py 生成的搜索树 SVG；文件名走白名单，杜绝路径穿越。"""
+    """返回 generate_deliverables.py 生成的搜索树 SVG；文件名走白名单，杜绝路径穿越。"""
     allowed = {item[0] for item in D.SVG_CASES}
     if name not in allowed:
         abort(404)

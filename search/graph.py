@@ -123,16 +123,16 @@ def build_knowledge_graph():
     用 data/ 包里的真实知识构图，并补齐实体类型。
 
     实体类型是启发函数「关系匹配度」的前提，必须显式登记：
-      学生=学号（图谱里的 5 名示例学生），课程=先修 DAG 的键，
+      学生=学号（从真实数据集分层抽样接入的一小批学生），课程=先修 DAG 的键，
       教师/专业/知识点=对应字典的键，
       成绩结点形如「数据结构:95」，占位结点「无」单独归为「占位」。
     """
     from data.kg import (KG_TRIPLES, COURSE_PREREQUISITES, TEACHERS,
                          MAJORS, KNOWLEDGE_POINTS)
-    from data.students import DEMO_STUDENTS
+    from data.students import KG_STUDENT_IDS
 
     type_map = {}
-    for sid in DEMO_STUDENTS:
+    for sid in KG_STUDENT_IDS:
         type_map[sid] = "学生"
     for course in COURSE_PREREQUISITES:
         type_map[course] = "课程"

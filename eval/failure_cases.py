@@ -26,13 +26,14 @@ R7-2 失败案例收集与分析（eval/failure_cases.py）
 import os
 import sys
 
-# 允许 `python eval/failure_cases.py` 单独运行（与 run_r7.py import 时行为一致）
+# 允许 `python eval/failure_cases.py` 单独运行（与 generate_deliverables.py import 时行为一致）
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
 from data.kg import KG_TRIPLES
 from data.qa import QA_SET
+from data.students import KG_QA_STAR
 from llm.assist import ACTION_DIMS, DIMENSIONS, LLMAssistant, MockProvider, _extract_json
 from search.graph import build_knowledge_graph
 from search.heuristic import DEFAULT_WEIGHTS
@@ -42,7 +43,7 @@ from eval import metrics as M
 
 # 一个「外观完全干净」但含编造边的链：三跳首尾相接、关系全是核心关系、无重复实体
 FAKE_CHAIN = [
-    ("2023005", "选修", "机器学习"),
+    (KG_QA_STAR, "选修", "机器学习"),
     ("机器学习", "先修", "人工智能"),
     ("人工智能", "先修", "量子计算"),     # 该边不在图谱里，目标也不存在
 ]
@@ -80,7 +81,7 @@ def _path_text(path):
 
 
 def _case(cid, qa_id, algorithm, kind, title, symptom, evidence,
-          root_cause, action, reproducible, seed="—", command="python run_r7.py",
+          root_cause, action, reproducible, seed="—", command="python generate_deliverables.py",
           **extra):
     c = {
         "case_id": cid, "qa_id": qa_id, "algorithm": algorithm,
@@ -116,7 +117,7 @@ def collect_cases(graph=None):
         "状态空间被短路，准确率恒真、启发式无从发挥（R2.3）。",
         "加 typed 关系序列约束（R2 已采用）；free 对照只用于说明问题难度，"
         "不参与「算法优劣」结论；展示时用 BFS 实测最少跳数作独立口径。",
-        "python run_r7.py；BFS(mode=free, hops=%d)" % p1["hops_free"],
+        "python generate_deliverables.py；BFS(mode=free, hops=%d)" % p1["hops_free"],
         path=fr["path"]))
 
     # ---------- F2：外观干净的编造链，高置信 + 低冲突 = 假稳 ----------
@@ -150,7 +151,7 @@ def collect_cases(graph=None):
         "图谱边是独立 ground truth。LLM 分数只作 tie-break，"
         "绝不进「答案对不对」的判据；真实模型的语义评估有区分度，"
         "但仍不能替代硬校验。",
-        "python run_r7.py；LLMAssistant(MockProvider).score_path(FAKE_CHAIN)",
+        "python generate_deliverables.py；LLMAssistant(MockProvider).score_path(FAKE_CHAIN)",
         path=FAKE_CHAIN,
         credibility=round(s_fake["credibility"], 4),
         conflict=round(s_fake["conflict"], 4),
@@ -178,7 +179,7 @@ def collect_cases(graph=None):
         % (s_loop["conflict"], s_loop["credibility"]),
         "把「冲突 > 0.15 或 未知 > 0.30」标可疑；"
         "但 C02 证明低冲突不等于正确，仍需图谱边校验兜底。",
-        "python run_r7.py；改用 SELF_LOOP_CHAIN 复跑",
+        "python generate_deliverables.py；改用 SELF_LOOP_CHAIN 复跑",
         path=SELF_LOOP_CHAIN,
         credibility=round(s_loop["credibility"], 4),
         conflict=round(s_loop["conflict"], 4),
@@ -225,7 +226,7 @@ def collect_cases(graph=None):
         "R5 的真实学习评估器在本图逐题差为 %s，未触发 F3。" % (real_diff or "0"),
         "注入前做对抗回归；把引导限制在 f 相等且语义不同的候选上（已有约束）；"
         "课后若扩图/换 free 模式，必须重跑 F3 判定，不能沿用本图「零收益」结论。",
-        "python run_r7.py；A*(mode=free, weights=(1,0,0,0), value_net=MisleadingValueNet)"))
+        "python generate_deliverables.py；A*(mode=free, weights=(1,0,0,0), value_net=MisleadingValueNet)"))
 
     # ---------- F4：完全弃权使引导退化为无信息 ----------
     abstain_provider = AbstainingProvider()
@@ -259,7 +260,7 @@ def collect_cases(graph=None):
         "不会崩，但「LLM 引导」名存实亡。",
         "监控 last_ok / 弃权率，超阈值关闭引导并告警；"
         "分析里把弃权调用显式计数，不能把 0.5 当成正常打分进汇总均值。",
-        "python run_r7.py；AbstainingProvider 离线复现（0 token）"))
+        "python generate_deliverables.py；AbstainingProvider 离线复现（0 token）"))
 
     # ---------- 偏差（非错误）与口径风险 ----------
     dev_rows = M.failure_rows(M.evaluate(problems, "astar", graph=g,
@@ -271,7 +272,7 @@ def collect_cases(graph=None):
             {"path": d["path"], "kind_from_r6": d["kind"],
              "hit": True, "exact": False},
             d["root_cause"], d["action"] + "；`exact` 只能写成「与标准路径一致率」",
-            d["reproducible"], seed=d["seed"], command="python run_r6.py",
+            d["reproducible"], seed=d["seed"], command="python experiments.py",
             path=d["path"]))
 
     # Q7 分叉口径
@@ -287,7 +288,7 @@ def collect_cases(graph=None):
         "goal 含 2 个实体，任一命中即算对；标准答案本身是一棵分叉树，"
         "用「逐位相同」评价单条路径天然吃亏（R2.9 / R6.10）。",
         "单列或剔除后说明；判断算法优劣用 8 道单目标题，多解题不进 exact 均值。",
-        "python run_r7.py；run_r6.py 主表已单列说明"))
+        "python generate_deliverables.py；experiments.py 主表已单列说明"))
 
     # 动作评估高分 ≠ 动作合法：幻觉 provider 把编造动作打成满分
     class CheatingActionProvider(MockProvider):
@@ -296,7 +297,7 @@ def collect_cases(graph=None):
 
     fake_action = ("先修", initial_state("高等数学", 0))
     ev_bad = LLMAssistant(provider=CheatingActionProvider(), graph=g).evaluate_action(
-        initial_state("2023005", 3), fake_action, g)
+        initial_state(KG_QA_STAR, 3), fake_action, g)
     cases.append(_case(
         "C09", "Q1(变体)", "LLMAssistant.evaluate_action", "口径风险",
         "动作评估高分 ≠ 动作合法（幻觉被符号硬约束拦下）",
@@ -314,7 +315,7 @@ def collect_cases(graph=None):
         "LLMAssistant.evaluate_action() 已把软评估与符号硬约束取交集；"
         "LLMActionPolicy 注入 MCTS 时同样生效。展示时分栏标注评估值与合法性，"
         "禁止用高评估分暗示「这条边存在」。",
-        "python run_r7.py；CheatingActionProvider + evaluate_action"))
+        "python generate_deliverables.py；CheatingActionProvider + evaluate_action"))
 
     # 真实模型解析失败（离线模拟，不触网）
     parse_errors = []
@@ -341,7 +342,7 @@ def collect_cases(graph=None):
         "解析器按花括号配对取最后一个含评估维度的 JSON，取不到就只能弃权。",
         "保留两道关（容错抽取 → 契约校验）；弃权调用计入监控，"
         "不进汇总均值；换模型/换部署时先跑一次解析回归。",
-        "python run_r7.py；_extract_json 离线对照（0 token）"))
+        "python generate_deliverables.py；_extract_json 离线对照（0 token）"))
 
     return cases
 

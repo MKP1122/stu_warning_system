@@ -9,7 +9,7 @@ R5-1 路径价值分类器：由成功 / 失败路径样本学习 P(SUCCESS)
 与 R2 搜索的结合方式（解耦注入，不污染 search 包）：
   • A*：对「部分路径（state.path）」打分，作为 f 相等时的 tie-break，
         把搜索引向「更像成功路径」的分支（不改变可采纳性，仅排序）。
-  • MCTS：可对 rollout 做价值加权（本仓库示例在 run_r5.py 展示）。
+  • MCTS：可对 rollout 做价值加权（本仓库示例在 generate_deliverables.py / experiments.py 展示）。
 
 特征（与 R3 启发函数同源但用于「整条/部分路径」的价值评估）：
   len_band      路径跳数：short(1~2) / mid(3) / long(4+)

@@ -373,6 +373,23 @@ def render_side_by_side(trees, gap=18):
     return _svg_wrap("".join(out), total_w, total_h)
 
 
+def render_stacked(trees, gap=44):
+    """上下叠放多棵树（用于「盲搜 vs 启发式」对照，避免横向过宽压成一条）。"""
+    panels = []
+    for t in trees:
+        t = t.to_dict() if isinstance(t, TreeRecorder) else t
+        panels.append(_panel(t))
+    total_w = max(p[1] for p in panels)
+    total_h = sum(p[2] for p in panels) + gap * (len(panels) - 1)
+    out = ['<rect x="0" y="0" width="%d" height="%d" fill="#eef2f7"/>'
+           % (total_w, total_h)]
+    y = 0
+    for _frag, _w, h in panels:
+        out.append('<g transform="translate(0,%d)">%s</g>' % (y, _frag))
+        y += h + gap
+    return _svg_wrap("".join(out), total_w, total_h)
+
+
 def write_svg(path, svg):
     """把 SVG 写成 UTF-8 文件（不生成日志/报告/编译产物）。"""
     with open(path, "w", encoding="utf-8") as fh:

@@ -166,9 +166,7 @@ def build_record(row, raw):
         "gender": str(row["性别"]),
         "age": int(row["年龄"]),
         "study_mode": str(row["就读形式"]),
-        "scholarship": str(row["是否奖学金生"]),
         "fees_paid": str(row["学费是否缴清"]),
-        "debt": str(row["是否有欠款"]),
         "admission_grade": round(float(row["入学成绩"]), 1),
         "gpa": gpa,
         "failed_courses": failed_courses,
@@ -181,9 +179,9 @@ def build_record(row, raw):
         "sem2_avg": round(sem2_avg, 2),
         "sem1_pass_rate": round(sem1_rate, 4),
         "sem2_pass_rate": round(sem2_rate, 4),
-        "total_avg": round(total_avg, 2),
         "failed_courses_total": failed_total,
-        "no_eval_rate": round(no_eval_rate, 4),
+        # total_avg / no_eval_rate 只用于推导 gpa / absence_rate，是中间量，
+        # 不作为学生字段写出（零消费字段，见 data/students.py 字段清单）。
         "dataset_level": LEVEL_MAP[str(row["预警等级"]).strip()],
         "dataset_level_raw": str(row["预警等级"]).strip(),
         "dataset_reason": str(row["预警原因"]).strip(),

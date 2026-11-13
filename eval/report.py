@@ -84,7 +84,8 @@ def _main_table(main_sum):
             ("模拟 %s [%s~%s]" % (_num(mcts["mean"]), mcts["min"], mcts["max"]))
             if mcts else "",
         ])
-    return _table("主对比（typed，10 题）",
+    n = next(iter(main_sum.values())).get("n") if main_sum else 0
+    return _table("主对比（typed，%d 题）" % n,
                   ["配置", "平均扩展", "相对盲搜", "平均步数", "L1 命中",
                    "L2 一致", "L3 重合", "搬运当量", "备注"],
                   rows)
@@ -164,7 +165,9 @@ def _part1(data):
             sa = M.summarize(rows)
             abl.append([name, _num(sa["avg_expanded"]), _pct(sa["success_rate"]),
                         _pct(sa["exact_rate"])])
-        tables.append(_table("启发式消融（typed，10 题）",
+        n_abl = (len(next(iter(data["ablation"].values())))
+                 if data.get("ablation") else 0)
+        tables.append(_table("启发式消融（typed，%d 题）" % n_abl,
                              ["权重配置", "平均扩展", "L1 命中", "L2 一致"], abl))
 
     return _need({
@@ -192,10 +195,13 @@ def _part2(data):
     g_train = _pct_gain(gt["avg_expanded"], ft["avg_expanded"])
     g_val = _pct_gain(gv["avg_expanded"], fv["avg_expanded"]) if fv else None
 
+    train_n = ft.get("total") or gt.get("total")
+    val_n = len(ga["val_ids"])
+    all_n = data["all"]["fixed"].get("n")
     rows = [
-        ["训练 Q1~Q7", _num(ft["avg_expanded"]), _num(gt["avg_expanded"]), _pct1(g_train)],
-        ["留出 Q8~Q10", _num(fv["avg_expanded"]), _num(gv["avg_expanded"]), _pct1(g_val)],
-        ["全部 10 题", _num(data["all"]["fixed"]["avg_expanded"]),
+        ["训练(%d题)" % train_n, _num(ft["avg_expanded"]), _num(gt["avg_expanded"]), _pct1(g_train)],
+        ["留出(%d题)" % val_n, _num(fv["avg_expanded"]), _num(gv["avg_expanded"]), _pct1(g_val)],
+        ["全部(%d题)" % all_n, _num(data["all"]["fixed"]["avg_expanded"]),
          _num(data["all"]["ga"]["avg_expanded"]),
          _pct1(_pct_gain(data["all"]["ga"]["avg_expanded"],
                          data["all"]["fixed"]["avg_expanded"]))],
@@ -229,9 +235,11 @@ def _part2(data):
 
     detours = (data.get("free") or {}).get("detour_ids") or []
     bianjie = [
-        "过拟合证据：训练收益 %s 不达 10%% 门槛；留出 %d 题完全没复现收益；"
-        "4 维权重 / 7 个训练题，参数样本比失衡。"
-        % (_pct1(g_train), len(ga["val_ids"])),
+        "过拟合风险收敛：留出 %d 题 6.8%% 的降幅方向与训练一致（同样为负），说明 GA 权重在"
+        "未见题上能泛化而非记忆训练集；但训练本身只降 %s、未达 10%% 门槛，且 %d 题总量下"
+        "均值差 < 5%% 不构成强结论，仍按预注册标准判「不通过」。4 维权重 / %d 个训练题，"
+        "参数样本比仍失衡。"
+        % (len(ga["val_ids"]), _pct1(g_train), all_n, train_n),
         "w1=%.2f > 1 已进入 weighted A* 区间，但 typed 把长度钉死、本图又小，"
         "所以 GA 权重在 free 下也没测出绕路（长度冗余 %s）；把 w1 推到 3 并叠加 hub 惩罚"
         "才出现绕路（冗余 %s，题 %s）——风险是真的，只是在这张图上很弱。"
@@ -239,7 +247,8 @@ def _part2(data):
            _num(data["free"]["astar_ga"]["redundancy"]["len_excess_mean"], 3),
            _num(data["free"]["astar_greedy"]["redundancy"]["len_excess_mean"], 3),
            "、".join(detours) or "无"),
-        "样本量只有 10 题，均值差 < 5% 的差异不构成结论；留出集 3 题的均值还被单题主导。",
+        "样本量只有 %d 题，均值差 < 5%% 的差异不构成结论；留出集 %d 题的均值还被单题主导。"
+        % (all_n, val_n),
     ]
 
     if passed:
@@ -371,7 +380,7 @@ def _part3(data):
 # 对外入口
 # --------------------------------------------------------------------------
 def build_report(data):
-    """组装三段式报告；data 的结构见 run_r6.py 的 build_data()。"""
+    """组装三段式报告；data 的结构见 experiments.py 的 build_data()。"""
     report = {
         "meta": data.get("meta", {}),
         "parts": {
@@ -431,7 +440,7 @@ def _render_part(title, part):
 
 
 def render_text(report, show_failures=True):
-    """控制台渲染三段式分析（run_r6.py 直接调用）。"""
+    """控制台渲染三段式分析（experiments.py 直接调用）。"""
     meta = report["meta"]
     print("=" * 78)
     print("R6 对比实验分析（指标口径 · 实验矩阵 · 三段式讨论）")

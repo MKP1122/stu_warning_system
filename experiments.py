@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
-R6 阶段自检：对比实验（eval/metrics.py + eval/report.py）
+实验主流程：对比实验（eval/metrics.py + eval/report.py）
 ==========================================================================
-一条命令跑完 R6 要求的全部实验，并做硬断言：
+一条命令跑完对比实验要求的全部实验，并做硬断言：
 
   E1 主对比      BFS / A*(h=0) / A*(固定 h) / A*(GA-h) / MCTS(5 seeds)
   E3 启发式消融  (0,0,0,0) / 仅 dist / dist+type / 全四特征 / GA-h
@@ -12,14 +12,14 @@ R6 阶段自检：对比实验（eval/metrics.py + eval/report.py）
   E6 抗幻觉      4 种融合 × 干净 / 幻觉（Q8 标准路径）
   E7 LLM 区分度  标准链 / 2 跳前缀 / 自环异常（默认 mock，--live 走真实 API）
 
-断言（R6.9）：
+断言（全部配置必须命中、口径自洽、可复现）：
   1. 各配置全部命中且不超过跳数预算
   2. typed 下长度冗余 ≡ 0；free 下 ≥ 0
   3. MCTS 同种子可复现，且报 5 seeds 的均值与极差
   4. 消融到全零权重时，A* 与盲搜的扩展数逐题相同（口径自洽）
   5. 三段式分析每段五要素齐全（缺则 build_report 抛错）
 
-用法：python run_r6.py [--quick] [--live]
+用法：python experiments.py [--quick] [--live]
   --quick   GA 8 代、随机搜索 400 组，用于快速回归（默认 20 代 / 2000 组）
   --live    用真实 LLM（需要 LLM_API_KEY），否则全程离线 mock、0 token
 """
@@ -28,6 +28,7 @@ import sys
 import time
 
 from data.qa import QA_SET
+from data.students import KG_QA_STAR
 from expert.rules import build_policy
 from ml.path_value_clf import PathValueBN
 from optimize.ga import evaluate_weights, optimize
@@ -98,7 +99,7 @@ def main(quick=None, live=None):
     gsum = graph.summary()
 
     print("=" * 78)
-    print("R6 对比实验自检")
+    print("对比实验自检")
     print("=" * 78)
     print("图谱 %d 三元组 / %d 实体 / %d 关系 | 题目 %d 条（typed %d）"
           % (gsum["triples"], gsum["entities"], gsum["relations"],
@@ -106,9 +107,9 @@ def main(quick=None, live=None):
 
     # ---------------- R3：先训 GA（后面要用它的权重） ----------------
     qa_train = [dict(p["qa"], relations=p["relations"], hops=p["hops_typed"])
-                for p in typed[:7]]
+                for p in typed if p["split"] == "train"]
     qa_val = [dict(p["qa"], relations=p["relations"], hops=p["hops_typed"])
-              for p in typed[7:]]
+              for p in typed if p["split"] == "val"]
     gens = 8 if quick else 20
     t0 = time.time()
     ga = optimize(qa_train, graph, qa_val=qa_val, pop_size=24,
@@ -123,7 +124,7 @@ def main(quick=None, live=None):
           % (trials, random_best))
 
     # ---------------- E1 主对比 ----------------
-    print("\n[E1] 主对比（typed，10 题）……")
+    print("\n[E1] 主对比（typed，%d 题）……" % len(problems))
     main_rows = {
         "bfs": M.evaluate(problems, "bfs", graph),
         "astar_blind": M.evaluate(problems, "astar", graph, weights=None),
@@ -243,7 +244,7 @@ def main(quick=None, live=None):
         "failures": M.failure_rows(main_rows["astar_fixed"]),
     }
 
-    # ---------------- 断言（R6.9） ----------------
+    # ---------------- 断言 ----------------
     print("\n" + "=" * 78)
     print("断言")
     print("=" * 78)
@@ -266,10 +267,10 @@ def main(quick=None, live=None):
             failures.append("%s free 长度冗余不应为负" % r["id"])
 
     from search.mcts import search as mcts_search
-    m1 = mcts_search("2023005", ["数据结构"], graph, hops=4,
+    m1 = mcts_search(KG_QA_STAR, ["数据结构"], graph, hops=4,
                      relations=("选修", "先修", "先修", "先修"),
                      budget=200, seed=7)
-    m2 = mcts_search("2023005", ["数据结构"], graph, hops=4,
+    m2 = mcts_search(KG_QA_STAR, ["数据结构"], graph, hops=4,
                      relations=("选修", "先修", "先修", "先修"),
                      budget=200, seed=7)
     if m1[1] != m2[1]:
@@ -302,16 +303,16 @@ def main(quick=None, live=None):
     # ---------------- 打印三段式分析 ----------------
     print()
     R.render_text(report)
-    # 返回同一份数据，供 main.py / /kg 页面复用；命令行调用方忽略返回值，行为不变。
+    # 返回同一份数据，供 /kg 页面复用；命令行调用方忽略返回值，行为不变。
     return {"data": data, "report": report}
 
 
 def collect_silent(quick=False, live=False):
     """
-    静默跑一遍 R6 全量实验，返回 {"data", "report", "output"}。
+    静默跑一遍全量实验，返回 {"data", "report", "output"}。
 
     直接调用 main()，不另写一份组装逻辑 —— 网页与控制台拿到的数字和
-    `python run_r6.py` 逐位一致，避免口径漂移。断言仍由 main() 执行，
+    `python experiments.py` 逐位一致，避免口径漂移。断言仍由 main() 执行，
     失败时照样抛 SystemExit，不会被静默吞掉。
     """
     import contextlib

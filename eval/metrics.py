@@ -6,22 +6,21 @@ R6-1 指标层：对比实验的统一口径（eval/metrics.py）
 R6 要回答的四个指标，全部在这里定义一次，任何地方都从这里取：
 
   答案准确率    三级：L1 命中 / L2 链一致 / L3 边重合
-  平均扩展节点  A*/BFS 取 stats["expanded"]；MCTS 另报 simulations
-  推理步数      len(path)；MCTS 另报 simulations
+  平均扩展节点  A*/BFS 取 stats["expanded"]
+  推理步数      len(path)
   冗余路径占比  长度冗余 / 边冗余 / 题级比例（三个口径分别报）
 
 为什么要把「准确率」拆成三级
 ------------------------------
-R2.7 里四种算法的命中率都是 100%，但那是 typed 口径造成的**恒真**——
+R2.7 里几种算法的命中率都是 100%，但那是 typed 口径造成的**恒真**——
 关系序列与跳数都被题面钉死，任何合法解都会落到目标上。真正有区分度的是
 「解是否与标准路径逐位相同」（L2）与「边重合度」（L3）。因此本模块不提供
 一个模糊的「准确率」，而是分别给 hit / exact / overlap 三个数。
 
 量纲纪律
 --------
-A* 的 expanded 是出堆状态数，MCTS 的 simulations 是博弈轮次，**不可直接
-相减**。需要横向比时用 work_unit()（图搜索 = expanded + generated，
-MCTS = expanded + rollout_steps），并且只用于量级比较。
+BFS / A* 都是图搜索，expanded 是出堆状态数，可直接相减；work_unit() 统一
+报「扩展 + 生成」，只用于量级比较。MCTS 内核已删除，不再有混合量纲问题。
 
 公开接口
 --------
@@ -39,7 +38,6 @@ import time
 from search.graph import build_knowledge_graph
 from search.bfs import search as bfs_search
 from search.astar import search as astar_search
-from search.mcts import search as mcts_search
 from search.heuristic import make_h
 
 _GRAPH = {}
@@ -77,7 +75,11 @@ def _rel_hops(problem, mode):
 # --------------------------------------------------------------------------
 def _dispatch(problem, algorithm, graph, mode, weights, seed, budget,
               value_net, policy, reward_fn, max_expansions):
-    """按算法名分派到三套内核，返回 (found, path, stats)。"""
+    """按算法名分派到两套内核（BFS / A*），返回 (found, path, stats)。
+
+    MCTS 内核已删除：分支价值由编码器打分直接给出，随机模拟在本题型上
+    没有可测收益，留着只是装饰。
+    """
     relations, hops = _rel_hops(problem, mode)
     start, goals = problem["start"], problem["goals"]
 
@@ -89,10 +91,6 @@ def _dispatch(problem, algorithm, graph, mode, weights, seed, budget,
         return astar_search(start, goals, graph, h=h, hops=hops,
                             relations=relations, value_net=value_net,
                             max_expansions=max_expansions)
-    if algorithm == "mcts":
-        return mcts_search(start, goals, graph, hops=hops,
-                           relations=relations, budget=budget, seed=seed,
-                           policy=policy, reward_fn=reward_fn)
     raise ValueError("未知算法：%s" % algorithm)
 
 
@@ -102,32 +100,33 @@ def run_suite(problems, algorithm, graph=None, mode="typed", weights=None,
     """
     跑一个配置，返回逐题 rows（未标注 L1/L2/L3，用 evaluate() 会自动标注）。
 
-    seeds 只对 MCTS 有意义（其余算法只跑一次）；MCTS 传 (42..46) 即 5 个种子。
+    seeds / budget / policy / reward_fn 保留在签名里只为兼容旧调用方；
+    MCTS 删除后它们不再影响任何结果（BFS / A* 都是确定性算法，单次即全部）。
     """
     graph = graph or get_graph()
+    seed = seeds[0] if seeds else 42
     rows = []
     for p in problems:
         relations, hops = _rel_hops(p, mode)
-        for seed in seeds:
-            t0 = time.perf_counter()
-            found, path, stats = _dispatch(
-                p, algorithm, graph, mode, weights, seed, budget,
-                value_net, policy, reward_fn, max_expansions)
-            ms = (time.perf_counter() - t0) * 1000.0
-            rows.append({
-                "id": p["qa"]["id"],
-                "algorithm": algorithm,
-                "label": label or algorithm,
-                "mode": mode,
-                "seed": seed,
-                "hops": hops,
-                "found": bool(found),
-                "path": [list(t) for t in path],
-                "stats": stats,
-                "ms": round(ms, 3),
-                "qa": p["qa"],
-                "relations": list(relations) if relations else None,
-            })
+        t0 = time.perf_counter()
+        found, path, stats = _dispatch(
+            p, algorithm, graph, mode, weights, seed, budget,
+            value_net, policy, reward_fn, max_expansions)
+        ms = (time.perf_counter() - t0) * 1000.0
+        rows.append({
+            "id": p["qa"]["id"],
+            "algorithm": algorithm,
+            "label": label or algorithm,
+            "mode": mode,
+            "seed": seed,
+            "hops": hops,
+            "found": bool(found),
+            "path": [list(t) for t in path],
+            "stats": stats,
+            "ms": round(ms, 3),
+            "qa": p["qa"],
+            "relations": list(relations) if relations else None,
+        })
     return rows
 
 
@@ -213,15 +212,10 @@ def _mean(xs):
 
 def work_unit(stats):
     """
-    搬运当量：被创建 / 访问过的节点数。
+    搬运当量：被创建 / 访问过的节点数（expanded + generated）。
 
-      图搜索（BFS/A*）：expanded + generated
-      MCTS            ：expanded + rollout_steps
-
-    只用于量级比较，**不能**当成「谁更省」的精确论断（口径不同源）。
+    只用于量级比较，**不能**当成「谁更省」的精确论断。
     """
-    if "simulations" in stats:
-        return stats["expanded"] + stats.get("rollout_steps", 0)
     return stats["expanded"] + stats.get("generated", 0)
 
 

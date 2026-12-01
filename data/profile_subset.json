@@ -1,0 +1,3495 @@
+{
+ "meta": {
+  "dropped": [
+   "name",
+   "gender",
+   "age",
+   "major",
+   "study_mode",
+   "fees_paid",
+   "admission_grade",
+   "sem1_*",
+   "sem2_*",
+   "dataset_level*",
+   "dataset_reason",
+   "outcome",
+   "failed_courses_total"
+  ],
+  "fields": [
+   "gpa",
+   "failed_courses",
+   "failed_credits",
+   "absence_rate",
+   "trend",
+   "courses",
+   "level"
+  ],
+  "id_format": "P-<sha256(salt|学号)[:10]>",
+  "level_distribution": {
+   "BLUE": 40,
+   "NORMAL": 40,
+   "ORANGE": 40,
+   "RED": 40,
+   "YELLOW": 40
+  },
+  "level_engine": "resolution_engine.classify_profile（与三种推理方法同一口径）",
+  "notes": [
+   "只保留判级必需的连续 / 枚举字段，姓名、专业、年龄等可识别信息一律不落盘。",
+   "failed_credits 与 trend 是规则引擎判级的必要输入（橙级看学分、黄蓝级看趋势），带上它们等级才可复算。",
+   "其余 4224 名学生不入语料，仅用于评测「库外实体应被拒答」。"
+  ],
+  "purpose": "RAG 语料层的画像卡来源（查询 / 判定 / 反事实题的实体层）",
+  "rows": 200,
+  "salt": "sws-portrait-v1",
+  "sample": {
+   "method": "按规则等级分层，档内稳定哈希取点",
+   "n": 200,
+   "seed": 7
+  },
+  "source": "data/students_real.json（源自 UCI #697，4424 名真实学生）"
+ },
+ "profiles": [
+  {
+   "absence_rate": 0.3,
+   "courses": {
+    "导游业务": 34,
+    "旅游学概论": 34,
+    "旅游市场营销": 60,
+    "旅游经济学": 33,
+    "旅游规划": 60,
+    "酒店管理": 62
+   },
+   "failed_courses": 3,
+   "failed_credits": 11,
+   "gpa": 2.25,
+   "level": "RED",
+   "sid": "P-33d16f65e4",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "马匹营养学": 5,
+    "马匹解剖生理": 5,
+    "马房管理": 5,
+    "马术基础": 5,
+    "骑术训练": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 21,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-9d85a1c7ca",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.28,
+   "courses": {
+    "人力资源管理": 60,
+    "会计学基础": 60,
+    "管理学原理": 60,
+    "经济学基础": 30,
+    "运营管理": 26
+   },
+   "failed_courses": 2,
+   "failed_credits": 7,
+   "gpa": 2.18,
+   "level": "RED",
+   "sid": "P-692745cd7b",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.343,
+   "courses": {
+    "人体解剖学": 62,
+    "健康评估": 60,
+    "内科护理学": 35,
+    "基础护理学": 28,
+    "外科护理学": 62,
+    "生理学": 31,
+    "药理学": 27
+   },
+   "failed_courses": 4,
+   "failed_credits": 18,
+   "gpa": 2.34,
+   "level": "RED",
+   "sid": "P-7239bc044c",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "心理辅导": 5,
+    "社会学概论": 5,
+    "社会政策": 5,
+    "社会服务管理": 5,
+    "社会调查方法": 5,
+    "社区工作": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 21,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-78bdfd071f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "操作系统": 5,
+    "数据库原理": 5,
+    "数据结构": 5,
+    "程序设计": 5,
+    "计算机网络": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 24,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-64eb5b6fd3",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {},
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-0675ed8a18",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "临床护理技术": 37,
+    "兽医微生物学": 79,
+    "兽医药理学": 74,
+    "动物生理学": 35,
+    "动物病理学": 82,
+    "动物解剖学": 81
+   },
+   "failed_courses": 2,
+   "failed_credits": 10,
+   "gpa": 2.88,
+   "level": "RED",
+   "sid": "P-f291aa2106",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "传播学原理": 5,
+    "媒介伦理": 5,
+    "摄影基础": 5,
+    "新媒体运营": 5,
+    "新闻学概论": 5,
+    "新闻采访与写作": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 23,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-0507135b93",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.133,
+   "courses": {
+    "导游业务": 39,
+    "旅游学概论": 67,
+    "旅游学概论（补考重修）": 66,
+    "旅游市场营销": 63,
+    "旅游经济学": 33,
+    "旅游经济学（补考重修）": 60,
+    "旅游规划": 60,
+    "酒店管理": 61,
+    "酒店管理（补考重修）": 70
+   },
+   "failed_courses": 2,
+   "failed_credits": 7,
+   "gpa": 2.54,
+   "level": "RED",
+   "sid": "P-e822e49229",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.28,
+   "courses": {
+    "操作系统": 28,
+    "数据库原理": 60,
+    "数据结构": 60,
+    "程序设计": 32,
+    "计算机网络": 60
+   },
+   "failed_courses": 2,
+   "failed_credits": 10,
+   "gpa": 2.5,
+   "level": "RED",
+   "sid": "P-3c47449d28",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {},
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-caeb9fa367",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "人体解剖学": 5,
+    "人体解剖学（补考重修）": 5,
+    "健康评估": 5,
+    "内科护理学": 5,
+    "基础护理学": 5,
+    "外科护理学": 5,
+    "生理学": 5,
+    "药理学": 5
+   },
+   "failed_courses": 8,
+   "failed_credits": 37,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-78bc7b2ef8",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.343,
+   "courses": {
+    "操作系统": 62,
+    "数字电路": 61,
+    "数据库原理": 27,
+    "数据结构": 60,
+    "程序设计": 28,
+    "程序设计（补考重修）": 26,
+    "计算机网络": 29
+   },
+   "failed_courses": 4,
+   "failed_credits": 20,
+   "gpa": 2.3,
+   "level": "RED",
+   "sid": "P-a94948d82f",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {},
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-5d042e6116",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "品牌管理": 80,
+    "市场营销学": 39,
+    "市场调研": 78,
+    "广告学概论": 66,
+    "数字营销": 69,
+    "消费者行为学": 42
+   },
+   "failed_courses": 2,
+   "failed_credits": 7,
+   "gpa": 2.61,
+   "level": "RED",
+   "sid": "P-bc3ec3b148",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.48,
+   "courses": {
+    "人力资源管理": 23,
+    "会计学基础": 22,
+    "管理学原理": 27,
+    "经济学基础": 60,
+    "运营管理": 22
+   },
+   "failed_courses": 4,
+   "failed_credits": 14,
+   "gpa": 1.0,
+   "level": "RED",
+   "sid": "P-e7af59af94",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.48,
+   "courses": {
+    "兽医微生物学": 60,
+    "兽医药理学": 60,
+    "动物生理学": 32,
+    "动物病理学": 32,
+    "动物解剖学": 30
+   },
+   "failed_courses": 3,
+   "failed_credits": 16,
+   "gpa": 2.18,
+   "level": "RED",
+   "sid": "P-8263924b23",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.4,
+   "courses": {
+    "临床护理技术": 31,
+    "兽医微生物学": 60,
+    "兽医药理学": 26,
+    "动物生理学": 29,
+    "动物病理学": 33,
+    "动物解剖学": 60
+   },
+   "failed_courses": 4,
+   "failed_credits": 18,
+   "gpa": 2.4,
+   "level": "RED",
+   "sid": "P-bc5dd6210f",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {},
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-871ea5eb13",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.8,
+   "courses": {
+    "兽医微生物学": 5,
+    "兽医药理学": 5,
+    "动物生理学": 5,
+    "动物病理学": 5,
+    "动物解剖学": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 24,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-21f9182825",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.88,
+   "courses": {
+    "马匹营养学": 5,
+    "马匹解剖生理": 5,
+    "马房管理": 5,
+    "马术基础": 5,
+    "骑术训练": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 21,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-abf5c6befa",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "人力资源管理": 5,
+    "会计学基础": 5,
+    "管理学原理": 5,
+    "经济学基础": 5,
+    "运营管理": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 18,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-c37a54cfd2",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "操作系统": 5,
+    "数据库原理": 5,
+    "数据结构": 5,
+    "程序设计": 5,
+    "计算机网络": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 24,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-34d32c8ed5",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "心理学基础": 5,
+    "教育学原理": 5,
+    "教育心理学": 5,
+    "教育研究方法": 5,
+    "班级管理": 5,
+    "课程与教学论": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 24,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-c8b3c69938",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.833,
+   "courses": {
+    "交互设计": 5,
+    "平面构成": 5,
+    "排版与印刷": 5,
+    "数字媒体设计": 5,
+    "视觉传达": 5,
+    "设计基础": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 24,
+   "gpa": 1.4,
+   "level": "RED",
+   "sid": "P-a792ee8ab6",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {},
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-6f8eb7666c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.4,
+   "courses": {
+    "临床护理技术": 60,
+    "兽医微生物学": 26,
+    "兽医药理学": 60,
+    "动物生理学": 33,
+    "动物病理学": 26,
+    "动物解剖学": 30
+   },
+   "failed_courses": 4,
+   "failed_credits": 20,
+   "gpa": 2.35,
+   "level": "RED",
+   "sid": "P-9aba7cb98f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.15,
+   "courses": {
+    "临床口腔护理": 60,
+    "口腔内科学": 28,
+    "口腔外科学": 27,
+    "口腔材料学": 60,
+    "口腔解剖生理学": 60,
+    "口腔解剖生理学（补考重修）": 60,
+    "口腔预防医学": 64,
+    "口腔预防医学（补考重修）": 60
+   },
+   "failed_courses": 2,
+   "failed_credits": 8,
+   "gpa": 2.28,
+   "level": "RED",
+   "sid": "P-93fed503da",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "导游业务": 60,
+    "旅游学概论": 60,
+    "旅游市场营销": 31,
+    "旅游经济学": 29,
+    "旅游规划": 60,
+    "酒店管理": 60
+   },
+   "failed_courses": 2,
+   "failed_credits": 7,
+   "gpa": 2.28,
+   "level": "RED",
+   "sid": "P-80fca58a61",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "品牌管理": 5,
+    "市场营销学": 5,
+    "市场调研": 5,
+    "广告学概论": 5,
+    "数字营销": 5,
+    "消费者行为学": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 23,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-346e409c5c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.092,
+   "courses": {
+    "心理辅导": 60,
+    "心理辅导（补考重修）": 63,
+    "社会学概论": 65,
+    "社会学概论（补考重修）": 60,
+    "社会政策": 60,
+    "社会政策（补考重修）": 64,
+    "社会服务管理": 60,
+    "社会服务管理（补考重修）": 60,
+    "社会调查方法": 39,
+    "社会调查方法（补考重修）": 32,
+    "社区工作": 63,
+    "社区工作（补考重修）": 66
+   },
+   "failed_courses": 2,
+   "failed_credits": 8,
+   "gpa": 2.56,
+   "level": "RED",
+   "sid": "P-0cea6cb773",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "传播学原理": 5,
+    "媒介伦理": 5,
+    "摄影基础": 5,
+    "新媒体运营": 5,
+    "新闻学概论": 5,
+    "新闻采访与写作": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 23,
+   "gpa": 1.12,
+   "level": "RED",
+   "sid": "P-dce3fccb15",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "操作系统": 33,
+    "数据库原理": 44,
+    "数据结构": 38,
+    "程序设计": 44,
+    "计算机网络": 63
+   },
+   "failed_courses": 4,
+   "failed_credits": 20,
+   "gpa": 1.4,
+   "level": "RED",
+   "sid": "P-b95ead505a",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.65,
+   "courses": {
+    "人体解剖学": 5,
+    "人体解剖学（补考重修）": 5,
+    "健康评估": 5,
+    "内科护理学": 5,
+    "基础护理学": 5,
+    "外科护理学": 5,
+    "生理学": 5,
+    "药理学": 5
+   },
+   "failed_courses": 8,
+   "failed_credits": 37,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-6f3a7c7630",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.48,
+   "courses": {
+    "会计学基础": 33,
+    "市场营销": 27,
+    "微观经济学": 29,
+    "管理学原理": 60,
+    "组织行为学": 33
+   },
+   "failed_courses": 4,
+   "failed_credits": 14,
+   "gpa": 2.0,
+   "level": "RED",
+   "sid": "P-e566631f09",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.733,
+   "courses": {
+    "个案工作": 5,
+    "社会学概论": 5,
+    "社会工作导论": 5,
+    "社会心理学": 5,
+    "社会政策": 5,
+    "社会调查方法": 5
+   },
+   "failed_courses": 6,
+   "failed_credits": 22,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-e682232440",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.6,
+   "courses": {
+    "人力资源管理": 5,
+    "会计学基础": 5,
+    "管理学原理": 5,
+    "经济学基础": 5,
+    "运营管理": 5
+   },
+   "failed_courses": 5,
+   "failed_credits": 18,
+   "gpa": 0.0,
+   "level": "RED",
+   "sid": "P-3b7ee77ff6",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.333,
+   "courses": {
+    "品牌管理": 28,
+    "市场营销学": 60,
+    "市场营销学（补考重修）": 26,
+    "市场调研": 60,
+    "广告学概论": 30,
+    "广告学概论（补考重修）": 64,
+    "数字营销": 26,
+    "消费者行为学": 60,
+    "消费者行为学（补考重修）": 31
+   },
+   "failed_courses": 5,
+   "failed_credits": 19,
+   "gpa": 2.29,
+   "level": "RED",
+   "sid": "P-c6a1471a3f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.5,
+   "courses": {
+    "导游业务": 32,
+    "旅游学概论": 32,
+    "旅游市场营销": 26,
+    "旅游经济学": 31,
+    "旅游规划": 61,
+    "酒店管理": 32
+   },
+   "failed_courses": 5,
+   "failed_credits": 18,
+   "gpa": 2.3,
+   "level": "RED",
+   "sid": "P-2a00a39e0f",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "临床口腔护理": 64,
+    "口腔内科学": 63,
+    "口腔外科学": 63,
+    "口腔材料学": 60,
+    "口腔解剖生理学": 67,
+    "口腔解剖生理学（补考重修）": 36,
+    "口腔预防医学": 67,
+    "口腔预防医学（补考重修）": 66
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.59,
+   "level": "ORANGE",
+   "sid": "P-13fb989880",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "人体解剖学": 61,
+    "健康评估": 60,
+    "内科护理学": 60,
+    "基础护理学": 60,
+    "外科护理学": 67,
+    "生理学": 36,
+    "药理学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.51,
+   "level": "ORANGE",
+   "sid": "P-491caa1aca",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.067,
+   "courses": {
+    "会计学基础": 60,
+    "商务统计学": 65,
+    "市场营销": 69,
+    "微观经济学": 60,
+    "微观经济学（补考重修）": 62,
+    "管理学原理": 62,
+    "管理学原理（补考重修）": 69,
+    "组织行为学": 60,
+    "财务管理": 41
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.44,
+   "level": "ORANGE",
+   "sid": "P-4c72f9bd28",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 76,
+    "人体解剖学（补考重修）": 79,
+    "健康评估": 73,
+    "内科护理学": 67,
+    "基础护理学": 79,
+    "外科护理学": 81,
+    "生理学": 38,
+    "药理学": 74
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 3.02,
+   "level": "ORANGE",
+   "sid": "P-38788484b4",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "导游业务": 60,
+    "旅游学概论": 60,
+    "旅游市场营销": 65,
+    "旅游经济学": 60,
+    "旅游规划": 34,
+    "酒店管理": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.24,
+   "level": "ORANGE",
+   "sid": "P-eeb22aaeb4",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 80,
+    "人体解剖学（补考重修）": 74,
+    "健康评估": 79,
+    "内科护理学": 75,
+    "基础护理学": 79,
+    "外科护理学": 71,
+    "生理学": 42,
+    "药理学": 66
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.88,
+   "level": "ORANGE",
+   "sid": "P-c1d7138d21",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "人体解剖学": 39,
+    "健康评估": 60,
+    "内科护理学": 60,
+    "基础护理学": 69,
+    "外科护理学": 64,
+    "生理学": 60,
+    "药理学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.66,
+   "level": "ORANGE",
+   "sid": "P-f3724262fd",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "临床口腔护理": 60,
+    "口腔内科学": 62,
+    "口腔外科学": 71,
+    "口腔材料学": 72,
+    "口腔解剖生理学": 31,
+    "口腔解剖生理学（补考重修）": 64,
+    "口腔预防医学": 71
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.52,
+   "level": "ORANGE",
+   "sid": "P-a41e978d9b",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "临床口腔护理": 60,
+    "口腔内科学": 66,
+    "口腔外科学": 62,
+    "口腔材料学": 66,
+    "口腔解剖生理学": 60,
+    "口腔解剖生理学（补考重修）": 27,
+    "口腔预防医学": 62,
+    "口腔预防医学（补考重修）": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.4,
+   "level": "ORANGE",
+   "sid": "P-10c7bb9454",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 33,
+    "人体解剖学（补考重修）": 64,
+    "健康评估": 60,
+    "内科护理学": 60,
+    "基础护理学": 60,
+    "外科护理学": 65,
+    "生理学": 60,
+    "药理学": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.37,
+   "level": "ORANGE",
+   "sid": "P-c685663ee9",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 60,
+    "人体解剖学（补考重修）": 40,
+    "健康评估": 65,
+    "内科护理学": 65,
+    "基础护理学": 60,
+    "外科护理学": 60,
+    "生理学": 66,
+    "药理学": 61
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.48,
+   "level": "ORANGE",
+   "sid": "P-9ecaed9349",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "人体解剖学": 29,
+    "健康评估": 65,
+    "内科护理学": 70,
+    "基础护理学": 66,
+    "外科护理学": 65,
+    "生理学": 61,
+    "药理学": 70
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.53,
+   "level": "ORANGE",
+   "sid": "P-1d1c56de12",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "人体解剖学": 41,
+    "健康评估": 66,
+    "内科护理学": 66,
+    "基础护理学": 66,
+    "外科护理学": 74,
+    "生理学": 63,
+    "药理学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.65,
+   "level": "ORANGE",
+   "sid": "P-1812a17a22",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "心理学基础": 64,
+    "教育学原理": 70,
+    "教育学原理（补考重修）": 72,
+    "教育心理学": 69,
+    "教育研究方法": 62,
+    "班级管理": 75,
+    "课程与教学论": 39
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.75,
+   "level": "ORANGE",
+   "sid": "P-eb2c519fbb",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "作物栽培学": 32,
+    "农业生态学": 61,
+    "土壤学": 70,
+    "植物保护": 70,
+    "植物学": 65,
+    "遗传学": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.55,
+   "level": "ORANGE",
+   "sid": "P-601c92da9e",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 75,
+    "人体解剖学（补考重修）": 73,
+    "健康评估": 61,
+    "内科护理学": 63,
+    "基础护理学": 72,
+    "外科护理学": 75,
+    "生理学": 43,
+    "药理学": 63
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.78,
+   "level": "ORANGE",
+   "sid": "P-dbaf343400",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 66,
+    "人体解剖学（补考重修）": 69,
+    "健康评估": 69,
+    "内科护理学": 66,
+    "基础护理学": 69,
+    "外科护理学": 62,
+    "生理学": 38,
+    "药理学": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.56,
+   "level": "ORANGE",
+   "sid": "P-0fa39a2275",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "品牌管理": 69,
+    "市场营销学": 71,
+    "市场调研": 67,
+    "广告学概论": 31,
+    "数字营销": 62,
+    "消费者行为学": 67
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.71,
+   "level": "ORANGE",
+   "sid": "P-1fd68a5153",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "人体解剖学": 72,
+    "健康评估": 60,
+    "内科护理学": 76,
+    "基础护理学": 61,
+    "外科护理学": 75,
+    "生理学": 31,
+    "药理学": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.66,
+   "level": "ORANGE",
+   "sid": "P-b2968cd832",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "传播学原理": 73,
+    "媒介伦理": 78,
+    "摄影基础": 65,
+    "新媒体运营": 64,
+    "新闻学概论": 74,
+    "新闻采访与写作": 41
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.74,
+   "level": "ORANGE",
+   "sid": "P-b839e5d872",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "品牌管理": 66,
+    "市场营销学": 63,
+    "市场调研": 63,
+    "广告学概论": 39,
+    "消费者行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.37,
+   "level": "ORANGE",
+   "sid": "P-c172a8d2de",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "传播学原理": 67,
+    "媒介伦理": 60,
+    "摄影基础": 60,
+    "新媒体运营": 60,
+    "新闻学概论": 66,
+    "新闻采访与写作": 35
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.38,
+   "level": "ORANGE",
+   "sid": "P-eedb884497",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.055,
+   "courses": {
+    "三维建模": 31,
+    "三维建模（补考重修）": 63,
+    "交互设计": 60,
+    "交互设计（补考重修）": 60,
+    "动画原理": 63,
+    "动画原理（补考重修）": 60,
+    "影视后期": 60,
+    "影视后期（补考重修）": 60,
+    "数字图像处理": 60,
+    "数字图像处理（补考重修）": 67,
+    "角色设计": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.51,
+   "level": "ORANGE",
+   "sid": "P-eabbd992f4",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 60,
+    "人体解剖学（补考重修）": 29,
+    "健康评估": 64,
+    "内科护理学": 66,
+    "基础护理学": 60,
+    "外科护理学": 60,
+    "生理学": 60,
+    "药理学": 63
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.49,
+   "level": "ORANGE",
+   "sid": "P-a37de6508e",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.06,
+   "courses": {
+    "作物栽培学": 60,
+    "作物栽培学（补考重修）": 31,
+    "农业生态学": 69,
+    "土壤学": 60,
+    "土壤学（补考重修）": 66,
+    "植物保护": 72,
+    "植物保护（补考重修）": 61,
+    "植物学": 73,
+    "植物学（补考重修）": 63,
+    "遗传学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.64,
+   "level": "ORANGE",
+   "sid": "P-36df9d04d0",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "临床护理技术": 68,
+    "兽医微生物学": 77,
+    "兽医药理学": 71,
+    "动物生理学": 42,
+    "动物病理学": 78,
+    "动物解剖学": 67
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 3.01,
+   "level": "ORANGE",
+   "sid": "P-3f15acc491",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "作物栽培学": 38,
+    "农业生态学": 64,
+    "土壤学": 71,
+    "植物保护": 64,
+    "植物学": 70,
+    "遗传学": 76
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.57,
+   "level": "ORANGE",
+   "sid": "P-5d30939305",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "临床护理技术": 60,
+    "兽医微生物学": 67,
+    "兽医药理学": 60,
+    "动物生理学": 31,
+    "动物病理学": 70,
+    "动物解剖学": 61
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.6,
+   "level": "ORANGE",
+   "sid": "P-227eaae748",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.092,
+   "courses": {
+    "交互设计": 71,
+    "平面构成": 60,
+    "平面构成（补考重修）": 64,
+    "排版与印刷": 60,
+    "数字媒体设计": 60,
+    "视觉传达": 62,
+    "视觉传达（补考重修）": 66,
+    "设计基础": 30,
+    "设计基础（补考重修）": 63
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.54,
+   "level": "ORANGE",
+   "sid": "P-bb89bdd4be",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 63,
+    "人体解剖学（补考重修）": 60,
+    "健康评估": 70,
+    "内科护理学": 74,
+    "基础护理学": 68,
+    "外科护理学": 68,
+    "生理学": 35,
+    "药理学": 72
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.52,
+   "level": "ORANGE",
+   "sid": "P-5c660e7bee",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 60,
+    "人体解剖学（补考重修）": 37,
+    "健康评估": 60,
+    "内科护理学": 64,
+    "基础护理学": 64,
+    "外科护理学": 67,
+    "生理学": 60,
+    "药理学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.51,
+   "level": "ORANGE",
+   "sid": "P-b702f6f448",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "操作系统": 62,
+    "数据库原理": 64,
+    "数据结构": 60,
+    "程序设计": 33,
+    "计算机网络": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.42,
+   "level": "ORANGE",
+   "sid": "P-2197bc22e4",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "临床护理技术": 60,
+    "兽医微生物学": 60,
+    "兽医药理学": 60,
+    "动物生理学": 60,
+    "动物病理学": 60,
+    "动物解剖学": 28
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.5,
+   "level": "ORANGE",
+   "sid": "P-01a31d5a10",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "作物栽培学": 29,
+    "农业生态学": 62,
+    "土壤学": 60,
+    "植物保护": 60,
+    "植物学": 60,
+    "植物学（补考重修）": 62,
+    "遗传学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.25,
+   "level": "ORANGE",
+   "sid": "P-f2a5bee08b",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "品牌管理": 73,
+    "市场营销学": 63,
+    "市场调研": 73,
+    "广告学概论": 34,
+    "数字营销": 73,
+    "消费者行为学": 67
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.52,
+   "level": "ORANGE",
+   "sid": "P-578e28ca9f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.05,
+   "courses": {
+    "作物栽培学": 39,
+    "作物栽培学（补考重修）": 66,
+    "农业生态学": 60,
+    "农业生态学（补考重修）": 60,
+    "土壤学": 66,
+    "土壤学（补考重修）": 60,
+    "植物保护": 65,
+    "植物保护（补考重修）": 62,
+    "植物学": 61,
+    "植物学（补考重修）": 60,
+    "遗传学": 60,
+    "遗传学（补考重修）": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.41,
+   "level": "ORANGE",
+   "sid": "P-f53ccd61a5",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 42,
+    "人体解剖学（补考重修）": 75,
+    "健康评估": 77,
+    "内科护理学": 62,
+    "基础护理学": 78,
+    "外科护理学": 63,
+    "生理学": 72,
+    "药理学": 71
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.8,
+   "level": "ORANGE",
+   "sid": "P-0daad8376f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "临床护理技术": 67,
+    "兽医微生物学": 70,
+    "兽医药理学": 65,
+    "动物生理学": 70,
+    "动物病理学": 69,
+    "动物解剖学": 43
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.99,
+   "level": "ORANGE",
+   "sid": "P-471d0db5a8",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "心理学基础": 60,
+    "教育学原理": 62,
+    "教育学原理（补考重修）": 60,
+    "教育心理学": 60,
+    "教育研究方法": 60,
+    "班级管理": 66,
+    "课程与教学论": 27
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.42,
+   "level": "ORANGE",
+   "sid": "P-c8efd81f48",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.055,
+   "courses": {
+    "交互设计": 60,
+    "平面构成": 60,
+    "平面构成（补考重修）": 60,
+    "排版与印刷": 63,
+    "排版与印刷（补考重修）": 60,
+    "数字媒体设计": 60,
+    "数字媒体设计（补考重修）": 62,
+    "视觉传达": 60,
+    "视觉传达（补考重修）": 60,
+    "设计基础": 64,
+    "设计基础（补考重修）": 31
+   },
+   "failed_courses": 1,
+   "failed_credits": 6,
+   "gpa": 2.44,
+   "level": "ORANGE",
+   "sid": "P-585f7f0ae0",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "马匹营养学": 60,
+    "马匹解剖生理": 60,
+    "马房管理": 60,
+    "马术基础": 61,
+    "骑术训练": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.29,
+   "level": "YELLOW",
+   "sid": "P-05e6098c80",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.033,
+   "courses": {
+    "交互设计": 61,
+    "平面构成": 60,
+    "排版与印刷": 60,
+    "数字媒体设计": 67,
+    "视觉传达": 60,
+    "设计基础": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.49,
+   "level": "YELLOW",
+   "sid": "P-f268a99fdc",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.16,
+   "courses": {
+    "人力资源管理": 60,
+    "会计学基础": 62,
+    "管理学原理": 60,
+    "经济学基础": 30,
+    "运营管理": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.49,
+   "level": "YELLOW",
+   "sid": "P-340f0c39b6",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "人力资源管理": 62,
+    "会计学基础": 64,
+    "管理学原理": 60,
+    "经济学基础": 60,
+    "运营管理": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.34,
+   "level": "YELLOW",
+   "sid": "P-0d2e959151",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "品牌管理": 60,
+    "市场营销学": 40,
+    "市场调研": 60,
+    "广告学概论": 60,
+    "消费者行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.48,
+   "level": "YELLOW",
+   "sid": "P-969d22f7c3",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 60,
+    "社会工作导论": 60,
+    "社会心理学": 60,
+    "社会政策": 60,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.4,
+   "level": "YELLOW",
+   "sid": "P-e3f5611415",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "人力资源管理": 60,
+    "会计学基础": 61,
+    "管理学原理": 60,
+    "经济学基础": 60,
+    "运营管理": 32
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.21,
+   "level": "YELLOW",
+   "sid": "P-6266d89141",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "导游业务": 60,
+    "旅游学概论": 60,
+    "旅游市场营销": 60,
+    "旅游经济学": 60,
+    "旅游规划": 60,
+    "酒店管理": 63
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.48,
+   "level": "YELLOW",
+   "sid": "P-6a3a82b21f",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.133,
+   "courses": {
+    "心理辅导": 63,
+    "社会学概论": 60,
+    "社会政策": 62,
+    "社会服务管理": 60,
+    "社会调查方法": 61,
+    "社区工作": 25
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.19,
+   "level": "YELLOW",
+   "sid": "P-676e21ba3a",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "人力资源管理": 33,
+    "会计学基础": 61,
+    "管理学原理": 66,
+    "经济学基础": 63,
+    "运营管理": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.32,
+   "level": "YELLOW",
+   "sid": "P-1ef05e876d",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.133,
+   "courses": {
+    "交互设计": 60,
+    "平面构成": 60,
+    "排版与印刷": 32,
+    "数字媒体设计": 60,
+    "视觉传达": 60,
+    "设计基础": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.22,
+   "level": "YELLOW",
+   "sid": "P-c6fe5edd18",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.16,
+   "courses": {
+    "会计学基础": 62,
+    "市场营销": 25,
+    "微观经济学": 65,
+    "管理学原理": 62,
+    "组织行为学": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.25,
+   "level": "YELLOW",
+   "sid": "P-2d2dd2fe14",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "会计学基础": 60,
+    "市场营销": 65,
+    "微观经济学": 68,
+    "管理学原理": 28,
+    "组织行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.42,
+   "level": "YELLOW",
+   "sid": "P-26ace9de24",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "传播学原理": 28,
+    "媒介伦理": 60,
+    "摄影基础": 60,
+    "新媒体运营": 60,
+    "新闻学概论": 60,
+    "新闻采访与写作": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.44,
+   "level": "YELLOW",
+   "sid": "P-3c6f0c5923",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "传播学原理": 63,
+    "媒介伦理": 28,
+    "摄影基础": 60,
+    "新媒体运营": 68,
+    "新闻学概论": 60,
+    "新闻采访与写作": 63
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.47,
+   "level": "YELLOW",
+   "sid": "P-52f8f3e747",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "传播学原理": 65,
+    "媒介伦理": 33,
+    "摄影基础": 60,
+    "新媒体运营": 61,
+    "新闻学概论": 66,
+    "新闻采访与写作": 63
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.43,
+   "level": "YELLOW",
+   "sid": "P-adcb4b0280",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "人体解剖学": 64,
+    "内科护理学": 60,
+    "基础护理学": 60,
+    "外科护理学": 34,
+    "生理学": 60,
+    "药理学": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.35,
+   "level": "YELLOW",
+   "sid": "P-8fd4cdbc6a",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "会计学基础": 60,
+    "市场营销": 60,
+    "微观经济学": 23,
+    "管理学原理": 60,
+    "组织行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.19,
+   "level": "YELLOW",
+   "sid": "P-083c2de6ba",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "人力资源管理": 65,
+    "会计学基础": 65,
+    "管理学原理": 35,
+    "经济学基础": 71,
+    "运营管理": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.42,
+   "level": "YELLOW",
+   "sid": "P-3b2dbd3db8",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "心理学基础": 60,
+    "教育学原理": 60,
+    "教育心理学": 25,
+    "教育研究方法": 60,
+    "班级管理": 60,
+    "课程与教学论": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.34,
+   "level": "YELLOW",
+   "sid": "P-58cfb9c110",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "品牌管理": 60,
+    "市场营销学": 60,
+    "市场调研": 27,
+    "广告学概论": 60,
+    "消费者行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.26,
+   "level": "YELLOW",
+   "sid": "P-91bf091471",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "会计学基础": 28,
+    "市场营销": 60,
+    "微观经济学": 60,
+    "管理学原理": 60,
+    "组织行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.28,
+   "level": "YELLOW",
+   "sid": "P-51f4914e24",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 60,
+    "社会工作导论": 64,
+    "社会心理学": 64,
+    "社会政策": 60,
+    "社会调查方法": 61
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.41,
+   "level": "YELLOW",
+   "sid": "P-e439aa39ab",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "人力资源管理": 66,
+    "会计学基础": 60,
+    "管理学原理": 60,
+    "经济学基础": 34,
+    "运营管理": 67
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.32,
+   "level": "YELLOW",
+   "sid": "P-b7f0ae3494",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "心理辅导": 65,
+    "社会学概论": 65,
+    "社会政策": 60,
+    "社会服务管理": 62,
+    "社会调查方法": 63,
+    "社区工作": 35
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.4,
+   "level": "YELLOW",
+   "sid": "P-d92632adc8",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "交互设计": 60,
+    "平面构成": 61,
+    "排版与印刷": 61,
+    "数字媒体设计": 60,
+    "视觉传达": 64,
+    "设计基础": 62
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.35,
+   "level": "YELLOW",
+   "sid": "P-371d530144",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "会计学基础": 64,
+    "市场营销": 31,
+    "微观经济学": 60,
+    "管理学原理": 61,
+    "组织行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.35,
+   "level": "YELLOW",
+   "sid": "P-96c3387a6c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "兽医微生物学": 60,
+    "兽医药理学": 61,
+    "动物生理学": 60,
+    "动物病理学": 65,
+    "动物解剖学": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.42,
+   "level": "YELLOW",
+   "sid": "P-f3d7b2cdbd",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 63,
+    "社会学概论": 60,
+    "社会工作导论": 60,
+    "社会心理学": 60,
+    "社会政策": 61,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.32,
+   "level": "YELLOW",
+   "sid": "P-9a7a454e68",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 66,
+    "媒介伦理": 61,
+    "摄影基础": 64,
+    "新媒体运营": 60,
+    "新闻学概论": 64,
+    "新闻采访与写作": 61
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.45,
+   "level": "YELLOW",
+   "sid": "P-0fea61b51e",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "交互设计": 60,
+    "平面构成": 65,
+    "排版与印刷": 60,
+    "数字媒体设计": 28,
+    "视觉传达": 60,
+    "设计基础": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.45,
+   "level": "YELLOW",
+   "sid": "P-2ade97ea2d",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "人力资源管理": 65,
+    "会计学基础": 64,
+    "管理学原理": 60,
+    "经济学基础": 60,
+    "运营管理": 38
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.33,
+   "level": "YELLOW",
+   "sid": "P-9e073ff879",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "品牌管理": 60,
+    "市场营销学": 60,
+    "市场调研": 25,
+    "广告学概论": 60,
+    "消费者行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.36,
+   "level": "YELLOW",
+   "sid": "P-d256f26143",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 61,
+    "社会学概论": 61,
+    "社会工作导论": 62,
+    "社会心理学": 60,
+    "社会政策": 60,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.37,
+   "level": "YELLOW",
+   "sid": "P-2b796b78d4",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "会计学基础": 60,
+    "市场营销": 62,
+    "微观经济学": 60,
+    "管理学原理": 65,
+    "组织行为学": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.44,
+   "level": "YELLOW",
+   "sid": "P-f7fd5031fa",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "临床护理技术": 25,
+    "兽医微生物学": 61,
+    "兽医药理学": 63,
+    "动物生理学": 60,
+    "动物病理学": 60,
+    "动物解剖学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.32,
+   "level": "YELLOW",
+   "sid": "P-9c707f9927",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 60,
+    "媒介伦理": 62,
+    "摄影基础": 60,
+    "新媒体运营": 60,
+    "新闻学概论": 67,
+    "新闻采访与写作": 66
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.46,
+   "level": "YELLOW",
+   "sid": "P-5aa8d978f7",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 60,
+    "社会工作导论": 60,
+    "社会心理学": 60,
+    "社会政策": 65,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.49,
+   "level": "YELLOW",
+   "sid": "P-1eb653d131",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "品牌管理": 61,
+    "市场营销学": 32,
+    "市场调研": 60,
+    "广告学概论": 60,
+    "消费者行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.14,
+   "level": "YELLOW",
+   "sid": "P-4ccc1eec66",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "品牌管理": 60,
+    "市场营销学": 60,
+    "市场调研": 32,
+    "广告学概论": 60,
+    "消费者行为学": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.32,
+   "level": "YELLOW",
+   "sid": "P-0ec68dad16",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "兽医微生物学": 61,
+    "兽医药理学": 29,
+    "动物生理学": 69,
+    "动物病理学": 60,
+    "动物解剖学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.58,
+   "level": "BLUE",
+   "sid": "P-f763fb8dbd",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 72,
+    "媒介伦理": 64,
+    "摄影基础": 68,
+    "新媒体运营": 68,
+    "新闻学概论": 67,
+    "新闻采访与写作": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.65,
+   "level": "BLUE",
+   "sid": "P-7346779edf",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "交互设计": 63,
+    "平面构成": 66,
+    "排版与印刷": 60,
+    "数字媒体设计": 65,
+    "视觉传达": 61,
+    "设计基础": 62
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.75,
+   "level": "BLUE",
+   "sid": "P-411532cf16",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "会计学基础": 76,
+    "市场营销": 64,
+    "微观经济学": 79,
+    "管理学原理": 67,
+    "组织行为学": 66
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.76,
+   "level": "BLUE",
+   "sid": "P-6ff718078c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "导游业务": 66,
+    "旅游学概论": 69,
+    "旅游市场营销": 63,
+    "旅游经济学": 60,
+    "旅游规划": 60,
+    "酒店管理": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.61,
+   "level": "BLUE",
+   "sid": "P-7aa192e15b",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "导游业务": 60,
+    "旅游学概论": 67,
+    "旅游市场营销": 60,
+    "旅游经济学": 63,
+    "旅游规划": 67,
+    "酒店管理": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.57,
+   "level": "BLUE",
+   "sid": "P-22baa9decb",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "导游业务": 71,
+    "旅游学概论": 63,
+    "旅游市场营销": 63,
+    "旅游经济学": 35,
+    "旅游规划": 66,
+    "酒店管理": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.65,
+   "level": "BLUE",
+   "sid": "P-e3be4e0ff6",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.125,
+   "courses": {
+    "人体解剖学": 75,
+    "人体解剖学（补考重修）": 76,
+    "健康评估": 43,
+    "内科护理学": 66,
+    "基础护理学": 70,
+    "外科护理学": 72,
+    "生理学": 74,
+    "药理学": 78
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.98,
+   "level": "BLUE",
+   "sid": "P-3a144fbf41",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "心理辅导": 63,
+    "社会学概论": 60,
+    "社会政策": 63,
+    "社会服务管理": 60,
+    "社会调查方法": 67,
+    "社区工作": 64
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.6,
+   "level": "BLUE",
+   "sid": "P-b86c9be190",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "临床护理技术": 63,
+    "兽医微生物学": 60,
+    "兽医药理学": 65,
+    "动物生理学": 60,
+    "动物病理学": 62,
+    "动物解剖学": 68
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.73,
+   "level": "BLUE",
+   "sid": "P-42121a9e60",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "会计学基础": 41,
+    "市场营销": 63,
+    "微观经济学": 73,
+    "管理学原理": 72,
+    "组织行为学": 73
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.66,
+   "level": "BLUE",
+   "sid": "P-a6828c8163",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 60,
+    "媒介伦理": 60,
+    "摄影基础": 62,
+    "新媒体运营": 63,
+    "新闻学概论": 60,
+    "新闻采访与写作": 69
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.51,
+   "level": "BLUE",
+   "sid": "P-7dcc4883eb",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 60,
+    "人体解剖学（补考重修）": 60,
+    "健康评估": 63,
+    "内科护理学": 60,
+    "基础护理学": 60,
+    "外科护理学": 67,
+    "生理学": 60,
+    "药理学": 69
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.59,
+   "level": "BLUE",
+   "sid": "P-81cbe5da4b",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "兽医微生物学": 65,
+    "兽医药理学": 77,
+    "动物生理学": 76,
+    "动物病理学": 63,
+    "动物解剖学": 67
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.84,
+   "level": "BLUE",
+   "sid": "P-a64e6b8625",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "导游业务": 60,
+    "旅游学概论": 73,
+    "旅游市场营销": 66,
+    "旅游经济学": 66,
+    "旅游规划": 67,
+    "酒店管理": 72
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.73,
+   "level": "BLUE",
+   "sid": "P-8239b3d3dd",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.143,
+   "courses": {
+    "人体解剖学": 70,
+    "健康评估": 64,
+    "内科护理学": 65,
+    "基础护理学": 28,
+    "外科护理学": 69,
+    "生理学": 69,
+    "药理学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.53,
+   "level": "BLUE",
+   "sid": "P-7ca13981f2",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "品牌管理": 75,
+    "市场营销学": 68,
+    "市场调研": 64,
+    "广告学概论": 63,
+    "数字营销": 68,
+    "消费者行为学": 62
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.85,
+   "level": "BLUE",
+   "sid": "P-3d1f7af4c8",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "作物栽培学": 60,
+    "农业生态学": 60,
+    "土壤学": 72,
+    "植物保护": 64,
+    "植物学": 61,
+    "遗传学": 62
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.86,
+   "level": "BLUE",
+   "sid": "P-a04c7a3e45",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "作物栽培学": 71,
+    "农业生态学": 78,
+    "土壤学": 70,
+    "植物保护": 75,
+    "植物学": 67,
+    "遗传学": 63
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.93,
+   "level": "BLUE",
+   "sid": "P-0883de3e38",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "交互设计": 67,
+    "平面构成": 61,
+    "排版与印刷": 74,
+    "数字媒体设计": 66,
+    "视觉传达": 72,
+    "设计基础": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.8,
+   "level": "BLUE",
+   "sid": "P-ca533a66ff",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 68,
+    "媒介伦理": 67,
+    "摄影基础": 69,
+    "新媒体运营": 68,
+    "新闻学概论": 72,
+    "新闻采访与写作": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.83,
+   "level": "BLUE",
+   "sid": "P-117368cfd1",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "品牌管理": 60,
+    "市场营销学": 60,
+    "市场调研": 61,
+    "广告学概论": 61,
+    "数字营销": 60,
+    "消费者行为学": 67
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.6,
+   "level": "BLUE",
+   "sid": "P-1a5bfd0181",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "临床护理技术": 68,
+    "兽医微生物学": 66,
+    "兽医药理学": 63,
+    "动物生理学": 60,
+    "动物病理学": 68,
+    "动物解剖学": 68
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.7,
+   "level": "BLUE",
+   "sid": "P-c8c43c82d7",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 61,
+    "社会工作导论": 62,
+    "社会心理学": 69,
+    "社会政策": 30,
+    "社会调查方法": 67
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.6,
+   "level": "BLUE",
+   "sid": "P-5b287777f5",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "心理学基础": 38,
+    "教育学原理": 60,
+    "教育心理学": 65,
+    "教育研究方法": 60,
+    "班级管理": 60,
+    "课程与教学论": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.52,
+   "level": "BLUE",
+   "sid": "P-e721ba4861",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "人力资源管理": 68,
+    "会计学基础": 32,
+    "管理学原理": 60,
+    "经济学基础": 60,
+    "运营管理": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.5,
+   "level": "BLUE",
+   "sid": "P-e7d4cfb74f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "兽医微生物学": 37,
+    "兽医药理学": 66,
+    "动物生理学": 76,
+    "动物病理学": 71,
+    "动物解剖学": 71
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.81,
+   "level": "BLUE",
+   "sid": "P-0bfbd50d2a",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.16,
+   "courses": {
+    "兽医微生物学": 35,
+    "兽医药理学": 72,
+    "动物生理学": 70,
+    "动物病理学": 66,
+    "动物解剖学": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.5,
+   "level": "BLUE",
+   "sid": "P-cc06d4747c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.12,
+   "courses": {
+    "会计学基础": 63,
+    "市场营销": 62,
+    "微观经济学": 65,
+    "管理学原理": 31,
+    "组织行为学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.56,
+   "level": "BLUE",
+   "sid": "P-44ba6ad395",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.16,
+   "courses": {
+    "兽医微生物学": 71,
+    "兽医药理学": 40,
+    "动物生理学": 70,
+    "动物病理学": 63,
+    "动物解剖学": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.5,
+   "level": "BLUE",
+   "sid": "P-4de0e9369c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.086,
+   "courses": {
+    "心理学基础": 60,
+    "教育学原理": 65,
+    "教育学原理（补考重修）": 60,
+    "教育心理学": 60,
+    "教育研究方法": 64,
+    "班级管理": 30,
+    "课程与教学论": 69
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.62,
+   "level": "BLUE",
+   "sid": "P-7ad1b6d995",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "品牌管理": 73,
+    "市场营销学": 63,
+    "市场调研": 70,
+    "广告学概论": 64,
+    "数字营销": 74,
+    "消费者行为学": 65
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.92,
+   "level": "BLUE",
+   "sid": "P-739357fc4a",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 60,
+    "社会工作导论": 63,
+    "社会心理学": 60,
+    "社会政策": 62,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.52,
+   "level": "BLUE",
+   "sid": "P-9451ebf34a",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "临床口腔护理": 64,
+    "口腔内科学": 69,
+    "口腔外科学": 74,
+    "口腔材料学": 72,
+    "口腔解剖生理学": 72,
+    "口腔解剖生理学（补考重修）": 64,
+    "口腔预防医学": 60,
+    "口腔预防医学（补考重修）": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.74,
+   "level": "BLUE",
+   "sid": "P-4ee9d545a0",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 71,
+    "人体解剖学（补考重修）": 65,
+    "健康评估": 65,
+    "内科护理学": 60,
+    "基础护理学": 60,
+    "外科护理学": 69,
+    "生理学": 71,
+    "药理学": 62
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.74,
+   "level": "BLUE",
+   "sid": "P-fbef9f8e7b",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "交互设计": 68,
+    "平面构成": 60,
+    "排版与印刷": 72,
+    "数字媒体设计": 72,
+    "视觉传达": 62,
+    "设计基础": 73
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.71,
+   "level": "BLUE",
+   "sid": "P-651a7dfbbd",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.2,
+   "courses": {
+    "会计学基础": 61,
+    "市场营销": 63,
+    "微观经济学": 60,
+    "管理学原理": 67,
+    "组织行为学": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.64,
+   "level": "BLUE",
+   "sid": "P-2286d35bce",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.133,
+   "courses": {
+    "心理学基础": 31,
+    "教育学原理": 60,
+    "教育心理学": 60,
+    "教育研究方法": 64,
+    "班级管理": 68,
+    "课程与教学论": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.62,
+   "level": "BLUE",
+   "sid": "P-4e01e1f04e",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "传播学原理": 60,
+    "媒介伦理": 60,
+    "摄影基础": 64,
+    "新媒体运营": 33,
+    "新闻学概论": 60,
+    "新闻采访与写作": 61
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.58,
+   "level": "BLUE",
+   "sid": "P-1110f72928",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 67,
+    "健康评估": 60,
+    "内科护理学": 65,
+    "基础护理学": 60,
+    "外科护理学": 69,
+    "生理学": 64,
+    "药理学": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.55,
+   "level": "BLUE",
+   "sid": "P-d5daf3af40",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "个案工作": 61,
+    "社会学概论": 62,
+    "社会工作导论": 60,
+    "社会心理学": 65,
+    "社会政策": 60,
+    "社会调查方法": 29
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.22,
+   "level": "NORMAL",
+   "sid": "P-e3668caa2f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "操作系统": 71,
+    "数据库原理": 68,
+    "数据结构": 70,
+    "程序设计": 70,
+    "计算机网络": 70
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.84,
+   "level": "NORMAL",
+   "sid": "P-cacddc4eac",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 67,
+    "人体解剖学（补考重修）": 70,
+    "健康评估": 67,
+    "内科护理学": 31,
+    "基础护理学": 60,
+    "外科护理学": 60,
+    "生理学": 60,
+    "药理学": 67
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.48,
+   "level": "NORMAL",
+   "sid": "P-31cc49941b",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 66,
+    "人体解剖学（补考重修）": 75,
+    "健康评估": 70,
+    "内科护理学": 64,
+    "基础护理学": 74,
+    "外科护理学": 62,
+    "生理学": 62,
+    "药理学": 33
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.74,
+   "level": "NORMAL",
+   "sid": "P-c881d10058",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 65,
+    "人体解剖学（补考重修）": 64,
+    "健康评估": 42,
+    "内科护理学": 63,
+    "基础护理学": 70,
+    "外科护理学": 65,
+    "生理学": 60,
+    "药理学": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.73,
+   "level": "NORMAL",
+   "sid": "P-ee8cd7260a",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 60,
+    "社会工作导论": 68,
+    "社会心理学": 68,
+    "社会政策": 63,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.4,
+   "level": "NORMAL",
+   "sid": "P-a7c015a068",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 62,
+    "人体解剖学（补考重修）": 62,
+    "健康评估": 66,
+    "内科护理学": 77,
+    "基础护理学": 73,
+    "外科护理学": 74,
+    "生理学": 76,
+    "药理学": 62
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.74,
+   "level": "NORMAL",
+   "sid": "P-fb867162cf",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 85,
+    "媒介伦理": 69,
+    "摄影基础": 72,
+    "新媒体运营": 69,
+    "新闻学概论": 81,
+    "新闻采访与写作": 77
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 3.05,
+   "level": "NORMAL",
+   "sid": "P-af69cf6240",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "兽医微生物学": 81,
+    "兽医药理学": 75,
+    "动物生理学": 68,
+    "动物病理学": 69,
+    "动物解剖学": 80
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.82,
+   "level": "NORMAL",
+   "sid": "P-91745fc7dc",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 66,
+    "人体解剖学（补考重修）": 62,
+    "健康评估": 37,
+    "内科护理学": 65,
+    "基础护理学": 76,
+    "外科护理学": 69,
+    "生理学": 76,
+    "药理学": 62
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.76,
+   "level": "NORMAL",
+   "sid": "P-ac8795003c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "临床口腔护理": 66,
+    "口腔内科学": 69,
+    "口腔外科学": 60,
+    "口腔材料学": 60,
+    "口腔解剖生理学": 68,
+    "口腔解剖生理学（补考重修）": 68,
+    "口腔预防医学": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.41,
+   "level": "NORMAL",
+   "sid": "P-79b949ee22",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "心理学基础": 86,
+    "教育学原理": 78,
+    "教育心理学": 86,
+    "教育研究方法": 84,
+    "班级管理": 79,
+    "课程与教学论": 85
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 3.23,
+   "level": "NORMAL",
+   "sid": "P-2383301fa1",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.067,
+   "courses": {
+    "临床护理技术": 69,
+    "兽医微生物学": 73,
+    "兽医微生物学（补考重修）": 64,
+    "兽医药理学": 66,
+    "动物生理学": 75,
+    "动物生理学（补考重修）": 70,
+    "动物病理学": 43,
+    "动物解剖学": 76,
+    "动物解剖学（补考重修）": 73
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.85,
+   "level": "NORMAL",
+   "sid": "P-16cc727ebe",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "交互设计": 69,
+    "平面构成": 60,
+    "排版与印刷": 69,
+    "数字媒体设计": 66,
+    "视觉传达": 60,
+    "设计基础": 65
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.48,
+   "level": "NORMAL",
+   "sid": "P-5f5b7eb43c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "马匹营养学": 80,
+    "马匹解剖生理": 70,
+    "马房管理": 74,
+    "马术基础": 81,
+    "骑术训练": 81
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.91,
+   "level": "NORMAL",
+   "sid": "P-5353f8cb97",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人力资源管理": 62,
+    "会计学基础": 71,
+    "管理学原理": 69,
+    "经济学基础": 61,
+    "运营管理": 67
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.53,
+   "level": "NORMAL",
+   "sid": "P-35e358b18f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 69,
+    "人体解剖学（补考重修）": 73,
+    "健康评估": 71,
+    "内科护理学": 64,
+    "基础护理学": 66,
+    "外科护理学": 42,
+    "生理学": 64,
+    "药理学": 65
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.55,
+   "level": "NORMAL",
+   "sid": "P-dfeb8e4958",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 62,
+    "人体解剖学（补考重修）": 73,
+    "健康评估": 66,
+    "内科护理学": 63,
+    "基础护理学": 74,
+    "外科护理学": 35,
+    "生理学": 74,
+    "药理学": 66
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.67,
+   "level": "NORMAL",
+   "sid": "P-98fc2f55d6",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 60,
+    "社会学概论": 60,
+    "社会工作导论": 61,
+    "社会心理学": 60,
+    "社会政策": 63,
+    "社会调查方法": 63
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.41,
+   "level": "NORMAL",
+   "sid": "P-82aed3c71f",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "心理辅导": 70,
+    "社会学概论": 78,
+    "社会政策": 62,
+    "社会服务管理": 75,
+    "社会调查方法": 68,
+    "社区工作": 35
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.57,
+   "level": "NORMAL",
+   "sid": "P-d95ea5bb8e",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.075,
+   "courses": {
+    "人体解剖学": 66,
+    "人体解剖学（补考重修）": 74,
+    "健康评估": 76,
+    "内科护理学": 42,
+    "基础护理学": 80,
+    "外科护理学": 69,
+    "生理学": 81,
+    "药理学": 78
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.9,
+   "level": "NORMAL",
+   "sid": "P-52e9320cda",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "临床护理技术": 78,
+    "兽医微生物学": 80,
+    "兽医药理学": 73,
+    "动物生理学": 72,
+    "动物病理学": 74,
+    "动物解剖学": 70
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 3.25,
+   "level": "NORMAL",
+   "sid": "P-fa924d33a7",
+   "trend": "declining"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "作物栽培学": 66,
+    "农业生态学": 67,
+    "土壤学": 65,
+    "植物保护": 60,
+    "植物学": 60,
+    "遗传学": 63
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.63,
+   "level": "NORMAL",
+   "sid": "P-5938b21dbf",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 69,
+    "社会学概论": 60,
+    "社会工作导论": 66,
+    "社会心理学": 65,
+    "社会政策": 60,
+    "社会调查方法": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.46,
+   "level": "NORMAL",
+   "sid": "P-80a0b1c325",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "马匹疾病防治": 60,
+    "马匹营养学": 60,
+    "马匹解剖生理": 64,
+    "马房管理": 67,
+    "马术基础": 68,
+    "骑术训练": 61
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.7,
+   "level": "NORMAL",
+   "sid": "P-a0358031f9",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "交互设计": 61,
+    "平面构成": 73,
+    "平面构成（补考重修）": 68,
+    "排版与印刷": 73,
+    "排版与印刷（补考重修）": 70,
+    "数字媒体设计": 60,
+    "数字媒体设计（补考重修）": 60,
+    "视觉传达": 66,
+    "视觉传达（补考重修）": 63,
+    "设计基础": 75,
+    "设计基础（补考重修）": 64
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.73,
+   "level": "NORMAL",
+   "sid": "P-1d38d330a5",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 66,
+    "人体解剖学（补考重修）": 73,
+    "健康评估": 74,
+    "内科护理学": 82,
+    "基础护理学": 73,
+    "外科护理学": 78,
+    "生理学": 68,
+    "药理学": 80
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.95,
+   "level": "NORMAL",
+   "sid": "P-541d15c1ab",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.055,
+   "courses": {
+    "三维建模": 61,
+    "三维建模（补考重修）": 68,
+    "交互设计": 60,
+    "交互设计（补考重修）": 63,
+    "动画原理": 60,
+    "动画原理（补考重修）": 65,
+    "影视后期": 60,
+    "影视后期（补考重修）": 60,
+    "数字图像处理": 60,
+    "数字图像处理（补考重修）": 33,
+    "角色设计": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 4,
+   "gpa": 2.5,
+   "level": "NORMAL",
+   "sid": "P-613671121c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 69,
+    "媒介伦理": 68,
+    "摄影基础": 60,
+    "新媒体运营": 60,
+    "新闻学概论": 68,
+    "新闻采访与写作": 69
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.45,
+   "level": "NORMAL",
+   "sid": "P-3b19017612",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "心理学基础": 70,
+    "教育学原理": 70,
+    "教育心理学": 74,
+    "教育研究方法": 72,
+    "班级管理": 79,
+    "课程与教学论": 71
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.78,
+   "level": "NORMAL",
+   "sid": "P-218231563b",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "操作系统": 80,
+    "数据库原理": 73,
+    "数据结构": 84,
+    "程序设计": 69,
+    "计算机网络": 68
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.75,
+   "level": "NORMAL",
+   "sid": "P-471591f98c",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "交互设计": 73,
+    "平面构成": 39,
+    "排版与印刷": 73,
+    "数字媒体设计": 69,
+    "视觉传达": 79,
+    "设计基础": 79
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.88,
+   "level": "NORMAL",
+   "sid": "P-87c799fb83",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人力资源管理": 61,
+    "会计学基础": 60,
+    "管理学原理": 61,
+    "经济学基础": 60,
+    "运营管理": 60
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.29,
+   "level": "NORMAL",
+   "sid": "P-adc48b8609",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "传播学原理": 76,
+    "媒介伦理": 69,
+    "摄影基础": 71,
+    "新媒体运营": 71,
+    "新闻学概论": 80,
+    "新闻采访与写作": 70
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.95,
+   "level": "NORMAL",
+   "sid": "P-e820bbde85",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.1,
+   "courses": {
+    "导游业务": 70,
+    "旅游学概论": 74,
+    "旅游市场营销": 39,
+    "旅游经济学": 62,
+    "旅游规划": 60,
+    "酒店管理": 60
+   },
+   "failed_courses": 1,
+   "failed_credits": 3,
+   "gpa": 2.68,
+   "level": "NORMAL",
+   "sid": "P-4a956e98dd",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "心理辅导": 65,
+    "社会学概论": 73,
+    "社会政策": 64,
+    "社会服务管理": 69,
+    "社会调查方法": 68,
+    "社区工作": 61
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.48,
+   "level": "NORMAL",
+   "sid": "P-325b533963",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "个案工作": 67,
+    "社会学概论": 71,
+    "社会工作导论": 74,
+    "社会心理学": 78,
+    "社会政策": 65,
+    "社会调查方法": 69
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.75,
+   "level": "NORMAL",
+   "sid": "P-e44b7bfa54",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 71,
+    "人体解剖学（补考重修）": 68,
+    "健康评估": 77,
+    "内科护理学": 79,
+    "基础护理学": 76,
+    "外科护理学": 73,
+    "生理学": 73,
+    "药理学": 81
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 3.06,
+   "level": "NORMAL",
+   "sid": "P-164afadf9b",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 73,
+    "人体解剖学（补考重修）": 71,
+    "健康评估": 74,
+    "内科护理学": 74,
+    "基础护理学": 76,
+    "外科护理学": 79,
+    "生理学": 69,
+    "药理学": 69
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.92,
+   "level": "NORMAL",
+   "sid": "P-5e2f4ff9d1",
+   "trend": "stable"
+  },
+  {
+   "absence_rate": 0.0,
+   "courses": {
+    "人体解剖学": 76,
+    "人体解剖学（补考重修）": 78,
+    "健康评估": 65,
+    "内科护理学": 64,
+    "基础护理学": 70,
+    "外科护理学": 66,
+    "生理学": 64,
+    "药理学": 64
+   },
+   "failed_courses": 0,
+   "failed_credits": 0,
+   "gpa": 2.87,
+   "level": "NORMAL",
+   "sid": "P-303df137bd",
+   "trend": "stable"
+  }
+ ]
+}

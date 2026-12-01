@@ -38,12 +38,11 @@ import os
 import statistics
 from collections import Counter
 
-import pandas as pd
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_XLSX = r"D:\Genshin Impact\学生学业预警数据集（4424名学生·真实数据）.xlsx"
 DEFAULT_OUT = os.path.join(ROOT, "data", "students_real.json")
+DEFAULT_PROFILE_OUT = os.path.join(ROOT, "data", "profile_subset.json")
 
 # --------------------------------------------------------------------------
 # 1. 专业 → 课程目录（课程名, 学分）
@@ -105,6 +104,129 @@ def stable_int(*parts):
 def make_name(sid):
     n = stable_int("name", sid)
     return SURNAMES[n % len(SURNAMES)] + GIVEN[(n // 97) % len(GIVEN)]
+
+
+# --------------------------------------------------------------------------
+# 2b. 画像子集（RAG 语料层用）：抽样 + 哈希脱敏
+# --------------------------------------------------------------------------
+#: 画像脱敏盐：换盐即换一套假学号，salt 写进 meta 便于复核
+PROFILE_SALT = "sws-portrait-v1"
+
+#: 画像卡保留的字段。前 5 项是方案里点名的口径（GPA / 挂科门数 / 缺勤率 /
+#: 已修课程 / 等级）；failed_credits 与 trend 是规则引擎判级的**必要输入**
+#: （橙级要看挂科学分、黄蓝级要看趋势），不带上它们「等级」就无法由规则复算，
+#: 反事实扰动也无从判定。两者都是计数 / 枚举，不含个人信息。
+PROFILE_KEYS = ("gpa", "failed_courses", "failed_credits", "absence_rate",
+                "trend", "courses", "level")
+
+
+def hash_sid(sid, salt=PROFILE_SALT):
+    """学号 → 不可逆短哈希（保留可追溯的稳定映射，但无法反推原学号）。"""
+    raw = ("%s|%s" % (salt, sid)).encode("utf-8")
+    return "P-" + hashlib.sha256(raw).hexdigest()[:10]
+
+
+def _rule_level(record):
+    """用项目规则引擎判级（唯一口径），不引入第二套阈值。"""
+    import os as _os
+    import sys as _sys
+    root = _os.path.dirname(os.path.dirname(_os.path.abspath(__file__)))
+    if root not in _sys.path:
+        _sys.path.insert(0, root)
+    from resolution_engine import classify_profile
+    return classify_profile(record)
+
+
+def build_profile(record):
+    """一条真实学生记录 → 一张脱敏画像卡（字段见 PROFILE_KEYS）。"""
+    level = _rule_level(record)
+    courses = dict(record.get("courses") or {})
+    card = {
+        "sid": hash_sid(record["sid"]),
+        "gpa": round(float(record["gpa"]), 2),
+        "failed_courses": int(record["failed_courses"]),
+        "failed_credits": int(record.get("failed_credits", 0)),
+        "absence_rate": round(float(record["absence_rate"]), 3),
+        "trend": record.get("trend", "stable"),
+        "courses": courses,
+        "level": level,
+    }
+    return card
+
+
+def sample_profiles(students, n=200, seed=7):
+    """按规则等级分层抽样 n 张画像卡（每档均分，档内按稳定哈希取点）。
+
+    分层而不是整体随机：五档都要有足够样本，A 类画像题、C 类判定题、F 类
+    反事实题才能按档均衡；档内用 `stable_int(seed, sid)` 排序取前 k 个，
+    同 seed 在任何机器上得到同一批学生。某档不足时把余量摊给其它档。
+    """
+    from collections import defaultdict
+
+    by_level = defaultdict(list)
+    for sid, rec in students.items():
+        by_level[_rule_level(rec)].append(sid)
+
+    levels = ("RED", "ORANGE", "YELLOW", "BLUE", "NORMAL")
+    picked, quotas = [], {}
+    per = n // len(levels)
+    extra = n - per * len(levels)
+    for i, lv in enumerate(levels):
+        quotas[lv] = per + (1 if i < extra else 0)
+
+    for lv in levels:
+        rows = sorted(by_level.get(lv, []), key=lambda s: (stable_int("profile", seed, s), s))
+        picked.extend((lv, sid) for sid in rows[:quotas[lv]])
+
+    # 兜底：某些档样本不足时，从剩余学生里按稳定顺序补到 n
+    if len(picked) < n:
+        chosen = {sid for _lv, sid in picked}
+        rest = sorted((sid for sid in students if sid not in chosen),
+                      key=lambda s: (stable_int("profile", seed, s), s))
+        for sid in rest[:n - len(picked)]:
+            picked.append((_rule_level(students[sid]), sid))
+    return [build_profile(students[sid]) for _lv, sid in picked[:n]]
+
+
+def write_profile_subset(students, out, n=200, seed=7):
+    """写 data/profile_subset.json：只报聚合指标的学生画像子集。"""
+    profiles = sample_profiles(students, n=n, seed=seed)
+    levels = Counter(p["level"] for p in profiles)
+    payload = {
+        "meta": {
+            "purpose": "RAG 语料层的画像卡来源（查询 / 判定 / 反事实题的实体层）",
+            "source": "data/students_real.json（源自 UCI #697，4424 名真实学生）",
+            "rows": len(profiles),
+            "sample": {"n": n, "seed": seed, "method": "按规则等级分层，档内稳定哈希取点"},
+            "salt": PROFILE_SALT,
+            "id_format": "P-<sha256(salt|学号)[:10]>",
+            "fields": list(PROFILE_KEYS),
+            "level_engine": "resolution_engine.classify_profile（与三种推理方法同一口径）",
+            "level_distribution": {lv: levels.get(lv, 0) for lv in
+                                   ("RED", "ORANGE", "YELLOW", "BLUE", "NORMAL")},
+            "dropped": ["name", "gender", "age", "major", "study_mode", "fees_paid",
+                        "admission_grade", "sem1_*", "sem2_*", "dataset_level*",
+                        "dataset_reason", "outcome", "failed_courses_total"],
+            "notes": [
+                "只保留判级必需的连续 / 枚举字段，姓名、专业、年龄等可识别信息一律不落盘。",
+                "failed_credits 与 trend 是规则引擎判级的必要输入（橙级看学分、黄蓝级看趋势），带上它们等级才可复算。",
+                "其余 4224 名学生不入语料，仅用于评测「库外实体应被拒答」。",
+            ],
+        },
+        "profiles": profiles,
+    }
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1, sort_keys=True)
+    print("画像子集已写入 %s（%d 张，seed=%d）" % (out, len(profiles), seed))
+    print("画像等级分布：" + " ".join("%s=%d" % (lv, levels.get(lv, 0))
+                                for lv in ("RED", "ORANGE", "YELLOW", "BLUE", "NORMAL")))
+    return payload
+
+
+def load_students_json(path):
+    """xlsx 不在本机时的等价入口：直接读已导入的 data/students_real.json。"""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)["students"]
 
 
 # --------------------------------------------------------------------------
@@ -198,14 +320,12 @@ LEVEL_MAP = {
 }
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--xlsx", default=DEFAULT_XLSX)
-    ap.add_argument("--out", default=DEFAULT_OUT)
-    args = ap.parse_args()
+def _read_xlsx(path):
+    """读 Excel 两张表并逐行对齐，返回 {sid: record}。"""
+    import pandas as pd
 
-    main_df = pd.read_excel(args.xlsx, sheet_name=0)
-    raw_df = pd.read_excel(args.xlsx, sheet_name=1)
+    main_df = pd.read_excel(path, sheet_name=0)
+    raw_df = pd.read_excel(path, sheet_name=1)
     if len(main_df) != len(raw_df):
         raise SystemExit("两张表行数不一致：%d vs %d" % (len(main_df), len(raw_df)))
     # 行对齐校验：主表「一学期选课数」必须等于原表 enrolled
@@ -218,7 +338,40 @@ def main():
     for i in range(len(main_df)):
         rec = build_record(main_df.iloc[i], raw_df.iloc[i])
         students[rec["sid"]] = rec
+    return students
 
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--xlsx", default=DEFAULT_XLSX)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--from-json", default=DEFAULT_OUT,
+                    help="xlsx 不在本机时，从已导入的 students_real.json 读学生")
+    ap.add_argument("--sample", type=int, default=0,
+                    help="另出一份脱敏画像子集（0 = 不出），例如 --sample 200")
+    ap.add_argument("--seed", type=int, default=7, help="画像抽样种子")
+    ap.add_argument("--profile-out", default=DEFAULT_PROFILE_OUT)
+    ap.add_argument("--force-json", action="store_true",
+                    help="即使 Excel 存在也从 JSON 读（调试用）")
+    args = ap.parse_args()
+
+    use_xlsx = os.path.exists(args.xlsx) and not args.force_json
+    if use_xlsx:
+        students = _read_xlsx(args.xlsx)
+        _write_payload(students, args)
+    else:
+        # 没有原始 Excel：口径完全一致地复用已导入的 JSON（字段相同）
+        if not os.path.exists(args.from_json):
+            raise SystemExit("既没有 --xlsx（%s），也没有 %s" % (args.xlsx, args.from_json))
+        students = load_students_json(args.from_json)
+        print("未找到原始 Excel，改用已导入的 %s（%d 名）" % (args.from_json, len(students)))
+
+    if args.sample:
+        write_profile_subset(students, args.profile_out, n=args.sample, seed=args.seed)
+
+
+def _write_payload(students, args):
+    """把学生字典落成 data/students_real.json（与旧行为逐位一致）。"""
     levels = Counter(r["dataset_level"] for r in students.values())
     outcomes = Counter(r["outcome"] for r in students.values())
     majors = Counter(r["major"] for r in students.values())

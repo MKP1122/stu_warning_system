@@ -1,20 +1,20 @@
 # 低资源条件下的对比式语义约束 RAG 框架
 
-**应用域：学业预警问答 ｜ 路线：保留式重构**
+**应用域：学业预警问答 ｜ 路线：保留式重构 + 页面换主题**
 
 | 项目 | 取值 |
 | --- | --- |
 | 输入 / 输出 | 自然语言问题 → 答案 + 引用片段 + 幻觉提示 |
 | 低资源口径 | 标注问答 320 题（人工仅 40）+ 干净片段约 380 条 + 无句级平行语料（仅 120 条术语对照） |
 | 双语口径 | 教务文档真实的中英混排：数据结构 / Data Structures / DS，不是冷门语种 |
-| 交付物 | 可运行代码 + `results/rag/metrics.csv` + 控制台同表打印；不写报告、不出图、不新增页面 |
-| 旧页面 | `app.py` 及报告/可视化模块冻结保留，只保证旧页面可启动 |
+| 交付物 | 可运行代码 + RAG 控制台页面 + `results/rag/metrics.csv` + 控制台同表打印；不写报告、不生成 SVG |
+| 页面 | 旧预警列表 / 详情 / 数据集页下线，`app.py` 改为 RAG 问答与指标控制台 |
 
 ## 一、结论
 
 1. 业务域不变，任务从「判等级」换成「答问题」；判等级仍由规则引擎做，只用它生成标准答案。
 2. 流水线八步：意图识别 → 实体链接 → 混合召回 → 定向扩展 → 融合重排 → 可信度门 → 生成 → 双层校验与风险门。
-3. 删除 `search/mcts.py`（202 行）、`generate_deliverables.py`（384 行）、`experiments.py` 的 mcts 分支与旧对比主体（200 行），共 786 行，保留约 90%；其余模块换岗或冻结。
+3. 删除 2553 行、保留约 67%：搜索内核只留 BFS / A*，报告生成入口、旧报告层、旧可视化层与旧页面一起清掉；`app.py` 与模板/样式改造为 RAG 控制台，其余模块换岗保留。
 4. 三个旧引擎只做门与反证：D-S 判参考可信度，贝叶斯网络估幻觉概率，归结引擎给 claim 反证。
 5. 幻觉率用 F 类反事实扰动题客观判定：扰动画像字段使 gold 改变，模型仍答旧值即为幻觉。
 
@@ -35,13 +35,18 @@ MCTS 被删除：分支价值由双塔分 + 关系先验直接给出，随机模
 | 对象 | 行数 | 处置 | 一句话理由 |
 | --- | --- | --- | --- |
 | `search/mcts.py` | 202 | 删整文件 | 岗位被双塔分替代 |
-| `generate_deliverables.py` | 384 | 删整文件 | 报告生成入口，且依赖 mcts |
+| `generate_deliverables.py` | 384 | 删整文件 | 旧报告生成入口，且依赖 mcts |
 | `experiments.py` | 约 200 | 重写 | 三算法对比改为 A/B/C 九组 |
-| `eval/report.py` / `deliverables.py` / `failure_cases.py` / `viz/` | 1587 | 冻结 | `app.py` → `deliverables.py` → `report.py` 有导入链，删了旧页面启动即 ImportError |
-| `viz/cases/*.svg`、`results/06_*` | 236KB | 冻结 | 旧页面缩略图仍引用，不删不重新生成 |
+| `eval/report.py` | 474 | 删整文件 | 旧五段式报告无消费方 |
+| `eval/deliverables.py` | 217 | 删整文件 | 旧页面下线后无处装配 |
+| `eval/failure_cases.py` | 443 | 删整文件 | 只服务旧失败案例报告 |
+| `viz/search_tree_viz.py` | 453 | 删整文件 | 旧搜索树 SVG 不在新交付内 |
+| `eval/metrics.py` 旧扩展节点段 | 约 180 | 删 | 新框架无搜索树，旧报告也已删 |
+| `viz/cases/*.svg`、`results/06_*` | 236KB | 删 | 旧页面缩略图不再引用 |
+| `app.py` + 模板 + 样式 | 约 1221 | 改造 | 换成 RAG 问答与指标控制台 |
 | `data/students_real.json` | 2.9MB | 抽样脱敏 | 200 人入片段，其余作库外实体测拒答 |
 
-`metrics.py` 的 `avg_expanded` 系列保留不动（旧报告依赖），新指标另起函数。
+合计删除 2553 行（202 + 384 + 200 + 474 + 217 + 443 + 453 + 180），保留 5249 / 7802 ≈ 67%；改造约 1300 行，新增约 1800 行（语料 600 / 编码器 350 / 重排 250 / 校验 300 / 页面 300）。
 
 ## 四、流水线
 
@@ -85,25 +90,28 @@ MCTS 被删除：分支价值由双塔分 + 关系先验直接给出，随机模
 
 | 步骤 | 主题 | 核心产物 | 验收一句话 |
 | --- | --- | --- | --- |
-| 1 | 清仓与语料层 | `corpus.json`、`qa_rag.json`、`profile_subset.json` | 数量与扰动断言通过，`import app` 不报错 |
+| 1 | 清仓与语料层 | `corpus.json`、`qa_rag.json`、`profile_subset.json` | 数量与扰动断言通过；旧 `app.py` 到第 7 步重建后再验启动 |
 | 2 | 基线与指标 | BM25、MockGenerator、新指标函数 | B 组三个锚点数字可复现 |
 | 3 | 双语对比编码器 | `enc/dual_encoder.py`、`encoder.json` | dev `Recall@5` 比 BM25 高 ≥ 10 个百分点 |
 | 4 | 混合召回与重排 | BFS 收集模式、A* 意图先验、`rerank.py` | 噪声率 < 10% 且 `Recall@5` 不降 |
 | 5 | 门与校验 | D-S 门、BN 门、`factcheck.py` | 幻觉检出 F1 ≥ 0.75，CFR 显著低于 B 组 |
 | 6 | 实验编排与落盘 | `pipeline.py`、重写的 `experiments.py` | 九组指标无空缺，重跑逐位一致 |
+| 7 | 页面换主题 | 新 `app.py`、`templates/rag.html`、`static/rag.css` | 首页可问答，指标与 CSV 逐位一致 |
 
 ### 步骤 1：清仓与语料层
 
 | 文件 | 动作 | 参数 / 产物 | 验收 |
 | --- | --- | --- | --- |
 | `search/mcts.py` | 整文件删除 | — | 无残留 import |
-| `generate_deliverables.py` | 整文件删除 | — | `import app` 正常 |
+| `generate_deliverables.py`、`eval/report.py`、`eval/deliverables.py`、`eval/failure_cases.py`、`viz/` | 整文件删除 | — | 旧 `app.py` 此时会缺依赖，第 7 步重建后统一验收 |
 | `experiments.py` | 删 mcts 分支与旧对比主体 | 保留 `collect_silent()` | 模块可导入 |
+| `eval/metrics.py` | 删旧扩展节点 / 冗余路径段 | 旧 `avg_expanded` 一并移除 | 旧报告已删，无引用 |
+| `viz/cases/*.svg`、`results/06_*` | 删除 | — | 旧缩略图不再引用 |
 | `data/langpacks/zh_en.tsv` | 从 `kg.py` / `warnings.py` 抽中英对照 | 约 120 行，4 列 TSV | 三种写法指向同一 `doc_id` |
 | `data/corpus.py` | `build_corpus(students, rules, kg_pairs, terms, seed=7)`、`load_corpus(path)` | `data/corpus.json`；380 干净 + 140 噪声 | 各类型 ±10，噪声卡均带 `conflict_with` |
 | `tools/import_students_xlsx.py` | 增加 `--sample 200 --seed 7` | `data/profile_subset.json`，哈希脱敏 | 仅留 GPA / 挂科门数 / 缺勤率 / 已修课程 / 等级 |
 | `data/qa_rag.py` | `build_qa()`、`perturb(qa_item, field, delta)`、`split_doc_level(ratio=(0.6,0.15,0.25))` | `data/qa_rag.json`，320 题 | 六类 80/60/100/40/40/100；F 扰动后等级与 gold 都变；train/test 的 `doc_ids` 无交集 |
-| 命令 | `python -m data.corpus --check`、`python -m data.qa_rag --check`、`python -c "import app"` | — | 三条全通过 |
+| 命令 | `python -m data.corpus --check`、`python -m data.qa_rag --check`、`python -c "import data.corpus, data.qa_rag"` | — | 三条全通过；`import app` 留到第 7 步 |
 
 ### 步骤 2：基线与指标
 
@@ -111,7 +119,7 @@ MCTS 被删除：分支价值由双塔分 + 关系先验直接给出，随机模
 | --- | --- | --- | --- |
 | `retrieve/bm25.py` | 中文 1~3 gram + 英文词切分，IDF 加权 | `k1=1.5, b=0.75`；`search(q,docs,k=20)`、`mine_hard_negs()` | top20 可复现 |
 | `llm/generator.py` | `MockGenerator(seed=7, inject_rate=0.15)`；`LLMGenerator` 走 `client.py` | 注入模式 `normal / stale_value / wrong_relation / unsupported` | 同种子输出一致 |
-| `eval/metrics.py` | 追加 13 个新函数，不动旧 `avg_expanded` | `recall_at_k`、`mrr`、`ndcg`、`noise_rate`、`stale_rate`、`accuracy_l1_l2_l3`、`cite_precision`、`hallucination_rate`、`counterfactual_hallucination_rate`、`detect_prf`、`delta_hr` 等 | 输入统一为 `rows` |
+| `eval/metrics.py` | 追加 13 个新函数 | `recall_at_k`、`mrr`、`ndcg`、`noise_rate`、`stale_rate`、`accuracy_l1_l2_l3`、`cite_precision`、`hallucination_rate`、`counterfactual_hallucination_rate`、`detect_prf`、`delta_hr` 等 | 输入统一为 `rows`；口径唯一来源 |
 | `eval/smoke.py` | 只跑 B 组前 20 题 | 控制台打印 `Recall@5`、L1、幻觉率 | `results/rag/runs/B_smoke.json`，两次一致 |
 
 ### 步骤 3：双语对比编码器
@@ -166,6 +174,17 @@ MCTS 被删除：分支价值由双塔分 + 关系先验直接给出，随机模
 | C5 | `no_version` | 双塔+子图 / 有（去第 8 维） / 有 |
 | C6 | `bfs_only` | 双塔 + BFS 全展开 / 有 / 有 |
 
+### 步骤 7：页面换主题
+
+| 文件 | 动作 | 参数 / 产物 | 验收 |
+| --- | --- | --- | --- |
+| `app.py` | 删 `from eval import deliverables as D` 与旧预警路由；保留 Flask 启动方式 | 新增 `GET /`、`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>` | `python -c "import app"` 通过；旧 `/dashboard` 等路由返回 404 |
+| `POST /api/ask` | 调 `pipeline.answer(q, mode)` | 返回 `answer / cited / halluc_score / 幻觉提示 / D-S 判决 / BN 概率 / 术语覆盖率` | 切换 mode 结果随之变化 |
+| `GET /api/metrics` | 读 `results/rag/metrics.csv` | 表格 JSON | 与 CSV 逐位一致 |
+| `templates/rag.html` | 替换旧模板：问题输入框 + mode 下拉 + 答案卡 + 引用片段列表 + 幻觉提示区 + 九组指标表 | 深色渐变 + 毛玻璃卡片 + 红色强调色 | 首页可完整走通一次问答 |
+| `static/rag.css` | 替换旧样式 | 与上面同一视觉语言 | 页面无旧预警等级配色残留 |
+| 隐私 | 只显示脱敏 ID 与聚合指标 | 不展示完整个人画像 | 抽查页面无真实学号 / 姓名 |
+
 ## 七、指标
 
 `Recall@5`、`MRR@10`、`nDCG@5`、噪声率、过期条例率、准确率 L1/L2/L3（精确匹配 / 要点覆盖 ≥0.8 / 字符 F1）、引用正确率、幻觉率 HR、**反事实幻觉率 CFR**、检出 P/R/F1、修正增益 ΔHR。
@@ -176,7 +195,7 @@ MCTS 被删除：分支价值由双塔分 + 关系先验直接给出，随机模
 
 ```text
 student_warning_system/
-├── app.py                        # 冻结，不新增路由
+├── app.py                        # 改造：RAG 控制台 + 三个 JSON 接口
 ├── pipeline.py                   # 新增：八步编排
 ├── experiments.py                # 重写：九组实验唯一入口
 ├── data/  corpus.py, qa_rag.py, langpacks/zh_en.tsv, profile_subset.json
@@ -187,7 +206,7 @@ student_warning_system/
 ├── ml/    evidence_value.py（由 path_value_clf.py 改造）
 ├── search/    state, graph, bfs, astar, heuristic（mcts 已删）
 ├── expert/rules.py, optimize/ga.py, eval/{metrics,ablation,smoke}.py
-├── eval/{report,deliverables,failure_cases}.py + viz/   # 冻结
+├── templates/rag.html, static/rag.css   # 替换旧模板与样式
 └── results/rag/{metrics.csv, runs/, encoder.json}
 ```
 
@@ -195,9 +214,9 @@ student_warning_system/
 
 ## 九、纪律与风险
 
-1. 指标只在 `eval/metrics.py` 定义；结论只引用 `metrics.csv`，不手抄数字。
+1. 指标只在 `eval/metrics.py` 定义；结论与页面数字都只引用 `metrics.csv`，不手抄。
 2. 默认 mock、可复现；`--live` 才请求真实模型，失败显式报错，不静默退回 mock。
 3. 同源泄漏：gold 与知识库同源于规则，靠 doc 级划分 + 40 题人工难集 + F 类扰动对冲。
 4. 符号反证依赖封闭世界假设，只对完备字段启用，CSV 需注明启用范围。
 5. mock 幻觉率是注入参数，只能证明机制有效；真实结论必须跑 `--live` 40 题子集。
-6. 隐私：画像只入脱敏抽样 200 人，输出只报聚合指标。
+6. 隐私：画像只入脱敏抽样 200 人，页面只显示脱敏 ID 与聚合指标。

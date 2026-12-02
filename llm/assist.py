@@ -54,7 +54,7 @@ LLM 来源
 默认 MockProvider：纯确定性、零依赖、可复现，保证离线也能跑完整实验。
 真实 LLM 通过 OpenAICompatibleProvider 接入（OpenAI 兼容 /chat/completions），
 配置全部走环境变量：LLM_ENDPOINT / LLM_MODEL / LLM_API_KEY / LLM_TIMEOUT /
-LLM_ENABLE_THINKING / LLM_REASONING_EFFORT / LLM_INSECURE；密钥不写进源码、
+LLM_ENABLE_THINKING / LLM_REASONING_EFFORT；密钥不写进源码、
 不打印明文。python experiments.py --live 才真正发请求；不带 --live 全程离线。
 provider 记录 last_ok / last_error / calls，明确区分「真的调通了」与
 「静默退化成弃权」，不让网络失败假扮成评估结论。
@@ -283,8 +283,7 @@ class OpenAICompatibleProvider:
     )
     PROMPT = PATH_PROMPT              # 兼容旧引用
 
-    def __init__(self, endpoint=None, model=None, api_key=None, timeout=None,
-                 insecure=None):
+    def __init__(self, endpoint=None, model=None, api_key=None, timeout=None):
         # 配置只从环境变量/显式参数取，密钥不写进源码、不写进文档。
         raw = (endpoint if endpoint is not None
                else os.environ.get("LLM_ENDPOINT", DEFAULT_LLM_ENDPOINT))
@@ -306,10 +305,6 @@ class OpenAICompatibleProvider:
                                  else os.environ.get("LLM_TIMEOUT", 60))
         except (TypeError, ValueError):
             self.timeout = 60.0
-        if insecure is None:
-            insecure = os.environ.get("LLM_INSECURE", "").strip().lower() in (
-                "1", "true", "yes", "on")
-        self.insecure = bool(insecure)
         # 调用状态：用于区分「真的调通了」与「静默退化成弃权」
         self.calls = 0
         self.last_ok = False
@@ -400,19 +395,10 @@ class OpenAICompatibleProvider:
         req = urllib.request.Request(self.endpoint, data=payload,
                                      headers=headers, method="POST")
 
-        # 默认开启 TLS 证书校验；仅当端点使用自签证书且显式设置
-        # LLM_INSECURE=1 时才关闭，避免无谓地降低安全性。
-        ctx = None
-        if self.insecure:
-            import ssl
-            ctx = ssl.create_default_context()
-            ctx.check_hostname = False
-            ctx.verify_mode = ssl.CERT_NONE
-
+        # TLS 一律校验证书，不提供关闭通道。
         t0 = time.time()
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout,
-                                        context=ctx) as resp:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             self.last_latency = time.time() - t0
             # 无论后面解析是否成功，只要拿到响应就记用量（失败请求也可能计费）

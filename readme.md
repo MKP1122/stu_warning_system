@@ -6,12 +6,12 @@
 
 1. **学业预警规则推理（已交付）**：4424 名真实学生（UCI #697），三种推理方法——归结演绎（确定性）、D-S 证据理论（不确定性）、贝叶斯网络（不确定性）——判 5 级预警，配 Web 页面。
 2. **知识图谱多跳问答（已交付）**：自建课程领域图谱（677 三元组 / 240 实体 / 9 关系），把 2~4 跳问答（22 条）建模成状态空间搜索，BFS / A* 两套内核，GA 优化启发函数 h(n)，LLM 只给节点评估值，叠加「规则专家 + 学习评估器 + 启发搜索」混合架构。
-3. **迁移到对比式语义约束 RAG（进行中）**：任务从「判等级」换成「答问题」，判等级仍由规则引擎做、只用来生成标准答案。方案见 `docs/实现方案_对比式语义约束RAG.md`，**当前进度 = 步骤一（清仓与语料层）**。
+3. **迁移到对比式语义约束 RAG（进行中）**：任务从「判等级」换成「答问题」，判等级仍由规则引擎做、只用来生成标准答案。方案见 `docs/实现方案_对比式语义约束RAG.md`，**当前进度 = 步骤二（BM25 基线）完成，B 组 mock 与 live 均已跑通**。
 
 | 迁移步骤 | 状态 |
 | --- | --- |
 | 1 清仓与语料层（语料 520 片段 + 问答集 420 题） | ✅ 完成 |
-| 2 基线与指标（BM25 / MockGenerator / 13 个新指标） | 待做 |
+| 2 基线与指标（BM25 / MockGenerator / 14 个新指标） | ✅ 完成 |
 | 3 双语对比编码器 | 待做 |
 | 4 混合召回与重排 | 待做 |
 | 5 门与校验 | 待做 |
@@ -169,7 +169,7 @@ $env:LLM_API_KEY = "<真实密钥>"
 # 步骤六落地后：python experiments.py --groups all --live
 ```
 
-可覆盖变量：`LLM_ENDPOINT`（base URL 会自动补全 `/chat/completions`）、`LLM_MODEL`、`LLM_TIMEOUT`、`LLM_ENABLE_THINKING`、`LLM_REASONING_EFFORT`、`LLM_INSECURE`（仅自签证书端点）。密钥不写进源码、不打印明文。解析层对 ````json` 围栏、`<think>` 段、中文维度名、`reasoning_content` 做了容错；请求失败会显式报错并弃权，不会静默退回 mock。
+可覆盖变量：`LLM_ENDPOINT`（base URL 会自动补全 `/chat/completions`）、`LLM_MODEL`、`LLM_TIMEOUT`、`LLM_ENABLE_THINKING`、`LLM_REASONING_EFFORT`。密钥不写进源码、不打印明文。解析层对 ````json` 围栏、`<think>` 段、中文维度名、`reasoning_content` 做了容错；请求失败会显式报错并弃权，不会静默退回 mock。
 
 ## 十、迁移步骤一：语料层与问答集
 

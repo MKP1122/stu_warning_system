@@ -18,17 +18,14 @@ C / C1~C6 按方案第 3~5 步逐步落地，此处直接抛 NotImplementedError
 """
 
 import os
-import re
 
 from data.corpus import load_corpus
 from retrieve import bm25
+from retrieve.entity_key import promote_entity_key as _promote
 from llm.client import build_client
 from llm.generator import LLMGenerator, MockGenerator
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-#: 学号：P- 加 10 位十六进制
-SID_RE = re.compile(r"P-[0-9a-f]{10}")
 
 #: mode → (组名, 落地步骤)
 MODE_INFO = {
@@ -84,25 +81,8 @@ class Context(object):
 
 
 def promote_entity_key(question, hits, ctx):
-    """
-    实体键精确匹配：问题里出现学号时，把该生画像卡提到第一位。
-
-    为什么需要单列一条规则：学号是确定性主键，BM25 却排不动它。画像卡正文长、
-    噪声卡极短，`b=0.75` 的长度归一化正好把稀有学号 token 的 idf 优势抵消掉，
-    实测「学生 P-xxxx 的绩点是多少」里五张噪声卡齐刷刷排在画像卡前面。
-    这条规则只认学号这种精确键，不做任何语义扩展，仍是「标准 RAG + 元数据过滤」，
-    不算引入双语/对比能力（那是第 3、4 步的事）。
-
-    hits: [(doc_id, score)]，返回重排后的新列表。
-    """
-    match = SID_RE.search(question or "")
-    if not match:
-        return hits
-    target = "profile_%s" % match.group(0)
-    if target not in ctx.doc_by_id:
-        return hits
-    return [(target, hits[0][1] if hits else 0.0)] + [
-        (doc_id, score) for doc_id, score in hits if doc_id != target]
+    """兼容旧调用：转交 `retrieve.entity_key`，口径只留一份。"""
+    return _promote(question, hits, ctx.doc_by_id)
 
 
 def retrieve(question, mode, ctx, k=3):
@@ -115,7 +95,7 @@ def retrieve(question, mode, ctx, k=3):
     if mode == "A":
         return [], [], []
 
-    hits = promote_entity_key(question, ctx.index.search(question, k=20), ctx)
+    hits = _promote(question, ctx.index.search(question, k=20), ctx.doc_by_id)
     ids = [doc_id for doc_id, _ in hits[:5]]
     refs = [ctx.doc_by_id[i] for i, _ in hits[:k] if i in ctx.doc_by_id]
     return ids, refs, []

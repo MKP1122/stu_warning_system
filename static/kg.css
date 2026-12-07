@@ -1,0 +1,121 @@
+/* /kg 演示页专用样式：沿用 style.css 的深色玻璃拟态变量与 #e94560 重点色 */
+
+.kg-hero {
+  background: linear-gradient(135deg, rgba(233, 69, 96, .20), rgba(255, 255, 255, .04));
+  border: 1px solid rgba(233, 69, 96, .34);
+}
+.kg-hero h1 { font-size: 26px; }
+.kg-sub { color: var(--muted); font-size: 14px; margin: 8px 0 0; line-height: 1.7; }
+.kg-metrics {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  gap: 12px; margin-top: 18px;
+}
+.kg-metric {
+  background: rgba(0, 0, 0, .24); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 6px; text-align: center;
+}
+.kg-metric b { display: block; font-size: 25px; color: #fff; line-height: 1.1; }
+.kg-metric span { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.kg-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; background: rgba(233, 69, 96, .18);
+  color: #ffb3c0; border: 1px solid rgba(233, 69, 96, .4);
+  margin-right: 6px;
+}
+.kg-tag.ok { background: rgba(52, 211, 153, .14); color: #8ff0c8; border-color: rgba(52, 211, 153, .35); }
+.kg-tag.warn { background: rgba(251, 191, 36, .14); color: #fcd34d; border-color: rgba(251, 191, 36, .35); }
+
+.kg-note {
+  font-size: 12.5px; color: var(--muted); line-height: 1.75;
+  background: rgba(255, 255, 255, .04); border-left: 3px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; margin-top: 14px;
+}
+
+.kg-scroll { overflow-x: auto; }
+.tbl.compact th, .tbl.compact td { padding: 8px 10px; font-size: 13px; }
+.tbl.compact th { white-space: nowrap; }
+.tbl tr.hl { background: rgba(233, 69, 96, .12); }
+.tbl tr.hl td:first-child { color: #ffb3c0; font-weight: 700; }
+.tbl td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl td.wrap { min-width: 220px; white-space: normal; line-height: 1.5; }
+
+details.kg-fold {
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 12px;
+}
+details.kg-fold > summary {
+  cursor: pointer; font-weight: 600; font-size: 15px; color: var(--text);
+  list-style: none; padding-left: 20px; position: relative;
+}
+details.kg-fold > summary::-webkit-details-marker { display: none; }
+details.kg-fold > summary::before {
+  content: "▸"; position: absolute; left: 0; color: var(--accent);
+  transition: transform .15s ease;
+}
+details.kg-fold[open] > summary { color: #ffb3c0; margin-bottom: 10px; }
+details.kg-fold[open] > summary::before { transform: rotate(90deg); }
+
+.kg-five h4 {
+  margin: 14px 0 6px; font-size: 12px; letter-spacing: 1px;
+  color: #ffb3c0; text-transform: uppercase;
+}
+.kg-five ul { margin: 0; padding-left: 20px; }
+.kg-five li { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 4px; }
+.kg-concl {
+  background: rgba(233, 69, 96, .10); border-left: 3px solid var(--accent);
+  padding: 11px 14px; border-radius: 8px; font-size: 13px;
+  line-height: 1.75; color: var(--text); margin-top: 8px;
+}
+.kg-table-cap { font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+
+.kg-svg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.kg-svg {
+  background: rgba(0, 0, 0, .24); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; display: flex; flex-direction: column;
+}
+.kg-svg h3 { margin: 0 0 6px; }
+.kg-svg p { font-size: 12.5px; margin: 0 0 12px; }
+/* 搜索树 SVG 分辨率很大（真实内核展开），页内空间放不下：
+   只放一张小缩略图，整块是链接，点击在新标签页看高清全图 */
+.kg-svg-link {
+  display: block; margin-top: auto; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .18); background: #eef2f7;
+  text-decoration: none;
+}
+.kg-svg .thumb {
+  display: block; width: 100%; height: 200px; object-fit: contain;
+  background: #eef2f7; transition: transform .18s ease;
+}
+.kg-svg-link:hover .thumb { transform: scale(1.03); }
+.kg-svg .open-hint {
+  display: block; text-align: center; padding: 9px 8px; font-size: 12.5px;
+  color: #ffb3c0; background: rgba(0, 0, 0, .34);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.kg-svg-link:hover .open-hint { color: #fff; background: rgba(233, 69, 96, .34); }
+.kg-missing { color: #fcd34d; font-size: 13px; }
+
+.kg-case {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: rgba(255, 255, 255, .03); margin-bottom: 10px; padding: 10px 14px;
+}
+.kg-case summary { cursor: pointer; font-size: 13.5px; }
+.kg-case .cid { color: var(--accent); font-weight: 700; margin-right: 8px; }
+.kg-case .kind {
+  display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px;
+  background: rgba(233, 69, 96, .18); color: #ffb3c0; margin-right: 8px;
+}
+.kg-case dl { margin: 10px 0 2px; font-size: 12.5px; line-height: 1.7; }
+.kg-case dt { color: #ffb3c0; float: left; width: 52px; clear: both; }
+.kg-case dd { margin-left: 52px; color: var(--muted); overflow-wrap: anywhere; }
+
+.kg-footnote { font-size: 12px; color: var(--muted); text-align: center; padding: 8px 0 0; }
+
+@media (max-width: 900px) {
+  .kg-metrics { grid-template-columns: repeat(3, 1fr); }
+  .kg-svg-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .kg-metrics { grid-template-columns: repeat(2, 1fr); }
+}

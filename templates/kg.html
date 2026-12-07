@@ -1,0 +1,236 @@
+{% extends "layout.html" %}
+{% block title %}多跳推理搜索 · 知识图谱实验演示{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='kg.css') }}">{% endblock %}
+{% block content %}
+
+  <!-- ============ Hero ============ -->
+  <section class="glass kg-hero">
+    <h1>知识图谱多跳推理搜索</h1>
+    <p class="kg-sub">
+      状态空间建模 → BFS / A* / MCTS 三套内核 → 遗传算法优化启发函数 → LLM 节点评估
+      → 规则专家 + 学习评估器 + 启发搜索混合架构 → 四指标对比实验
+    </p>
+    <p style="margin-top:10px">
+      <span class="kg-tag">建模→搜索→GA优化→LLM→混合架构→对比</span>
+      <span class="kg-tag ok">默认离线 mock · 0 token</span>
+      <span class="kg-tag warn">数据与 experiments 同源</span>
+    </p>
+    <div class="kg-metrics">
+      <div class="kg-metric"><b>{{ d.meta.triples }}</b><span>三元组</span></div>
+      <div class="kg-metric"><b>{{ d.meta.entities }}</b><span>实体</span></div>
+      <div class="kg-metric"><b>{{ d.meta.relations }}</b><span>关系类型</span></div>
+      <div class="kg-metric"><b>{{ d.meta.n_problems }}</b><span>多跳问答 2~4 跳</span></div>
+      <div class="kg-metric"><b>{{ d.svg_cases|length }}</b><span>搜索树 SVG</span></div>
+      <div class="kg-metric"><b>{{ d.cases|length }}</b><span>失败 / 偏差案例</span></div>
+    </div>
+    <div class="kg-note">
+      本页所有实验数字来自 <code>experiments.collect_silent()</code>，与 <code>python experiments.py</code>
+      控制台输出逐位一致；
+      进程内只计算一次，刷新页面不会重跑实验。问答分布（按 typed 关系序列实算）：{{ d.meta.hops }}，
+      其中多解题 {{ d.meta.n_multi }} 条；Q7 标准路径是分叉树，线性化后按 2 跳计。
+      LLM 默认使用 MockProvider（可复现、零成本），真实模型需设 <code>LLM_API_KEY</code>
+      并运行 <code>experiments.py --live</code>。
+    </div>
+  </section>
+
+  <!-- ============ 任务要求对照 ============ -->
+  <section class="glass">
+    <details class="kg-fold">
+      <summary>任务要求 → 实现落点对照表（{{ d.requirements|length }} 项）</summary>
+      <div class="kg-scroll">
+        <table class="tbl compact">
+          <thead><tr><th>序号</th><th>任务要求</th><th>实现模块</th><th>核心代码</th><th>状态</th></tr></thead>
+          <tbody>
+          {% for r in d.requirements %}
+            <tr><td>{{ r[0] }}</td><td class="wrap">{{ r[1] }}</td><td>{{ r[2] }}</td>
+                <td>{{ r[3] }}</td><td><span class="kg-tag ok">{{ r[4] }}</span></td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="two-col">
+      <div>
+        <h2>状态空间定义</h2>
+        <ul class="kv">
+          <li><b>状态</b>：当前实体 / 已走三元组序列 / 剩余跳数</li>
+          <li><b>动作</b>：沿出边扩展；typed 模式还要求关系与题面序列逐位匹配</li>
+          <li><b>转移</b>：走一条三元组，剩余跳数减 1，简单路径不允许回访</li>
+          <li><b>终止</b>：到达目标，或跳数耗尽 / 无合法动作</li>
+          <li><b>代价</b>：每跳恒为 1，故 g(n) = len(path)</li>
+        </ul>
+      </div>
+      <div>
+        <h2>混合架构</h2>
+        <ul class="kv">
+          <li><b>启发搜索</b>：A* 的 f=g+h，MCTS 的 UCT 选择</li>
+          <li><b>规则专家</b>：轻量专家规则做硬剪枝（成绩 / 占位死端）与枢纽降权</li>
+          <li><b>学习评估器</b>：PathValueBN 给路径 P(SUCCESS)，只作 tie-break</li>
+          <li><b>LLM 评估</b>：动作合法性 / 路径 reward / 自然语言解释三项职责</li>
+          <li><b>硬约束</b>：provider 三种方法都只给节点评估值，绝不输出答案或自由文本；
+              动作放行还要与「关系签名 + 三元组 ∈ 图谱」的符号硬校验取交集</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主对比表 ============ -->
+  <section class="glass">
+    <h2>对比实验：四指标主表（typed，{{ d.meta.n_problems }} 题）</h2>
+    <div class="kg-scroll">
+      <table class="tbl compact">
+        <thead><tr>{% for c in d.main_columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for r in d.main_rows %}
+          <tr{% if r[0] == 'A*(GA-h)' %} class="hl"{% endif %}>
+            {% for c in r %}<td class="num">{{ c }}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="kg-note">
+      口径说明：L1 命中 = 找到解且终点属于 goal；L2 一致 = 三元组序列与标准路径逐位相同；
+      L3 重合 = 边集重合度。typed 下 L1 恒为 100% 是题面钉死关系与跳数造成的恒真，
+      区分度在 L2 / L3，「偏差」不等于「错误」。A* 的扩展节点与 MCTS 的模拟次数量纲不同，
+      不可直接相减；搬运当量只作量级参考。MCTS 为 {{ d.meta.seeds }} 五种子均值，其余配置为 {{ d.meta.n_problems }} 题。
+    </div>
+  </section>
+
+  <!-- ============ 三段式分析 ============ -->
+  <section class="glass">
+    <h2>三段式分析（现象 / 机制 / 证据 / 边界 / 结论）</h2>
+    <p class="hint">点击展开；所有文字与数字均由实验数据现算，不写死结论。</p>
+    {% for p in d.parts %}
+      <details class="kg-fold" {% if loop.first %}open{% endif %}>
+        <summary>{{ p.title }}</summary>
+        <div class="kg-five">
+          <h4>现象</h4>
+          <ul>{% for x in p.phenomenon %}<li>{{ x }}</li>{% endfor %}</ul>
+          <h4>机制</h4>
+          <ul>{% for x in p.mechanism %}<li>{{ x }}</li>{% endfor %}</ul>
+          <h4>证据</h4>
+          {% for t in p.tables %}
+            <div class="kg-table-cap">{{ t.title }}</div>
+            <div class="kg-scroll">
+              <table class="tbl compact">
+                <thead><tr>{% for c in t.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+                <tbody>
+                {% for row in t.rows %}
+                  <tr>{% for c in row %}<td class="num">{{ c }}</td>{% endfor %}</tr>
+                {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endfor %}
+          <h4>边界</h4>
+          <ul>{% for x in p.boundary %}<li>{{ x }}</li>{% endfor %}</ul>
+          <h4>结论</h4>
+          <div class="kg-concl">{{ p.conclusion }}</div>
+        </div>
+      </details>
+    {% endfor %}
+  </section>
+
+  <!-- ============ GA / 消融 / LLM ============ -->
+  <section class="two-col">
+    <div class="glass">
+      <h2>遗传算法优化 h(n)</h2>
+      <p class="hint">h(n) = w1·dist + w2·type_penalty + w3·hub + w4·rel_penalty</p>
+      <ul class="kv">
+        <li><b>手工基线</b>：{{ d.ga.fixed_weights }}</li>
+        <li><b>GA 最优</b>：{{ d.ga.best_weights }}</li>
+        <li><b>适应度</b>：{{ d.ga.best_fitness }}（{{ d.ga.evaluations }} 次不重复评估）</li>
+        <li><b>随机搜索对照</b>：{{ d.ga.random_trials }} 组最优 {{ d.ga.random_best }}</li>
+        <li><b>数据划分</b>：Q1~Q7 训练 / Q8~Q10 留出</li>
+      </ul>
+      <table class="tbl compact">
+        <thead><tr>{% for c in d.ga.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in d.ga.rows %}<tr>{% for c in r %}<td class="num">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      <div class="kg-note">
+        预注册判定「{{ d.ga.rule }}」：本次
+        <span class="kg-tag {% if d.ga.passed %}ok{% else %}warn{% endif %}">
+          {{ '通过' if d.ga.passed else '不通过' }}</span>
+        训练收益未在留出集复现，属小样本过拟合；GA 的价值在于样本效率与达到同一适应度上限，
+        不能表述成「GA 优于手工 h」。
+      </div>
+    </div>
+
+    <div class="glass">
+      <h2>启发式消融（typed，{{ d.meta.n_problems }} 题）</h2>
+      <table class="tbl compact">
+        <thead><tr>{% for c in d.ablation_columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in d.ablation_rows %}<tr>{% for c in r %}<td class="num">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      <h3>LLM 抗幻觉对照（Q8 标准路径）</h3>
+      <table class="tbl compact">
+        <thead><tr>{% for c in d.fusion_columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in d.fusion_rows %}<tr>{% for c in r %}<td class="num">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      <h3>三条路径的可信度（离线 mock）</h3>
+      <table class="tbl compact">
+        <thead><tr>{% for c in d.llm_columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in d.llm_rows %}<tr>{% for c in r %}<td class="num">{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      <div class="kg-note">
+        幻觉的破坏方式是「假稳」而非崩盘：标准 Dempster 把高冲突归一化掉、未知几乎归零；
+        默认「冲突归未知 + 源折扣」把不确定诚实表达出来。D-S 的价值是把不确定说出来，不是更准。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 搜索树可视化 ============ -->
+  <section class="glass">
+    <h2>搜索树可视化样例（真实内核 trace → SVG）</h2>
+    <p class="hint">由 <code>python generate_deliverables.py</code> 生成，记录三套内核的真实搜索过程，不是事后复刻。搜索树 SVG 分辨率很大（真实内核展开），页内只放缩略预览，<strong>点击卡片在新标签页查看高清全图</strong>。</p>
+    <div class="kg-svg-grid">
+      {% for s in d.svg_cases %}
+      <div class="kg-svg">
+        <h3>{{ loop.index }}. {{ s.title }}</h3>
+        <p>{{ s.desc }}</p>
+        {% if s.exists %}
+        <a class="kg-svg-link" href="{{ url_for('kg_case', name=s.file) }}" target="_blank" rel="noopener" title="在新标签页打开全图">
+          <img class="thumb" src="{{ url_for('kg_case', name=s.file) }}" alt="{{ s.title }}" loading="lazy">
+          <span class="open-hint">在新标签页打开全图 ↗</span>
+        </a>
+        {% else %}
+        <p class="kg-missing">尚未生成：运行 <code>python generate_deliverables.py</code> 后刷新本页。</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ============ 失败案例 ============ -->
+  <section class="glass">
+    <h2>失败案例分析（{{ d.cases|length }} 条 · F1~F4 四类可判定触发）</h2>
+    <p class="hint">固定字段：编号 / 题号 / 算法 / 失效类型 / 现象 / 证据 / 根因 / 处置 / 复现条件。点击展开。</p>
+    {% for c in d.cases %}
+      <details class="kg-case">
+        <summary><span class="cid">{{ c.case_id }}</span><span class="kind">{{ c.kind }}</span>{{ c.title }}
+          <span class="hint">· {{ c.qa_id }} / {{ c.algorithm }}</span></summary>
+        <dl>
+          <dt>现象</dt><dd>{{ c.symptom }}</dd>
+          <dt>证据</dt><dd>{{ c.evidence }}</dd>
+          <dt>根因</dt><dd>{{ c.root_cause }}</dd>
+          <dt>处置</dt><dd>{{ c.action }}</dd>
+          <dt>复现</dt><dd>{{ c.reproducible }}（seed={{ c.seed }}，命令 <code>{{ c.command }}</code>）</dd>
+        </dl>
+      </details>
+    {% endfor %}
+    <div class="kg-note">
+      三条要点：① 外观干净但含编造边的链可信度最高却不可达，低冲突 ≠ 正确，
+      「每条三元组 ∈ 图谱」的硬校验不能省；② 注入在本图零收益，
+      扩图或换模式后必须重跑 F3 判定；③ 偏差 ≠ 错误，路径评估值与动作合法性
+      是两个不同对象（C09），展示须分栏。
+    </div>
+  </section>
+
+  <p class="kg-footnote">
+    一键交付物：<code>python generate_deliverables.py</code>（生成 results/ 三文件夹与网页 SVG）；
+    搜索树 SVG 由其生成；Web 演示：<code>python app.py</code> → <code>/kg</code>。
+  </p>
+
+{% endblock %}

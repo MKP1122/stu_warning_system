@@ -1,0 +1,12 @@
+﻿# 运行产物
+__pycache__/
+*.py[cod]
+*.log
+
+# 本地环境
+.venv/
+venv/
+.env
+
+# 本地工具
+.workbuddy/

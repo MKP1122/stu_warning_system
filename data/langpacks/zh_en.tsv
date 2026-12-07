@@ -1,0 +1,120 @@
+数据结构	Data Structures	DS	课程
+算法分析	Algorithm Analysis	AA	课程
+程序设计	Programming	PROG	课程
+高等数学	Advanced Mathematics	AM	课程
+大学英语	College English	CE	课程
+线性代数	Linear Algebra	LA	课程
+离散数学	Discrete Mathematics	DM	课程
+计算机组成	Computer Organization	CO	课程
+数据库原理	Database Systems	DB	课程
+操作系统	Operating Systems	OS	课程
+编译原理	Compiler Principles	CP	课程
+人工智能	Artificial Intelligence	AI	课程
+机器学习	Machine Learning	ML	课程
+深度学习	Deep Learning	DL	课程
+张老师	Teacher Zhang	ZHANG	教师
+李老师	Teacher Li	LI	教师
+王老师	Teacher Wang	WANG	教师
+赵老师	Teacher Zhao	ZHAO	教师
+陈老师	Teacher Chen	CHEN	教师
+刘老师	Teacher Liu	LIU	教师
+计算机科学与技术	Computer Science and Technology	CST	专业
+数学与应用数学	Mathematics and Applied Mathematics	MAM	专业
+外国语	Foreign Languages	FL	专业
+变量与类型	Variables and Types	VT	知识点
+循环控制	Loop Control	LC	知识点
+函数定义	Function Definition	FD	知识点
+极限	Limits	LIM	知识点
+导数	Derivatives	DER	知识点
+积分	Integrals	INT	知识点
+矩阵运算	Matrix Operations	MO	知识点
+向量空间	Vector Spaces	VS	知识点
+命题逻辑	Propositional Logic	PL	知识点
+集合论	Set Theory	ST	知识点
+链表	Linked List	LL	知识点
+树	Tree	TREE	知识点
+图遍历	Graph Traversal	GT	知识点
+时间复杂度	Time Complexity	TC	知识点
+动态规划	Dynamic Programming	DP	知识点
+指令系统	Instruction Set	IS	知识点
+存储器层次	Memory Hierarchy	MH	知识点
+关系模型	Relational Model	RM	知识点
+SQL	SQL	SQL	知识点
+进程调度	Process Scheduling	PS	知识点
+内存管理	Memory Management	MM	知识点
+词法分析	Lexical Analysis	LEX	知识点
+语法分析	Syntax Analysis	SYN	知识点
+搜索算法	Search Algorithms	SA	知识点
+知识表示	Knowledge Representation	KR	知识点
+线性回归	Linear Regression	LR	知识点
+梯度下降	Gradient Descent	GD	知识点
+神经网络	Neural Networks	NN	知识点
+反向传播	Backpropagation	BP	知识点
+红色预警	Red Warning	RED	等级
+橙色预警	Orange Warning	ORANGE	等级
+黄色预警	Yellow Warning	YELLOW	等级
+蓝色预警	Blue Warning	BLUE	等级
+正常等级	Normal Status	NORMAL	等级
+挂科门数	Failed Courses	FC	字段
+挂科学分	Failed Credits	FCR	字段
+绩点	Grade Point Average	GPA	字段
+缺勤率	Absence Rate	AR	字段
+学业预警	Academic Warning	AW	规章
+预警等级	Warning Level	WL	规章
+等级阈值	Level Threshold	THR	规章
+重修	Retake Course	RT	规章
+缓考	Deferred Examination	DE	规章
+补考	Make-up Examination	ME	规章
+免修	Exemption	EX	规章
+清考	Remedial Examination	RE	规章
+试读	Probationary Study	PROB	规章
+退学警示	Academic Dismissal Warning	ADW	规章
+学籍处理	Enrollment Status Handling	ESH	规章
+申诉	Appeal	APL	规章
+复核	Review	RV	规章
+观察期	Observation Period	OP	规章
+解除预警	Warning Release	WRL	规章
+培养方案	Program Curriculum	PC	规章
+课程目录	Course Catalog	CC	规章
+先修课	Prerequisite	PRE	规章
+学分	Credits	CR	字段
+学时	Contact Hours	CH	字段
+必修课	Required Course	RC	规章
+选修课	Elective Course	EC	规章
+专业核心课	Core Major Course	CMC	规章
+专业基础课	Foundational Major Course	FMC	规章
+通识课	General Education Course	GEC	规章
+实践教学	Practical Training	PT	规章
+总学分	Total Credits	TCR	字段
+课程号	Course Code	CCODE	字段
+学期	Semester	SEM	字段
+学期均分	Semester Average	SAVG	字段
+通过率	Pass Rate	PR	字段
+未参加考核	Without Evaluation	WE	字段
+趋势	Trend	TR	字段
+学业导师	Academic Advisor	ADV	规章
+教学秘书	Academic Secretary	ASEC	规章
+教务处	Academic Affairs Office	AAO	规章
+校历	Academic Calendar	ACAL	规章
+学业成功	Academic Success	ASUC	规章
+辍学风险	Dropout Risk	DOR	规章
+休学	Suspension	SUS	规章
+复学	Reinstatement	REI	规章
+转专业	Major Transfer	MT	规章
+辅修	Minor	MIN	规章
+双学位	Dual Degree	DD	规章
+毕业	Graduation	GRAD	规章
+学位	Degree	DEG	规章
+奖学金	Scholarship	SCH	规章
+评优	Academic Award	AWARD	规章
+通知	Notice	NOT	规章
+送达	Delivery	DLV	规章
+申诉材料	Appeal Materials	AMT	规章
+时限	Time Limit	TL	规章
+工作日	Working Day	WD	字段
+综合评定	Comprehensive Assessment	CA	规章
+学籍档案	Student Record	SR	规章
+档案留存	Record Retention	RR	规章
+重修收费	Retake Fee	RF	规章
+预警通知	Warning Notice	WN	规章
+成绩记载	Grade Recording	GRC	规章

@@ -274,6 +274,121 @@ def run_ds_inference(sids=None, verbose=True):
     return results
 
 
+# ==========================================================================
+# 第 5 步：检索证据的四源 D-S 可信度门
+# ==========================================================================
+#: 门的识别框架：可信 / 可疑 / 不可用
+GATE_THETA = ("OK", "SUSPECT", "BAD")
+_GATE_SET = frozenset(GATE_THETA)
+
+
+def _gate_fs(*elems):
+    return frozenset(elems)
+
+
+def _gate_norm(m):
+    total = sum(m.values())
+    if total <= 0:
+        return {_GATE_SET: 1.0}
+    return {k: v / total for k, v in m.items()}
+
+
+def _band_mass(score, high=0.62, mid=0.32, strong=0.72):
+    """把 [0,1] 质量分折成三档 mass；分数越低越支持 BAD。"""
+    score = float(max(0.0, min(1.0, score)))
+    if score >= high:
+        return _gate_norm({_gate_fs("OK"): strong,
+                           _gate_fs("OK", "SUSPECT"): 0.20,
+                           _GATE_SET: 0.10})
+    if score >= mid:
+        return _gate_norm({_gate_fs("SUSPECT"): 0.45,
+                           _gate_fs("OK", "SUSPECT"): 0.30,
+                           _GATE_SET: 0.25})
+    return _gate_norm({_gate_fs("BAD"): 0.55,
+                       _gate_fs("SUSPECT", "BAD"): 0.25,
+                       _GATE_SET: 0.20})
+
+
+def _combine_pair(m1, m2):
+    """Dempster 组合并保留冲突质量 K（不归一化前的冲突部分）。"""
+    res, conflict = {}, 0.0
+    for A, a in m1.items():
+        for B, b in m2.items():
+            inter = A & B
+            p = a * b
+            if not inter:
+                conflict += p
+            else:
+                res[inter] = res.get(inter, 0.0) + p
+    k = 1.0 - conflict
+    if k <= 1e-12:
+        return {_GATE_SET: 1.0}, 1.0
+    return {A: v / k for A, v in res.items()}, conflict
+
+
+def _gate_belief(m, target):
+    return sum(v for B, v in m.items() if B and B.issubset(target))
+
+
+def retrieval_gate(evidence):
+    """
+    四源证据融合：双塔分档 / 重排分档 / 术语覆盖率 / 证据链连通性。
+
+    evidence 字段
+      dense_top1      双塔 top1 余弦（0~1）
+      rerank_top1     重排 top1 概率（0~1）
+      term_coverage   问题术语被 top 片段覆盖的比例（0~1）
+      connectivity    证据链连通性（0~1；A* 收集到目标类型记 1，弱连通 0.4）
+
+    返回 decision（可信 / 可疑 / 不可用）、冲突质量 K、逐源 mass 与 pignistic。
+    `K > 0.4` 表示需要强制校验；`K > 0.6` 直接拒答（由 pipeline 执行）。
+    """
+    sources = [
+        ("双塔分档", _band_mass(evidence.get("dense_top1", 0.0), 0.55, 0.30)),
+        ("重排分档", _band_mass(evidence.get("rerank_top1", 0.0), 0.62, 0.35)),
+        ("术语覆盖率", _band_mass(evidence.get("term_coverage", 0.0), 0.55, 0.25)),
+        ("证据链连通性", _band_mass(evidence.get("connectivity", 0.0), 0.60, 0.35)),
+    ]
+
+    combined = {_GATE_SET: 1.0}
+    conflicts = []
+    for _name, mass in sources:
+        combined, conflict = _combine_pair(combined, mass)
+        conflicts.append(conflict)
+    K = max(conflicts) if conflicts else 0.0
+
+    bet = {x: 0.0 for x in GATE_THETA}
+    for B, v in combined.items():
+        if not B:
+            continue
+        for x in B:
+            bet[x] += v / len(B)
+
+    # 拒答要同时满足「冲突高」与「可信质量低」；只看 K 会把 top1 已经正确、
+    # 但术语覆盖偏低的题（B/E 类）误杀。
+    refuse = bool(K > 0.6 and bet["OK"] < 0.40)
+    if refuse:
+        decision = "unusable"
+    elif K > 0.4 or bet["SUSPECT"] >= 0.45:
+        decision = "suspect"
+    else:
+        decision = "trustworthy"
+
+    return {
+        "decision": decision,
+        "K": round(K, 4),
+        "force_check": bool(K > 0.4),
+        "refuse": refuse,
+        "pignistic": {k: round(v, 4) for k, v in bet.items()},
+        "sources": [{"name": name,
+                     "mass": {"/".join(sorted(k)) if k != _GATE_SET else "Θ":
+                              round(v, 4) for k, v in mass.items()}}
+                    for name, mass in sources],
+        "combined": {"/".join(sorted(k)) if k != _GATE_SET else "Θ": round(v, 4)
+                     for k, v in combined.items()},
+    }
+
+
 if __name__ == "__main__":
     # 4424 人逐个打印太长，命令行自测只取前 5 名；Web 端也只按需算单生
     run_ds_inference(sids=list(STUDENTS)[:5])

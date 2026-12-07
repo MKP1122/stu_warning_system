@@ -753,7 +753,8 @@ def counterfactual_hallucination_rate(rows):
 
 def detect_prf(rows):
     """校验器检出率；rows 需带 detected / is_halluc 两个标签。"""
-    labeled = [r for r in rows if "detected" in r and "is_halluc" in r]
+    labeled = [r for r in rows if "detected" in r
+               and r.get("is_halluc") is not None]
     if not labeled:
         return None
     tp = sum(1 for r in labeled if r["detected"] and r["is_halluc"])
@@ -763,6 +764,20 @@ def detect_prf(rows):
     recall = tp / float(tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return {"P": _r(precision), "R": _r(recall), "F1": _r(f1), "n": len(labeled)}
+
+
+def residual_hallucination_rate(rows):
+    """注入幻觉残留率：is_halluc 且未被修正 / 拒答；live 无标签返回 None。"""
+    labeled = [r for r in rows if r.get("is_halluc") is not None]
+    if not labeled:
+        return None
+    bad = sum(1 for r in labeled
+              if r.get("is_halluc") and not (r.get("revised") or r.get("refused")))
+    return _r(bad / float(len(labeled)))
+
+
+def refused_rate(rows):
+    return _r(sum(1 for r in rows if r.get("refused")) / float(len(rows))) if rows else None
 
 
 def delta_hr(rows_before, rows_after):
@@ -795,6 +810,8 @@ def summarize_rag(rows):
         "cfr": cfr,
         "cfr_n": cfr_n,
         "detect": detect_prf(rows),
+        "residual_hr": residual_hallucination_rate(rows),
+        "refused_rate": refused_rate(rows),
     }
     by_type = {}
     for qtype in sorted({r.get("type") for r in rows if r.get("type")}):

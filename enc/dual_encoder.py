@@ -113,9 +113,15 @@ def _nfkc_lower(text):
 
 
 def _load_terms(path):
-    """读 4 列 TSV（中文 / 英文 / 缩写 / 类别），返回同义词 → 规范编号。"""
+    """读 4 列 TSV（中文 / 英文 / 缩写 / 类别），返回同义词 → 规范编号。
+
+    `path` 为空表示「去掉双语术语包」——第 4 步 C3（去双语对齐）用它构造
+    单语特征器，其余流程不变。
+    """
     surface_to_id = {}
     entries = []
+    if not path:
+        return None, {}
     try:
         with open(path, encoding="utf-8") as f:
             for line in f:

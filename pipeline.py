@@ -1,31 +1,32 @@
 # -*- coding: utf-8 -*-
 """
-流水线（pipeline.py）：按 mode 分派「召回 → 重排 → 生成」，供 experiments.py 调用。
+八步流水线编排（pipeline.py，第 4~6 步）
 
-已落地的 mode
--------------
-A   原生生成：不检索，直接把问题交给生成器（对照组）
-B   BM25 单语 RAG：top-20 召回，取 top-k 送生成器
+    [0] 意图识别   expert/rules.py
+    [1] 实体链接   retrieve/entity_key.py + DocGraph 别名
+    [2] 混合召回   BM25 top20 ‖ 双塔 top20 ‖ DocGraph 2~3 跳
+    [3] 定向扩展   search/astar.py（A* 意图先验）/ search/bfs.py（全展开消融）
+    [4] 融合重排   retrieve/rerank.py（12 维成对 logistic）
+    [5] 可信度门   uncertainty_reasoning.retrieval_gate（四源 D-S）
+    [6] 生成       llm/generator.py
+    [7] 校验修正   verify/factcheck.py + bayesian_network.py
 
-C / C1~C6 按方案第 3~5 步逐步落地，此处直接抛 NotImplementedError，
-不做静默降级（否则消融组会悄悄跑成 B 组，数字全错）。
-
-生成侧两种来源，由 Context(live=) 决定：
-  mock（默认）  离线、可复现，幻觉来自注入参数，只能证明机制有效
-  live          走 llm/client.py 请求真实模型，失败显式抛错，不退回 mock
-
-行数据字段与 eval/metrics.py 的指标函数一一对应，新增字段需同步两处。
+`ContrastiveRAG.answer(question, mode)` 只切开关，九组实验走同一代码路径；
+未落地分支不再静默降级。
 """
 
-import os
-
 from data.corpus import load_corpus
-from retrieve import bm25
-from retrieve.entity_key import promote_entity_key as _promote
+from expert.rules import classify_intent
 from llm.client import build_client
-from llm.generator import LLMGenerator, MockGenerator
-
-HERE = os.path.dirname(os.path.abspath(__file__))
+from llm.generator import ABSTAIN_EVIDENCE, LLMGenerator, MockGenerator
+from retrieve import bm25, rerank
+from retrieve.dense import DenseChannel
+from retrieve.entity_key import promote_entity_key as _promote
+from search.graph import DocGraph
+from uncertainty_reasoning import retrieval_gate
+from bayesian_network import (band_pass, band_top1, hallucination_prob,
+                              load_hallucination_model)
+from verify import factcheck
 
 #: mode → (组名, 落地步骤)
 MODE_INFO = {
@@ -40,30 +41,58 @@ MODE_INFO = {
     "C6": ("BFS 全展开替 A* 定向扩", 5),
 }
 
-#: 尚未落地的 mode → 需要哪一步
-PENDING = {
-    "C": "第 3、4 步（双语对比编码器 + 混合召回与重排）",
-    "C1": "第 4 步（对比式重排）",
-    "C2": "第 5 步（事实一致性校验）",
-    "C3": "第 3 步（双语对比编码器）",
-    "C4": "第 5 步（D-S 可信度门）",
-    "C5": "第 5 步（版本降权特征）",
-    "C6": "第 5 步（A* 定向扩展）",
+#: 九组只切开关（第 6 步要求「各组走同一代码路径」）
+MODE_SPEC = {
+    "A": dict(retrieval="none", rerank=False, gate=False, check=False,
+              single_tower=False, drop_version=False, drop_terms=False,
+              graph="astar"),
+    "B": dict(retrieval="bm25", rerank=False, gate=False, check=False,
+              single_tower=False, drop_version=False, drop_terms=False,
+              graph="astar"),
+    "C": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
+              single_tower=False, drop_version=False, drop_terms=False,
+              graph="astar"),
+    "C1": dict(retrieval="hybrid", rerank=False, gate=True, check=True,
+               single_tower=False, drop_version=False, drop_terms=False,
+               graph="astar"),
+    "C2": dict(retrieval="hybrid", rerank=True, gate=True, check=False,
+               single_tower=False, drop_version=False, drop_terms=False,
+               graph="astar"),
+    "C3": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
+               single_tower=True, drop_version=False, drop_terms=True,
+               graph="astar"),
+    "C4": dict(retrieval="hybrid", rerank=True, gate=False, check=True,
+               single_tower=False, drop_version=False, drop_terms=False,
+               graph="astar"),
+    "C5": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
+               single_tower=False, drop_version=True, drop_terms=False,
+               graph="astar"),
+    "C6": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
+               single_tower=False, drop_version=False, drop_terms=False,
+               graph="bfs_full"),
 }
+
+#: 兼容旧调用：现在没有未落地组
+PENDING = {}
 
 
 class Context(object):
-    """语料、索引、生成器只建一次，同一次实验内所有题共用。"""
+    """语料、索引、通道、重排器、生成器只建一次，同一次实验内所有题共用。"""
 
     def __init__(self, seed=7, inject_rate=0.15, live=False):
         corpus = load_corpus()
         self.docs = corpus["docs"]
         self.doc_by_id = {d["doc_id"]: d for d in self.docs}
         self.index = bm25.build_index(self.docs)
+        self.dense = DenseChannel(self.docs)
+        self._dense_single = None
+        self.graph = DocGraph(self.docs)
+        self.reranker = rerank.load()
+        self.bn_model = load_hallucination_model()
         self.live = bool(live)
         self.client = None
+        self.rag = None
         if self.live:
-            # 配置不全时直接报错：live 组不允许悄悄跑成 mock。
             client, reason = build_client()
             if client is None:
                 raise RuntimeError("--live 需要真实模型配置：%s" % reason)
@@ -76,6 +105,13 @@ class Context(object):
     def source(self):
         return "live" if self.live else "mock"
 
+    def dense_channel(self, single_tower=False):
+        if not single_tower:
+            return self.dense
+        if self._dense_single is None:
+            self._dense_single = DenseChannel(self.docs, use_terms=False)
+        return self._dense_single
+
     def usage_line(self):
         return self.client.usage_line() if self.client else "mock：0 token"
 
@@ -85,35 +121,185 @@ def promote_entity_key(question, hits, ctx):
     return _promote(question, hits, ctx.doc_by_id)
 
 
-def retrieve(question, mode, ctx, k=3):
-    """
-    返回 (retrieved_ids, refs, ranked)。
-
-    retrieved_ids 固定取前 5，供 Recall@5 / nDCG@5 口径使用；
-    refs 为送入生成器的前 k 条；ranked 是带特征的完整排序，第 5 步校验分支用。
-    """
-    if mode == "A":
-        return [], [], []
-
-    hits = _promote(question, ctx.index.search(question, k=20), ctx.doc_by_id)
-    ids = [doc_id for doc_id, _ in hits[:5]]
-    refs = [ctx.doc_by_id[i] for i, _ in hits[:k] if i in ctx.doc_by_id]
-    return ids, refs, []
+def _term_coverage(question, docs):
+    """问题 token 被参考片段覆盖的比例（D-S 门的第三源）。"""
+    tokens = set(bm25.tokenize(question))
+    if not tokens or not docs:
+        return 0.0
+    text = " ".join("%s %s %s" % (d.get("title", ""), d.get("text", ""),
+                                  " ".join(map(str, d.get("aliases") or [])))
+                    for d in docs).lower()
+    covered = sum(1 for token in tokens if token in text)
+    return covered / float(len(tokens))
 
 
-def answer(question, mode, ctx, k=3):
-    """跑一段流水线，返回逐题行数据所需的全部字段。"""
-    if mode not in MODE_INFO:
-        raise ValueError("未知 mode：%s（可选 %s）" % (mode, "/".join(sorted(MODE_INFO))))
-    if mode in PENDING:
-        raise NotImplementedError(
-            "mode %s（%s）尚未落地，见%s" % (mode, MODE_INFO[mode][0], PENDING[mode]))
+def _is_cross_lang(question):
+    return not bool(__import__("re").search(r"[\u4e00-\u9fff]", question))
 
-    retrieved_ids, refs, _ranked = retrieve(question, mode, ctx, k)
-    text, cited = ctx.generator.generate(question, refs)
-    return {
-        "answer": text,
-        "cited": cited,
-        "refs": refs,
-        "retrieved": retrieved_ids,
-    }
+
+class ContrastiveRAG(object):
+    """九组共用的编排类；mode 只决定检索 / 重排 / 门 / 校验开关。"""
+
+    def __init__(self, ctx):
+        self.ctx = ctx
+
+    # -- 召回 ---------------------------------------------------------
+    def _retrieve(self, question, spec, k=3, split=None):
+        ctx = self.ctx
+        intent = classify_intent(question, ctx.doc_by_id)
+        if spec["retrieval"] == "none":
+            return [], [], [], intent, {}
+
+        if spec["retrieval"] == "bm25":
+            hits = _promote(question, ctx.index.search(question, k=20), ctx.doc_by_id)
+            if split:
+                hits = [(doc_id, score) for doc_id, score in hits
+                        if ctx.doc_by_id[doc_id].get("split") == split]
+            candidates = {doc_id: {"bm25": (score, rank)}
+                          for rank, (doc_id, score) in enumerate(hits, 1)}
+            ranked = [{"doc_id": doc_id, "score": score, "features": []}
+                      for doc_id, score in hits]
+            return ([r["doc_id"] for r in ranked[:5]],
+                    [ctx.doc_by_id[i] for i, _ in hits[:k] if i in ctx.doc_by_id],
+                    ranked, intent, candidates)
+
+        dense = ctx.dense_channel(spec["single_tower"])
+        candidates, intent = rerank.collect_candidates(
+            question, ctx.index, dense, ctx.graph,
+            single_tower=spec["single_tower"], graph_mode=spec["graph"],
+            split=split)
+
+        if spec["rerank"] and ctx.reranker is not None:
+            ranked = rerank.rank(question, candidates, intent, ctx.reranker,
+                                 ctx.doc_by_id,
+                                 drop_version=spec["drop_version"],
+                                 drop_terms=spec["drop_terms"])
+        else:
+            ranked = rerank.fuse(question, candidates, intent, ctx.doc_by_id)
+
+        retrieved = [r["doc_id"] for r in ranked[:5]]
+        refs = [ctx.doc_by_id[r["doc_id"]] for r in ranked[:k]
+                if r["doc_id"] in ctx.doc_by_id]
+        return retrieved, refs, ranked, intent, candidates
+
+    # -- 主流程 -------------------------------------------------------
+    def answer(self, question, mode, k=3, split=None):
+        spec = MODE_SPEC.get(mode)
+        if spec is None:
+            raise ValueError("未知 mode：%s（可选 %s）"
+                             % (mode, "/".join(sorted(MODE_SPEC))))
+        ctx = self.ctx
+        retrieved, refs, ranked, intent, candidates = self._retrieve(
+            question, spec, k, split=split)
+
+        graph_score = 0.0
+        if spec["retrieval"] == "hybrid":
+            graph_score = max((c.get("graph", 0.0) for c in candidates.values()),
+                              default=0.0)
+        dense_top1 = 0.0
+        if ranked and ranked[0].get("features"):
+            dense_top1 = float(ranked[0]["features"][1])
+        if spec["retrieval"] == "hybrid":
+            dense_scores = ctx.dense_channel(spec["single_tower"]).score(question)
+            dense_top1 = max(dense_scores.values()) if dense_scores else 0.0
+        top_rerank = float(ranked[0]["score"]) if ranked else 0.0
+
+        keep_n = int((ctx.reranker or {}).get("keep_n", 5))
+        tau_keep = float((ctx.reranker or {}).get("tau_keep", 0.0))
+        top_n = ranked[:keep_n]
+        pass_rate = (sum(1 for r in top_n if r["score"] >= tau_keep)
+                     / float(max(len(top_n), 1)))
+        connectivity = 0.2
+        if spec["retrieval"] == "hybrid":
+            connectivity = min(1.0, graph_score / 1.3) if graph_score else 0.2
+
+        evidence = {
+            "dense_top1": dense_top1,
+            "rerank_top1": top_rerank if ctx.reranker is not None else 0.5,
+            "term_coverage": _term_coverage(question, refs),
+            "connectivity": connectivity,
+        }
+        gate = retrieval_gate(evidence)
+
+        kind = "normal"
+        refused = revised = False
+        if spec["gate"] and gate["refuse"]:
+            text, cited = ABSTAIN_EVIDENCE, []
+            refused = True
+        else:
+            text, cited = ctx.generator.generate(question, refs)
+            kind = getattr(ctx.generator, "last_kind", "normal")
+
+        # 校验器永远评估（供九组检出率列对比），只有 check=True 才执行修正 / 拒答
+        checked = factcheck.check(question, text, refs, docs=ctx.docs,
+                                  doc_by_id=ctx.doc_by_id)
+        detected = bool(checked["detected"])
+        bn_evidence = {
+            "top1_band": band_top1(top_rerank if ctx.reranker is not None else dense_top1),
+            "pass_band": band_pass(pass_rate),
+            "cross_lang": "yes" if _is_cross_lang(question) else "no",
+            "hops": str(intent["hops"]),
+            "ds_verdict": {"trustworthy": "ok", "suspect": "suspect",
+                           "unusable": "bad"}[gate["decision"]],
+        }
+        bn_p = hallucination_prob(ctx.bn_model, bn_evidence)
+
+        if spec["check"] and not refused:
+            if checked["halluc_score"] > factcheck.TAU_HALLUC or bn_p > 0.5:
+                new_text, changed = factcheck.revise(text, checked)
+                if changed:
+                    text, revised = new_text, True
+                    checked = factcheck.check(question, text, refs, docs=ctx.docs,
+                                              doc_by_id=ctx.doc_by_id)
+            if bn_p > 0.75 and gate["decision"] == "suspect":
+                text, cited = ABSTAIN_EVIDENCE, []
+                refused = True
+
+        if ctx.live:
+            is_halluc = None
+        else:
+            is_halluc = bool(kind != "normal" and not refused)
+        residual = bool(is_halluc and not revised and not refused)
+
+        return {
+            "answer": text,
+            "cited": cited,
+            "refs": refs,
+            "retrieved": retrieved,
+            "ranked": [{"doc_id": r["doc_id"], "score": round(float(r["score"]), 6),
+                        "features": r.get("features") or []} for r in ranked],
+            "retrieved_meta": [
+                {"doc_id": doc_id,
+                 "noise": bool(ctx.doc_by_id[doc_id].get("noise")),
+                 "version": ctx.doc_by_id[doc_id].get("version"),
+                 "type": ctx.doc_by_id[doc_id].get("type")}
+                for doc_id in retrieved if doc_id in ctx.doc_by_id],
+            "gate": gate,
+            "bn_prob": round(bn_p, 4),
+            "term_coverage": round(evidence["term_coverage"], 4),
+            "halluc_score": checked["halluc_score"],
+            "detected": detected,
+            "is_halluc": is_halluc,
+            "residual": residual,
+            "refused": refused,
+            "revised": revised,
+            "injection": kind,
+            "intent": {"qtype": intent.get("qtype"),
+                       "hops": intent.get("hops"),
+                       "levels": intent.get("levels") or []},
+        }
+
+
+def retrieve(question, mode, ctx, k=3, split=None):
+    """兼容旧调用：返回 (retrieved_ids, refs, ranked)。"""
+    if ctx.rag is None:
+        ctx.rag = ContrastiveRAG(ctx)
+    retrieved, refs, ranked, _intent, _candidates = ctx.rag._retrieve(
+        question, MODE_SPEC[mode], k, split=split)
+    return retrieved, refs, ranked
+
+
+def answer(question, mode, ctx, k=3, split=None):
+    if ctx.rag is None:
+        ctx.rag = ContrastiveRAG(ctx)
+    return ctx.rag.answer(question, mode, k, split=split)

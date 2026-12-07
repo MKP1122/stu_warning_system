@@ -125,3 +125,15 @@ def search(start, goal, graph, h=None, hops=6, relations=None,
     if trace is not None:
         trace.finish(False, [], stats)
     return False, [], stats
+
+
+def collect_intent(graph, question, hops=3, budget=40, intent=None):
+    """
+    第 4 步的 A* 意图定向扩展：用 `intent` 的期望类型 / 关系 / 等级做先验，
+    优先收齐与意图一致的证据链（画像 + 判级条款 + 案例）。
+
+    收集模式不维护单目标 f=g+h，而是把「关系命中 / 类型命中 / 等级命中」
+    折算成节点分与片段分；因此接口与 `bfs.collect` 一致，便于消融切换。
+    """
+    return graph.collect(question, hops=hops, budget=budget,
+                         intent=intent, use_intent=True)

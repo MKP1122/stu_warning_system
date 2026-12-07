@@ -49,6 +49,8 @@ COLUMNS = [
     "L1", "L1c", "L2", "L3", "cite_precision",
     "hallucination_rate", "hallucination_rate_refs", "cfr", "cfr_n",
     "detect_p", "detect_r", "detect_f1",
+    "residual_hr", "refused_rate",
+    "delta_ndcg_B", "ci_low", "ci_high", "mcnemar_p",
 ]
 
 
@@ -97,7 +99,8 @@ def run_group(mode, n=0, split="test", types=None, k=3, seed=7,
 
     for item in pick_items(qa["items"], n, split, types):
         try:
-            out = pipeline.answer(item["question"], mode, ctx, k)
+            out = pipeline.answer(item["question"], mode, ctx, k,
+                                  split=item.get("split") or split)
         except Exception as exc:
             # live 失败必须指名道姓地停下来，不把空答案混进指标。
             raise RuntimeError("%s 生成失败（%s）：%s"
@@ -116,16 +119,19 @@ def run_group(mode, n=0, split="test", types=None, k=3, seed=7,
             "base_gold": item.get("base_gold"),
             "gold": item.get("gold"),
             "retrieved": out["retrieved"],
-            "retrieved_meta": [
-                {
-                    "doc_id": doc_id,
-                    "noise": bool(ctx.doc_by_id[doc_id].get("noise")),
-                    "version": ctx.doc_by_id[doc_id].get("version"),
-                    "type": ctx.doc_by_id[doc_id].get("type"),
-                }
-                for doc_id in out["retrieved"] if doc_id in ctx.doc_by_id
-            ],
+            "retrieved_meta": out["retrieved_meta"],
             "refs": out["refs"],
+            "gate": out.get("gate"),
+            "bn_prob": out.get("bn_prob"),
+            "term_coverage": out.get("term_coverage"),
+            "halluc_score": out.get("halluc_score"),
+            "detected": out.get("detected"),
+            "is_halluc": out.get("is_halluc"),
+            "residual": out.get("residual"),
+            "refused": out.get("refused"),
+            "revised": out.get("revised"),
+            "injection": out.get("injection"),
+            "intent": out.get("intent"),
         })
 
     summary = M.summarize_rag(rows)
@@ -164,8 +170,10 @@ def save_run(label, summary, rows, config):
     return path
 
 
-def _csv_row(label, config, summary):
+def _csv_row(label, config, summary, stats=None):
     detect = summary.get("detect") or {}
+    stats = stats or {}
+    ci = stats.get("ci95") or [None, None]
     return {
         "run": label,
         "mode": config["group"],
@@ -190,16 +198,26 @@ def _csv_row(label, config, summary):
         "hallucination_rate_refs": summary["hallucination_rate_refs"],
         "cfr": "" if summary["cfr"] is None else summary["cfr"],
         "cfr_n": summary["cfr_n"],
-        "detect_p": detect.get("p", ""),
-        "detect_r": detect.get("r", ""),
-        "detect_f1": detect.get("f1", ""),
+        "detect_p": detect.get("P", ""),
+        "detect_r": detect.get("R", ""),
+        "detect_f1": detect.get("F1", ""),
+        "residual_hr": "" if summary.get("residual_hr") is None
+        else summary["residual_hr"],
+        "refused_rate": "" if summary.get("refused_rate") is None
+        else summary["refused_rate"],
+        "delta_ndcg_B": stats.get("delta_ndcg@5", ""),
+        "ci_low": ci[0] if ci[0] is not None else "",
+        "ci_high": ci[1] if ci[1] is not None else "",
+        "mcnemar_p": stats.get("mcnemar_p", ""),
     }
 
 
 def sync_metrics_csv():
     """把 runs/ 下全部明细汇总成一张表，保证 CSV、控制台、明细三者同源。"""
+    from eval import ablation
+
     os.makedirs(RUNS_DIR, exist_ok=True)
-    rows = []
+    loaded, rows = {}, []
     for name in sorted(os.listdir(RUNS_DIR)):
         if not name.endswith(".json") or name.startswith("_"):
             continue
@@ -207,7 +225,15 @@ def sync_metrics_csv():
             data = json.load(f)
         if "config" not in data or "summary" not in data:
             continue
-        rows.append(_csv_row(data.get("label") or name[:-5], data["config"], data["summary"]))
+        label = data.get("label") or name[:-5]
+        loaded[label] = data
+        rows.append((label, data))
+
+    # 与 B 组逐题配对：nDCG 差 + 1000 次 bootstrap 95% CI + 幻觉 McNemar
+    stats = ablation.compare(loaded, base="B")
+    out = [_csv_row(label, data["config"], data["summary"], stats.get(label))
+           for label, data in rows]
+    rows = out
     rows.sort(key=lambda r: r["run"])
     with open(METRICS_CSV, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)

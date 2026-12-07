@@ -192,6 +192,9 @@ class MockGenerator(object):
     def __init__(self, seed=7, inject_rate=0.15):
         self.seed = int(seed)
         self.inject_rate = max(0.0, min(1.0, float(inject_rate)))
+        #: 最近一次生成的注入类型（normal / stale_value / wrong_relation /
+        #: unsupported）。第 5 步用它给 mock 幻觉提供客观标签。
+        self.last_kind = "normal"
 
     # -- 对外接口 -----------------------------------------------------
     def generate(self, question, refs, mode="normal"):
@@ -202,6 +205,7 @@ class MockGenerator(object):
         kind = mode
         if mode == "normal":
             kind = self._pick_injection(question)
+        self.last_kind = kind or "normal"
         if kind and kind != "normal":
             answer, cited = self._inject(kind, question, refs, answer, cited)
             # 注入 = 模型「不肯拒答、硬编一个」：把拒答前缀去掉，否则读起来像
@@ -410,6 +414,7 @@ class LLMGenerator(object):
         self.max_refs = max_refs
         self.temperature = temperature
         self.max_tokens = max_tokens
+        self.last_kind = "live"
 
     def generate(self, question, refs, mode="normal"):
         if self.client is None:

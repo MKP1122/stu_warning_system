@@ -219,3 +219,177 @@ def optimize(qa_train, graph, qa_val=None, pop_size=24, generations=20,
         "evaluations": len(cache),
         "feature_names": FEATURE_NAMES,
     }
+
+
+# ==========================================================================
+# 第 6 步：RAG 超参 GA（λ1 / λ2 / τ_keep / keep_n）
+# ==========================================================================
+class _EncChannel(object):
+    """把一次训练的编码器包成 rerank 需要的 score(query) 通道。"""
+
+    def __init__(self, docs, encoder):
+        self.docs = docs
+        self.doc_ids = [d["doc_id"] for d in docs]
+        self.encoder = encoder
+        self.encoder.index(docs)
+
+    def score(self, question):
+        vec = self.encoder.encode_questions([question])[0]
+        sims = self.encoder.doc_matrix @ vec
+        return {doc_id: float(sims[i]) for i, doc_id in enumerate(self.doc_ids)}
+
+    def search(self, question, k=20):
+        return self.encoder.search(question, k=k)
+
+
+def _rag_decode(genes):
+    lam_rank = min(max(float(genes[0]), 0.0), 1.0)
+    lam_fact = min(max(float(genes[1]), 0.0), 1.0)
+    tau = min(max(float(genes[2]), 0.0), 0.6)
+    keep_n = 5 if genes[3] < 5.5 else 6
+    return lam_rank, lam_fact, tau, keep_n
+
+
+def _rag_fitness(genes, ctx):
+    """适应度 = 0.5×稠密 dev nDCG@5 + 0.5×重排 dev nDCG@5。"""
+    from enc import dual_encoder as dual
+    from eval import ablation
+    from retrieve import rerank
+
+    lam_rank, lam_fact, tau, keep_n = _rag_decode(genes)
+    key = (round(lam_rank, 3), round(lam_fact, 3), round(tau, 3), keep_n)
+    if key in ctx["cache"]:
+        return ctx["cache"][key]
+
+    model, _info = dual.train(epochs=ctx["search_epochs"], lam_rank=lam_rank,
+                              lam_fact=lam_fact, verbose=False,
+                              mapping=ctx["mapping"])
+    channel = _EncChannel(ctx["docs"], model)
+
+    dense_rows, rerank_rows = [], []
+    for item in ctx["dev_items"]:
+        scores = channel.score(item["question"])
+        top = [d for d, _s in sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+               if ctx["doc_by_id"][d].get("split") == "dev"][:5]
+        dense_rows.append({"id": item["id"], "gold_docs": item["doc_ids"],
+                           "retrieved": top})
+
+        candidates, intent = rerank.collect_candidates(
+            item["question"], ctx["index"], channel, ctx["graph"], split="dev")
+        ranked = rerank.rank(item["question"], candidates, intent,
+                             ctx["model"], ctx["doc_by_id"])
+        kept = [r["doc_id"] for r in ranked if r["score"] >= tau][:min(keep_n, 5)]
+        if not kept and ranked:
+            kept = [ranked[0]["doc_id"]]
+        rerank_rows.append({"id": item["id"], "gold_docs": item["doc_ids"],
+                            "retrieved": kept})
+
+    dense_ndcg = sum(ablation.row_ndcg(r) for r in dense_rows) / float(len(dense_rows))
+    rerank_ndcg = sum(ablation.row_ndcg(r) for r in rerank_rows) / float(len(rerank_rows))
+    fitness = 0.5 * dense_ndcg + 0.5 * rerank_ndcg
+    ctx["cache"][key] = fitness
+    return fitness
+
+
+def _rag_clip(genes):
+    return [min(max(float(genes[0]), 0.0), 1.0),
+            min(max(float(genes[1]), 0.0), 1.0),
+            min(max(float(genes[2]), 0.0), 0.6),
+            5.0 if genes[3] < 5.5 else 6.0]
+
+
+def optimize_rag(pop_size=4, generations=2, search_epochs=4, seed=6,
+                 output=None):
+    """
+    GA 搜 λ1 / λ2 / τ_keep / keep_n，落 `results/rag/runs/ga.json`。
+
+    适应度只读 dev；短轮训练用于搜索，最终是否采纳由报告给出，不静默覆盖
+    第 3 步已验证的 encoder.npz。
+    """
+    import json
+    import os
+    import random
+
+    from data.corpus import load_corpus
+    from data.qa_rag import load_qa
+    from eval.equivalence import gold_classes
+    from retrieve import bm25, rerank
+    from search.graph import DocGraph
+
+    docs = load_corpus()["docs"]
+    items = load_qa()["items"]
+    dev_items = [it for it in items if it.get("split") == "dev"]
+    mapping, _ = gold_classes(docs)
+    ctx = {
+        "docs": docs,
+        "doc_by_id": {d["doc_id"]: d for d in docs},
+        "dev_items": dev_items,
+        "index": bm25.build_index(docs),
+        "graph": DocGraph(docs),
+        "model": rerank.load(),
+        "mapping": mapping,
+        "search_epochs": search_epochs,
+        "cache": {},
+    }
+    if ctx["model"] is None:
+        raise RuntimeError("先跑 python -m retrieve.rerank 生成重排权重")
+
+    rng = random.Random(seed)
+    bounds = [(0.0, 1.0), (0.0, 1.0), (0.0, 0.6), (5.0, 6.0)]
+    pop = []
+    for i in range(pop_size):
+        if i == 0:
+            genes = _rag_clip([0.5, 0.5, 0.0, 5.0])
+        else:
+            genes = _rag_clip([rng.uniform(lo, hi) for lo, hi in bounds])
+        pop.append({"genes": genes, "fitness": _rag_fitness(genes, ctx)})
+
+    history = []
+    for gen in range(generations):
+        pop.sort(key=lambda ind: ind["fitness"], reverse=True)
+        history.append({"generation": gen + 1,
+                        "best_fitness": pop[0]["fitness"],
+                        "best_genes": pop[0]["genes"]})
+        new_pop = [dict(ind) for ind in pop[:2]]
+        while len(new_pop) < pop_size:
+            p1 = max(rng.sample(pop, min(3, len(pop))), key=lambda x: x["fitness"])["genes"]
+            p2 = max(rng.sample(pop, min(3, len(pop))), key=lambda x: x["fitness"])["genes"]
+            child = []
+            for a, b in zip(p1, p2):
+                alpha = rng.uniform(-0.1, 1.1)
+                child.append(alpha * a + (1.0 - alpha) * b)
+            for i, (lo, hi) in enumerate(bounds):
+                if rng.random() < 0.25:
+                    child[i] += rng.gauss(0.0, 0.15 * (hi - lo))
+            child = _rag_clip(child)
+            new_pop.append({"genes": child, "fitness": _rag_fitness(child, ctx)})
+        pop = new_pop
+
+    pop.sort(key=lambda ind: ind["fitness"], reverse=True)
+    best = pop[0]
+    lam_rank, lam_fact, tau, keep_n = _rag_decode(best["genes"])
+    result = {
+        "best": {"lambda_rank": round(lam_rank, 4),
+                 "lambda_fact": round(lam_fact, 4),
+                 "tau_keep": round(tau, 4), "keep_n": keep_n},
+        "best_fitness": round(best["fitness"], 6),
+        "history": history,
+        "evaluations": len(ctx["cache"]),
+        "search_epochs": search_epochs,
+        "adopted": False,
+        "note": "GA 只搜参并报告；encoder 仍用第 3 步权重，除非人工确认重训。",
+    }
+    if output is None:
+        output = os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "results", "rag", "runs", "ga.json")
+    os.makedirs(os.path.dirname(output), exist_ok=True)
+    with open(output, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=1, sort_keys=True)
+    print("GA 最优：λ1=%.3f λ2=%.3f τ=%.3f keep_n=%d  fitness=%.4f"
+          % (lam_rank, lam_fact, tau, keep_n, best["fitness"]))
+    print("  → %s" % output)
+    return result
+
+
+if __name__ == "__main__":
+    optimize_rag()

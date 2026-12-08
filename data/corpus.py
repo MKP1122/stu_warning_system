@@ -38,9 +38,11 @@
    齐五级阈值，题集可以按学生自由划分，同时 train/test 的 doc_id 仍然零交集。
    三份来源的文字不同、阈值相同，这一点在 meta 里显式记下。
 2. **画像卡不写「等级」**：等级是规则引擎推出来的结论。画像卡只写绩点 / 挂科
-   门数 / 挂科学分 / 缺勤率 / 趋势 / 已修课程这些可观测量，等级只出现在
-   `data/profile_subset.json`（标准答案）与案例卡（判级理由）里。否则 C 类
-   「为什么判 X」退化成单片段查表，多跳就没有意义了。
+   门数 / 挂科学分 / 缺勤率 / 两学期均分及其差值 / 趋势 / 已修课程这些可观测量，
+   等级只出现在 `data/profile_subset.json`（标准答案）与案例卡（判级理由）里。
+   否则 C 类「为什么判 X」退化成单片段查表，多跳就没有意义了。
+   两学期均分必须写进正文：等级条款写的是「学期均分下滑超过 0.5 分」，只给
+   `trend` 布尔值的话，模型从片段里复算不出这条分支，只能编造幅度或拒答。
 3. **实号不进语料**：画像一律用 `P-<sha256(salt|学号)[:10]>`，姓名 / 专业 /
    年龄 / 结局等字段不落盘（见 tools/import_students_xlsx.py 的 --sample）。
 
@@ -251,7 +253,11 @@ def level_of(profile):
 
 
 def _reason(profile, level):
-    """给出「为什么是这一级」的判定链，顺序与 classify_profile 完全一致。"""
+    """给出「为什么是这一级」的判定链，顺序与 classify_profile 完全一致。
+
+    数值一律保留到与画像卡正文相同的精度（均分两位、缺勤率一位），否则
+    判定链里的「缺勤率 8%」在正文里是「7.5%」，片段就复算不出这句话。
+    """
     gpa = profile["gpa"]
     ab = profile["absence_rate"]
     fc = profile["failed_courses"]
@@ -261,20 +267,64 @@ def _reason(profile, level):
     if fc >= 2:
         return "挂科门数 %d ≥ 2" % fc
     if gpa < 2.5 and ab > 0.20 and not orange:
-        return "绩点 %.2f < 2.5 且缺勤率 %.0f%% > 20%%" % (gpa, ab * 100)
+        return "绩点 %.2f < 2.5 且缺勤率 %.1f%% > 20%%" % (gpa, ab * 100)
     if orange:
         return "挂科 1 门且挂科学分 %d ≥ 6" % fcr
     if gpa < 2.5 and (ab > 0.10 or declining):
-        return "绩点 %.2f < 2.5 且%s" % (gpa, "缺勤率 %.0f%% > 10%%" % (ab * 100)
-                                         if ab > 0.10 else "学期均分下滑超过 0.5 分")
+        return "绩点 %.2f < 2.5 且%s" % (gpa, "缺勤率 %.1f%% > 10%%" % (ab * 100)
+                                         if ab > 0.10 else _trend_clause(profile))
     if gpa < 3.0 and (ab > 0.10 or declining):
-        return "绩点 %.2f 低于 3.0 且%s" % (gpa, "缺勤率 %.0f%% > 10%%" % (ab * 100)
-                                            if ab > 0.10 else "学期均分下滑超过 0.5 分")
-    return "绩点 %.2f、缺勤率 %.0f%%、无挂科，四项均未触发阈值" % (gpa, ab * 100)
+        return "绩点 %.2f 低于 3.0 且%s" % (gpa, "缺勤率 %.1f%% > 10%%" % (ab * 100)
+                                            if ab > 0.10 else _trend_clause(profile))
+    return "绩点 %.2f、缺勤率 %.1f%%、无挂科，四项均未触发阈值" % (gpa, ab * 100)
 
 
 def _trend_cn(trend):
     return "下滑" if trend == "declining" else "平稳"
+
+
+#: 等级条款里「学期均分下滑」这条分支的阈值（分）。条款原文、画像卡、判定链
+#: 三处都引用这一个常量，避免哪天改了条款忘了改别处。
+TREND_DROP_THRESHOLD = 0.5
+
+
+def _trend_pair(profile):
+    """取两学期均分与差值；任一缺失返回 None（D 类构造档案没有这两个字段）。"""
+    s1, s2 = profile.get("sem1_avg"), profile.get("sem2_avg")
+    if not isinstance(s1, (int, float)) or not isinstance(s2, (int, float)):
+        return None
+    return float(s1), float(s2), round(float(s1) - float(s2), 2)
+
+
+def _trend_evidence(profile):
+    """画像卡 / 案例卡正文里的趋势表述：带真实均分与差值，可被规则复算。
+
+    只写「下滑」而不给幅度，会让条款里的「超过 0.5 分」在片段中无从核对，
+    模型只能编造或拒答。这里把证据直接写进正文，句式和判定链保持一致。
+    """
+    pair = _trend_pair(profile)
+    if pair is None:
+        return "学期均分趋势%s" % _trend_cn(profile.get("trend"))
+    s1, s2, drop = pair
+    if drop > TREND_DROP_THRESHOLD:
+        tail = "下滑 %.2f 分（超过 %.1f 分阈值）" % (drop, TREND_DROP_THRESHOLD)
+    elif drop > 0:
+        tail = "下滑 %.2f 分（未超过 %.1f 分阈值）" % (drop, TREND_DROP_THRESHOLD)
+    elif drop == 0:
+        tail = "持平（变化 0.00 分）"
+    else:
+        tail = "上升 %.2f 分" % (-drop)
+    return "一学期平均分 %.2f、二学期 %.2f（20 分制），学期均分%s" % (s1, s2, tail)
+
+
+def _trend_clause(profile):
+    """判定链里的趋势短语，与 _trend_evidence 同源，保证 gold 的数在片段里找得到。"""
+    pair = _trend_pair(profile)
+    if pair is None or pair[2] <= TREND_DROP_THRESHOLD:
+        return "学期均分下滑超过 %.1f 分" % TREND_DROP_THRESHOLD
+    s1, s2, drop = pair
+    return ("学期均分由 %.2f 降至 %.2f，下滑 %.2f 分（超过 %.1f 分）"
+            % (s1, s2, drop, TREND_DROP_THRESHOLD))
 
 
 def reason_of(profile):
@@ -555,18 +605,22 @@ def profile_docs(profiles):
     for p in profiles:
         courses = list((p.get("courses") or {}).items())[:8]
         course_txt = "、".join("%s(%d)" % (c, s) for c, s in courses) or "无"
-        text = ("学生画像 %s：绩点 %.2f，挂科 %d 门，挂科学分 %d，缺勤率 %.1f%%，"
-                "学期均分趋势%s。已修课程：%s。"
+        text = ("学生画像 %s：绩点 %.2f，挂科 %d 门，挂科学分 %d，缺勤率 %.1f%%，%s。"
+                "已修课程：%s。"
                 % (p["sid"], p["gpa"], p["failed_courses"], p["failed_credits"],
-                   p["absence_rate"] * 100, _trend_cn(p["trend"]), course_txt))
+                   p["absence_rate"] * 100, _trend_evidence(p), course_txt))
+        fields = {"sid": p["sid"], "role": "student", "gpa": p["gpa"],
+                  "failed_courses": p["failed_courses"],
+                  "failed_credits": p["failed_credits"],
+                  "absence_rate": p["absence_rate"], "trend": p["trend"],
+                  "courses": dict(courses)}
+        pair = _trend_pair(p)
+        if pair is not None:
+            fields["sem1_avg"], fields["sem2_avg"], fields["avg_drop"] = pair
         docs.append({
             "doc_id": "profile_%s" % p["sid"], "type": "profile", "lang": "zh",
             "title": "学生画像 · %s" % p["sid"], "text": text,
-            "fields": {"sid": p["sid"], "role": "student", "gpa": p["gpa"],
-                       "failed_courses": p["failed_courses"],
-                       "failed_credits": p["failed_credits"],
-                       "absence_rate": p["absence_rate"], "trend": p["trend"],
-                       "courses": dict(courses)},
+            "fields": fields,
             "triples": [[p["sid"], "选修", c] for c, _s in courses],
             "topic": "学生画像", "noise": False, "conflict_with": None,
             "version": "current", "aliases": [p["sid"]],
@@ -626,10 +680,10 @@ def case_docs(profiles, seed=7):
         docs.append({
             "doc_id": doc_id, "type": "case", "lang": "zh",
             "title": "判级案例 · %s" % p["sid"],
-            "text": ("判级案例 %s：绩点 %.2f、挂科 %d 门、挂科学分 %d、缺勤率 %.1f%%、"
-                     "趋势%s；触发「%s」，判定为%s。引用条款：%s判定条件。"
+            "text": ("判级案例 %s：绩点 %.2f、挂科 %d 门、挂科学分 %d、缺勤率 %.1f%%；"
+                     "%s；触发「%s」，判定为%s。引用条款：%s判定条件。"
                      % (p["sid"], p["gpa"], p["failed_courses"], p["failed_credits"],
-                        p["absence_rate"] * 100, _trend_cn(p["trend"]), reason,
+                        p["absence_rate"] * 100, _trend_evidence(p), reason,
                         LEVEL_CN[level], LEVEL_CN[level])),
             "fields": {"sid": p["sid"], "level": level, "reason": reason,
                        "role": "case", "case_no": i,

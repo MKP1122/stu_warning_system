@@ -481,8 +481,9 @@ def main(argv=None):
     path = save(model)
     print("重排权重：%s" % path)
     print("  dev 四档：BM25 → Dense → +重排")
-    print("  B 组 dev nDCG@5 0.6762（严格口径），Dense %.4f，+重排 %.4f"
-          % (model["dev_dense"]["ndcg@5"], model["dev_final"]["ndcg@5"]))
+    print("  dev nDCG@5：BM25 %.4f → Dense %.4f → +重排 %.4f"
+          % (model["dev_bm25"]["ndcg@5"], model["dev_dense"]["ndcg@5"],
+             model["dev_final"]["ndcg@5"]))
     return 0
 
 

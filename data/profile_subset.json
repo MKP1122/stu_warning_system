@@ -8,8 +8,8 @@
    "study_mode",
    "fees_paid",
    "admission_grade",
-   "sem1_*",
-   "sem2_*",
+   "sem1_pass_rate",
+   "sem2_pass_rate",
    "dataset_level*",
    "dataset_reason",
    "outcome",
@@ -21,6 +21,9 @@
    "failed_credits",
    "absence_rate",
    "trend",
+   "sem1_avg",
+   "sem2_avg",
+   "avg_drop",
    "courses",
    "level"
   ],
@@ -36,6 +39,7 @@
   "notes": [
    "只保留判级必需的连续 / 枚举字段，姓名、专业、年龄等可识别信息一律不落盘。",
    "failed_credits 与 trend 是规则引擎判级的必要输入（橙级看学分、黄蓝级看趋势），带上它们等级才可复算。",
+   "sem1_avg / sem2_avg / avg_drop 是 trend 的证据：等级条款写「学期均分下滑超过 0.5 分」，只给布尔值则模型无法从片段复算该分支。",
    "其余 4224 名学生不入语料，仅用于评测「库外实体应被拒答」。"
   ],
   "purpose": "RAG 语料层的画像卡来源（查询 / 判定 / 反事实题的实体层）",
@@ -51,6 +55,7 @@
  "profiles": [
   {
    "absence_rate": 0.3,
+   "avg_drop": 0.5,
    "courses": {
     "导游业务": 34,
     "旅游学概论": 34,
@@ -63,11 +68,14 @@
    "failed_credits": 11,
    "gpa": 2.25,
    "level": "RED",
+   "sem1_avg": 11.5,
+   "sem2_avg": 11.0,
    "sid": "P-33d16f65e4",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "马匹营养学": 5,
     "马匹解剖生理": 5,
@@ -79,11 +87,14 @@
    "failed_credits": 21,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-9d85a1c7ca",
    "trend": "stable"
   },
   {
    "absence_rate": 0.28,
+   "avg_drop": -0.83,
    "courses": {
     "人力资源管理": 60,
     "会计学基础": 60,
@@ -95,11 +106,14 @@
    "failed_credits": 7,
    "gpa": 2.18,
    "level": "RED",
+   "sem1_avg": 10.5,
+   "sem2_avg": 11.33,
    "sid": "P-692745cd7b",
    "trend": "stable"
   },
   {
    "absence_rate": 0.343,
+   "avg_drop": 1.25,
    "courses": {
     "人体解剖学": 62,
     "健康评估": 60,
@@ -113,11 +127,14 @@
    "failed_credits": 18,
    "gpa": 2.34,
    "level": "RED",
+   "sem1_avg": 12.33,
+   "sem2_avg": 11.08,
    "sid": "P-7239bc044c",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "心理辅导": 5,
     "社会学概论": 5,
@@ -130,11 +147,14 @@
    "failed_credits": 21,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-78bdfd071f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "操作系统": 5,
     "数据库原理": 5,
@@ -146,21 +166,27 @@
    "failed_credits": 24,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-64eb5b6fd3",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {},
    "failed_courses": 0,
    "failed_credits": 0,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-0675ed8a18",
    "trend": "stable"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": -0.8,
    "courses": {
     "临床护理技术": 37,
     "兽医微生物学": 79,
@@ -173,11 +199,14 @@
    "failed_credits": 10,
    "gpa": 2.88,
    "level": "RED",
+   "sem1_avg": 14.0,
+   "sem2_avg": 14.8,
    "sid": "P-f291aa2106",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "传播学原理": 5,
     "媒介伦理": 5,
@@ -190,11 +219,14 @@
    "failed_credits": 23,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-0507135b93",
    "trend": "stable"
   },
   {
    "absence_rate": 0.133,
+   "avg_drop": -0.58,
    "courses": {
     "导游业务": 39,
     "旅游学概论": 67,
@@ -210,11 +242,14 @@
    "failed_credits": 7,
    "gpa": 2.54,
    "level": "RED",
+   "sem1_avg": 12.42,
+   "sem2_avg": 13.0,
    "sid": "P-e822e49229",
    "trend": "stable"
   },
   {
    "absence_rate": 0.28,
+   "avg_drop": 3.0,
    "courses": {
     "操作系统": 28,
     "数据库原理": 60,
@@ -226,21 +261,27 @@
    "failed_credits": 10,
    "gpa": 2.5,
    "level": "RED",
+   "sem1_avg": 14.0,
+   "sem2_avg": 11.0,
    "sid": "P-3c47449d28",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {},
    "failed_courses": 0,
    "failed_credits": 0,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-caeb9fa367",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 5,
     "人体解剖学（补考重修）": 5,
@@ -255,11 +296,14 @@
    "failed_credits": 37,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-78bc7b2ef8",
    "trend": "stable"
   },
   {
    "absence_rate": 0.343,
+   "avg_drop": 1.0,
    "courses": {
     "操作系统": 62,
     "数字电路": 61,
@@ -273,21 +317,27 @@
    "failed_credits": 20,
    "gpa": 2.3,
    "level": "RED",
+   "sem1_avg": 12.0,
+   "sem2_avg": 11.0,
    "sid": "P-a94948d82f",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {},
    "failed_courses": 0,
    "failed_credits": 0,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-5d042e6116",
    "trend": "stable"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": -3.1,
    "courses": {
     "品牌管理": 80,
     "市场营销学": 39,
@@ -300,11 +350,14 @@
    "failed_credits": 7,
    "gpa": 2.61,
    "level": "RED",
+   "sem1_avg": 11.5,
+   "sem2_avg": 14.6,
    "sid": "P-bc3ec3b148",
    "trend": "stable"
   },
   {
    "absence_rate": 0.48,
+   "avg_drop": -10.0,
    "courses": {
     "人力资源管理": 23,
     "会计学基础": 22,
@@ -316,11 +369,14 @@
    "failed_credits": 14,
    "gpa": 1.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 10.0,
    "sid": "P-e7af59af94",
    "trend": "stable"
   },
   {
    "absence_rate": 0.48,
+   "avg_drop": 0.83,
    "courses": {
     "兽医微生物学": 60,
     "兽医药理学": 60,
@@ -332,11 +388,14 @@
    "failed_credits": 16,
    "gpa": 2.18,
    "level": "RED",
+   "sem1_avg": 11.33,
+   "sem2_avg": 10.5,
    "sid": "P-8263924b23",
    "trend": "declining"
   },
   {
    "absence_rate": 0.4,
+   "avg_drop": 1.0,
    "courses": {
     "临床护理技术": 31,
     "兽医微生物学": 60,
@@ -349,21 +408,27 @@
    "failed_credits": 18,
    "gpa": 2.4,
    "level": "RED",
+   "sem1_avg": 12.5,
+   "sem2_avg": 11.5,
    "sid": "P-bc5dd6210f",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {},
    "failed_courses": 0,
    "failed_credits": 0,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-871ea5eb13",
    "trend": "stable"
   },
   {
    "absence_rate": 0.8,
+   "avg_drop": 0.0,
    "courses": {
     "兽医微生物学": 5,
     "兽医药理学": 5,
@@ -375,11 +440,14 @@
    "failed_credits": 24,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-21f9182825",
    "trend": "stable"
   },
   {
    "absence_rate": 0.88,
+   "avg_drop": 0.0,
    "courses": {
     "马匹营养学": 5,
     "马匹解剖生理": 5,
@@ -391,11 +459,14 @@
    "failed_credits": 21,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-abf5c6befa",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "人力资源管理": 5,
     "会计学基础": 5,
@@ -407,11 +478,14 @@
    "failed_credits": 18,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-c37a54cfd2",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "操作系统": 5,
     "数据库原理": 5,
@@ -423,11 +497,14 @@
    "failed_credits": 24,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-34d32c8ed5",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "心理学基础": 5,
     "教育学原理": 5,
@@ -440,11 +517,14 @@
    "failed_credits": 24,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-c8b3c69938",
    "trend": "stable"
   },
   {
    "absence_rate": 0.833,
+   "avg_drop": 14.0,
    "courses": {
     "交互设计": 5,
     "平面构成": 5,
@@ -457,21 +537,27 @@
    "failed_credits": 24,
    "gpa": 1.4,
    "level": "RED",
+   "sem1_avg": 14.0,
+   "sem2_avg": 0.0,
    "sid": "P-a792ee8ab6",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {},
    "failed_courses": 0,
    "failed_credits": 0,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-6f8eb7666c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.4,
+   "avg_drop": 0.5,
    "courses": {
     "临床护理技术": 60,
     "兽医微生物学": 26,
@@ -484,11 +570,14 @@
    "failed_credits": 20,
    "gpa": 2.35,
    "level": "RED",
+   "sem1_avg": 12.0,
+   "sem2_avg": 11.5,
    "sid": "P-9aba7cb98f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.15,
+   "avg_drop": -0.38,
    "courses": {
     "临床口腔护理": 60,
     "口腔内科学": 28,
@@ -503,11 +592,14 @@
    "failed_credits": 8,
    "gpa": 2.28,
    "level": "RED",
+   "sem1_avg": 11.2,
+   "sem2_avg": 11.58,
    "sid": "P-93fed503da",
    "trend": "stable"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": 2.25,
    "courses": {
     "导游业务": 60,
     "旅游学概论": 60,
@@ -520,11 +612,14 @@
    "failed_credits": 7,
    "gpa": 2.28,
    "level": "RED",
+   "sem1_avg": 12.5,
+   "sem2_avg": 10.25,
    "sid": "P-80fca58a61",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "品牌管理": 5,
     "市场营销学": 5,
@@ -537,11 +632,14 @@
    "failed_credits": 23,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-346e409c5c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.092,
+   "avg_drop": 1.06,
    "courses": {
     "心理辅导": 60,
     "心理辅导（补考重修）": 63,
@@ -560,11 +658,14 @@
    "failed_credits": 8,
    "gpa": 2.56,
    "level": "RED",
+   "sem1_avg": 13.33,
+   "sem2_avg": 12.27,
    "sid": "P-0cea6cb773",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 11.25,
    "courses": {
     "传播学原理": 5,
     "媒介伦理": 5,
@@ -577,11 +678,14 @@
    "failed_credits": 23,
    "gpa": 1.12,
    "level": "RED",
+   "sem1_avg": 11.25,
+   "sem2_avg": 0.0,
    "sid": "P-dce3fccb15",
    "trend": "declining"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": -14.0,
    "courses": {
     "操作系统": 33,
     "数据库原理": 44,
@@ -593,11 +697,14 @@
    "failed_credits": 20,
    "gpa": 1.4,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 14.0,
    "sid": "P-b95ead505a",
    "trend": "stable"
   },
   {
    "absence_rate": 0.65,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 5,
     "人体解剖学（补考重修）": 5,
@@ -612,11 +719,14 @@
    "failed_credits": 37,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-6f3a7c7630",
    "trend": "stable"
   },
   {
    "absence_rate": 0.48,
+   "avg_drop": 0.0,
    "courses": {
     "会计学基础": 33,
     "市场营销": 27,
@@ -628,11 +738,14 @@
    "failed_credits": 14,
    "gpa": 2.0,
    "level": "RED",
+   "sem1_avg": 10.0,
+   "sem2_avg": 10.0,
    "sid": "P-e566631f09",
    "trend": "stable"
   },
   {
    "absence_rate": 0.733,
+   "avg_drop": 0.0,
    "courses": {
     "个案工作": 5,
     "社会学概论": 5,
@@ -645,11 +758,14 @@
    "failed_credits": 22,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-e682232440",
    "trend": "stable"
   },
   {
    "absence_rate": 0.6,
+   "avg_drop": 0.0,
    "courses": {
     "人力资源管理": 5,
     "会计学基础": 5,
@@ -661,11 +777,14 @@
    "failed_credits": 18,
    "gpa": 0.0,
    "level": "RED",
+   "sem1_avg": 0.0,
+   "sem2_avg": 0.0,
    "sid": "P-3b7ee77ff6",
    "trend": "stable"
   },
   {
    "absence_rate": 0.333,
+   "avg_drop": -0.1,
    "courses": {
     "品牌管理": 28,
     "市场营销学": 60,
@@ -681,11 +800,14 @@
    "failed_credits": 19,
    "gpa": 2.29,
    "level": "RED",
+   "sem1_avg": 11.4,
+   "sem2_avg": 11.5,
    "sid": "P-c6a1471a3f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.5,
+   "avg_drop": 1.0,
    "courses": {
     "导游业务": 32,
     "旅游学概论": 32,
@@ -698,11 +820,14 @@
    "failed_credits": 18,
    "gpa": 2.3,
    "level": "RED",
+   "sem1_avg": 12.0,
+   "sem2_avg": 11.0,
    "sid": "P-2a00a39e0f",
    "trend": "declining"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": -1.39,
    "courses": {
     "临床口腔护理": 64,
     "口腔内科学": 63,
@@ -717,11 +842,14 @@
    "failed_credits": 6,
    "gpa": 2.59,
    "level": "ORANGE",
+   "sem1_avg": 12.27,
+   "sem2_avg": 13.66,
    "sid": "P-13fb989880",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 0.12,
    "courses": {
     "人体解剖学": 61,
     "健康评估": 60,
@@ -735,11 +863,14 @@
    "failed_credits": 6,
    "gpa": 2.51,
    "level": "ORANGE",
+   "sem1_avg": 12.62,
+   "sem2_avg": 12.5,
    "sid": "P-491caa1aca",
    "trend": "stable"
   },
   {
    "absence_rate": 0.067,
+   "avg_drop": -1.34,
    "courses": {
     "会计学基础": 60,
     "商务统计学": 65,
@@ -755,11 +886,14 @@
    "failed_credits": 6,
    "gpa": 2.44,
    "level": "ORANGE",
+   "sem1_avg": 11.55,
+   "sem2_avg": 12.89,
    "sid": "P-4c72f9bd28",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 76,
     "人体解剖学（补考重修）": 79,
@@ -774,11 +908,14 @@
    "failed_credits": 6,
    "gpa": 3.02,
    "level": "ORANGE",
+   "sem1_avg": 15.11,
+   "sem2_avg": 15.11,
    "sid": "P-38788484b4",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -0.4,
    "courses": {
     "导游业务": 60,
     "旅游学概论": 60,
@@ -791,11 +928,14 @@
    "failed_credits": 6,
    "gpa": 2.24,
    "level": "ORANGE",
+   "sem1_avg": 11.0,
+   "sem2_avg": 11.4,
    "sid": "P-eeb22aaeb4",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 80,
     "人体解剖学（补考重修）": 74,
@@ -810,11 +950,14 @@
    "failed_credits": 6,
    "gpa": 2.88,
    "level": "ORANGE",
+   "sem1_avg": 14.41,
+   "sem2_avg": 14.41,
    "sid": "P-c1d7138d21",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 1.8,
    "courses": {
     "人体解剖学": 39,
     "健康评估": 60,
@@ -828,11 +971,14 @@
    "failed_credits": 6,
    "gpa": 2.66,
    "level": "ORANGE",
+   "sem1_avg": 14.2,
+   "sem2_avg": 12.4,
    "sid": "P-f3724262fd",
    "trend": "declining"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": -0.4,
    "courses": {
     "临床口腔护理": 60,
     "口腔内科学": 62,
@@ -846,11 +992,14 @@
    "failed_credits": 6,
    "gpa": 2.52,
    "level": "ORANGE",
+   "sem1_avg": 12.4,
+   "sem2_avg": 12.8,
    "sid": "P-a41e978d9b",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": -0.09,
    "courses": {
     "临床口腔护理": 60,
     "口腔内科学": 66,
@@ -865,11 +1014,14 @@
    "failed_credits": 6,
    "gpa": 2.4,
    "level": "ORANGE",
+   "sem1_avg": 11.95,
+   "sem2_avg": 12.04,
    "sid": "P-10c7bb9454",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 33,
     "人体解剖学（补考重修）": 64,
@@ -884,11 +1036,14 @@
    "failed_credits": 6,
    "gpa": 2.37,
    "level": "ORANGE",
+   "sem1_avg": 11.86,
+   "sem2_avg": 11.86,
    "sid": "P-c685663ee9",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 60,
     "人体解剖学（补考重修）": 40,
@@ -903,11 +1058,14 @@
    "failed_credits": 6,
    "gpa": 2.48,
    "level": "ORANGE",
+   "sem1_avg": 12.41,
+   "sem2_avg": 12.41,
    "sid": "P-9ecaed9349",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 29,
     "健康评估": 65,
@@ -921,11 +1079,14 @@
    "failed_credits": 6,
    "gpa": 2.53,
    "level": "ORANGE",
+   "sem1_avg": 12.67,
+   "sem2_avg": 12.67,
    "sid": "P-1d1c56de12",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 41,
     "健康评估": 66,
@@ -939,11 +1100,14 @@
    "failed_credits": 6,
    "gpa": 2.65,
    "level": "ORANGE",
+   "sem1_avg": 13.27,
+   "sem2_avg": 13.27,
    "sid": "P-1812a17a22",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 0.19,
    "courses": {
     "心理学基础": 64,
     "教育学原理": 70,
@@ -957,11 +1121,14 @@
    "failed_credits": 6,
    "gpa": 2.75,
    "level": "ORANGE",
+   "sem1_avg": 13.86,
+   "sem2_avg": 13.67,
    "sid": "P-eb2c519fbb",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -0.13,
    "courses": {
     "作物栽培学": 32,
     "农业生态学": 61,
@@ -974,11 +1141,14 @@
    "failed_credits": 6,
    "gpa": 2.55,
    "level": "ORANGE",
+   "sem1_avg": 12.67,
+   "sem2_avg": 12.8,
    "sid": "P-601c92da9e",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 75,
     "人体解剖学（补考重修）": 73,
@@ -993,11 +1163,14 @@
    "failed_credits": 6,
    "gpa": 2.78,
    "level": "ORANGE",
+   "sem1_avg": 13.9,
+   "sem2_avg": 13.9,
    "sid": "P-dbaf343400",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": -0.06,
    "courses": {
     "人体解剖学": 66,
     "人体解剖学（补考重修）": 69,
@@ -1012,11 +1185,14 @@
    "failed_credits": 6,
    "gpa": 2.56,
    "level": "ORANGE",
+   "sem1_avg": 12.78,
+   "sem2_avg": 12.84,
    "sid": "P-0fa39a2275",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -0.47,
    "courses": {
     "品牌管理": 69,
     "市场营销学": 71,
@@ -1029,11 +1205,14 @@
    "failed_credits": 6,
    "gpa": 2.71,
    "level": "ORANGE",
+   "sem1_avg": 13.33,
+   "sem2_avg": 13.8,
    "sid": "P-1fd68a5153",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": -0.79,
    "courses": {
     "人体解剖学": 72,
     "健康评估": 60,
@@ -1047,11 +1226,14 @@
    "failed_credits": 6,
    "gpa": 2.66,
    "level": "ORANGE",
+   "sem1_avg": 12.93,
+   "sem2_avg": 13.72,
    "sid": "P-b2968cd832",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -1.03,
    "courses": {
     "传播学原理": 73,
     "媒介伦理": 78,
@@ -1064,11 +1246,14 @@
    "failed_credits": 6,
    "gpa": 2.74,
    "level": "ORANGE",
+   "sem1_avg": 13.17,
+   "sem2_avg": 14.2,
    "sid": "P-b839e5d872",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.33,
    "courses": {
     "品牌管理": 66,
     "市场营销学": 63,
@@ -1080,11 +1265,14 @@
    "failed_credits": 6,
    "gpa": 2.37,
    "level": "ORANGE",
+   "sem1_avg": 11.67,
+   "sem2_avg": 12.0,
    "sid": "P-c172a8d2de",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -0.2,
    "courses": {
     "传播学原理": 67,
     "媒介伦理": 60,
@@ -1097,11 +1285,14 @@
    "failed_credits": 6,
    "gpa": 2.38,
    "level": "ORANGE",
+   "sem1_avg": 11.8,
+   "sem2_avg": 12.0,
    "sid": "P-eedb884497",
    "trend": "stable"
   },
   {
    "absence_rate": 0.055,
+   "avg_drop": -0.4,
    "courses": {
     "三维建模": 31,
     "三维建模（补考重修）": 63,
@@ -1119,11 +1310,14 @@
    "failed_credits": 6,
    "gpa": 2.51,
    "level": "ORANGE",
+   "sem1_avg": 12.33,
+   "sem2_avg": 12.73,
    "sid": "P-eabbd992f4",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.64,
    "courses": {
     "人体解剖学": 60,
     "人体解剖学（补考重修）": 29,
@@ -1138,11 +1332,14 @@
    "failed_credits": 6,
    "gpa": 2.49,
    "level": "ORANGE",
+   "sem1_avg": 12.77,
+   "sem2_avg": 12.13,
    "sid": "P-a37de6508e",
    "trend": "declining"
   },
   {
    "absence_rate": 0.06,
+   "avg_drop": 0.22,
    "courses": {
     "作物栽培学": 60,
     "作物栽培学（补考重修）": 31,
@@ -1159,11 +1356,14 @@
    "failed_credits": 6,
    "gpa": 2.64,
    "level": "ORANGE",
+   "sem1_avg": 13.33,
+   "sem2_avg": 13.11,
    "sid": "P-36df9d04d0",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 1.26,
    "courses": {
     "临床护理技术": 68,
     "兽医微生物学": 77,
@@ -1176,11 +1376,14 @@
    "failed_credits": 6,
    "gpa": 3.01,
    "level": "ORANGE",
+   "sem1_avg": 15.69,
+   "sem2_avg": 14.43,
    "sid": "P-3f15acc491",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -1.46,
    "courses": {
     "作物栽培学": 38,
     "农业生态学": 64,
@@ -1193,11 +1396,14 @@
    "failed_credits": 6,
    "gpa": 2.57,
    "level": "ORANGE",
+   "sem1_avg": 12.14,
+   "sem2_avg": 13.6,
    "sid": "P-5d30939305",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.0,
    "courses": {
     "临床护理技术": 60,
     "兽医微生物学": 67,
@@ -1210,11 +1416,14 @@
    "failed_credits": 6,
    "gpa": 2.6,
    "level": "ORANGE",
+   "sem1_avg": 13.0,
+   "sem2_avg": 13.0,
    "sid": "P-227eaae748",
    "trend": "stable"
   },
   {
    "absence_rate": 0.092,
+   "avg_drop": -0.15,
    "courses": {
     "交互设计": 71,
     "平面构成": 60,
@@ -1230,11 +1439,14 @@
    "failed_credits": 6,
    "gpa": 2.54,
    "level": "ORANGE",
+   "sem1_avg": 12.6,
+   "sem2_avg": 12.75,
    "sid": "P-bb89bdd4be",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": -1.24,
    "courses": {
     "人体解剖学": 63,
     "人体解剖学（补考重修）": 60,
@@ -1249,11 +1461,14 @@
    "failed_credits": 6,
    "gpa": 2.52,
    "level": "ORANGE",
+   "sem1_avg": 11.98,
+   "sem2_avg": 13.22,
    "sid": "P-5c660e7bee",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 1.03,
    "courses": {
     "人体解剖学": 60,
     "人体解剖学（补考重修）": 37,
@@ -1268,11 +1483,14 @@
    "failed_credits": 6,
    "gpa": 2.51,
    "level": "ORANGE",
+   "sem1_avg": 13.08,
+   "sem2_avg": 12.05,
    "sid": "P-b702f6f448",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": 0.2,
    "courses": {
     "操作系统": 62,
     "数据库原理": 64,
@@ -1284,11 +1502,14 @@
    "failed_credits": 6,
    "gpa": 2.42,
    "level": "ORANGE",
+   "sem1_avg": 12.2,
+   "sem2_avg": 12.0,
    "sid": "P-2197bc22e4",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 3.0,
    "courses": {
     "临床护理技术": 60,
     "兽医微生物学": 60,
@@ -1301,11 +1522,14 @@
    "failed_credits": 6,
    "gpa": 2.5,
    "level": "ORANGE",
+   "sem1_avg": 14.0,
+   "sem2_avg": 11.0,
    "sid": "P-01a31d5a10",
    "trend": "declining"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 0.81,
    "courses": {
     "作物栽培学": 29,
     "农业生态学": 62,
@@ -1319,11 +1543,14 @@
    "failed_credits": 6,
    "gpa": 2.25,
    "level": "ORANGE",
+   "sem1_avg": 11.67,
+   "sem2_avg": 10.86,
    "sid": "P-f2a5bee08b",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -0.83,
    "courses": {
     "品牌管理": 73,
     "市场营销学": 63,
@@ -1336,11 +1563,14 @@
    "failed_credits": 6,
    "gpa": 2.52,
    "level": "ORANGE",
+   "sem1_avg": 12.17,
+   "sem2_avg": 13.0,
    "sid": "P-578e28ca9f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.05,
+   "avg_drop": 0.09,
    "courses": {
     "作物栽培学": 39,
     "作物栽培学（补考重修）": 66,
@@ -1359,11 +1589,14 @@
    "failed_credits": 6,
    "gpa": 2.41,
    "level": "ORANGE",
+   "sem1_avg": 12.09,
+   "sem2_avg": 12.0,
    "sid": "P-f53ccd61a5",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 42,
     "人体解剖学（补考重修）": 75,
@@ -1378,11 +1611,14 @@
    "failed_credits": 6,
    "gpa": 2.8,
    "level": "ORANGE",
+   "sem1_avg": 14.01,
+   "sem2_avg": 14.01,
    "sid": "P-0daad8376f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.93,
    "courses": {
     "临床护理技术": 67,
     "兽医微生物学": 70,
@@ -1395,11 +1631,14 @@
    "failed_credits": 6,
    "gpa": 2.99,
    "level": "ORANGE",
+   "sem1_avg": 15.43,
+   "sem2_avg": 14.5,
    "sid": "P-471d0db5a8",
    "trend": "declining"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": -0.17,
    "courses": {
     "心理学基础": 60,
     "教育学原理": 62,
@@ -1413,11 +1652,14 @@
    "failed_credits": 6,
    "gpa": 2.42,
    "level": "ORANGE",
+   "sem1_avg": 12.0,
+   "sem2_avg": 12.17,
    "sid": "P-c8efd81f48",
    "trend": "stable"
   },
   {
    "absence_rate": 0.055,
+   "avg_drop": 1.6,
    "courses": {
     "交互设计": 60,
     "平面构成": 60,
@@ -1435,11 +1677,14 @@
    "failed_credits": 6,
    "gpa": 2.44,
    "level": "ORANGE",
+   "sem1_avg": 13.0,
+   "sem2_avg": 11.4,
    "sid": "P-585f7f0ae0",
    "trend": "declining"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": 0.1,
    "courses": {
     "马匹营养学": 60,
     "马匹解剖生理": 60,
@@ -1451,11 +1696,14 @@
    "failed_credits": 0,
    "gpa": 2.29,
    "level": "YELLOW",
+   "sem1_avg": 11.5,
+   "sem2_avg": 11.4,
    "sid": "P-05e6098c80",
    "trend": "stable"
   },
   {
    "absence_rate": 0.033,
+   "avg_drop": 1.12,
    "courses": {
     "交互设计": 61,
     "平面构成": 60,
@@ -1468,11 +1716,14 @@
    "failed_credits": 0,
    "gpa": 2.49,
    "level": "YELLOW",
+   "sem1_avg": 13.0,
+   "sem2_avg": 11.88,
    "sid": "P-f268a99fdc",
    "trend": "declining"
   },
   {
    "absence_rate": 0.16,
+   "avg_drop": 1.73,
    "courses": {
     "人力资源管理": 60,
     "会计学基础": 62,
@@ -1484,11 +1735,14 @@
    "failed_credits": 4,
    "gpa": 2.49,
    "level": "YELLOW",
+   "sem1_avg": 13.33,
+   "sem2_avg": 11.6,
    "sid": "P-340f0c39b6",
    "trend": "declining"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": 0.36,
    "courses": {
     "人力资源管理": 62,
     "会计学基础": 64,
@@ -1500,11 +1754,14 @@
    "failed_credits": 0,
    "gpa": 2.34,
    "level": "YELLOW",
+   "sem1_avg": 11.86,
+   "sem2_avg": 11.5,
    "sid": "P-0d2e959151",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.75,
    "courses": {
     "品牌管理": 60,
     "市场营销学": 40,
@@ -1516,11 +1773,14 @@
    "failed_credits": 4,
    "gpa": 2.48,
    "level": "YELLOW",
+   "sem1_avg": 12.0,
+   "sem2_avg": 12.75,
    "sid": "P-969d22f7c3",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.0,
    "courses": {
     "个案工作": 60,
     "社会学概论": 60,
@@ -1533,11 +1793,14 @@
    "failed_credits": 0,
    "gpa": 2.4,
    "level": "YELLOW",
+   "sem1_avg": 12.5,
+   "sem2_avg": 11.5,
    "sid": "P-e3f5611415",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.58,
    "courses": {
     "人力资源管理": 60,
     "会计学基础": 61,
@@ -1549,11 +1812,14 @@
    "failed_credits": 3,
    "gpa": 2.21,
    "level": "YELLOW",
+   "sem1_avg": 10.75,
+   "sem2_avg": 11.33,
    "sid": "P-6266d89141",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 2.1,
    "courses": {
     "导游业务": 60,
     "旅游学概论": 60,
@@ -1566,11 +1832,14 @@
    "failed_credits": 0,
    "gpa": 2.48,
    "level": "YELLOW",
+   "sem1_avg": 13.43,
+   "sem2_avg": 11.33,
    "sid": "P-6a3a82b21f",
    "trend": "declining"
   },
   {
    "absence_rate": 0.133,
+   "avg_drop": -0.53,
    "courses": {
     "心理辅导": 63,
     "社会学概论": 60,
@@ -1583,11 +1852,14 @@
    "failed_credits": 3,
    "gpa": 2.19,
    "level": "YELLOW",
+   "sem1_avg": 10.67,
+   "sem2_avg": 11.2,
    "sid": "P-676e21ba3a",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.75,
    "courses": {
     "人力资源管理": 33,
     "会计学基础": 61,
@@ -1599,11 +1871,14 @@
    "failed_credits": 3,
    "gpa": 2.32,
    "level": "YELLOW",
+   "sem1_avg": 11.25,
+   "sem2_avg": 12.0,
    "sid": "P-1ef05e876d",
    "trend": "stable"
   },
   {
    "absence_rate": 0.133,
+   "avg_drop": 1.4,
    "courses": {
     "交互设计": 60,
     "平面构成": 60,
@@ -1616,11 +1891,14 @@
    "failed_credits": 3,
    "gpa": 2.22,
    "level": "YELLOW",
+   "sem1_avg": 11.8,
+   "sem2_avg": 10.4,
    "sid": "P-c6fe5edd18",
    "trend": "declining"
   },
   {
    "absence_rate": 0.16,
+   "avg_drop": -0.5,
    "courses": {
     "会计学基础": 62,
     "市场营销": 25,
@@ -1632,11 +1910,14 @@
    "failed_credits": 3,
    "gpa": 2.25,
    "level": "YELLOW",
+   "sem1_avg": 11.0,
+   "sem2_avg": 11.5,
    "sid": "P-2d2dd2fe14",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.25,
    "courses": {
     "会计学基础": 60,
     "市场营销": 65,
@@ -1648,11 +1929,14 @@
    "failed_credits": 4,
    "gpa": 2.42,
    "level": "YELLOW",
+   "sem1_avg": 12.0,
+   "sem2_avg": 12.25,
    "sid": "P-26ace9de24",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.8,
    "courses": {
     "传播学原理": 28,
     "媒介伦理": 60,
@@ -1665,11 +1949,14 @@
    "failed_credits": 4,
    "gpa": 2.44,
    "level": "YELLOW",
+   "sem1_avg": 12.6,
+   "sem2_avg": 11.8,
    "sid": "P-3c6f0c5923",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.67,
    "courses": {
     "传播学原理": 63,
     "媒介伦理": 28,
@@ -1682,11 +1969,14 @@
    "failed_credits": 3,
    "gpa": 2.47,
    "level": "YELLOW",
+   "sem1_avg": 12.67,
+   "sem2_avg": 12.0,
    "sid": "P-52f8f3e747",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.7,
    "courses": {
     "传播学原理": 65,
     "媒介伦理": 33,
@@ -1699,11 +1989,14 @@
    "failed_credits": 3,
    "gpa": 2.43,
    "level": "YELLOW",
+   "sem1_avg": 12.5,
+   "sem2_avg": 11.8,
    "sid": "P-adcb4b0280",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.82,
    "courses": {
     "人体解剖学": 64,
     "内科护理学": 60,
@@ -1716,11 +2009,14 @@
    "failed_credits": 4,
    "gpa": 2.35,
    "level": "YELLOW",
+   "sem1_avg": 12.16,
+   "sem2_avg": 11.34,
    "sid": "P-8fd4cdbc6a",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": 0.42,
    "courses": {
     "会计学基础": 60,
     "市场营销": 60,
@@ -1732,11 +2028,14 @@
    "failed_credits": 4,
    "gpa": 2.19,
    "level": "YELLOW",
+   "sem1_avg": 11.17,
+   "sem2_avg": 10.75,
    "sid": "P-083c2de6ba",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -1.75,
    "courses": {
     "人力资源管理": 65,
     "会计学基础": 65,
@@ -1748,11 +2047,14 @@
    "failed_credits": 4,
    "gpa": 2.42,
    "level": "YELLOW",
+   "sem1_avg": 11.25,
+   "sem2_avg": 13.0,
    "sid": "P-3b2dbd3db8",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 2.6,
    "courses": {
     "心理学基础": 60,
     "教育学原理": 60,
@@ -1765,11 +2067,14 @@
    "failed_credits": 4,
    "gpa": 2.34,
    "level": "YELLOW",
+   "sem1_avg": 13.0,
+   "sem2_avg": 10.4,
    "sid": "P-58cfb9c110",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": 0.08,
    "courses": {
     "品牌管理": 60,
     "市场营销学": 60,
@@ -1781,11 +2086,14 @@
    "failed_credits": 4,
    "gpa": 2.26,
    "level": "YELLOW",
+   "sem1_avg": 11.33,
+   "sem2_avg": 11.25,
    "sid": "P-91bf091471",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.25,
    "courses": {
     "会计学基础": 28,
     "市场营销": 60,
@@ -1797,11 +2105,14 @@
    "failed_credits": 4,
    "gpa": 2.28,
    "level": "YELLOW",
+   "sem1_avg": 11.25,
+   "sem2_avg": 11.5,
    "sid": "P-51f4914e24",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.42,
    "courses": {
     "个案工作": 60,
     "社会学概论": 60,
@@ -1814,11 +2125,14 @@
    "failed_credits": 0,
    "gpa": 2.41,
    "level": "YELLOW",
+   "sem1_avg": 12.75,
+   "sem2_avg": 11.33,
    "sid": "P-e439aa39ab",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -1.25,
    "courses": {
     "人力资源管理": 66,
     "会计学基础": 60,
@@ -1830,11 +2144,14 @@
    "failed_credits": 4,
    "gpa": 2.32,
    "level": "YELLOW",
+   "sem1_avg": 11.0,
+   "sem2_avg": 12.25,
    "sid": "P-b7f0ae3494",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.8,
    "courses": {
     "心理辅导": 65,
     "社会学概论": 65,
@@ -1847,11 +2164,14 @@
    "failed_credits": 3,
    "gpa": 2.4,
    "level": "YELLOW",
+   "sem1_avg": 12.4,
+   "sem2_avg": 11.6,
    "sid": "P-d92632adc8",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.84,
    "courses": {
     "交互设计": 60,
     "平面构成": 61,
@@ -1864,11 +2184,14 @@
    "failed_credits": 0,
    "gpa": 2.35,
    "level": "YELLOW",
+   "sem1_avg": 12.17,
+   "sem2_avg": 11.33,
    "sid": "P-371d530144",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -1.0,
    "courses": {
     "会计学基础": 64,
     "市场营销": 31,
@@ -1880,11 +2203,14 @@
    "failed_credits": 3,
    "gpa": 2.35,
    "level": "YELLOW",
+   "sem1_avg": 11.25,
+   "sem2_avg": 12.25,
    "sid": "P-96c3387a6c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.0,
    "courses": {
     "兽医微生物学": 60,
     "兽医药理学": 61,
@@ -1896,11 +2222,14 @@
    "failed_credits": 0,
    "gpa": 2.42,
    "level": "YELLOW",
+   "sem1_avg": 12.6,
+   "sem2_avg": 11.6,
    "sid": "P-f3d7b2cdbd",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.17,
    "courses": {
     "个案工作": 63,
     "社会学概论": 60,
@@ -1913,11 +2242,14 @@
    "failed_credits": 0,
    "gpa": 2.32,
    "level": "YELLOW",
+   "sem1_avg": 12.17,
+   "sem2_avg": 11.0,
    "sid": "P-9a7a454e68",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.84,
    "courses": {
     "传播学原理": 66,
     "媒介伦理": 61,
@@ -1930,11 +2262,14 @@
    "failed_credits": 0,
    "gpa": 2.45,
    "level": "YELLOW",
+   "sem1_avg": 12.67,
+   "sem2_avg": 11.83,
    "sid": "P-0fea61b51e",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.87,
    "courses": {
     "交互设计": 60,
     "平面构成": 65,
@@ -1947,11 +2282,14 @@
    "failed_credits": 4,
    "gpa": 2.45,
    "level": "YELLOW",
+   "sem1_avg": 12.67,
+   "sem2_avg": 11.8,
    "sid": "P-2ade97ea2d",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.67,
    "courses": {
     "人力资源管理": 65,
     "会计学基础": 64,
@@ -1963,11 +2301,14 @@
    "failed_credits": 3,
    "gpa": 2.33,
    "level": "YELLOW",
+   "sem1_avg": 11.33,
+   "sem2_avg": 12.0,
    "sid": "P-9e073ff879",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": 1.08,
    "courses": {
     "品牌管理": 60,
     "市场营销学": 60,
@@ -1979,11 +2320,14 @@
    "failed_credits": 4,
    "gpa": 2.36,
    "level": "YELLOW",
+   "sem1_avg": 12.33,
+   "sem2_avg": 11.25,
    "sid": "P-d256f26143",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.86,
    "courses": {
     "个案工作": 61,
     "社会学概论": 61,
@@ -1996,11 +2340,14 @@
    "failed_credits": 0,
    "gpa": 2.37,
    "level": "YELLOW",
+   "sem1_avg": 12.29,
+   "sem2_avg": 11.43,
    "sid": "P-2b796b78d4",
    "trend": "declining"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": 0.8,
    "courses": {
     "会计学基础": 60,
     "市场营销": 62,
@@ -2012,11 +2359,14 @@
    "failed_credits": 0,
    "gpa": 2.44,
    "level": "YELLOW",
+   "sem1_avg": 12.6,
+   "sem2_avg": 11.8,
    "sid": "P-f7fd5031fa",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 1.25,
    "courses": {
     "临床护理技术": 25,
     "兽医微生物学": 61,
@@ -2029,11 +2379,14 @@
    "failed_credits": 4,
    "gpa": 2.32,
    "level": "YELLOW",
+   "sem1_avg": 12.25,
+   "sem2_avg": 11.0,
    "sid": "P-9c707f9927",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.6,
    "courses": {
     "传播学原理": 60,
     "媒介伦理": 62,
@@ -2046,11 +2399,14 @@
    "failed_credits": 0,
    "gpa": 2.46,
    "level": "YELLOW",
+   "sem1_avg": 12.6,
+   "sem2_avg": 12.0,
    "sid": "P-5aa8d978f7",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.58,
    "courses": {
     "个案工作": 60,
     "社会学概论": 60,
@@ -2063,11 +2419,14 @@
    "failed_credits": 0,
    "gpa": 2.49,
    "level": "YELLOW",
+   "sem1_avg": 12.75,
+   "sem2_avg": 12.17,
    "sid": "P-1eb653d131",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.15,
    "courses": {
     "品牌管理": 61,
     "市场营销学": 32,
@@ -2079,11 +2438,14 @@
    "failed_credits": 4,
    "gpa": 2.14,
    "level": "YELLOW",
+   "sem1_avg": 10.6,
+   "sem2_avg": 10.75,
    "sid": "P-4ccc1eec66",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.25,
    "courses": {
     "品牌管理": 60,
     "市场营销学": 60,
@@ -2095,11 +2457,14 @@
    "failed_credits": 4,
    "gpa": 2.32,
    "level": "YELLOW",
+   "sem1_avg": 11.5,
+   "sem2_avg": 11.75,
    "sid": "P-0ec68dad16",
    "trend": "stable"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": 1.4,
    "courses": {
     "兽医微生物学": 61,
     "兽医药理学": 29,
@@ -2111,11 +2476,14 @@
    "failed_credits": 4,
    "gpa": 2.58,
    "level": "BLUE",
+   "sem1_avg": 13.6,
+   "sem2_avg": 12.2,
    "sid": "P-f763fb8dbd",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.84,
    "courses": {
     "传播学原理": 72,
     "媒介伦理": 64,
@@ -2128,11 +2496,14 @@
    "failed_credits": 0,
    "gpa": 2.65,
    "level": "BLUE",
+   "sem1_avg": 13.67,
+   "sem2_avg": 12.83,
    "sid": "P-7346779edf",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 2.84,
    "courses": {
     "交互设计": 63,
     "平面构成": 66,
@@ -2145,11 +2516,14 @@
    "failed_credits": 0,
    "gpa": 2.75,
    "level": "BLUE",
+   "sem1_avg": 15.17,
+   "sem2_avg": 12.33,
    "sid": "P-411532cf16",
    "trend": "declining"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": -1.2,
    "courses": {
     "会计学基础": 76,
     "市场营销": 64,
@@ -2161,11 +2535,14 @@
    "failed_credits": 0,
    "gpa": 2.76,
    "level": "BLUE",
+   "sem1_avg": 13.2,
+   "sem2_avg": 14.4,
    "sid": "P-6ff718078c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.76,
    "courses": {
     "导游业务": 66,
     "旅游学概论": 69,
@@ -2178,11 +2555,14 @@
    "failed_credits": 0,
    "gpa": 2.61,
    "level": "BLUE",
+   "sem1_avg": 13.43,
+   "sem2_avg": 12.67,
    "sid": "P-7aa192e15b",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.4,
    "courses": {
     "导游业务": 60,
     "旅游学概论": 67,
@@ -2195,11 +2575,14 @@
    "failed_credits": 0,
    "gpa": 2.57,
    "level": "BLUE",
+   "sem1_avg": 13.57,
+   "sem2_avg": 12.17,
    "sid": "P-22baa9decb",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.91,
    "courses": {
     "导游业务": 71,
     "旅游学概论": 63,
@@ -2212,11 +2595,14 @@
    "failed_credits": 4,
    "gpa": 2.65,
    "level": "BLUE",
+   "sem1_avg": 13.71,
+   "sem2_avg": 12.8,
    "sid": "P-e3be4e0ff6",
    "trend": "declining"
   },
   {
    "absence_rate": 0.125,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 75,
     "人体解剖学（补考重修）": 76,
@@ -2231,11 +2617,14 @@
    "failed_credits": 3,
    "gpa": 2.98,
    "level": "BLUE",
+   "sem1_avg": 14.9,
+   "sem2_avg": 14.9,
    "sid": "P-3a144fbf41",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.63,
    "courses": {
     "心理辅导": 63,
     "社会学概论": 60,
@@ -2248,11 +2637,14 @@
    "failed_credits": 0,
    "gpa": 2.6,
    "level": "BLUE",
+   "sem1_avg": 13.8,
+   "sem2_avg": 12.17,
    "sid": "P-b86c9be190",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 2.33,
    "courses": {
     "临床护理技术": 63,
     "兽医微生物学": 60,
@@ -2265,11 +2657,14 @@
    "failed_credits": 0,
    "gpa": 2.73,
    "level": "BLUE",
+   "sem1_avg": 14.83,
+   "sem2_avg": 12.5,
    "sid": "P-42121a9e60",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": 0.15,
    "courses": {
     "会计学基础": 41,
     "市场营销": 63,
@@ -2281,11 +2676,14 @@
    "failed_credits": 4,
    "gpa": 2.66,
    "level": "BLUE",
+   "sem1_avg": 13.4,
+   "sem2_avg": 13.25,
    "sid": "P-a6828c8163",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.54,
    "courses": {
     "传播学原理": 60,
     "媒介伦理": 60,
@@ -2298,11 +2696,14 @@
    "failed_credits": 0,
    "gpa": 2.51,
    "level": "BLUE",
+   "sem1_avg": 12.83,
+   "sem2_avg": 12.29,
    "sid": "P-7dcc4883eb",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.73,
    "courses": {
     "人体解剖学": 60,
     "人体解剖学（补考重修）": 60,
@@ -2317,11 +2718,14 @@
    "failed_credits": 0,
    "gpa": 2.59,
    "level": "BLUE",
+   "sem1_avg": 13.31,
+   "sem2_avg": 12.58,
    "sid": "P-81cbe5da4b",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.8,
    "courses": {
     "兽医微生物学": 65,
     "兽医药理学": 77,
@@ -2333,11 +2737,14 @@
    "failed_credits": 0,
    "gpa": 2.84,
    "level": "BLUE",
+   "sem1_avg": 14.6,
+   "sem2_avg": 13.8,
    "sid": "P-a64e6b8625",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.67,
    "courses": {
     "导游业务": 60,
     "旅游学概论": 73,
@@ -2350,11 +2757,14 @@
    "failed_credits": 0,
    "gpa": 2.73,
    "level": "BLUE",
+   "sem1_avg": 14.0,
+   "sem2_avg": 13.33,
    "sid": "P-8239b3d3dd",
    "trend": "declining"
   },
   {
    "absence_rate": 0.143,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 70,
     "健康评估": 64,
@@ -2368,11 +2778,14 @@
    "failed_credits": 4,
    "gpa": 2.53,
    "level": "BLUE",
+   "sem1_avg": 12.67,
+   "sem2_avg": 12.67,
    "sid": "P-7ca13981f2",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.81,
    "courses": {
     "品牌管理": 75,
     "市场营销学": 68,
@@ -2385,11 +2798,14 @@
    "failed_credits": 0,
    "gpa": 2.85,
    "level": "BLUE",
+   "sem1_avg": 14.67,
+   "sem2_avg": 13.86,
    "sid": "P-3d1f7af4c8",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.16,
    "courses": {
     "作物栽培学": 60,
     "农业生态学": 60,
@@ -2402,11 +2818,14 @@
    "failed_credits": 0,
    "gpa": 2.86,
    "level": "BLUE",
+   "sem1_avg": 14.89,
+   "sem2_avg": 13.73,
    "sid": "P-a04c7a3e45",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.67,
    "courses": {
     "作物栽培学": 71,
     "农业生态学": 78,
@@ -2419,11 +2838,14 @@
    "failed_credits": 0,
    "gpa": 2.93,
    "level": "BLUE",
+   "sem1_avg": 15.0,
+   "sem2_avg": 14.33,
    "sid": "P-0883de3e38",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.0,
    "courses": {
     "交互设计": 67,
     "平面构成": 61,
@@ -2436,11 +2858,14 @@
    "failed_credits": 0,
    "gpa": 2.8,
    "level": "BLUE",
+   "sem1_avg": 14.5,
+   "sem2_avg": 13.5,
    "sid": "P-ca533a66ff",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.33,
    "courses": {
     "传播学原理": 68,
     "媒介伦理": 67,
@@ -2453,11 +2878,14 @@
    "failed_credits": 0,
    "gpa": 2.83,
    "level": "BLUE",
+   "sem1_avg": 14.83,
+   "sem2_avg": 13.5,
    "sid": "P-117368cfd1",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 2.0,
    "courses": {
     "品牌管理": 60,
     "市场营销学": 60,
@@ -2470,11 +2898,14 @@
    "failed_credits": 0,
    "gpa": 2.6,
    "level": "BLUE",
+   "sem1_avg": 14.0,
+   "sem2_avg": 12.0,
    "sid": "P-1a5bfd0181",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 2.69,
    "courses": {
     "临床护理技术": 68,
     "兽医微生物学": 66,
@@ -2487,11 +2918,14 @@
    "failed_credits": 0,
    "gpa": 2.7,
    "level": "BLUE",
+   "sem1_avg": 14.83,
+   "sem2_avg": 12.14,
    "sid": "P-c8c43c82d7",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 1.0,
    "courses": {
     "个案工作": 60,
     "社会学概论": 61,
@@ -2504,11 +2938,14 @@
    "failed_credits": 4,
    "gpa": 2.6,
    "level": "BLUE",
+   "sem1_avg": 13.5,
+   "sem2_avg": 12.5,
    "sid": "P-5b287777f5",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 1.2,
    "courses": {
     "心理学基础": 38,
     "教育学原理": 60,
@@ -2521,11 +2958,14 @@
    "failed_credits": 4,
    "gpa": 2.52,
    "level": "BLUE",
+   "sem1_avg": 13.2,
+   "sem2_avg": 12.0,
    "sid": "P-e721ba4861",
    "trend": "declining"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -0.5,
    "courses": {
     "人力资源管理": 68,
     "会计学基础": 32,
@@ -2537,11 +2977,14 @@
    "failed_credits": 4,
    "gpa": 2.5,
    "level": "BLUE",
+   "sem1_avg": 12.25,
+   "sem2_avg": 12.75,
    "sid": "P-e7d4cfb74f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -1.47,
    "courses": {
     "兽医微生物学": 37,
     "兽医药理学": 66,
@@ -2553,11 +2996,14 @@
    "failed_credits": 4,
    "gpa": 2.81,
    "level": "BLUE",
+   "sem1_avg": 13.33,
+   "sem2_avg": 14.8,
    "sid": "P-0bfbd50d2a",
    "trend": "stable"
   },
   {
    "absence_rate": 0.16,
+   "avg_drop": -1.0,
    "courses": {
     "兽医微生物学": 35,
     "兽医药理学": 72,
@@ -2569,11 +3015,14 @@
    "failed_credits": 4,
    "gpa": 2.5,
    "level": "BLUE",
+   "sem1_avg": 12.0,
+   "sem2_avg": 13.0,
    "sid": "P-cc06d4747c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.12,
+   "avg_drop": -1.62,
    "courses": {
     "会计学基础": 63,
     "市场营销": 62,
@@ -2585,11 +3034,14 @@
    "failed_credits": 4,
    "gpa": 2.56,
    "level": "BLUE",
+   "sem1_avg": 12.0,
+   "sem2_avg": 13.62,
    "sid": "P-44ba6ad395",
    "trend": "stable"
   },
   {
    "absence_rate": 0.16,
+   "avg_drop": -1.45,
    "courses": {
     "兽医微生物学": 71,
     "兽医药理学": 40,
@@ -2601,11 +3053,14 @@
    "failed_credits": 4,
    "gpa": 2.5,
    "level": "BLUE",
+   "sem1_avg": 11.8,
+   "sem2_avg": 13.25,
    "sid": "P-4de0e9369c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.086,
+   "avg_drop": 1.17,
    "courses": {
     "心理学基础": 60,
     "教育学原理": 65,
@@ -2619,11 +3074,14 @@
    "failed_credits": 3,
    "gpa": 2.62,
    "level": "BLUE",
+   "sem1_avg": 13.67,
+   "sem2_avg": 12.5,
    "sid": "P-7ad1b6d995",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.17,
    "courses": {
     "品牌管理": 73,
     "市场营销学": 63,
@@ -2636,11 +3094,14 @@
    "failed_credits": 0,
    "gpa": 2.92,
    "level": "BLUE",
+   "sem1_avg": 15.17,
+   "sem2_avg": 14.0,
    "sid": "P-739357fc4a",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 3.25,
    "courses": {
     "个案工作": 60,
     "社会学概论": 60,
@@ -2653,11 +3114,14 @@
    "failed_credits": 0,
    "gpa": 2.52,
    "level": "BLUE",
+   "sem1_avg": 14.25,
+   "sem2_avg": 11.0,
    "sid": "P-9451ebf34a",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.79,
    "courses": {
     "临床口腔护理": 64,
     "口腔内科学": 69,
@@ -2672,11 +3136,14 @@
    "failed_credits": 0,
    "gpa": 2.74,
    "level": "BLUE",
+   "sem1_avg": 14.1,
+   "sem2_avg": 13.31,
    "sid": "P-4ee9d545a0",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.15,
    "courses": {
     "人体解剖学": 71,
     "人体解剖学（补考重修）": 65,
@@ -2691,11 +3158,14 @@
    "failed_credits": 0,
    "gpa": 2.74,
    "level": "BLUE",
+   "sem1_avg": 14.28,
+   "sem2_avg": 13.13,
    "sid": "P-fbef9f8e7b",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.88,
    "courses": {
     "交互设计": 68,
     "平面构成": 60,
@@ -2708,11 +3178,14 @@
    "failed_credits": 0,
    "gpa": 2.71,
    "level": "BLUE",
+   "sem1_avg": 14.0,
+   "sem2_avg": 13.12,
    "sid": "P-651a7dfbbd",
    "trend": "declining"
   },
   {
    "absence_rate": 0.2,
+   "avg_drop": 0.77,
    "courses": {
     "会计学基础": 61,
     "市场营销": 63,
@@ -2724,11 +3197,14 @@
    "failed_credits": 0,
    "gpa": 2.64,
    "level": "BLUE",
+   "sem1_avg": 13.6,
+   "sem2_avg": 12.83,
    "sid": "P-2286d35bce",
    "trend": "declining"
   },
   {
    "absence_rate": 0.133,
+   "avg_drop": 2.25,
    "courses": {
     "心理学基础": 31,
     "教育学原理": 60,
@@ -2741,11 +3217,14 @@
    "failed_credits": 4,
    "gpa": 2.62,
    "level": "BLUE",
+   "sem1_avg": 14.25,
+   "sem2_avg": 12.0,
    "sid": "P-4e01e1f04e",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 1.03,
    "courses": {
     "传播学原理": 60,
     "媒介伦理": 60,
@@ -2758,11 +3237,14 @@
    "failed_credits": 3,
    "gpa": 2.58,
    "level": "BLUE",
+   "sem1_avg": 13.43,
+   "sem2_avg": 12.4,
    "sid": "P-1110f72928",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.54,
    "courses": {
     "人体解剖学": 67,
     "健康评估": 60,
@@ -2776,11 +3258,14 @@
    "failed_credits": 0,
    "gpa": 2.55,
    "level": "BLUE",
+   "sem1_avg": 13.04,
+   "sem2_avg": 12.5,
    "sid": "P-d5daf3af40",
    "trend": "declining"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -0.75,
    "courses": {
     "个案工作": 61,
     "社会学概论": 62,
@@ -2793,11 +3278,14 @@
    "failed_credits": 4,
    "gpa": 2.22,
    "level": "NORMAL",
+   "sem1_avg": 10.75,
+   "sem2_avg": 11.5,
    "sid": "P-e3668caa2f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.0,
    "courses": {
     "操作系统": 71,
     "数据库原理": 68,
@@ -2809,11 +3297,14 @@
    "failed_credits": 0,
    "gpa": 2.84,
    "level": "NORMAL",
+   "sem1_avg": 14.2,
+   "sem2_avg": 14.2,
    "sid": "P-cacddc4eac",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 67,
     "人体解剖学（补考重修）": 70,
@@ -2828,11 +3319,14 @@
    "failed_credits": 4,
    "gpa": 2.48,
    "level": "NORMAL",
+   "sem1_avg": 12.41,
+   "sem2_avg": 12.41,
    "sid": "P-31cc49941b",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 66,
     "人体解剖学（补考重修）": 75,
@@ -2847,11 +3341,14 @@
    "failed_credits": 4,
    "gpa": 2.74,
    "level": "NORMAL",
+   "sem1_avg": 13.68,
+   "sem2_avg": 13.68,
    "sid": "P-c881d10058",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.19,
    "courses": {
     "人体解剖学": 65,
     "人体解剖学（补考重修）": 64,
@@ -2866,11 +3363,14 @@
    "failed_credits": 3,
    "gpa": 2.73,
    "level": "NORMAL",
+   "sem1_avg": 13.76,
+   "sem2_avg": 13.57,
    "sid": "P-ee8cd7260a",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.66,
    "courses": {
     "个案工作": 60,
     "社会学概论": 60,
@@ -2883,11 +3383,14 @@
    "failed_credits": 0,
    "gpa": 2.4,
    "level": "NORMAL",
+   "sem1_avg": 11.67,
+   "sem2_avg": 12.33,
    "sid": "P-a7c015a068",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.45,
    "courses": {
     "人体解剖学": 62,
     "人体解剖学（补考重修）": 62,
@@ -2902,11 +3405,14 @@
    "failed_credits": 0,
    "gpa": 2.74,
    "level": "NORMAL",
+   "sem1_avg": 13.46,
+   "sem2_avg": 13.91,
    "sid": "P-fb867162cf",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.5,
    "courses": {
     "传播学原理": 85,
     "媒介伦理": 69,
@@ -2919,11 +3425,14 @@
    "failed_credits": 0,
    "gpa": 3.05,
    "level": "NORMAL",
+   "sem1_avg": 15.0,
+   "sem2_avg": 15.5,
    "sid": "P-af69cf6240",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -1.0,
    "courses": {
     "兽医微生物学": 81,
     "兽医药理学": 75,
@@ -2935,11 +3444,14 @@
    "failed_credits": 0,
    "gpa": 2.82,
    "level": "NORMAL",
+   "sem1_avg": 13.6,
+   "sem2_avg": 14.6,
    "sid": "P-91745fc7dc",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 66,
     "人体解剖学（补考重修）": 62,
@@ -2954,11 +3466,14 @@
    "failed_credits": 3,
    "gpa": 2.76,
    "level": "NORMAL",
+   "sem1_avg": 13.82,
+   "sem2_avg": 13.82,
    "sid": "P-ac8795003c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.4,
    "courses": {
     "临床口腔护理": 66,
     "口腔内科学": 69,
@@ -2972,11 +3487,14 @@
    "failed_credits": 0,
    "gpa": 2.41,
    "level": "NORMAL",
+   "sem1_avg": 11.83,
+   "sem2_avg": 12.23,
    "sid": "P-79b949ee22",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.06,
    "courses": {
     "心理学基础": 86,
     "教育学原理": 78,
@@ -2989,11 +3507,14 @@
    "failed_credits": 0,
    "gpa": 3.23,
    "level": "NORMAL",
+   "sem1_avg": 16.14,
+   "sem2_avg": 16.2,
    "sid": "P-2383301fa1",
    "trend": "stable"
   },
   {
    "absence_rate": 0.067,
+   "avg_drop": 0.5,
    "courses": {
     "临床护理技术": 69,
     "兽医微生物学": 73,
@@ -3009,11 +3530,14 @@
    "failed_credits": 4,
    "gpa": 2.85,
    "level": "NORMAL",
+   "sem1_avg": 14.5,
+   "sem2_avg": 14.0,
    "sid": "P-16cc727ebe",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -1.17,
    "courses": {
     "交互设计": 69,
     "平面构成": 60,
@@ -3026,11 +3550,14 @@
    "failed_credits": 0,
    "gpa": 2.48,
    "level": "NORMAL",
+   "sem1_avg": 11.83,
+   "sem2_avg": 13.0,
    "sid": "P-5f5b7eb43c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.1,
    "courses": {
     "马匹营养学": 80,
     "马匹解剖生理": 70,
@@ -3042,11 +3569,14 @@
    "failed_credits": 0,
    "gpa": 2.91,
    "level": "NORMAL",
+   "sem1_avg": 14.5,
+   "sem2_avg": 14.6,
    "sid": "P-5353f8cb97",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.67,
    "courses": {
     "人力资源管理": 62,
     "会计学基础": 71,
@@ -3058,11 +3588,14 @@
    "failed_credits": 0,
    "gpa": 2.53,
    "level": "NORMAL",
+   "sem1_avg": 12.33,
+   "sem2_avg": 13.0,
    "sid": "P-35e358b18f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": -1.19,
    "courses": {
     "人体解剖学": 69,
     "人体解剖学（补考重修）": 73,
@@ -3077,11 +3610,14 @@
    "failed_credits": 4,
    "gpa": 2.55,
    "level": "NORMAL",
+   "sem1_avg": 12.14,
+   "sem2_avg": 13.33,
    "sid": "P-dfeb8e4958",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 62,
     "人体解剖学（补考重修）": 73,
@@ -3096,11 +3632,14 @@
    "failed_credits": 4,
    "gpa": 2.67,
    "level": "NORMAL",
+   "sem1_avg": 13.33,
+   "sem2_avg": 13.33,
    "sid": "P-98fc2f55d6",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.39,
    "courses": {
     "个案工作": 60,
     "社会学概论": 60,
@@ -3113,11 +3652,14 @@
    "failed_credits": 0,
    "gpa": 2.41,
    "level": "NORMAL",
+   "sem1_avg": 12.25,
+   "sem2_avg": 11.86,
    "sid": "P-82aed3c71f",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": -2.33,
    "courses": {
     "心理辅导": 70,
     "社会学概论": 78,
@@ -3130,11 +3672,14 @@
    "failed_credits": 3,
    "gpa": 2.57,
    "level": "NORMAL",
+   "sem1_avg": 11.67,
+   "sem2_avg": 14.0,
    "sid": "P-d95ea5bb8e",
    "trend": "stable"
   },
   {
    "absence_rate": 0.075,
+   "avg_drop": -0.28,
    "courses": {
     "人体解剖学": 66,
     "人体解剖学（补考重修）": 74,
@@ -3149,11 +3694,14 @@
    "failed_credits": 4,
    "gpa": 2.9,
    "level": "NORMAL",
+   "sem1_avg": 14.37,
+   "sem2_avg": 14.65,
    "sid": "P-52e9320cda",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 1.5,
    "courses": {
     "临床护理技术": 78,
     "兽医微生物学": 80,
@@ -3166,11 +3714,14 @@
    "failed_credits": 0,
    "gpa": 3.25,
    "level": "NORMAL",
+   "sem1_avg": 17.0,
+   "sem2_avg": 15.5,
    "sid": "P-fa924d33a7",
    "trend": "declining"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.08,
    "courses": {
     "作物栽培学": 66,
     "农业生态学": 67,
@@ -3183,11 +3734,14 @@
    "failed_credits": 0,
    "gpa": 2.63,
    "level": "NORMAL",
+   "sem1_avg": 13.12,
+   "sem2_avg": 13.2,
    "sid": "P-5938b21dbf",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.26,
    "courses": {
     "个案工作": 69,
     "社会学概论": 60,
@@ -3200,11 +3754,14 @@
    "failed_credits": 0,
    "gpa": 2.46,
    "level": "NORMAL",
+   "sem1_avg": 12.17,
+   "sem2_avg": 12.43,
    "sid": "P-80a0b1c325",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.34,
    "courses": {
     "马匹疾病防治": 60,
     "马匹营养学": 60,
@@ -3217,11 +3774,14 @@
    "failed_credits": 0,
    "gpa": 2.7,
    "level": "NORMAL",
+   "sem1_avg": 13.33,
+   "sem2_avg": 13.67,
    "sid": "P-a0358031f9",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.37,
    "courses": {
     "交互设计": 61,
     "平面构成": 73,
@@ -3239,11 +3799,14 @@
    "failed_credits": 0,
    "gpa": 2.73,
    "level": "NORMAL",
+   "sem1_avg": 13.82,
+   "sem2_avg": 13.45,
    "sid": "P-1d38d330a5",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.39,
    "courses": {
     "人体解剖学": 66,
     "人体解剖学（补考重修）": 73,
@@ -3258,11 +3821,14 @@
    "failed_credits": 0,
    "gpa": 2.95,
    "level": "NORMAL",
+   "sem1_avg": 14.57,
+   "sem2_avg": 14.96,
    "sid": "P-541d15c1ab",
    "trend": "stable"
   },
   {
    "absence_rate": 0.055,
+   "avg_drop": 0.43,
    "courses": {
     "三维建模": 61,
     "三维建模（补考重修）": 68,
@@ -3280,11 +3846,14 @@
    "failed_credits": 4,
    "gpa": 2.5,
    "level": "NORMAL",
+   "sem1_avg": 12.7,
+   "sem2_avg": 12.27,
    "sid": "P-613671121c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.5,
    "courses": {
     "传播学原理": 69,
     "媒介伦理": 68,
@@ -3297,11 +3866,14 @@
    "failed_credits": 0,
    "gpa": 2.45,
    "level": "NORMAL",
+   "sem1_avg": 12.0,
+   "sem2_avg": 12.5,
    "sid": "P-3b19017612",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -1.17,
    "courses": {
     "心理学基础": 70,
     "教育学原理": 70,
@@ -3314,11 +3886,14 @@
    "failed_credits": 0,
    "gpa": 2.78,
    "level": "NORMAL",
+   "sem1_avg": 13.33,
+   "sem2_avg": 14.5,
    "sid": "P-218231563b",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -3.12,
    "courses": {
     "操作系统": 80,
     "数据库原理": 73,
@@ -3330,11 +3905,14 @@
    "failed_credits": 0,
    "gpa": 2.75,
    "level": "NORMAL",
+   "sem1_avg": 12.17,
+   "sem2_avg": 15.29,
    "sid": "P-471591f98c",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.4,
    "courses": {
     "交互设计": 73,
     "平面构成": 39,
@@ -3347,11 +3925,14 @@
    "failed_credits": 3,
    "gpa": 2.88,
    "level": "NORMAL",
+   "sem1_avg": 14.6,
+   "sem2_avg": 14.2,
    "sid": "P-87c799fb83",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.1,
    "courses": {
     "人力资源管理": 61,
     "会计学基础": 60,
@@ -3363,11 +3944,14 @@
    "failed_credits": 0,
    "gpa": 2.29,
    "level": "NORMAL",
+   "sem1_avg": 11.5,
+   "sem2_avg": 11.4,
    "sid": "P-adc48b8609",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.16,
    "courses": {
     "传播学原理": 76,
     "媒介伦理": 69,
@@ -3380,11 +3964,14 @@
    "failed_credits": 0,
    "gpa": 2.95,
    "level": "NORMAL",
+   "sem1_avg": 14.83,
+   "sem2_avg": 14.67,
    "sid": "P-e820bbde85",
    "trend": "stable"
   },
   {
    "absence_rate": 0.1,
+   "avg_drop": 0.37,
    "courses": {
     "导游业务": 70,
     "旅游学概论": 74,
@@ -3397,11 +3984,14 @@
    "failed_credits": 3,
    "gpa": 2.68,
    "level": "NORMAL",
+   "sem1_avg": 13.57,
+   "sem2_avg": 13.2,
    "sid": "P-4a956e98dd",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -1.79,
    "courses": {
     "心理辅导": 65,
     "社会学概论": 73,
@@ -3414,11 +4004,14 @@
    "failed_credits": 0,
    "gpa": 2.48,
    "level": "NORMAL",
+   "sem1_avg": 11.5,
+   "sem2_avg": 13.29,
    "sid": "P-325b533963",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.84,
    "courses": {
     "个案工作": 67,
     "社会学概论": 71,
@@ -3431,11 +4024,14 @@
    "failed_credits": 0,
    "gpa": 2.75,
    "level": "NORMAL",
+   "sem1_avg": 13.33,
+   "sem2_avg": 14.17,
    "sid": "P-e44b7bfa54",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": 0.0,
    "courses": {
     "人体解剖学": 71,
     "人体解剖学（补考重修）": 68,
@@ -3450,11 +4046,14 @@
    "failed_credits": 0,
    "gpa": 3.06,
    "level": "NORMAL",
+   "sem1_avg": 15.3,
+   "sem2_avg": 15.3,
    "sid": "P-164afadf9b",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -1.09,
    "courses": {
     "人体解剖学": 73,
     "人体解剖学（补考重修）": 71,
@@ -3469,11 +4068,14 @@
    "failed_credits": 0,
    "gpa": 2.92,
    "level": "NORMAL",
+   "sem1_avg": 14.07,
+   "sem2_avg": 15.16,
    "sid": "P-5e2f4ff9d1",
    "trend": "stable"
   },
   {
    "absence_rate": 0.0,
+   "avg_drop": -0.36,
    "courses": {
     "人体解剖学": 76,
     "人体解剖学（补考重修）": 78,
@@ -3488,6 +4090,8 @@
    "failed_credits": 0,
    "gpa": 2.87,
    "level": "NORMAL",
+   "sem1_avg": 14.15,
+   "sem2_avg": 14.51,
    "sid": "P-303df137bd",
    "trend": "stable"
   }

@@ -116,11 +116,17 @@ def _fmt(field, value):
 def _profile_of(doc):
     """画像卡 → 只含判级所需字段的 profile dict。"""
     f = doc["fields"]
-    return {"sid": f["sid"], "gpa": f["gpa"],
-            "failed_courses": f["failed_courses"],
-            "failed_credits": f["failed_credits"],
-            "absence_rate": f["absence_rate"], "trend": f["trend"],
-            "courses": dict(f.get("courses") or {})}
+    profile = {"sid": f["sid"], "gpa": f["gpa"],
+               "failed_courses": f["failed_courses"],
+               "failed_credits": f["failed_credits"],
+               "absence_rate": f["absence_rate"], "trend": f["trend"],
+               "courses": dict(f.get("courses") or {})}
+    # 两学期均分与差值要一起带过来：判定链里的「下滑 0.82 分」必须能在画像
+    # 片段里找到同值，否则 gold 又退回硬写「超过 0.5 分」，模型无从复算。
+    for key in ("sem1_avg", "sem2_avg", "avg_drop"):
+        if key in f:
+            profile[key] = f[key]
+    return profile
 
 
 def _capsule_level(level):

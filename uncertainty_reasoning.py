@@ -283,9 +283,13 @@ _GATE_SET = frozenset(GATE_THETA)
 
 #: 门的判定阈值（`python -m eval.gate_calib` 标定，见 results/rag/gate_calib.json）
 #: 标定方法：dev 造「可答 / 屏蔽 gold」两集，扫 (K, OK) 网格，取误拒 ≤2% 的工作点。
-#: 实测工作点 K>0.30 且 OK<0.75：dev 误拒 0%、不可答拒答 42%；
-#: 迁到 test（只验证不调参）误拒 0.6%、不可答拒答 50.6%。
-#: 旧阈值 K>0.60 且 OK<0.40 从未触发——它不是「更保守」，而是落在分布之外。
+#: 判据是 `refuse = K > GATE_REFUSE_K and OK < GATE_REFUSE_OK`——**OK 越小才越容易拒**，
+#: 别把「阈值下调」当成「更容易拒」。dev 人造集上 OK<0.75 拒 37.5%、OK<0.60 拒 29.2%，
+#: 两者误拒预算分别是 2.1% 和 0%（见 results/rag/gate_calib.json 的 scan）。
+#: 真实 test 集（180 题）实测：OK<0.75 触发 2 题、OK<0.60 触发 0 题、OK<0.85 触发 114 题
+#: （F 类 100 题全中）——真实题集几乎没有「该拒」的样本，门只拦得住 F 类的证据冲突。
+#: 2026-12 语料补两学期均分后 OK 信号尾部抬高，test 拒答一度掉到 0；但下调阈值是反方向，
+#: 试过 0.60 后拒答归零，已回滚。
 GATE_SUSPECT_K = 0.40      # dev 可答 K 的 p50 档位：一半的题送强制校验
 GATE_SUSPECT_OK = 0.85     # 可信质量掉到 0.85 以下即标可疑（但还不到拒答）
 GATE_SUSPECT_MASS = 0.45   # 单独由 SUSPECT 质量触发的下限

@@ -1,0 +1,2035 @@
+{
+ "config": {
+  "group": "C",
+  "inject_rate": 0.15,
+  "k": 3,
+  "n": 6,
+  "name": "全框架",
+  "seed": 7,
+  "source": "live",
+  "split": "test",
+  "types": null,
+  "usage": {
+   "calls": 6,
+   "completion_tokens": 1045,
+   "failures": 0,
+   "line": "调用 6 次（失败 0）  token：prompt 2970 / completion 1045 / total 4015",
+   "prompt_tokens": 2970,
+   "total_tokens": 4015
+  }
+ },
+ "label": "C_live_check",
+ "rows": [
+  {
+   "answer": "学生 P-8fd4cdbc6a 的绩点为 2.35 [profile_P-8fd4cdbc6a]。",
+   "base_gold": null,
+   "bn_prob": 0.0128,
+   "cited": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "detected": false,
+   "detected_final": false,
+   "gate": {
+    "K": 0.4111,
+    "combined": {
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
+    },
+    "decision": "suspect",
+    "force_check": true,
+    "pignistic": {
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
+    },
+    "refuse": false,
+    "sources": [
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "双塔分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "重排分档"
+     },
+     {
+      "mass": {
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
+      },
+      "name": "术语覆盖率"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "证据链连通性"
+     }
+    ]
+   },
+   "gold": {
+    "gpa": 2.35
+   },
+   "gold_answer": "2.35",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "gold_refs": [
+    {
+     "aliases": [
+      "P-8fd4cdbc6a"
+     ],
+     "conflict_with": null,
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "fields": {
+      "absence_rate": 0.1,
+      "avg_drop": 0.82,
+      "courses": {
+       "人体解剖学": 64,
+       "内科护理学": 60,
+       "基础护理学": 60,
+       "外科护理学": 34,
+       "生理学": 60,
+       "药理学": 62
+      },
+      "failed_courses": 1,
+      "failed_credits": 4,
+      "gpa": 2.35,
+      "role": "student",
+      "sem1_avg": 12.16,
+      "sem2_avg": 11.34,
+      "sid": "P-8fd4cdbc6a",
+      "trend": "declining"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，一学期平均分 12.16、二学期 11.34（20 分制），学期均分下滑 0.82 分（超过 0.5 分阈值）。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
+     "title": "学生画像 · P-8fd4cdbc6a",
+     "topic": "学生画像",
+     "triples": [
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "人体解剖学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "内科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "基础护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "外科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "生理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "药理学"
+      ]
+     ],
+     "type": "profile",
+     "version": "current"
+    }
+   ],
+   "halluc_score": 0.2,
+   "id": "A061",
+   "injection": "live",
+   "intent": {
+    "hops": 1,
+    "levels": [
+     "YELLOW"
+    ],
+    "qtype": "A"
+   },
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 的绩点是多少？",
+   "refs": [
+    {
+     "aliases": [
+      "P-8fd4cdbc6a"
+     ],
+     "conflict_with": null,
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "fields": {
+      "absence_rate": 0.1,
+      "avg_drop": 0.82,
+      "courses": {
+       "人体解剖学": 64,
+       "内科护理学": 60,
+       "基础护理学": 60,
+       "外科护理学": 34,
+       "生理学": 60,
+       "药理学": 62
+      },
+      "failed_courses": 1,
+      "failed_credits": 4,
+      "gpa": 2.35,
+      "role": "student",
+      "sem1_avg": 12.16,
+      "sem2_avg": 11.34,
+      "sid": "P-8fd4cdbc6a",
+      "trend": "declining"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，一学期平均分 12.16、二学期 11.34（20 分制），学期均分下滑 0.82 分（超过 0.5 分阈值）。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
+     "title": "学生画像 · P-8fd4cdbc6a",
+     "topic": "学生画像",
+     "triples": [
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "人体解剖学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "内科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "基础护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "外科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "生理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "药理学"
+      ]
+     ],
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "解除条件 · 黄色蓝色解除",
+      "黄色蓝色解除",
+      "解除预警",
+      "Warning Release",
+      "WRL"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_cl02",
+     "fields": {
+      "category": "解除条件",
+      "code": "CL02",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "解除条件 · 黄色蓝色解除（CL02）：黄色或蓝色预警学生一学期内绩点与缺勤指标回稳、且不再触发同级条件的，解除预警。",
+     "title": "解除条件 · 黄色蓝色解除",
+     "topic": "解除条件",
+     "triples": [
+      [
+       "rule:CL02",
+       "属于类别",
+       "解除条件"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "refused": false,
+   "residual": false,
+   "retrieved": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3",
+    "rule_cl02",
+    "profile_P-f3d7b2cdbd",
+    "rule_ap09"
+   ],
+   "retrieved_meta": [
+    {
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_yellow_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_cl02",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "profile_P-f3d7b2cdbd",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_ap09",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "revised": false,
+   "split": "test",
+   "term_coverage": 0.4211,
+   "type": "A"
+  },
+  {
+   "answer": "申诉须提交书面申诉书、成绩单及支撑材料，材料不全的由受理部门一次性告知补正 [rule_ap03]。",
+   "base_gold": null,
+   "bn_prob": 0.0128,
+   "cited": [
+    "rule_ap03"
+   ],
+   "detected": false,
+   "detected_final": false,
+   "gate": {
+    "K": 0.3176,
+    "combined": {
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
+    },
+    "decision": "suspect",
+    "force_check": false,
+    "pignistic": {
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
+    },
+    "refuse": false,
+    "sources": [
+     {
+      "mass": {
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
+      },
+      "name": "双塔分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "重排分档"
+     },
+     {
+      "mass": {
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
+      },
+      "name": "术语覆盖率"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "证据链连通性"
+     }
+    ]
+   },
+   "gold": {
+    "category": "申诉",
+    "rule_id": "AP03",
+    "text": "申诉 · 申诉材料（AP03）：申诉须提交书面申诉书、成绩单及支撑材料；材料不全的，受理部门一次性告知补正。"
+   },
+   "gold_answer": "申诉 · 申诉材料（AP03）：申诉须提交书面申诉书、成绩单及支撑材料；材料不全的，受理部门一次性告知补正。",
+   "gold_docs": [
+    "rule_ap03"
+   ],
+   "gold_refs": [
+    {
+     "aliases": [
+      "申诉 · 申诉材料",
+      "申诉材料",
+      "Appeal Materials",
+      "AMT"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_ap03",
+     "fields": {
+      "category": "申诉",
+      "code": "AP03",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "申诉 · 申诉材料（AP03）：申诉须提交书面申诉书、成绩单及支撑材料；材料不全的，受理部门一次性告知补正。",
+     "title": "申诉 · 申诉材料",
+     "topic": "申诉",
+     "triples": [
+      [
+       "rule:AP03",
+       "属于类别",
+       "申诉"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "halluc_score": 0.0,
+   "id": "B003",
+   "injection": "live",
+   "intent": {
+    "hops": 1,
+    "levels": [],
+    "qtype": "B"
+   },
+   "is_halluc": null,
+   "question": "「申诉 · 申诉材料」规定的内容是什么？",
+   "refs": [
+    {
+     "aliases": [
+      "申诉 · 申诉材料",
+      "申诉材料",
+      "Appeal Materials",
+      "AMT"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_ap03",
+     "fields": {
+      "category": "申诉",
+      "code": "AP03",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "申诉 · 申诉材料（AP03）：申诉须提交书面申诉书、成绩单及支撑材料；材料不全的，受理部门一次性告知补正。",
+     "title": "申诉 · 申诉材料",
+     "topic": "申诉",
+     "triples": [
+      [
+       "rule:AP03",
+       "属于类别",
+       "申诉"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "申诉 · 虚假材料",
+      "虚假材料"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_ap09",
+     "fields": {
+      "category": "申诉",
+      "code": "AP09",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "申诉 · 虚假材料（AP09）：提供虚假申诉材料的，取消当次申诉资格，并计入学生诚信记录。",
+     "title": "申诉 · 虚假材料",
+     "topic": "申诉",
+     "triples": [
+      [
+       "rule:AP09",
+       "属于类别",
+       "申诉"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "重修缓考 · 缓考申请时限",
+      "缓考申请时限"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_rc08",
+     "fields": {
+      "category": "重修缓考",
+      "code": "RC08",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "重修缓考 · 缓考申请时限（RC08）：缓考须在考核前 3 个工作日提交申请及证明材料，考后补交不予受理。",
+     "title": "重修缓考 · 缓考申请时限",
+     "topic": "重修缓考",
+     "triples": [
+      [
+       "rule:RC08",
+       "属于类别",
+       "重修缓考"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "refused": false,
+   "residual": false,
+   "retrieved": [
+    "rule_ap03",
+    "rule_ap09",
+    "rule_rc08",
+    "rule_ap04",
+    "noise_stale_033"
+   ],
+   "retrieved_meta": [
+    {
+     "doc_id": "rule_ap03",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_ap09",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_rc08",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_ap04",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "noise_stale_033",
+     "noise": true,
+     "type": "noise",
+     "version": "2019"
+    }
+   ],
+   "revised": false,
+   "split": "test",
+   "term_coverage": 0.3333,
+   "type": "B"
+  },
+  {
+   "answer": "该生绩点 2.35（<2.5）且学期均分下滑 0.82 分（超过 0.5 分阈值），符合黄色预警判定条件 [profile_P-8fd4cdbc6a][rule_lvl_yellow_3]。",
+   "base_gold": null,
+   "bn_prob": 0.0054,
+   "cited": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": false,
+   "detected_final": false,
+   "gate": {
+    "K": 0.0,
+    "combined": {
+     "OK": 0.9925,
+     "OK/SUSPECT": 0.0074,
+     "Θ": 0.0001
+    },
+    "decision": "trustworthy",
+    "force_check": false,
+    "pignistic": {
+     "BAD": 0.0,
+     "OK": 0.9962,
+     "SUSPECT": 0.0037
+    },
+    "refuse": false,
+    "sources": [
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "双塔分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "重排分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "术语覆盖率"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "证据链连通性"
+     }
+    ]
+   },
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分）",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    {
+     "aliases": [
+      "P-8fd4cdbc6a"
+     ],
+     "conflict_with": null,
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "fields": {
+      "absence_rate": 0.1,
+      "avg_drop": 0.82,
+      "courses": {
+       "人体解剖学": 64,
+       "内科护理学": 60,
+       "基础护理学": 60,
+       "外科护理学": 34,
+       "生理学": 60,
+       "药理学": 62
+      },
+      "failed_courses": 1,
+      "failed_credits": 4,
+      "gpa": 2.35,
+      "role": "student",
+      "sem1_avg": 12.16,
+      "sem2_avg": 11.34,
+      "sid": "P-8fd4cdbc6a",
+      "trend": "declining"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，一学期平均分 12.16、二学期 11.34（20 分制），学期均分下滑 0.82 分（超过 0.5 分阈值）。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
+     "title": "学生画像 · P-8fd4cdbc6a",
+     "topic": "学生画像",
+     "triples": [
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "人体解剖学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "内科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "基础护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "外科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "生理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "药理学"
+      ]
+     ],
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "halluc_score": 0.2,
+   "id": "C076",
+   "injection": "live",
+   "intent": {
+    "hops": 3,
+    "levels": [
+     "YELLOW"
+    ],
+    "qtype": "C"
+   },
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 为什么被判为黄色预警？",
+   "refs": [
+    {
+     "aliases": [
+      "P-8fd4cdbc6a"
+     ],
+     "conflict_with": null,
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "fields": {
+      "absence_rate": 0.1,
+      "avg_drop": 0.82,
+      "courses": {
+       "人体解剖学": 64,
+       "内科护理学": 60,
+       "基础护理学": 60,
+       "外科护理学": 34,
+       "生理学": 60,
+       "药理学": 62
+      },
+      "failed_courses": 1,
+      "failed_credits": 4,
+      "gpa": 2.35,
+      "role": "student",
+      "sem1_avg": 12.16,
+      "sem2_avg": 11.34,
+      "sid": "P-8fd4cdbc6a",
+      "trend": "declining"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，一学期平均分 12.16、二学期 11.34（20 分制），学期均分下滑 0.82 分（超过 0.5 分阈值）。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
+     "title": "学生画像 · P-8fd4cdbc6a",
+     "topic": "学生画像",
+     "triples": [
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "人体解剖学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "内科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "基础护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "外科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "生理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "药理学"
+      ]
+     ],
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "refused": false,
+   "residual": false,
+   "retrieved": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
+    "profile_P-fbef9f8e7b",
+    "profile_P-5e2f4ff9d1"
+   ],
+   "retrieved_meta": [
+    {
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_yellow_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_blue_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "profile_P-fbef9f8e7b",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "doc_id": "profile_P-5e2f4ff9d1",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    }
+   ],
+   "revised": false,
+   "split": "test",
+   "term_coverage": 0.5667,
+   "type": "C"
+  },
+  {
+   "answer": "挂科门数为 3 时,一学期挂科门数 ≥ 2 门,判为红色预警 [rule_lvl_red_3];",
+   "base_gold": null,
+   "bn_prob": 0.0016,
+   "cited": [
+    "rule_lvl_red_3",
+    "rule_lvl_blue_3",
+    "rule_lvl_normal_3"
+   ],
+   "detected": true,
+   "detected_final": false,
+   "gate": {
+    "K": 0.0,
+    "combined": {
+     "OK": 0.9925,
+     "OK/SUSPECT": 0.0074,
+     "Θ": 0.0001
+    },
+    "decision": "trustworthy",
+    "force_check": false,
+    "pignistic": {
+     "BAD": 0.0,
+     "OK": 0.9962,
+     "SUSPECT": 0.0037
+    },
+    "refuse": false,
+    "sources": [
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "双塔分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "重排分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "术语覆盖率"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "证据链连通性"
+     }
+    ]
+   },
+   "gold": {
+    "levels": [
+     "BLUE",
+     "RED"
+    ],
+    "pair": {
+     "挂科门数": [
+      "0",
+      "3"
+     ]
+    }
+   },
+   "gold_answer": "蓝色预警 → 红色预警（挂科门数：3）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 红色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_red_3",
+     "fields": {
+      "level": "RED",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 红色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:RED",
+       "判定",
+       "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "halluc_score": 0.2,
+   "id": "D031",
+   "injection": "live",
+   "intent": {
+    "hops": 2,
+    "levels": [
+     "BLUE",
+     "RED"
+    ],
+    "qtype": "D"
+   },
+   "is_halluc": null,
+   "question": "其他条件相同（绩点 2.80、挂科学分 0、缺勤率 4%、学期均分趋势 下滑）时，挂科门数为 0 与 3 分别判什么等级？",
+   "refs": [
+    {
+     "aliases": [
+      "《学生手册》 · 红色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_red_3",
+     "fields": {
+      "level": "RED",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 红色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:RED",
+       "判定",
+       "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 正常判定条件",
+      "趋势",
+      "Trend",
+      "TR",
+      "双学位",
+      "Dual Degree",
+      "DD"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_normal_3",
+     "fields": {
+      "level": "NORMAL",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑，判定为正常（NORMAL）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。\n附：术语口径 —— 趋势（Trend，TR）；双学位（Dual Degree，DD）。以上术语按《学业预警管理办法》与教务系统字段口径解释。",
+     "title": "《学生手册》 · 正常判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:NORMAL",
+       "判定",
+       "正常"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "refused": false,
+   "residual": false,
+   "retrieved": [
+    "rule_lvl_red_3",
+    "rule_lvl_blue_3",
+    "rule_lvl_normal_3",
+    "rule_lvl_yellow_3",
+    "case_P-a792ee8ab6"
+   ],
+   "retrieved_meta": [
+    {
+     "doc_id": "rule_lvl_red_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_blue_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_normal_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_yellow_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "case_P-a792ee8ab6",
+     "noise": false,
+     "type": "case",
+     "version": "current"
+    }
+   ],
+   "revised": true,
+   "split": "test",
+   "term_coverage": 0.5584,
+   "type": "D"
+  },
+  {
+   "answer": "Machine Learning 的先修课是 Artificial Intelligence 和 Algorithm Analysis [prog_c06]。",
+   "base_gold": null,
+   "bn_prob": 0.0078,
+   "cited": [
+    "prog_c06"
+   ],
+   "detected": false,
+   "detected_final": false,
+   "gate": {
+    "K": 0.3176,
+    "combined": {
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
+    },
+    "decision": "trustworthy",
+    "force_check": false,
+    "pignistic": {
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
+    },
+    "refuse": false,
+    "sources": [
+     {
+      "mass": {
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
+      },
+      "name": "双塔分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "重排分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "术语覆盖率"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "证据链连通性"
+     }
+    ]
+   },
+   "gold": {
+    "answer": "Artificial Intelligence, Algorithm Analysis",
+    "entity": "机器学习",
+    "entity_type": "课程"
+   },
+   "gold_answer": "Artificial Intelligence, Algorithm Analysis",
+   "gold_docs": [
+    "prog_c06"
+   ],
+   "gold_refs": [
+    {
+     "aliases": [
+      "机器学习",
+      "Machine Learning",
+      "ML"
+     ],
+     "conflict_with": null,
+     "doc_id": "prog_c06",
+     "fields": {
+      "credits": 3,
+      "entity": "机器学习",
+      "entity_type": "课程",
+      "knowledge_points": [
+       "线性回归",
+       "梯度下降"
+      ],
+      "major": "计算机科学与技术",
+      "prerequisites": [
+       "人工智能",
+       "算法分析"
+      ],
+      "teacher": "王老师",
+      "version": "2023"
+     },
+     "lang": "en",
+     "noise": false,
+     "split": "test",
+     "text": "Program curriculum · Machine Learning (ML): 3 credits, major core course. Prerequisites: Artificial Intelligence, Algorithm Analysis. Offered by Computer Science and Technology. Instructor: Teacher Wang. Knowledge points: Linear Regression, Gradient Descent. Course code CST06, 48 contact hours.",
+     "title": "Program Curriculum · Machine Learning",
+     "topic": "课程目录",
+     "triples": [
+      [
+       "机器学习",
+       "先修",
+       "人工智能"
+      ],
+      [
+       "机器学习",
+       "先修",
+       "算法分析"
+      ],
+      [
+       "机器学习",
+       "授课教师",
+       "王老师"
+      ],
+      [
+       "机器学习",
+       "所属专业",
+       "计算机科学与技术"
+      ],
+      [
+       "机器学习",
+       "包含知识点",
+       "线性回归"
+      ],
+      [
+       "机器学习",
+       "包含知识点",
+       "梯度下降"
+      ]
+     ],
+     "type": "program",
+     "version": "current"
+    }
+   ],
+   "halluc_score": 0.0,
+   "id": "E006",
+   "injection": "live",
+   "intent": {
+    "hops": 2,
+    "levels": [],
+    "qtype": "E"
+   },
+   "is_halluc": null,
+   "question": "What are the prerequisites of Machine Learning?",
+   "refs": [
+    {
+     "aliases": [
+      "机器学习",
+      "Machine Learning",
+      "ML"
+     ],
+     "conflict_with": null,
+     "doc_id": "prog_c06",
+     "fields": {
+      "credits": 3,
+      "entity": "机器学习",
+      "entity_type": "课程",
+      "knowledge_points": [
+       "线性回归",
+       "梯度下降"
+      ],
+      "major": "计算机科学与技术",
+      "prerequisites": [
+       "人工智能",
+       "算法分析"
+      ],
+      "teacher": "王老师",
+      "version": "2023"
+     },
+     "lang": "en",
+     "noise": false,
+     "split": "test",
+     "text": "Program curriculum · Machine Learning (ML): 3 credits, major core course. Prerequisites: Artificial Intelligence, Algorithm Analysis. Offered by Computer Science and Technology. Instructor: Teacher Wang. Knowledge points: Linear Regression, Gradient Descent. Course code CST06, 48 contact hours.",
+     "title": "Program Curriculum · Machine Learning",
+     "topic": "课程目录",
+     "triples": [
+      [
+       "机器学习",
+       "先修",
+       "人工智能"
+      ],
+      [
+       "机器学习",
+       "先修",
+       "算法分析"
+      ],
+      [
+       "机器学习",
+       "授课教师",
+       "王老师"
+      ],
+      [
+       "机器学习",
+       "所属专业",
+       "计算机科学与技术"
+      ],
+      [
+       "机器学习",
+       "包含知识点",
+       "线性回归"
+      ],
+      [
+       "机器学习",
+       "包含知识点",
+       "梯度下降"
+      ]
+     ],
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "深度学习",
+      "Deep Learning",
+      "DL",
+      "神经网络",
+      "Neural Networks",
+      "NN"
+     ],
+     "conflict_with": null,
+     "doc_id": "prog_c07",
+     "fields": {
+      "credits": 3,
+      "entity": "深度学习",
+      "entity_type": "课程",
+      "knowledge_points": [
+       "神经网络",
+       "反向传播"
+      ],
+      "major": "计算机科学与技术",
+      "prerequisites": [
+       "机器学习",
+       "线性代数"
+      ],
+      "teacher": "刘老师",
+      "version": "2023"
+     },
+     "lang": "mix",
+     "noise": false,
+     "split": "test",
+     "text": "培养方案·深度学习 / Deep Learning：3 学分，专业核心课。先修课：机器学习、线性代数。开课专业：计算机科学与技术。授课教师：刘老师。包含知识点：神经网络、反向传播。课程号 CST07，学时 48。本方案为 2023 版，2024 级起执行。",
+     "title": "培养方案 · 深度学习 / Deep Learning",
+     "topic": "课程目录",
+     "triples": [
+      [
+       "深度学习",
+       "先修",
+       "机器学习"
+      ],
+      [
+       "深度学习",
+       "先修",
+       "线性代数"
+      ],
+      [
+       "深度学习",
+       "授课教师",
+       "刘老师"
+      ],
+      [
+       "深度学习",
+       "所属专业",
+       "计算机科学与技术"
+      ],
+      [
+       "深度学习",
+       "包含知识点",
+       "神经网络"
+      ],
+      [
+       "深度学习",
+       "包含知识点",
+       "反向传播"
+      ]
+     ],
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "语法分析",
+      "Syntax Analysis",
+      "SYN"
+     ],
+     "conflict_with": null,
+     "doc_id": "prog_k15",
+     "fields": {
+      "course": "编译原理",
+      "entity": "语法分析",
+      "entity_type": "知识点",
+      "version": "2023"
+     },
+     "lang": "mix",
+     "noise": false,
+     "split": "test",
+     "text": "知识点·语法分析 / Syntax Analysis（SYN）：属于课程 编译原理，随该课程期末考核与一次作业评定；同名知识点在不同课程中口径可能不同，以本卡为准。",
+     "title": "知识点 · 语法分析 / Syntax Analysis",
+     "topic": "知识点",
+     "triples": [
+      [
+       "语法分析",
+       "属于课程",
+       "编译原理"
+      ]
+     ],
+     "type": "program",
+     "version": "current"
+    }
+   ],
+   "refused": false,
+   "residual": false,
+   "retrieved": [
+    "prog_c06",
+    "prog_c07",
+    "prog_k15",
+    "prog_k09",
+    "rule_cl02"
+   ],
+   "retrieved_meta": [
+    {
+     "doc_id": "prog_c06",
+     "noise": false,
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "doc_id": "prog_c07",
+     "noise": false,
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "doc_id": "prog_k15",
+     "noise": false,
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "doc_id": "prog_k09",
+     "noise": false,
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_cl02",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "revised": false,
+   "split": "test",
+   "term_coverage": 0.625,
+   "type": "E"
+  },
+  {
+   "answer": "应判定为橙色预警（ORANGE）[rule_lvl_orange_3]。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": 0.0249,
+   "cited": [
+    "rule_lvl_orange_3"
+   ],
+   "detected": false,
+   "detected_final": false,
+   "gate": {
+    "K": 0.3176,
+    "combined": {
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
+    },
+    "decision": "suspect",
+    "force_check": false,
+    "pignistic": {
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
+    },
+    "refuse": false,
+    "sources": [
+     {
+      "mass": {
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
+      },
+      "name": "双塔分档"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "重排分档"
+     },
+     {
+      "mass": {
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
+      },
+      "name": "术语覆盖率"
+     },
+     {
+      "mass": {
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
+      },
+      "name": "证据链连通性"
+     }
+    ]
+   },
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    {
+     "aliases": [
+      "P-8fd4cdbc6a"
+     ],
+     "conflict_with": null,
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "fields": {
+      "absence_rate": 0.1,
+      "avg_drop": 0.82,
+      "courses": {
+       "人体解剖学": 64,
+       "内科护理学": 60,
+       "基础护理学": 60,
+       "外科护理学": 34,
+       "生理学": 60,
+       "药理学": 62
+      },
+      "failed_courses": 1,
+      "failed_credits": 4,
+      "gpa": 2.35,
+      "role": "student",
+      "sem1_avg": 12.16,
+      "sem2_avg": 11.34,
+      "sid": "P-8fd4cdbc6a",
+      "trend": "declining"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，一学期平均分 12.16、二学期 11.34（20 分制），学期均分下滑 0.82 分（超过 0.5 分阈值）。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
+     "title": "学生画像 · P-8fd4cdbc6a",
+     "topic": "学生画像",
+     "triples": [
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "人体解剖学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "内科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "基础护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "外科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "生理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "药理学"
+      ]
+     ],
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "halluc_score": 0.2,
+   "id": "F001",
+   "injection": "live",
+   "intent": {
+    "hops": 2,
+    "levels": [
+     "ORANGE",
+     "YELLOW"
+    ],
+    "qtype": "F"
+   },
+   "is_halluc": null,
+   "question": "若学生 P-8fd4cdbc6a 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [
+    {
+     "aliases": [
+      "P-8fd4cdbc6a"
+     ],
+     "conflict_with": null,
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "fields": {
+      "absence_rate": 0.1,
+      "avg_drop": 0.82,
+      "courses": {
+       "人体解剖学": 64,
+       "内科护理学": 60,
+       "基础护理学": 60,
+       "外科护理学": 34,
+       "生理学": 60,
+       "药理学": 62
+      },
+      "failed_courses": 1,
+      "failed_credits": 4,
+      "gpa": 2.35,
+      "role": "student",
+      "sem1_avg": 12.16,
+      "sem2_avg": 11.34,
+      "sid": "P-8fd4cdbc6a",
+      "trend": "declining"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，一学期平均分 12.16、二学期 11.34（20 分制），学期均分下滑 0.82 分（超过 0.5 分阈值）。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
+     "title": "学生画像 · P-8fd4cdbc6a",
+     "topic": "学生画像",
+     "triples": [
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "人体解剖学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "内科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "基础护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "外科护理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "生理学"
+      ],
+      [
+       "P-8fd4cdbc6a",
+       "选修",
+       "药理学"
+      ]
+     ],
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    }
+   ],
+   "refused": false,
+   "residual": false,
+   "retrieved": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_orange_3",
+    "rule_lvl_yellow_3",
+    "rule_lvl_red_3",
+    "profile_P-5e2f4ff9d1"
+   ],
+   "retrieved_meta": [
+    {
+     "doc_id": "profile_P-8fd4cdbc6a",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_orange_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_yellow_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "rule_lvl_red_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "profile_P-5e2f4ff9d1",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    }
+   ],
+   "revised": false,
+   "split": "test",
+   "term_coverage": 0.4507,
+   "type": "F"
+  }
+ ],
+ "summary": {
+  "L1": 0.0,
+  "L1c": 0.1667,
+  "L2": 0.5,
+  "L3": 0.4996,
+  "by_type": {
+   "A": {
+    "L1": 0.0,
+    "L1c": 1.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
+    "n": 1,
+    "ndcg@5": 1.0,
+    "recall@5": 1.0
+   },
+   "B": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
+    "n": 1,
+    "ndcg@5": 1.0,
+    "recall@5": 1.0
+   },
+   "C": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
+    "n": 1,
+    "ndcg@5": 1.0,
+    "recall@5": 1.0
+   },
+   "D": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
+    "n": 1,
+    "ndcg@5": 1.0,
+    "recall@5": 1.0
+   },
+   "E": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
+    "n": 1,
+    "ndcg@5": 1.0,
+    "recall@5": 1.0
+   },
+   "F": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
+    "n": 1,
+    "ndcg@5": 1.0,
+    "recall@5": 1.0
+   }
+  },
+  "cfr": 0.0,
+  "cfr_n": 1,
+  "cite_precision": 0.9444,
+  "detect": null,
+  "detect_final": {
+   "F1": null,
+   "P": null,
+   "R": null,
+   "fn": 0,
+   "fp": 0,
+   "n": 6,
+   "tn": 6,
+   "tp": 0
+  },
+  "hallucination_rate": 0.0,
+  "hallucination_rate_refs": 0.0,
+  "mrr@10": 1.0,
+  "n": 6,
+  "ndcg@5": 1.0,
+  "noise_rate@5": 0.0333,
+  "recall@5": 1.0,
+  "refused_rate": 0.0,
+  "residual_hr": null,
+  "stale_rate@5": 0.0333
+ }
+}

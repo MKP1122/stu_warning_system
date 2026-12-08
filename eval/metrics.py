@@ -216,6 +216,12 @@ def _cn_to_int(text):
 #: 文档编号片段（AP5.50 / R12 这类「字母紧贴数字」的引用编号），不是事实断言
 _LABEL_RE = re.compile(r"[A-Z]{2,}\d+(?:\.\d+)?")
 
+#: 方括号引用标记（[rule_ap03] / [profile_P-8fd4cdbc6a]）。
+#: 真实模型按提示词要求逐句标注片段编号，而 doc_id 里含数字（ap03 的 3、
+#: P-8fd4cdbc6a 的 8/4/6），不先剥掉就会被抽成数值断言、整条答案判成幻觉。
+#: mock 的抽取式答案不带引用标记，所以这个坑只在 live 下暴露。
+_CITE_RE = re.compile(r"\[[^\]\n]{1,80}\]")
+
 
 def _extract_claims(text, include_level=False):
     """
@@ -227,6 +233,7 @@ def _extract_claims(text, include_level=False):
       L1/L2 与 F 类的 CFR 单独度量。
     """
     text = _LABEL_RE.sub(" ", unicodedata.normalize("NFKC", str(text or "")))
+    text = _CITE_RE.sub(" ", text)
     claims = set()
     for match in _NUM_RE.finditer(text):
         claims.add(("num", round(float(match.group(1)), 6), match.group(2) or None))

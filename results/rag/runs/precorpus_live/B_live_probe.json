@@ -9815,42 +9815,54 @@
     "L1": 0.0,
     "L1c": 0.8571,
     "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 7,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "B": {
     "L1": 0.0,
     "L1c": 0.0,
-    "hallucination_rate": 0.7143,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 7,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "C": {
     "L1": 0.0,
     "L1c": 0.0,
-    "hallucination_rate": 0.4286,
+    "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 7,
+    "ndcg@5": 0.6684,
     "recall@5": 1.0
    },
    "D": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 1.0,
+    "mrr@10": 0.0,
     "n": 7,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    },
    "E": {
     "L1": 0.0,
     "L1c": 0.6667,
-    "hallucination_rate": 1.0,
+    "hallucination_rate": 0.1667,
+    "mrr@10": 0.8056,
     "n": 6,
+    "ndcg@5": 0.8552,
     "recall@5": 1.0
    },
    "F": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 1.0,
+    "mrr@10": 1.0,
     "n": 6,
+    "ndcg@5": 0.6131,
     "recall@5": 1.0
    }
   },
@@ -9858,13 +9870,16 @@
   "cfr_n": 3,
   "cite_precision": 0.5833,
   "detect": null,
-  "hallucination_rate": 0.675,
-  "hallucination_rate_refs": 0.325,
+  "detect_final": null,
+  "hallucination_rate": 0.35,
+  "hallucination_rate_refs": 0.075,
   "mrr@10": 0.7958,
   "n": 40,
   "ndcg@5": 0.6872,
   "noise_rate@5": 0.125,
   "recall@5": 0.825,
+  "refused_rate": 0.0,
+  "residual_hr": null,
   "stale_rate@5": 0.045
  }
 }

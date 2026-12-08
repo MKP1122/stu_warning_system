@@ -8,7 +8,7 @@
  "note": "只做标定，不写 encoder.npz；采纳需人工按结论重训。",
  "rows": [
   {
-   "best_epoch": 24,
+   "best_epoch": 8,
    "best_score": 0.9642,
    "dev_mrr@10": 0.9688,
    "dev_ndcg@5": 0.9715,
@@ -35,34 +35,34 @@
    "lambda_rank": 0.25
   },
   {
-   "best_epoch": 19,
+   "best_epoch": 8,
    "best_score": 0.9642,
    "dev_mrr@10": 0.9688,
    "dev_ndcg@5": 0.9715,
    "dev_no_sid_recall@5": 0.9524,
    "lambda_fact": 0.25,
-   "lambda_rank": 0.5
-  },
-  {
-   "best_epoch": 19,
-   "best_score": 0.9642,
-   "dev_mrr@10": 0.9688,
-   "dev_ndcg@5": 0.9715,
-   "dev_no_sid_recall@5": 0.9524,
-   "lambda_fact": 0.5,
-   "lambda_rank": 0.5
-  },
-  {
-   "best_epoch": 19,
-   "best_score": 0.9637,
-   "dev_mrr@10": 0.9688,
-   "dev_ndcg@5": 0.9698,
-   "dev_no_sid_recall@5": 0.9524,
-   "lambda_fact": 0.75,
    "lambda_rank": 0.5
   },
   {
    "best_epoch": 8,
+   "best_score": 0.9642,
+   "dev_mrr@10": 0.9688,
+   "dev_ndcg@5": 0.9715,
+   "dev_no_sid_recall@5": 0.9524,
+   "lambda_fact": 0.5,
+   "lambda_rank": 0.5
+  },
+  {
+   "best_epoch": 8,
+   "best_score": 0.9642,
+   "dev_mrr@10": 0.9688,
+   "dev_ndcg@5": 0.9715,
+   "dev_no_sid_recall@5": 0.9524,
+   "lambda_fact": 0.75,
+   "lambda_rank": 0.5
+  },
+  {
+   "best_epoch": 11,
    "best_score": 0.9642,
    "dev_mrr@10": 0.9688,
    "dev_ndcg@5": 0.9715,
@@ -80,10 +80,10 @@
    "lambda_rank": 0.75
   },
   {
-   "best_epoch": 19,
-   "best_score": 0.9637,
+   "best_epoch": 11,
+   "best_score": 0.9642,
    "dev_mrr@10": 0.9688,
-   "dev_ndcg@5": 0.9698,
+   "dev_ndcg@5": 0.9715,
    "dev_no_sid_recall@5": 0.9524,
    "lambda_fact": 0.75,
    "lambda_rank": 0.75
@@ -94,7 +94,7 @@
   "adopt": false,
   "adopt_margin": 0.005,
   "best": {
-   "best_epoch": 24,
+   "best_epoch": 8,
    "best_score": 0.9642,
    "dev_mrr@10": 0.9688,
    "dev_ndcg@5": 0.9715,
@@ -103,7 +103,7 @@
    "lambda_rank": 0.25
   },
   "control": {
-   "best_epoch": 19,
+   "best_epoch": 8,
    "best_score": 0.9642,
    "dev_mrr@10": 0.9688,
    "dev_ndcg@5": 0.9715,
@@ -112,8 +112,8 @@
    "lambda_rank": 0.5
   },
   "max_gain_vs_control": 0.0,
-  "spread": 0.0005,
-  "verdict": "λ 不敏感：9 组综合分极差 0.0005，相对控制组最大增益 0.0000，均未过 0.005 的采纳线，保持 λ1=λ2=0.5",
-  "worst_gain_vs_control": -0.0005
+  "spread": 0.0,
+  "verdict": "λ 不敏感：9 组综合分极差 0.0000，相对控制组最大增益 0.0000，均未过 0.005 的采纳线，保持 λ1=λ2=0.5",
+  "worst_gain_vs_control": 0.0
  }
 }

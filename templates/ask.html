@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}问答{% endblock %}
+
+{% block body %}
+<header class="hero">
+  <p class="kicker">第 7 步 · 问答现场</p>
+  <h1>问一句，看它凭什么这么答</h1>
+  <p class="lede">
+    每个回答都带自己的证据判决：四源 D-S 合成的质量分配、BN 幻觉先验、断言级校验分，以及命中的引用片段。
+    换实验组就是换开关，同一条代码路径，不同只有第 3~8 步的取舍。
+  </p>
+  <div class="chips">
+    <span class="chip chip-source">数据来源 {{ source }}</span>
+    <span class="chip">{{ doc_count }} 个片段</span>
+    <span class="chip">{{ item_count }} 道题</span>
+    <span class="chip chip-quiet">k = 3 · seed = 7</span>
+  </div>
+</header>
+
+<main class="ask-grid">
+
+  <section class="card ask" aria-labelledby="askTitle">
+    <h2 id="askTitle">提问</h2>
+    <label class="field">
+      <span class="field-label">问题</span>
+      <textarea id="q" rows="4" placeholder="例：学生 P-8fd4cdbc6a 为什么被判为黄色预警？"></textarea>
+    </label>
+    <div class="row">
+      <label class="field field-inline">
+        <span class="field-label">实验组</span>
+        <select id="mode">
+          {% for m in modes %}
+          <option value="{{ m.value }}"{% if m.value == default_mode %} selected{% endif %}>{{ m.value }} · {{ m.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button id="ask" class="btn-primary" type="button">提问</button>
+    </div>
+    <div class="examples">
+      <span class="field-label">示例</span>
+      <div class="example-list">
+        {% for e in examples %}
+        <button class="example" type="button" data-q="{{ e }}">{{ e }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="hint" id="askHint">mock 生成器按注入率 0.15 造错，用来验证校验链；答案不是真实模型给的。</p>
+  </section>
+
+  <section class="card guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">这张卡怎么读</h2>
+    <ol class="guide-list">
+      <li><b>门（D-S）</b>把四路证据分成可信 / 可疑 / 不可用三类质量，<code>K</code> 是冲突质量：K 高说明证据互相矛盾。</li>
+      <li><b>拒答与强制校验</b>：<code>K &gt; 0.30 且 OK &lt; 0.75</code> 才拒答；<code>K &gt; 0.40 或 OK &lt; 0.85</code> 送强制校验。</li>
+      <li><b>BN 概率</b>：五个检索侧特征估出的幻觉先验，<code>&gt; 0.10</code> 触发复检。</li>
+      <li><b>检出两套口径</b>：<code>detected</code> 针对模型原始输出，<code>detected_final</code> 针对修正/拒答后的最终文本。</li>
+    </ol>
+    <p class="hint">A / B / C4 组不启用门，证据照样算出来但不参与判定，卡片上会标「门未启用」。</p>
+  </section>
+
+  <section class="card answer" aria-labelledby="ansTitle">
+    <div class="card-head">
+      <h2 id="ansTitle">回答与证据</h2>
+      <span class="mono muted" id="latency"></span>
+    </div>
+
+    <p class="empty" id="answerEmpty">还没有提问。左边的示例可以直接点，也可以从题库页挑一道送过来。</p>
+
+    <div id="answerBody" hidden>
+      <div class="chips" id="flags"></div>
+      <p class="answer-text" id="answerText"></p>
+      <p class="cited mono muted" id="citedLine"></p>
+
+      <div class="stats" id="stats"></div>
+
+      <details class="gate" id="gateBox">
+        <summary>四源证据与 D-S 合成</summary>
+        <p class="gate-verdict" id="gateVerdict"></p>
+        <div class="source-list" id="gateSources"></div>
+      </details>
+
+      <h3 class="sub">引用片段</h3>
+      <ol class="refs" id="refs"></ol>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block script %}
+<script>
+const $ = (id) => document.getElementById(id);
+
+const MASS_ORDER = ["OK", "OK/SUSPECT", "SUSPECT", "BAD/SUSPECT", "BAD", "Θ"];
+const MASS_SLUG = {
+  "OK": "ok", "OK/SUSPECT": "fuzzy-ok", "SUSPECT": "suspect",
+  "BAD/SUSPECT": "fuzzy-bad", "BAD": "bad", "Θ": "theta",
+};
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
+function num(v, digits) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toFixed(digits) : "—";
+}
+
+function pct(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  return Number.isFinite(n) ? (n * 100).toFixed(1) + "%" : "—";
+}
+
+async function fetchJSON(url, options) {
+  const res = await fetch(url, options);
+  const data = await res.json().catch(() => ({ error: "响应不是 JSON" }));
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+function flagChip(text, kind) {
+  return `<span class="chip chip-${kind}">${esc(text)}</span>`;
+}
+
+function renderFlags(d) {
+  const f = d.flags || {};
+  const sw = d.switches || {};
+  const decision = (d.gate || {}).decision;
+  const chips = [`<span class="chip chip-mode">${esc(d.mode)} · ${esc(d.mode_label)}</span>`];
+  if (!sw.gate) {
+    chips.push(`<span class="chip chip-quiet">门未启用 · 证据只记录</span>`);
+  } else if (decision === "trustworthy") chips.push(flagChip("门：可信", "ok"));
+  else if (decision === "suspect") chips.push(flagChip("门：可疑 → 强制校验", "warn"));
+  else if (decision === "unusable") chips.push(flagChip("门：不可用 → 拒答", "bad"));
+  if (!sw.check) chips.push(`<span class="chip chip-quiet">校验关闭</span>`);
+  if (f.refused) chips.push(flagChip("已拒答", "bad"));
+  if (f.revised) chips.push(flagChip("已按证据修正", "warn"));
+  if (f.is_halluc) chips.push(flagChip("注入：" + (d.injection || "?"), "warn"));
+  if (f.residual && !f.refused) chips.push(flagChip("残留幻觉", "bad"));
+  else if (f.is_halluc && !f.residual) chips.push(flagChip("幻觉已消解", "ok"));
+  if (f.detected_final) chips.push(flagChip("校验器报警", "bad"));
+  $("flags").innerHTML = chips.join("");
+}
+
+function renderStats(d) {
+  const g = d.gate || {};
+  const items = [
+    ["BN 幻觉概率", num(d.bn_prob, 3)],
+    ["术语覆盖", pct(d.term_coverage)],
+    ["冲突质量 K", num(g.K, 3)],
+    ["可信质量 OK", num(g.OK, 3)],
+    ["可疑质量", num(g.SUSPECT, 3)],
+    ["校验分", num(d.halluc_score, 3)],
+  ];
+  $("stats").innerHTML = items.map(([k, v]) =>
+    `<div class="stat"><span class="stat-k">${esc(k)}</span><span class="stat-v mono">${esc(v)}</span></div>`
+  ).join("");
+}
+
+function renderGate(d) {
+  const g = d.gate || {};
+  const src = g.sources || [];
+  const gateOn = !!(d.switches || {}).gate;
+  $("gateBox").open = gateOn && (g.decision === "suspect" || g.decision === "unusable");
+  $("gateVerdict").innerHTML = (gateOn ? "" :
+    `<span class="note">该组未启用门：下面的证据只记录、不参与判定。</span><br>`) +
+    `判决 <b>${esc(g.decision || "—")}</b> · K = ${num(g.K, 3)} · OK = ${num(g.OK, 3)}` +
+    ` · 强制校验 ${g.force_check ? "是" : "否"} · 拒答 ${g.refuse ? "是" : "否"}`;
+  if (!src.length) {
+    $("gateSources").innerHTML = `<p class="empty">该组不启用门（A / B 组）。</p>`;
+    return;
+  }
+  $("gateSources").innerHTML = src.map((s) => {
+    const keys = MASS_ORDER.filter((k) => s.mass && s.mass[k] != null);
+    const bars = keys.map((k) => {
+      const v = Number(s.mass[k]) || 0;
+      const slug = MASS_SLUG[k] || "theta";
+      const w = Math.max(0, Math.min(1, v)) * 100;
+      return `<span class="bar bar-${slug}" style="width:${w}%" title="${esc(k)} ${v.toFixed(3)}"></span>`;
+    }).join("");
+    const legend = keys.map((k) => `${esc(k)} ${num(s.mass[k], 2)}`).join(" · ");
+    return `<div class="source">
+      <div class="source-head"><span>${esc(s.name)}</span><span class="mono muted">${legend}</span></div>
+      <div class="bar-track">${bars}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderRefs(refs) {
+  if (!refs.length) {
+    $("refs").innerHTML = `<li class="empty">该组没有检索证据（A 组不检索）。</li>`;
+    return;
+  }
+  $("refs").innerHTML = refs.map((r) => {
+    const tags = [];
+    if (r.noise) tags.push(`<span class="tag tag-bad">噪声</span>`);
+    if (r.version && /old|expired|停用/i.test(String(r.version))) tags.push(`<span class="tag tag-warn">${esc(r.version)}</span>`);
+    if (r.type) tags.push(`<span class="tag">${esc(r.type)}</span>`);
+    if (r.lang) tags.push(`<span class="tag tag-quiet">${esc(r.lang)}</span>`);
+    return `<li>
+      <div class="ref-head">
+        <span class="ref-title">${esc(r.title || r.doc_id)}</span>
+        <span class="mono muted">${r.score != null ? num(r.score, 3) : ""}</span>
+      </div>
+      <p class="ref-text">${esc(r.text)}</p>
+      <div class="ref-tags">${tags.join("")}<span class="mono muted ref-id">${esc(r.doc_id)}</span></div>
+    </li>`;
+  }).join("");
+}
+
+async function ask() {
+  const question = $("q").value.trim();
+  const mode = $("mode").value;
+  if (!question) { $("q").focus(); return; }
+
+  const btn = $("ask");
+  btn.disabled = true;
+  btn.textContent = "检索中…";
+  try {
+    const d = await fetchJSON("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode }),
+    });
+    $("answerEmpty").hidden = true;
+    $("answerBody").hidden = false;
+    renderFlags(d);
+    $("answerText").textContent = d.answer || "";
+    $("citedLine").textContent = (d.cited && d.cited.length)
+      ? "引用：" + d.cited.join(" ")
+      : "无引用（拒答或该组不检索）";
+    renderStats(d);
+    renderGate(d);
+    renderRefs(d.refs || []);
+    $("latency").textContent = d.latency_ms + " ms";
+    $("usageLine").textContent = d.usage || "";
+  } catch (err) {
+    $("answerEmpty").hidden = true;
+    $("answerBody").hidden = false;
+    $("flags").innerHTML = `<span class="chip chip-bad">请求失败</span>`;
+    $("answerText").textContent = err.message;
+    $("citedLine").textContent = "";
+    $("stats").innerHTML = "";
+    $("gateSources").innerHTML = "";
+    $("refs").innerHTML = "";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "提问";
+  }
+}
+
+$("ask").addEventListener("click", ask);
+$("q").addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") ask();
+});
+document.querySelectorAll(".example").forEach((b) => {
+  b.addEventListener("click", () => { $("q").value = b.dataset.q; $("q").focus(); });
+});
+
+// 深链：?q=问题&mode=C 直接跑一次；题库页也用这个把单题送过来
+const params = new URLSearchParams(location.search);
+if (params.get("q")) {
+  $("q").value = params.get("q");
+  const m = params.get("mode");
+  if (m && [...$("mode").options].some((o) => o.value === m)) $("mode").value = m;
+  ask();
+} else if ({{ 'true' if auto_demo else 'false' }}) {
+  // 首屏先跑一次示例，右侧不留空白；文字留在输入框里可以直接改。
+  // 只在 mock 下这么做——live 自动提问会直接产生真实 token 消耗。
+  const first = document.querySelector(".example");
+  if (first) { $("q").value = first.dataset.q; ask(); }
+}
+</script>
+{% endblock %}

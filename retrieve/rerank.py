@@ -96,8 +96,8 @@ def _terms():
 
 
 # ---------------------------------------------------------------- 召回
-def collect_candidates(question, index, dense, doc_graph, single_tower=False,
-                       graph_mode="astar", split=None):
+def collect_candidates(question, index, dense, doc_graph, graph_mode="astar",
+                       split=None):
     """
     返回 (candidates, intent)。
 

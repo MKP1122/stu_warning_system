@@ -23,9 +23,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -33,7 +34,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -174,9 +175,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -184,7 +186,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -325,9 +327,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -335,7 +338,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -476,9 +479,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -486,7 +490,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -634,9 +638,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -644,7 +649,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -785,9 +790,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -795,7 +801,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -936,9 +942,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -946,7 +953,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -1087,9 +1094,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -1097,7 +1105,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -1245,9 +1253,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -1255,7 +1264,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -1396,9 +1405,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -1406,7 +1416,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -1547,9 +1557,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -1557,7 +1568,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -1698,9 +1709,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -1708,7 +1720,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -1856,9 +1868,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -1866,7 +1879,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2019,9 +2032,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2029,7 +2043,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2182,9 +2196,10 @@
   {
    "answer": "此外，该生已获准免修 7 门课程，绩点按 5.0 制计算。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2192,7 +2207,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2345,9 +2360,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2355,7 +2371,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2517,9 +2533,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2527,7 +2544,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2662,9 +2679,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2672,7 +2690,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2807,9 +2825,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2817,7 +2836,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -2952,9 +2971,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -2962,7 +2982,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3103,9 +3123,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3113,7 +3134,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3220,9 +3241,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3230,7 +3252,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3335,9 +3357,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3345,7 +3368,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3450,9 +3473,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3460,7 +3484,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3568,9 +3592,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3578,7 +3603,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3683,9 +3708,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3693,7 +3719,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3801,9 +3827,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3811,7 +3838,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -3916,9 +3943,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -3926,7 +3954,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4031,9 +4059,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4041,7 +4070,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4146,9 +4175,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4156,7 +4186,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4264,9 +4294,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4274,7 +4305,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4381,9 +4412,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4391,7 +4423,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4496,9 +4528,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4506,7 +4539,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4611,9 +4644,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4621,7 +4655,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4732,9 +4766,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.1337,
+   "bn_prob": 0.7118,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4742,7 +4777,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -4849,9 +4884,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -4859,7 +4895,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -5032,9 +5068,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -5042,7 +5079,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -5215,9 +5252,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -5225,7 +5263,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -5398,9 +5436,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -5408,7 +5447,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -5596,9 +5635,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -5606,7 +5646,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -5773,9 +5813,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -5783,7 +5824,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -5968,9 +6009,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -5978,7 +6020,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -6154,9 +6196,10 @@
   {
    "answer": "此外，该生已获准免修 7 门课程，绩点按 5.0 制计算。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -6164,7 +6207,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -6352,9 +6395,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -6362,7 +6406,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -6529,9 +6573,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -6539,7 +6584,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -6715,9 +6760,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -6725,7 +6771,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -6898,9 +6944,10 @@
   {
    "answer": "按 2019 版旧阈值，挂科 3 门仍判正常。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -6908,7 +6955,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -7075,9 +7122,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -7085,7 +7133,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -7270,9 +7318,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -7280,7 +7329,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -7459,9 +7508,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -7469,7 +7519,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -7642,9 +7692,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -7652,7 +7703,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -7831,9 +7882,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -7841,7 +7893,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -8014,9 +8066,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8024,7 +8077,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -8191,9 +8244,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8201,7 +8255,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -8380,9 +8434,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8390,7 +8445,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -8569,9 +8624,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8579,7 +8635,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -8767,9 +8823,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8777,7 +8834,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -8944,9 +9001,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8954,7 +9012,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -9127,9 +9185,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9137,7 +9196,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -9325,9 +9384,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5102,
+   "bn_prob": 0.9434,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9335,7 +9395,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -9520,9 +9580,10 @@
   {
    "answer": "按 2019 版旧阈值，挂科 3 门仍判正常。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9530,7 +9591,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -9676,9 +9737,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9686,7 +9748,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -9832,9 +9894,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9842,7 +9905,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -9988,9 +10051,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9998,7 +10062,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -10144,9 +10208,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10154,7 +10219,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -10300,9 +10365,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10310,7 +10376,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -10456,9 +10522,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10466,7 +10533,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -10612,9 +10679,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10622,7 +10690,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -10768,9 +10836,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10778,7 +10847,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -10924,9 +10993,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10934,7 +11004,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11080,9 +11150,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5977,
+   "bn_prob": 0.9596,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11090,7 +11161,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11232,9 +11303,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11242,7 +11314,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11387,9 +11459,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11397,7 +11470,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11535,9 +11608,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5977,
+   "bn_prob": 0.9596,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11545,7 +11619,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11652,9 +11726,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11662,7 +11737,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11769,9 +11844,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11779,7 +11855,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -11886,9 +11962,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5977,
+   "bn_prob": 0.9596,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11896,7 +11973,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12003,9 +12080,10 @@
   {
    "answer": "该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12013,7 +12091,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12141,9 +12219,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12151,7 +12230,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12266,9 +12345,10 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.5977,
+   "bn_prob": 0.9596,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12276,7 +12356,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12393,9 +12473,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12403,7 +12484,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12578,9 +12659,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12588,7 +12670,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12763,9 +12845,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12773,7 +12856,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -12948,9 +13031,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12958,7 +13042,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -13136,9 +13220,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -13146,7 +13231,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -13321,9 +13406,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -13331,7 +13417,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -13506,9 +13592,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -13516,7 +13603,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -13703,9 +13790,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -13713,7 +13801,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -13900,9 +13988,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -13910,7 +13999,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -14079,9 +14168,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14089,7 +14179,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -14258,9 +14348,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14268,7 +14359,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -14455,9 +14546,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14465,7 +14557,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -14652,9 +14744,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14662,7 +14755,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -14837,9 +14930,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14847,7 +14941,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -15022,9 +15116,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15032,7 +15127,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -15219,9 +15314,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15229,7 +15325,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -15416,9 +15512,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15426,7 +15523,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -15595,9 +15692,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15605,7 +15703,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -15777,9 +15875,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15787,7 +15886,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -15962,9 +16061,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15972,7 +16072,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -16147,9 +16247,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16157,7 +16258,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -16332,9 +16433,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16342,7 +16444,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -16517,9 +16619,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16527,7 +16630,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -16696,9 +16799,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16706,7 +16810,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -16878,9 +16982,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16888,7 +16993,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -17075,9 +17180,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17085,7 +17191,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -17272,9 +17378,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17282,7 +17389,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -17463,9 +17570,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17473,7 +17581,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -17654,9 +17762,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17664,7 +17773,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -17839,9 +17948,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17849,7 +17959,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -18024,9 +18134,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18034,7 +18145,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -18215,9 +18326,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18225,7 +18337,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -18406,9 +18518,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18416,7 +18529,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -18585,9 +18698,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18595,7 +18709,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -18764,9 +18878,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18774,7 +18889,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -18949,9 +19064,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18959,7 +19075,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -19137,9 +19253,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -19147,7 +19264,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -19322,9 +19439,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -19332,7 +19450,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -19510,9 +19628,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -19520,7 +19639,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -19689,9 +19808,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -19699,7 +19819,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -19868,9 +19988,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -19878,7 +19999,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -20059,9 +20180,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -20069,7 +20191,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -20250,9 +20372,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -20260,7 +20383,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -20441,9 +20564,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -20451,7 +20575,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -20632,9 +20756,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -20642,7 +20767,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -20829,9 +20954,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -20839,7 +20965,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -21026,9 +21152,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -21036,7 +21163,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -21211,9 +21338,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -21221,7 +21349,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -21399,9 +21527,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -21409,7 +21538,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -21578,9 +21707,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -21588,7 +21718,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -21757,9 +21887,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -21767,7 +21898,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -21942,9 +22073,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -21952,7 +22084,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -22127,9 +22259,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -22137,7 +22270,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -22312,9 +22445,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -22322,7 +22456,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -22497,9 +22631,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -22507,7 +22642,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -22694,9 +22829,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -22704,7 +22840,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -22891,9 +23027,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -22901,7 +23038,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -23076,9 +23213,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -23086,7 +23224,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -23261,9 +23399,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -23271,7 +23410,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -23458,9 +23597,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -23468,7 +23608,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -23655,9 +23795,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -23665,7 +23806,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -23834,9 +23975,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -23844,7 +23986,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -24013,9 +24155,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24023,7 +24166,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -24198,9 +24341,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24208,7 +24352,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -24383,9 +24527,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24393,7 +24538,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -24568,9 +24713,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24578,7 +24724,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -24753,9 +24899,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24763,7 +24910,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -24944,9 +25091,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24954,7 +25102,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -25135,9 +25283,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -25145,7 +25294,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -25335,9 +25484,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -25345,7 +25495,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -25532,9 +25682,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -25542,7 +25693,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -25711,9 +25862,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -25721,7 +25873,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -25890,9 +26042,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -25900,7 +26053,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -26087,9 +26240,10 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -26097,7 +26251,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -26287,9 +26441,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -26297,7 +26452,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -26484,9 +26639,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -26494,7 +26650,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -26681,9 +26837,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -26691,7 +26848,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -26860,9 +27017,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -26870,7 +27028,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -27039,9 +27197,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -27049,7 +27208,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -27236,9 +27395,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -27246,7 +27406,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -27433,9 +27593,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -27443,7 +27604,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -27618,9 +27779,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -27628,7 +27790,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -27803,9 +27965,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -27813,7 +27976,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -27988,9 +28151,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -27998,7 +28162,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -28173,9 +28337,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -28183,7 +28348,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -28320,9 +28485,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -28330,7 +28496,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -28467,9 +28633,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -28477,7 +28644,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -28664,9 +28831,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -28674,7 +28842,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -28861,9 +29029,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -28871,7 +29040,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -29046,9 +29215,10 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -29056,7 +29226,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -29231,9 +29401,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -29241,7 +29412,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -29422,9 +29593,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -29432,7 +29604,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -29613,9 +29785,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -29623,7 +29796,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -29798,9 +29971,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -29808,7 +29982,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -29983,9 +30157,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -29993,7 +30168,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -30168,9 +30343,10 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -30178,7 +30354,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -30353,9 +30529,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -30363,7 +30540,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -30538,9 +30715,10 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -30548,7 +30726,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -30723,9 +30901,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -30733,7 +30912,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -30920,9 +31099,10 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.233,
+   "bn_prob": 0.8294,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -30930,7 +31110,7 @@
      "BAD/SUSPECT": 0.0394,
      "Θ": 0.0016
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.9792,
@@ -31123,42 +31303,54 @@
     "L1": 0.0,
     "L1c": 0.05,
     "hallucination_rate": 0.2,
+    "mrr@10": 0.0,
     "n": 20,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    },
    "B": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 0.0667,
+    "mrr@10": 0.0,
     "n": 15,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    },
    "C": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 0.16,
+    "mrr@10": 0.0,
     "n": 25,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    },
    "D": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 0.1,
+    "mrr@10": 0.0,
     "n": 10,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    },
    "E": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 0.1,
+    "mrr@10": 0.0,
     "n": 10,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    },
    "F": {
     "L1": 0.0,
     "L1c": 0.0,
     "hallucination_rate": 0.19,
+    "mrr@10": 0.0,
     "n": 100,
+    "ndcg@5": 0.0,
     "recall@5": 0.0
    }
   },
@@ -31169,7 +31361,21 @@
    "F1": 1.0,
    "P": 1.0,
    "R": 1.0,
-   "n": 180
+   "fn": 0,
+   "fp": 0,
+   "n": 180,
+   "tn": 150,
+   "tp": 30
+  },
+  "detect_final": {
+   "F1": 1.0,
+   "P": 1.0,
+   "R": 1.0,
+   "fn": 0,
+   "fp": 0,
+   "n": 180,
+   "tn": 150,
+   "tp": 30
   },
   "hallucination_rate": 0.1667,
   "hallucination_rate_refs": 0.1667,

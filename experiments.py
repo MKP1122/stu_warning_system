@@ -16,12 +16,6 @@ C 及消融按方案第 4~5 步落地，未落地时明确报缺哪一步，不�
 默认离线 mock（幻觉率是注入参数，只能证明机制有效）；`--live` 走 llm/client.py
 请求真实模型，配置缺失或调用失败都显式报错，不退回 mock。CSV 的 `source` 列
 标明每行来自 mock 还是 live，两批数字不可混读。
-
-兼容说明
---------
-`eval/deliverables.py`（旧 /kg 页面数据层）在模块顶层 `from experiments import
-collect_silent`，而它串在 `import app` 的导入链上。因此保留 `collect_silent`
-这个导入壳：签名不变，被调用时抛异常并指向新入口，绝不返回假数字。
 """
 
 import argparse
@@ -49,17 +43,10 @@ COLUMNS = [
     "L1", "L1c", "L2", "L3", "cite_precision",
     "hallucination_rate", "hallucination_rate_refs", "cfr", "cfr_n",
     "detect_p", "detect_r", "detect_f1",
+    "detect_final_p", "detect_final_r", "detect_final_f1",
     "residual_hr", "refused_rate",
     "delta_ndcg_B", "ci_low", "ci_high", "mcnemar_p",
 ]
-
-
-# -- 旧导入壳（仅为 import app 不报错而保留） ---------------------------
-def collect_silent(quick=False, live=False):
-    raise RuntimeError(
-        "旧对比实验入口已下线：三算法主表与 MCTS 已删除，旧口径数字不再产生。\n"
-        "  新入口：python experiments.py --groups all\n"
-        "  语料检查：python -m data.corpus --check / python -m data.qa_rag --check")
 
 
 # -- 取题 ---------------------------------------------------------------
@@ -126,6 +113,7 @@ def run_group(mode, n=0, split="test", types=None, k=3, seed=7,
             "term_coverage": out.get("term_coverage"),
             "halluc_score": out.get("halluc_score"),
             "detected": out.get("detected"),
+            "detected_final": out.get("detected_final"),
             "is_halluc": out.get("is_halluc"),
             "residual": out.get("residual"),
             "refused": out.get("refused"),
@@ -170,8 +158,14 @@ def save_run(label, summary, rows, config):
     return path
 
 
+def _cell(value):
+    """CSV 单元格：None 与缺失一律留空，避免写出 "None"。"""
+    return "" if value is None else value
+
+
 def _csv_row(label, config, summary, stats=None):
     detect = summary.get("detect") or {}
+    detect_final = summary.get("detect_final") or {}
     stats = stats or {}
     ci = stats.get("ci95") or [None, None]
     return {
@@ -201,6 +195,9 @@ def _csv_row(label, config, summary, stats=None):
         "detect_p": detect.get("P", ""),
         "detect_r": detect.get("R", ""),
         "detect_f1": detect.get("F1", ""),
+        "detect_final_p": _cell(detect_final.get("P")),
+        "detect_final_r": _cell(detect_final.get("R")),
+        "detect_final_f1": _cell(detect_final.get("F1")),
         "residual_hr": "" if summary.get("residual_hr") is None
         else summary["residual_hr"],
         "refused_rate": "" if summary.get("refused_rate") is None
@@ -260,17 +257,19 @@ def print_run(row, summary):
     print("  HR(对gold) %6.3f   HR(对检索) %6.3f   CFR %s（可判 %d 题）"
           % (row["hallucination_rate"], row["hallucination_rate_refs"],
              "n/a" if row["cfr"] == "" else "%6.3f" % row["cfr"], int(row["cfr_n"])))
-    print("  检出 P/R/F1 %s/%s/%s"
-          % tuple("-" if row[x] == "" else "%.3f" % row[x]
-                  for x in ("detect_p", "detect_r", "detect_f1")))
+    print("  检出 P/R/F1 %s/%s/%s（原始输出）  %s/%s/%s（闭环后残留）"
+          % tuple(["-" if row[x] == "" else "%.3f" % row[x]
+                   for x in ("detect_p", "detect_r", "detect_f1",
+                             "detect_final_p", "detect_final_r",
+                             "detect_final_f1")]))
     by_type = (summary or {}).get("by_type") or {}
     if by_type:
         print("-" * 72)
         for qtype in sorted(by_type):
             item = by_type[qtype]
-            print("    %s n=%2d  Recall@5=%.3f  L1=%.3f  HR=%.3f"
-                  % (qtype, item["n"], item["recall@5"], item["L1"],
-                     item["hallucination_rate"]))
+            print("    %s n=%2d  R@5=%.3f  nDCG=%.3f  L1=%.3f  HR=%.3f"
+                  % (qtype, item["n"], item["recall@5"], item["ndcg@5"],
+                     item["L1"], item["hallucination_rate"]))
 
 
 def print_table(rows):

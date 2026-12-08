@@ -281,6 +281,17 @@ def run_ds_inference(sids=None, verbose=True):
 GATE_THETA = ("OK", "SUSPECT", "BAD")
 _GATE_SET = frozenset(GATE_THETA)
 
+#: 门的判定阈值（`python -m eval.gate_calib` 标定，见 results/rag/gate_calib.json）
+#: 标定方法：dev 造「可答 / 屏蔽 gold」两集，扫 (K, OK) 网格，取误拒 ≤2% 的工作点。
+#: 实测工作点 K>0.30 且 OK<0.75：dev 误拒 0%、不可答拒答 42%；
+#: 迁到 test（只验证不调参）误拒 0.6%、不可答拒答 50.6%。
+#: 旧阈值 K>0.60 且 OK<0.40 从未触发——它不是「更保守」，而是落在分布之外。
+GATE_SUSPECT_K = 0.40      # dev 可答 K 的 p50 档位：一半的题送强制校验
+GATE_SUSPECT_OK = 0.85     # 可信质量掉到 0.85 以下即标可疑（但还不到拒答）
+GATE_SUSPECT_MASS = 0.45   # 单独由 SUSPECT 质量触发的下限
+GATE_REFUSE_K = 0.30       # 拒答主判据是 OK，K 只要求「存在冲突」
+GATE_REFUSE_OK = 0.75      # 可信质量低于此档才拒答
+
 
 def _gate_fs(*elems):
     return frozenset(elems)
@@ -366,10 +377,11 @@ def retrieval_gate(evidence):
 
     # 拒答要同时满足「冲突高」与「可信质量低」；只看 K 会把 top1 已经正确、
     # 但术语覆盖偏低的题（B/E 类）误杀。
-    refuse = bool(K > 0.6 and bet["OK"] < 0.40)
+    refuse = bool(K > GATE_REFUSE_K and bet["OK"] < GATE_REFUSE_OK)
     if refuse:
         decision = "unusable"
-    elif K > 0.4 or bet["SUSPECT"] >= 0.45:
+    elif (K > GATE_SUSPECT_K or bet["SUSPECT"] >= GATE_SUSPECT_MASS
+          or bet["OK"] < GATE_SUSPECT_OK):
         decision = "suspect"
     else:
         decision = "trustworthy"
@@ -377,7 +389,7 @@ def retrieval_gate(evidence):
     return {
         "decision": decision,
         "K": round(K, 4),
-        "force_check": bool(K > 0.4),
+        "force_check": bool(K > GATE_SUSPECT_K),
         "refuse": refuse,
         "pignistic": {k: round(v, 4) for k, v in bet.items()},
         "sources": [{"name": name,

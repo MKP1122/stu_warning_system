@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}对比式语义约束 RAG{% endblock %} · 学业预警域</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='pages.css') }}">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><span class="dot"></span>学业预警 RAG</a>
+    <div class="nav-links">
+      <a href="/"{% if page == 'overview' %} class="is-active"{% endif %}>概览</a>
+      <a href="/ask"{% if page == 'ask' %} class="is-active"{% endif %}>问答</a>
+      <a href="/corpus"{% if page == 'corpus' %} class="is-active"{% endif %}>语料</a>
+      <a href="/qa"{% if page == 'qa' %} class="is-active"{% endif %}>题库</a>
+      <a href="/runs"{% if page == 'runs' %} class="is-active"{% endif %}>评测</a>
+    </div>
+    <span class="nav-meta mono">{{ source }} · {{ doc_count }} 片段 · {{ item_count }} 题</span>
+  </div>
+</nav>
+
+{% block body %}{% endblock %}
+
+<footer class="foot">
+  <span>脱敏：所有学号均为 <code>P-&lt;sha256[:10]&gt;</code>，页面不出现姓名。</span>
+  <span class="mono" id="usageLine">{% block footnote %}{% endblock %}</span>
+</footer>
+
+{% block script %}{% endblock %}
+</body>
+</html>

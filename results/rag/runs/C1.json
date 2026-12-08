@@ -28,6 +28,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -344,6 +345,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -576,67 +578,73 @@
     },
     {
      "aliases": [
-      "P-1d1c56de12"
+      "P-dfeb8e4958"
      ],
      "conflict_with": null,
-     "doc_id": "profile_P-1d1c56de12",
+     "doc_id": "profile_P-dfeb8e4958",
      "fields": {
-      "absence_rate": 0.086,
+      "absence_rate": 0.075,
       "courses": {
-       "人体解剖学": 29,
-       "健康评估": 65,
-       "内科护理学": 70,
+       "人体解剖学": 69,
+       "人体解剖学（补考重修）": 73,
+       "健康评估": 71,
+       "内科护理学": 64,
        "基础护理学": 66,
-       "外科护理学": 65,
-       "生理学": 61,
-       "药理学": 70
+       "外科护理学": 42,
+       "生理学": 64,
+       "药理学": 65
       },
       "failed_courses": 1,
-      "failed_credits": 6,
-      "gpa": 2.53,
+      "failed_credits": 4,
+      "gpa": 2.55,
       "role": "student",
-      "sid": "P-1d1c56de12",
+      "sid": "P-dfeb8e4958",
       "trend": "stable"
      },
      "lang": "zh",
      "noise": false,
      "split": "test",
-     "text": "学生画像 P-1d1c56de12：绩点 2.53，挂科 1 门，挂科学分 6，缺勤率 8.6%，学期均分趋势平稳。已修课程：人体解剖学(29)、健康评估(65)、内科护理学(70)、基础护理学(66)、外科护理学(65)、生理学(61)、药理学(70)。",
-     "title": "学生画像 · P-1d1c56de12",
+     "text": "学生画像 P-dfeb8e4958：绩点 2.55，挂科 1 门，挂科学分 4，缺勤率 7.5%，学期均分趋势平稳。已修课程：人体解剖学(69)、人体解剖学（补考重修）(73)、健康评估(71)、内科护理学(64)、基础护理学(66)、外科护理学(42)、生理学(64)、药理学(65)。",
+     "title": "学生画像 · P-dfeb8e4958",
      "topic": "学生画像",
      "triples": [
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
        "选修",
        "人体解剖学"
       ],
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
+       "选修",
+       "人体解剖学（补考重修）"
+      ],
+      [
+       "P-dfeb8e4958",
        "选修",
        "健康评估"
       ],
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
        "选修",
        "内科护理学"
       ],
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
        "选修",
        "基础护理学"
       ],
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
        "选修",
        "外科护理学"
       ],
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
        "选修",
        "生理学"
       ],
       [
-       "P-1d1c56de12",
+       "P-dfeb8e4958",
        "选修",
        "药理学"
       ]
@@ -650,9 +658,9 @@
    "retrieved": [
     "rule_lvl_yellow_3",
     "profile_P-8fd4cdbc6a",
+    "profile_P-dfeb8e4958",
     "profile_P-1d1c56de12",
-    "profile_P-491caa1aca",
-    "profile_P-52e9320cda"
+    "profile_P-491caa1aca"
    ],
    "retrieved_meta": [
     {
@@ -668,6 +676,12 @@
      "version": "current"
     },
     {
+     "doc_id": "profile_P-dfeb8e4958",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
      "doc_id": "profile_P-1d1c56de12",
      "noise": false,
      "type": "profile",
@@ -675,12 +689,6 @@
     },
     {
      "doc_id": "profile_P-491caa1aca",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
-     "doc_id": "profile_P-52e9320cda",
      "noise": false,
      "type": "profile",
      "version": "current"
@@ -699,6 +707,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -1054,6 +1063,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -1416,6 +1426,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -1732,6 +1743,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -2081,6 +2093,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -2430,6 +2443,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -2786,6 +2800,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -3102,6 +3117,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -3451,6 +3467,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -3800,6 +3817,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -4156,6 +4174,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -4499,6 +4518,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -4839,6 +4859,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -5132,7 +5153,7 @@
     "rule_lvl_normal_3",
     "agg_normal_n",
     "profile_P-1d1c56de12",
-    "profile_P-491caa1aca"
+    "profile_P-dfeb8e4958"
    ],
    "retrieved_meta": [
     {
@@ -5160,7 +5181,7 @@
      "version": "current"
     },
     {
-     "doc_id": "profile_P-491caa1aca",
+     "doc_id": "profile_P-dfeb8e4958",
      "noise": false,
      "type": "profile",
      "version": "current"
@@ -5179,6 +5200,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -5447,61 +5469,73 @@
     },
     {
      "aliases": [
-      "P-8fd4cdbc6a"
+      "P-dbaf343400"
      ],
      "conflict_with": null,
-     "doc_id": "profile_P-8fd4cdbc6a",
+     "doc_id": "profile_P-dbaf343400",
      "fields": {
-      "absence_rate": 0.1,
+      "absence_rate": 0.075,
       "courses": {
-       "人体解剖学": 64,
-       "内科护理学": 60,
-       "基础护理学": 60,
-       "外科护理学": 34,
-       "生理学": 60,
-       "药理学": 62
+       "人体解剖学": 75,
+       "人体解剖学（补考重修）": 73,
+       "健康评估": 61,
+       "内科护理学": 63,
+       "基础护理学": 72,
+       "外科护理学": 75,
+       "生理学": 43,
+       "药理学": 63
       },
       "failed_courses": 1,
-      "failed_credits": 4,
-      "gpa": 2.35,
+      "failed_credits": 6,
+      "gpa": 2.78,
       "role": "student",
-      "sid": "P-8fd4cdbc6a",
-      "trend": "declining"
+      "sid": "P-dbaf343400",
+      "trend": "stable"
      },
      "lang": "zh",
      "noise": false,
      "split": "test",
-     "text": "学生画像 P-8fd4cdbc6a：绩点 2.35，挂科 1 门，挂科学分 4，缺勤率 10.0%，学期均分趋势下滑。已修课程：人体解剖学(64)、内科护理学(60)、基础护理学(60)、外科护理学(34)、生理学(60)、药理学(62)。",
-     "title": "学生画像 · P-8fd4cdbc6a",
+     "text": "学生画像 P-dbaf343400：绩点 2.78，挂科 1 门，挂科学分 6，缺勤率 7.5%，学期均分趋势平稳。已修课程：人体解剖学(75)、人体解剖学（补考重修）(73)、健康评估(61)、内科护理学(63)、基础护理学(72)、外科护理学(75)、生理学(43)、药理学(63)。",
+     "title": "学生画像 · P-dbaf343400",
      "topic": "学生画像",
      "triples": [
       [
-       "P-8fd4cdbc6a",
+       "P-dbaf343400",
        "选修",
        "人体解剖学"
       ],
       [
-       "P-8fd4cdbc6a",
+       "P-dbaf343400",
+       "选修",
+       "人体解剖学（补考重修）"
+      ],
+      [
+       "P-dbaf343400",
+       "选修",
+       "健康评估"
+      ],
+      [
+       "P-dbaf343400",
        "选修",
        "内科护理学"
       ],
       [
-       "P-8fd4cdbc6a",
+       "P-dbaf343400",
        "选修",
        "基础护理学"
       ],
       [
-       "P-8fd4cdbc6a",
+       "P-dbaf343400",
        "选修",
        "外科护理学"
       ],
       [
-       "P-8fd4cdbc6a",
+       "P-dbaf343400",
        "选修",
        "生理学"
       ],
       [
-       "P-8fd4cdbc6a",
+       "P-dbaf343400",
        "选修",
        "药理学"
       ]
@@ -5515,9 +5549,9 @@
    "retrieved": [
     "profile_P-fb867162cf",
     "rule_lvl_normal_3",
-    "profile_P-8fd4cdbc6a",
     "profile_P-dbaf343400",
-    "profile_P-1d1c56de12"
+    "profile_P-dfeb8e4958",
+    "profile_P-8fd4cdbc6a"
    ],
    "retrieved_meta": [
     {
@@ -5533,19 +5567,19 @@
      "version": "current"
     },
     {
-     "doc_id": "profile_P-8fd4cdbc6a",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "profile_P-dbaf343400",
      "noise": false,
      "type": "profile",
      "version": "current"
     },
     {
-     "doc_id": "profile_P-1d1c56de12",
+     "doc_id": "profile_P-dfeb8e4958",
+     "noise": false,
+     "type": "profile",
+     "version": "current"
+    },
+    {
+     "doc_id": "profile_P-8fd4cdbc6a",
      "noise": false,
      "type": "profile",
      "version": "current"
@@ -5564,6 +5598,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -5868,6 +5903,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -6205,6 +6241,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -6542,6 +6579,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -6880,11 +6918,12 @@
   {
    "answer": "申诉 · 申诉材料(AP03):申诉须提交书面申诉书、成绩单及支撑材料;材料不全的,受理部门一次性告知补正。",
    "base_gold": null,
-   "bn_prob": 0.0008,
+   "bn_prob": 0.0128,
    "cited": [
     "rule_ap03"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -6893,7 +6932,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -7129,28 +7168,29 @@
     "rule_ap04"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -7371,28 +7411,29 @@
     "rule_ap09"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -7565,8 +7606,8 @@
     "rule_ap09",
     "rule_ap03",
     "rule_ap04",
-    "noise_stale_039",
-    "noise_stale_033"
+    "rule_rc08",
+    "noise_stale_039"
    ],
    "retrieved_meta": [
     {
@@ -7588,13 +7629,13 @@
      "version": "current"
     },
     {
-     "doc_id": "noise_stale_039",
-     "noise": true,
-     "type": "noise",
-     "version": "2019"
+     "doc_id": "rule_rc08",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
     },
     {
-     "doc_id": "noise_stale_033",
+     "doc_id": "noise_stale_039",
      "noise": true,
      "type": "noise",
      "version": "2019"
@@ -7613,27 +7654,29 @@
     "rule_cl02"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.0,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9925,
-     "OK/SUSPECT": 0.0074,
-     "Θ": 0.0001
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
     "decision": "trustworthy",
     "force_check": false,
     "pignistic": {
-     "BAD": 0.0,
-     "OK": 0.9962,
-     "SUSPECT": 0.0037
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -7767,28 +7810,28 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
+      "《学生手册》 · 蓝色预警判定条件"
      ],
      "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "fields": {
-      "level": "YELLOW",
+      "level": "BLUE",
       "role": "level_definition",
       "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
       "version": "current"
      },
      "lang": "zh",
      "noise": false,
      "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
      "topic": "等级阈值",
      "triples": [
       [
-       "rule:YELLOW",
+       "rule:BLUE",
        "判定",
-       "黄色预警"
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -7800,8 +7843,9 @@
    "retrieved": [
     "rule_cl02",
     "noise_stale_042",
+    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
-    "case_P-fbef9f8e7b"
+    "case_P-58cfb9c110"
    ],
    "retrieved_meta": [
     {
@@ -7817,13 +7861,19 @@
      "version": "2019"
     },
     {
+     "doc_id": "rule_lvl_blue_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
      "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "case_P-fbef9f8e7b",
+     "doc_id": "case_P-58cfb9c110",
      "noise": false,
      "type": "case",
      "version": "current"
@@ -7842,6 +7892,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8096,6 +8147,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8308,8 +8360,8 @@
     "rule_lvl_normal_3",
     "case_P-35e358b18f",
     "case_P-5353f8cb97",
-    "agg_normal_n",
-    "case_P-79b949ee22"
+    "case_P-79b949ee22",
+    "case_P-a0358031f9"
    ],
    "retrieved_meta": [
     {
@@ -8331,13 +8383,13 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_normal_n",
+     "doc_id": "case_P-79b949ee22",
      "noise": false,
-     "type": "profile",
+     "type": "case",
      "version": "current"
     },
     {
-     "doc_id": "case_P-79b949ee22",
+     "doc_id": "case_P-a0358031f9",
      "noise": false,
      "type": "case",
      "version": "current"
@@ -8356,6 +8408,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -8610,27 +8663,29 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.0,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9925,
-     "OK/SUSPECT": 0.0074,
-     "Θ": 0.0001
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
     "decision": "trustworthy",
     "force_check": false,
     "pignistic": {
-     "BAD": 0.0,
-     "OK": 0.9962,
-     "SUSPECT": 0.0037
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -8860,6 +8915,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -9114,6 +9170,7 @@
     "rule_rc01"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -9355,33 +9412,34 @@
   {
    "answer": "重修缓考 · 重修收费(RC04):重修按每学分 120 元收取重修费,缴费完成后方可参加重修考核,退课不退费。",
    "base_gold": null,
-   "bn_prob": 0.0008,
+   "bn_prob": 0.0128,
    "cited": [
     "rule_rc04"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.3176,
+    "K": 0.4111,
     "combined": {
-     "OK": 0.7616,
-     "OK/SUSPECT": 0.0705,
-     "SUSPECT": 0.1663,
-     "Θ": 0.0017
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
-    "decision": "trustworthy",
-    "force_check": false,
+    "decision": "suspect",
+    "force_check": true,
     "pignistic": {
-     "BAD": 0.0006,
-     "OK": 0.7974,
-     "SUSPECT": 0.2021
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK/SUSPECT": 0.3,
-       "SUSPECT": 0.45,
-       "Θ": 0.25
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
       },
       "name": "双塔分档"
      },
@@ -9495,28 +9553,25 @@
     },
     {
      "aliases": [
-      "重修缓考 · 重修报名时间",
-      "重修报名时间",
-      "重修",
-      "Retake Course",
-      "RT"
+      "重修缓考 · 缓考申请时限",
+      "缓考申请时限"
      ],
      "conflict_with": null,
-     "doc_id": "rule_rc01",
+     "doc_id": "rule_rc08",
      "fields": {
       "category": "重修缓考",
-      "code": "RC01",
+      "code": "RC08",
       "version": "current"
      },
      "lang": "zh",
      "noise": false,
      "split": "test",
-     "text": "重修缓考 · 重修报名时间（RC01）：每学期第 2 至第 3 周集中办理重修报名，逾期不予受理；报名后须在教务系统确认选课结果。",
-     "title": "重修缓考 · 重修报名时间",
+     "text": "重修缓考 · 缓考申请时限（RC08）：缓考须在考核前 3 个工作日提交申请及证明材料，考后补交不予受理。",
+     "title": "重修缓考 · 缓考申请时限",
      "topic": "重修缓考",
      "triples": [
       [
-       "rule:RC01",
+       "rule:RC08",
        "属于类别",
        "重修缓考"
       ]
@@ -9557,9 +9612,9 @@
    "residual": false,
    "retrieved": [
     "rule_rc04",
-    "rule_rc01",
-    "rule_rc09",
     "rule_rc08",
+    "rule_rc09",
+    "rule_rc01",
     "noise_stale_055"
    ],
    "retrieved_meta": [
@@ -9570,7 +9625,7 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_rc01",
+     "doc_id": "rule_rc08",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -9582,7 +9637,7 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_rc08",
+     "doc_id": "rule_rc01",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -9602,33 +9657,34 @@
   {
    "answer": "重修缓考 · 缓考申请时限(RC08):缓考须在考核前 3 个工作日提交申请及证明材料,考后补交不予受理。",
    "base_gold": null,
-   "bn_prob": 0.0008,
+   "bn_prob": 0.0128,
    "cited": [
     "rule_rc08"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.3176,
+    "K": 0.4111,
     "combined": {
-     "OK": 0.7616,
-     "OK/SUSPECT": 0.0705,
-     "SUSPECT": 0.1663,
-     "Θ": 0.0017
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
-    "decision": "trustworthy",
-    "force_check": false,
+    "decision": "suspect",
+    "force_check": true,
     "pignistic": {
-     "BAD": 0.0006,
-     "OK": 0.7974,
-     "SUSPECT": 0.2021
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK/SUSPECT": 0.3,
-       "SUSPECT": 0.45,
-       "Θ": 0.25
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
       },
       "name": "双塔分档"
      },
@@ -9845,33 +9901,34 @@
   {
    "answer": "重修缓考 · 缓考成绩记载(RC09):缓考成绩标注「缓考」,与正常期末成绩同等效用,缓考不及格按挂科计入。",
    "base_gold": null,
-   "bn_prob": 0.0008,
+   "bn_prob": 0.0128,
    "cited": [
     "rule_rc09"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.3176,
+    "K": 0.4111,
     "combined": {
-     "OK": 0.7616,
-     "OK/SUSPECT": 0.0705,
-     "SUSPECT": 0.1663,
-     "Θ": 0.0017
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
-    "decision": "trustworthy",
-    "force_check": false,
+    "decision": "suspect",
+    "force_check": true,
     "pignistic": {
-     "BAD": 0.0006,
-     "OK": 0.7974,
-     "SUSPECT": 0.2021
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK/SUSPECT": 0.3,
-       "SUSPECT": 0.45,
-       "Θ": 0.25
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
       },
       "name": "双塔分档"
      },
@@ -10092,6 +10149,7 @@
     "rule_tw02"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10264,53 +10322,31 @@
     },
     {
      "aliases": [
-      "外国语",
-      "Foreign Languages",
-      "FL",
-      "必修课",
-      "Required Course",
-      "RC",
-      "选修课",
-      "Elective Course",
-      "EC",
-      "专业基础课",
-      "Foundational Major Course",
-      "FMC",
-      "通识课",
-      "General Education Course",
-      "GEC",
-      "实践教学",
-      "Practical Training",
-      "PT",
-      "总学分",
-      "Total Credits",
-      "TCR"
+      "《学生手册》 · 橙色预警判定条件"
      ],
      "conflict_with": null,
-     "doc_id": "prog_m01",
+     "doc_id": "rule_lvl_orange_3",
      "fields": {
-      "courses": [
-       "大学英语"
-      ],
-      "entity": "外国语",
-      "entity_type": "专业",
-      "total_credits": 4,
-      "version": "2023"
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
      },
-     "lang": "mix",
+     "lang": "zh",
      "noise": false,
      "split": "test",
-     "text": "专业·外国语（Foreign Languages，FL）：开设课程 大学英语，共 4 学分（含必修课与选修课；专业基础课与专业核心课合计 4 学分，总学分以培养方案为准）；学生完成培养方案规定的通识课、实践教学与专业核心课后方可毕业。",
-     "title": "专业 · 外国语 / Foreign Languages",
-     "topic": "专业",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
      "triples": [
       [
-       "外国语",
-       "开设",
-       "大学英语"
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
-     "type": "program",
+     "type": "rule",
      "version": "current"
     }
    ],
@@ -10319,8 +10355,9 @@
    "retrieved": [
     "rule_tw02",
     "rule_tw08",
+    "rule_lvl_orange_3",
     "prog_m01",
-    "rule_lvl_orange_3"
+    "rule_lvl_normal_3"
    ],
    "retrieved_meta": [
     {
@@ -10336,13 +10373,19 @@
      "version": "current"
     },
     {
+     "doc_id": "rule_lvl_orange_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
      "doc_id": "prog_m01",
      "noise": false,
      "type": "program",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -10350,7 +10393,7 @@
    ],
    "revised": false,
    "split": "test",
-   "term_coverage": 0.6591,
+   "term_coverage": 0.6364,
    "type": "B"
   },
   {
@@ -10361,28 +10404,28 @@
     "rule_tw08"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.3176,
+    "K": 0.0,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.9925,
+     "OK/SUSPECT": 0.0074,
+     "Θ": 0.0001
     },
     "decision": "trustworthy",
     "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0,
+     "OK": 0.9962,
+     "SUSPECT": 0.0037
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK/SUSPECT": 0.3,
-       "SUSPECT": 0.45,
-       "Θ": 0.25
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
       },
       "name": "双塔分档"
      },
@@ -10530,53 +10573,31 @@
     },
     {
      "aliases": [
-      "外国语",
-      "Foreign Languages",
-      "FL",
-      "必修课",
-      "Required Course",
-      "RC",
-      "选修课",
-      "Elective Course",
-      "EC",
-      "专业基础课",
-      "Foundational Major Course",
-      "FMC",
-      "通识课",
-      "General Education Course",
-      "GEC",
-      "实践教学",
-      "Practical Training",
-      "PT",
-      "总学分",
-      "Total Credits",
-      "TCR"
+      "《学生手册》 · 橙色预警判定条件"
      ],
      "conflict_with": null,
-     "doc_id": "prog_m01",
+     "doc_id": "rule_lvl_orange_3",
      "fields": {
-      "courses": [
-       "大学英语"
-      ],
-      "entity": "外国语",
-      "entity_type": "专业",
-      "total_credits": 4,
-      "version": "2023"
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
      },
-     "lang": "mix",
+     "lang": "zh",
      "noise": false,
      "split": "test",
-     "text": "专业·外国语（Foreign Languages，FL）：开设课程 大学英语，共 4 学分（含必修课与选修课；专业基础课与专业核心课合计 4 学分，总学分以培养方案为准）；学生完成培养方案规定的通识课、实践教学与专业核心课后方可毕业。",
-     "title": "专业 · 外国语 / Foreign Languages",
-     "topic": "专业",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
      "triples": [
       [
-       "外国语",
-       "开设",
-       "大学英语"
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
-     "type": "program",
+     "type": "rule",
      "version": "current"
     }
    ],
@@ -10585,7 +10606,9 @@
    "retrieved": [
     "rule_tw08",
     "rule_tw02",
-    "prog_m01"
+    "rule_lvl_orange_3",
+    "prog_m01",
+    "prog_t02"
    ],
    "retrieved_meta": [
     {
@@ -10601,7 +10624,19 @@
      "version": "current"
     },
     {
+     "doc_id": "rule_lvl_orange_3",
+     "noise": false,
+     "type": "rule",
+     "version": "current"
+    },
+    {
      "doc_id": "prog_m01",
+     "noise": false,
+     "type": "program",
+     "version": "current"
+    },
+    {
+     "doc_id": "prog_t02",
      "noise": false,
      "type": "program",
      "version": "current"
@@ -10609,7 +10644,7 @@
    ],
    "revised": false,
    "split": "test",
-   "term_coverage": 0.6053,
+   "term_coverage": 0.5789,
    "type": "B"
   },
   {
@@ -10621,6 +10656,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -10973,6 +11009,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11325,6 +11362,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -11677,6 +11715,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -12060,6 +12099,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12400,6 +12440,7 @@
     "rule_lvl_red_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -12776,6 +12817,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -13135,6 +13177,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -13518,6 +13561,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -13858,6 +13902,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -14217,6 +14262,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14569,6 +14615,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -14909,6 +14956,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15285,6 +15333,7 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -15649,6 +15698,7 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16001,6 +16051,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16365,6 +16416,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -16717,6 +16769,7 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17057,6 +17110,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17421,6 +17475,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -17785,6 +17840,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -18168,6 +18224,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18508,6 +18565,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -18860,6 +18918,7 @@
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -19243,6 +19302,7 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -19619,6 +19679,7 @@
     "rule_lvl_red_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -19906,6 +19967,7 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -20193,6 +20255,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -20483,6 +20546,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -20773,6 +20837,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -21063,6 +21128,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -21207,35 +21273,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -21258,6 +21295,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -21301,21 +21367,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "rule_tw02",
     "agg_red_gpa",
     "case_P-0fea61b51e"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -21353,6 +21419,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -21643,6 +21710,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -21933,6 +22001,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -22223,6 +22292,7 @@
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -22512,27 +22582,29 @@
     "prog_c06"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.0,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9925,
-     "OK/SUSPECT": 0.0074,
-     "Θ": 0.0001
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
     "decision": "trustworthy",
     "force_check": false,
     "pignistic": {
-     "BAD": 0.0,
-     "OK": 0.9962,
-     "SUSPECT": 0.0037
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -22819,8 +22891,8 @@
     "prog_c06",
     "prog_c07",
     "prog_k22",
-    "prog_c14",
-    "prog_k01"
+    "prog_k09",
+    "prog_k15"
    ],
    "retrieved_meta": [
     {
@@ -22842,13 +22914,13 @@
      "version": "current"
     },
     {
-     "doc_id": "prog_c14",
+     "doc_id": "prog_k09",
      "noise": false,
      "type": "program",
      "version": "current"
     },
     {
-     "doc_id": "prog_k01",
+     "doc_id": "prog_k15",
      "noise": false,
      "type": "program",
      "version": "current"
@@ -22867,6 +22939,7 @@
     "prog_c07"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -23180,11 +23253,12 @@
   {
    "answer": "数学与应用数学",
    "base_gold": null,
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "prog_c14"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -23193,7 +23267,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -23541,6 +23615,7 @@
     "prog_k01"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -23775,8 +23850,8 @@
     "prog_k01",
     "prog_c06",
     "prog_k09",
-    "prog_c07",
-    "prog_c14"
+    "prog_m01",
+    "prog_c07"
    ],
    "retrieved_meta": [
     {
@@ -23798,13 +23873,13 @@
      "version": "current"
     },
     {
-     "doc_id": "prog_c07",
+     "doc_id": "prog_m01",
      "noise": false,
      "type": "program",
      "version": "current"
     },
     {
-     "doc_id": "prog_c14",
+     "doc_id": "prog_c07",
      "noise": false,
      "type": "program",
      "version": "current"
@@ -23823,27 +23898,29 @@
     "prog_k09"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.0,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9925,
-     "OK/SUSPECT": 0.0074,
-     "Θ": 0.0001
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
     "decision": "trustworthy",
     "force_check": false,
     "pignistic": {
-     "BAD": 0.0,
-     "OK": 0.9962,
-     "SUSPECT": 0.0037
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -24113,28 +24190,29 @@
     "prog_k15"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -24369,6 +24447,7 @@
     "prog_k22"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.0,
     "combined": {
@@ -24684,35 +24763,34 @@
   {
    "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.0016,
    "cited": [
     "prog_m01"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
-    "K": 0.6725,
+    "K": 0.3176,
     "combined": {
-     "BAD": 0.0025,
-     "BAD/SUSPECT": 0.0011,
-     "OK": 0.9422,
-     "OK/SUSPECT": 0.0237,
-     "SUSPECT": 0.0296,
-     "Θ": 0.0009
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
-    "decision": "suspect",
-    "force_check": true,
+    "decision": "trustworthy",
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0034,
-     "OK": 0.9543,
-     "SUSPECT": 0.0423
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "BAD": 0.55,
-       "BAD/SUSPECT": 0.25,
-       "Θ": 0.2
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -24970,11 +25048,12 @@
   {
    "answer": "程序设计、数据结构",
    "base_gold": null,
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "prog_t02"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -24983,7 +25062,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -25278,30 +25357,29 @@
     "prog_t03"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.6725,
+    "K": 0.3176,
     "combined": {
-     "BAD": 0.0094,
-     "BAD/SUSPECT": 0.0043,
-     "OK": 0.714,
-     "OK/SUSPECT": 0.0642,
-     "SUSPECT": 0.2047,
-     "Θ": 0.0034
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0127,
-     "OK": 0.7472,
-     "SUSPECT": 0.2401
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "BAD": 0.55,
-       "BAD/SUSPECT": 0.25,
-       "Θ": 0.2
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -25610,12 +25688,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-8fd4cdbc6a",
     "rule_lvl_orange_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -25624,7 +25703,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -25959,12 +26038,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-8fd4cdbc6a",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -25973,7 +26053,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -26308,12 +26388,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e3f5611415",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -26322,7 +26403,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -26485,35 +26566,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -26536,6 +26588,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -26609,21 +26690,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "profile_P-e3f5611415",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -26635,15 +26716,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -26657,12 +26738,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e3f5611415",
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -26671,7 +26753,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -26967,8 +27049,8 @@
     "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
     "profile_P-e3f5611415",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
@@ -26990,15 +27072,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -27012,12 +27094,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-3c6f0c5923",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -27026,7 +27109,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -27361,12 +27444,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-3c6f0c5923",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -27375,7 +27459,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -27710,12 +27794,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-fb867162cf",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -27724,7 +27809,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -28086,12 +28171,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-fb867162cf",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -28100,7 +28186,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -28462,12 +28548,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-0ec68dad16",
     "rule_lvl_orange_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -28476,7 +28563,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -28754,8 +28841,8 @@
     "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
     "profile_P-0ec68dad16",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
@@ -28777,15 +28864,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -28799,12 +28886,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-0ec68dad16",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -28813,7 +28901,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -29136,12 +29224,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e822e49229",
     "rule_lvl_orange_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -29150,7 +29239,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -29509,12 +29598,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e822e49229",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -29523,7 +29613,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -29882,12 +29972,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e820bbde85",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -29896,7 +29987,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -30059,6 +30150,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -30084,35 +30204,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
       ]
      ],
      "type": "rule",
@@ -30186,21 +30277,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_normal_3",
     "profile_P-e820bbde85",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -30234,12 +30325,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e820bbde85",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -30248,7 +30340,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -30586,12 +30678,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-98fc2f55d6",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -30600,7 +30693,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -30775,6 +30868,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -30800,35 +30922,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -30914,21 +31007,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_orange_3",
+    "rule_lvl_normal_3",
     "profile_P-98fc2f55d6",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -30962,12 +31055,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-98fc2f55d6",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -30976,7 +31070,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -31151,6 +31245,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 红色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_red_3",
+     "fields": {
+      "level": "RED",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 红色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:RED",
+       "判定",
+       "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -31176,35 +31299,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 红色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_red_3",
-     "fields": {
-      "level": "RED",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 红色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:RED",
-       "判定",
-       "红色预警"
       ]
      ],
      "type": "rule",
@@ -31290,21 +31384,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_red_3",
+    "rule_lvl_normal_3",
     "profile_P-98fc2f55d6",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -31338,12 +31432,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-f3d7b2cdbd",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -31352,7 +31447,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -31675,12 +31770,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-f3d7b2cdbd",
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -31689,7 +31785,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -32024,28 +32120,29 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -32195,6 +32292,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -32220,35 +32346,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
       ]
      ],
      "type": "rule",
@@ -32322,21 +32419,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_normal_3",
     "profile_P-5f5b7eb43c",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -32376,28 +32473,29 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -32722,12 +32820,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-4e01e1f04e",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -32736,7 +32835,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -33026,8 +33125,8 @@
     "rule_lvl_orange_3",
     "rule_lvl_blue_3",
     "profile_P-4e01e1f04e",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
@@ -33049,15 +33148,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -33071,12 +33170,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-4e01e1f04e",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -33085,7 +33185,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -33248,35 +33348,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -33299,6 +33370,35 @@
        "rule:RED",
        "判定",
        "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -33372,21 +33472,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_red_3",
+    "rule_lvl_blue_3",
     "profile_P-4e01e1f04e",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -33420,12 +33520,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-6ff718078c",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -33434,7 +33535,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -33591,35 +33692,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -33642,6 +33714,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -33709,21 +33810,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "profile_P-6ff718078c",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -33757,12 +33858,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-6ff718078c",
     "rule_lvl_normal_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -33771,7 +33873,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -34100,12 +34202,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-36df9d04d0",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -34114,7 +34217,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -34473,12 +34576,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-36df9d04d0",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -34487,7 +34591,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -34662,35 +34766,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -34713,6 +34788,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -34798,21 +34902,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-36df9d04d0",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -34824,15 +34928,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -34846,12 +34950,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-7239bc044c",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -34860,7 +34965,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -35207,12 +35312,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-7239bc044c",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -35221,7 +35327,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -35568,12 +35674,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-80fca58a61",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -35582,7 +35689,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -35917,12 +36024,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-80fca58a61",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -35931,7 +36039,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -36266,12 +36374,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-f2a5bee08b",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -36280,7 +36389,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -36627,12 +36736,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-f2a5bee08b",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -36641,7 +36751,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -36984,38 +37094,38 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "检索到的片段未覆盖该问题，无法作答。",
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
-   "cited": [
-    "case_P-35e358b18f",
-    "rule_lvl_yellow_3"
-   ],
+   "bn_prob": 0.133,
+   "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.3176,
+    "K": 0.6725,
     "combined": {
-     "OK": 0.7616,
-     "OK/SUSPECT": 0.0705,
-     "SUSPECT": 0.1663,
-     "Θ": 0.0017
+     "BAD": 0.0094,
+     "BAD/SUSPECT": 0.0043,
+     "OK": 0.714,
+     "OK/SUSPECT": 0.0642,
+     "SUSPECT": 0.2047,
+     "Θ": 0.0034
     },
-    "decision": "trustworthy",
-    "force_check": false,
+    "decision": "unusable",
+    "force_check": true,
     "pignistic": {
-     "BAD": 0.0006,
-     "OK": 0.7974,
-     "SUSPECT": 0.2021
+     "BAD": 0.0127,
+     "OK": 0.7472,
+     "SUSPECT": 0.2401
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
-       "OK/SUSPECT": 0.3,
-       "SUSPECT": 0.45,
-       "Θ": 0.25
+       "BAD": 0.55,
+       "BAD/SUSPECT": 0.25,
+       "Θ": 0.2
       },
       "name": "双塔分档"
      },
@@ -37143,7 +37253,7 @@
      "version": "current"
     }
    ],
-   "halluc_score": 0.2,
+   "halluc_score": 0.0,
    "id": "F033",
    "injection": "normal",
    "intent": {
@@ -37254,7 +37364,7 @@
      "version": "current"
     }
    ],
-   "refused": false,
+   "refused": true,
    "residual": false,
    "retrieved": [
     "case_P-35e358b18f",
@@ -37305,12 +37415,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-35e358b18f",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -37319,7 +37430,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -37622,12 +37733,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-0fea61b51e",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -37636,7 +37748,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -37834,35 +37946,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -37889,14 +37972,43 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-0fea61b51e",
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "profile_P-0fea61b51e",
     "agg_red_gpa"
    ],
@@ -37908,13 +38020,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -37942,12 +38054,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-0fea61b51e",
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -37956,7 +38069,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -38157,6 +38270,35 @@
     },
     {
      "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -38186,43 +38328,14 @@
      ],
      "type": "rule",
      "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-0fea61b51e",
-    "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_normal_3",
     "profile_P-0fea61b51e",
     "agg_red_gpa"
    ],
@@ -38234,13 +38347,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -38268,12 +38381,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-7aa192e15b",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -38282,7 +38396,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -38445,35 +38559,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -38496,6 +38581,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -38569,21 +38683,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "profile_P-7aa192e15b",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -38617,12 +38731,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-7aa192e15b",
     "rule_lvl_normal_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -38631,7 +38746,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -38978,6 +39093,7 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -39315,6 +39431,7 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.4111,
     "combined": {
@@ -39646,12 +39763,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-491caa1aca",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -39660,7 +39778,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -40007,12 +40125,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-491caa1aca",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -40021,7 +40140,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -40190,35 +40309,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -40241,6 +40331,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -40320,21 +40439,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-491caa1aca",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -40368,12 +40487,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-b2968cd832",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -40382,7 +40502,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -40551,35 +40671,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -40602,6 +40693,35 @@
        "rule:RED",
        "判定",
        "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -40681,21 +40801,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_red_3",
+    "rule_lvl_orange_3",
     "profile_P-b2968cd832",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -40729,12 +40849,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-b2968cd832",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -40743,7 +40864,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -40912,35 +41033,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -40963,6 +41055,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -41042,21 +41163,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-b2968cd832",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -41090,12 +41211,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-ac8795003c",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -41104,7 +41226,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -41279,6 +41401,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -41304,35 +41455,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -41418,21 +41540,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_orange_3",
+    "rule_lvl_normal_3",
     "profile_P-ac8795003c",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -41444,15 +41566,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -41466,12 +41588,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-ac8795003c",
     "rule_lvl_red_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -41480,7 +41603,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -41655,6 +41778,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 红色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_red_3",
+     "fields": {
+      "level": "RED",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 红色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:RED",
+       "判定",
+       "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -41680,35 +41832,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 红色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_red_3",
-     "fields": {
-      "level": "RED",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 红色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:RED",
-       "判定",
-       "红色预警"
       ]
      ],
      "type": "rule",
@@ -41794,21 +41917,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_red_3",
+    "rule_lvl_normal_3",
     "profile_P-ac8795003c",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -41842,12 +41965,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-ca533a66ff",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -41856,7 +41980,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -42054,35 +42178,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -42109,14 +42204,43 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-ca533a66ff",
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "profile_P-ca533a66ff",
     "agg_red_gpa"
    ],
@@ -42128,13 +42252,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -42162,12 +42286,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-ca533a66ff",
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -42176,7 +42301,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -42488,12 +42613,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-44ba6ad395",
     "rule_lvl_orange_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -42502,7 +42628,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -42780,8 +42906,8 @@
     "rule_lvl_orange_3",
     "rule_lvl_blue_3",
     "profile_P-44ba6ad395",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
@@ -42803,15 +42929,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -42825,12 +42951,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-44ba6ad395",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -42839,7 +42966,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -42996,35 +43123,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -43047,6 +43145,35 @@
        "rule:RED",
        "判定",
        "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -43114,21 +43241,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_red_3",
+    "rule_lvl_blue_3",
     "profile_P-44ba6ad395",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -43168,28 +43295,29 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -43517,28 +43645,29 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -43688,35 +43817,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -43739,6 +43839,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -43812,21 +43941,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-eedb884497",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -43866,28 +43995,29 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -44072,6 +44202,35 @@
     },
     {
      "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -44101,43 +44260,14 @@
      ],
      "type": "rule",
      "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-a0358031f9",
-    "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_normal_3",
     "profile_P-a0358031f9",
     "agg_red_gpa"
    ],
@@ -44149,13 +44279,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -44189,28 +44319,29 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -44506,12 +44637,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-52e9320cda",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -44520,7 +44652,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -44882,12 +45014,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-52e9320cda",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -44896,7 +45029,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -45071,6 +45204,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 红色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_red_3",
+     "fields": {
+      "level": "RED",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 红色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:RED",
+       "判定",
+       "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -45096,35 +45258,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 红色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_red_3",
-     "fields": {
-      "level": "RED",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 红色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:RED",
-       "判定",
-       "红色预警"
       ]
      ],
      "type": "rule",
@@ -45210,21 +45343,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_red_3",
+    "rule_lvl_normal_3",
     "profile_P-52e9320cda",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -45264,28 +45397,29 @@
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -45584,28 +45718,29 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -45898,12 +46033,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-78bc7b2ef8",
     "rule_lvl_orange_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -45912,7 +46048,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -46271,12 +46407,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-78bc7b2ef8",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -46285,7 +46422,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -46644,12 +46781,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-b7f0ae3494",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -46658,7 +46796,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -46981,12 +47119,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-b7f0ae3494",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -46995,7 +47134,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -47318,12 +47457,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-a792ee8ab6",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -47332,7 +47472,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -47638,12 +47778,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-a792ee8ab6",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -47652,7 +47793,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -47850,35 +47991,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -47905,14 +48017,43 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-a792ee8ab6",
-    "rule_lvl_yellow_3",
     "rule_lvl_red_3",
+    "rule_lvl_yellow_3",
     "profile_P-a792ee8ab6",
     "agg_red_gpa"
    ],
@@ -47924,13 +48065,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -47958,12 +48099,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-eeb22aaeb4",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -47972,7 +48114,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -48307,12 +48449,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-eeb22aaeb4",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -48321,7 +48464,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -48656,12 +48799,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-79b949ee22",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -48670,7 +48814,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -48985,12 +49129,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-79b949ee22",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -48999,7 +49144,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -49270,7 +49415,7 @@
     "rule_lvl_blue_3",
     "rule_lvl_normal_3",
     "profile_P-79b949ee22",
-    "agg_red_gpa"
+    "rule_tw02"
    ],
    "retrieved_meta": [
     {
@@ -49298,9 +49443,9 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
+     "doc_id": "rule_tw02",
      "noise": false,
-     "type": "profile",
+     "type": "rule",
      "version": "current"
     }
    ],
@@ -49314,12 +49459,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-f53ccd61a5",
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -49328,7 +49474,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -49541,6 +49687,35 @@
     },
     {
      "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -49570,43 +49745,14 @@
      ],
      "type": "rule",
      "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-f53ccd61a5",
-    "rule_lvl_normal_3",
     "rule_lvl_orange_3",
+    "rule_lvl_normal_3",
     "profile_P-f53ccd61a5",
     "agg_red_gpa"
    ],
@@ -49618,13 +49764,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -49652,12 +49798,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-f53ccd61a5",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -49666,7 +49813,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -49984,12 +50131,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-5353f8cb97",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -49998,7 +50146,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -50190,6 +50338,35 @@
     },
     {
      "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -50219,43 +50396,14 @@
      ],
      "type": "rule",
      "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-5353f8cb97",
-    "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_normal_3",
     "profile_P-5353f8cb97",
     "agg_red_gpa"
    ],
@@ -50267,13 +50415,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -50301,12 +50449,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-5353f8cb97",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -50315,7 +50464,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -50618,12 +50767,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-fbef9f8e7b",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -50632,7 +50782,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -50842,35 +50992,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -50897,14 +51018,43 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-fbef9f8e7b",
-    "rule_lvl_blue_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_blue_3",
     "profile_P-fbef9f8e7b",
     "agg_red_gpa"
    ],
@@ -50916,13 +51066,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -50950,12 +51100,13 @@
    "base_gold": {
     "level": "BLUE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-fbef9f8e7b",
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -50964,7 +51115,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -51288,12 +51439,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-5e2f4ff9d1",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -51302,7 +51454,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -51477,6 +51629,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 黄色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_yellow_3",
+     "fields": {
+      "level": "YELLOW",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 黄色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:YELLOW",
+       "判定",
+       "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -51502,35 +51683,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 黄色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_yellow_3",
-     "fields": {
-      "level": "YELLOW",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 黄色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:YELLOW",
-       "判定",
-       "黄色预警"
       ]
      ],
      "type": "rule",
@@ -51616,21 +51768,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_normal_3",
     "profile_P-5e2f4ff9d1",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -51664,12 +51816,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-5e2f4ff9d1",
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -51678,7 +51831,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -52040,12 +52193,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-340f0c39b6",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -52054,7 +52208,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -52354,12 +52508,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-340f0c39b6",
     "rule_lvl_red_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -52368,7 +52523,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -52668,12 +52823,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-dfeb8e4958",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -52682,7 +52838,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -53044,12 +53200,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-dfeb8e4958",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -53058,7 +53215,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -53420,12 +53577,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-1fd68a5153",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -53434,7 +53592,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -53740,12 +53898,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-1fd68a5153",
     "rule_lvl_yellow_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -53754,7 +53913,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -53952,35 +54111,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -54007,16 +54137,45 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-1fd68a5153",
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-1fd68a5153",
-    "agg_red_gpa"
+    "rule_tw02"
    ],
    "retrieved_meta": [
     {
@@ -54026,13 +54185,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -54044,9 +54203,9 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
+     "doc_id": "rule_tw02",
      "noise": false,
-     "type": "profile",
+     "type": "rule",
      "version": "current"
     }
    ],
@@ -54060,12 +54219,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-e682232440",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -54074,7 +54234,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -54415,30 +54575,29 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.6725,
+    "K": 0.3176,
     "combined": {
-     "BAD": 0.0094,
-     "BAD/SUSPECT": 0.0043,
-     "OK": 0.714,
-     "OK/SUSPECT": 0.0642,
-     "SUSPECT": 0.2047,
-     "Θ": 0.0034
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0127,
-     "OK": 0.7472,
-     "SUSPECT": 0.2401
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "BAD": 0.55,
-       "BAD/SUSPECT": 0.25,
-       "Θ": 0.2
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -54766,28 +54925,29 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -55039,28 +55199,29 @@
     "rule_lvl_blue_3"
    ],
    "detected": true,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -55172,35 +55333,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 蓝色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_blue_3",
-     "fields": {
-      "level": "BLUE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 蓝色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:BLUE",
-       "判定",
-       "蓝色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -55223,6 +55355,35 @@
        "rule:RED",
        "判定",
        "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 蓝色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_blue_3",
+     "fields": {
+      "level": "BLUE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 蓝色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:BLUE",
+       "判定",
+       "蓝色预警"
       ]
      ],
      "type": "rule",
@@ -55258,21 +55419,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_blue_3",
     "rule_lvl_red_3",
+    "rule_lvl_blue_3",
     "profile_P-6f8eb7666c",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_blue_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_blue_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -55306,12 +55467,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-dbaf343400",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -55320,7 +55482,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -55530,35 +55692,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -55585,14 +55718,43 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-dbaf343400",
-    "rule_lvl_orange_3",
     "rule_lvl_red_3",
+    "rule_lvl_orange_3",
     "profile_P-dbaf343400",
     "agg_red_gpa"
    ],
@@ -55604,13 +55766,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -55638,12 +55800,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "case_P-dbaf343400",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -55652,7 +55815,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -55862,35 +56025,6 @@
     },
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -55917,14 +56051,43 @@
      ],
      "type": "rule",
      "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
     }
    ],
    "refused": false,
    "residual": false,
    "retrieved": [
     "case_P-dbaf343400",
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-dbaf343400",
     "agg_red_gpa"
    ],
@@ -55936,13 +56099,13 @@
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -55970,12 +56133,13 @@
    "base_gold": {
     "level": "RED"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-0507135b93",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -55984,7 +56148,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -56325,28 +56489,29 @@
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.4111,
+    "K": 0.3176,
     "combined": {
-     "OK": 0.9547,
-     "OK/SUSPECT": 0.0245,
-     "SUSPECT": 0.0204,
-     "Θ": 0.0004
+     "OK": 0.7616,
+     "OK/SUSPECT": 0.0705,
+     "SUSPECT": 0.1663,
+     "Θ": 0.0017
     },
     "decision": "suspect",
-    "force_check": true,
+    "force_check": false,
     "pignistic": {
-     "BAD": 0.0001,
-     "OK": 0.9671,
-     "SUSPECT": 0.0328
+     "BAD": 0.0006,
+     "OK": 0.7974,
+     "SUSPECT": 0.2021
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK": 0.7059,
-       "OK/SUSPECT": 0.1961,
-       "Θ": 0.098
+       "OK/SUSPECT": 0.3,
+       "SUSPECT": 0.45,
+       "Θ": 0.25
       },
       "name": "双塔分档"
      },
@@ -56668,12 +56833,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-1d1c56de12",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -56682,7 +56848,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -57029,12 +57195,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-1d1c56de12",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -57043,7 +57210,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -57390,12 +57557,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-01a31d5a10",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -57404,7 +57572,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -57567,35 +57735,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -57618,6 +57757,35 @@
        "rule:RED",
        "判定",
        "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -57691,21 +57859,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_red_3",
+    "rule_lvl_orange_3",
     "profile_P-01a31d5a10",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -57739,12 +57907,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-01a31d5a10",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -57753,7 +57922,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -57916,35 +58085,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -57967,6 +58107,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -58040,21 +58209,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-01a31d5a10",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -58088,34 +58257,35 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-c6fe5edd18",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
-    "K": 0.3176,
+    "K": 0.4111,
     "combined": {
-     "OK": 0.7616,
-     "OK/SUSPECT": 0.0705,
-     "SUSPECT": 0.1663,
-     "Θ": 0.0017
+     "OK": 0.9547,
+     "OK/SUSPECT": 0.0245,
+     "SUSPECT": 0.0204,
+     "Θ": 0.0004
     },
-    "decision": "trustworthy",
-    "force_check": false,
+    "decision": "suspect",
+    "force_check": true,
     "pignistic": {
-     "BAD": 0.0006,
-     "OK": 0.7974,
-     "SUSPECT": 0.2021
+     "BAD": 0.0001,
+     "OK": 0.9671,
+     "SUSPECT": 0.0328
     },
     "refuse": false,
     "sources": [
      {
       "mass": {
-       "OK/SUSPECT": 0.3,
-       "SUSPECT": 0.45,
-       "Θ": 0.25
+       "OK": 0.7059,
+       "OK/SUSPECT": 0.1961,
+       "Θ": 0.098
       },
       "name": "双塔分档"
      },
@@ -58437,12 +58607,13 @@
    "base_gold": {
     "level": "YELLOW"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-c6fe5edd18",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -58451,7 +58622,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -58786,12 +58957,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-4a956e98dd",
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -58800,7 +58972,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -58963,6 +59135,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -58988,35 +59189,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -59090,21 +59262,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_orange_3",
+    "rule_lvl_normal_3",
     "profile_P-4a956e98dd",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -59138,12 +59310,13 @@
    "base_gold": {
     "level": "NORMAL"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-4a956e98dd",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -59152,7 +59325,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -59315,6 +59488,35 @@
    "refs": [
     {
      "aliases": [
+      "《学生手册》 · 红色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_red_3",
+     "fields": {
+      "level": "RED",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 红色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:RED",
+       "判定",
+       "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
       "《学生手册》 · 正常判定条件",
       "双学位",
       "Dual Degree",
@@ -59340,35 +59542,6 @@
        "rule:NORMAL",
        "判定",
        "正常"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
-      "《学生手册》 · 红色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_red_3",
-     "fields": {
-      "level": "RED",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 红色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:RED",
-       "判定",
-       "红色预警"
       ]
      ],
      "type": "rule",
@@ -59442,21 +59615,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_normal_3",
     "rule_lvl_red_3",
+    "rule_lvl_normal_3",
     "profile_P-4a956e98dd",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_normal_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_normal_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -59490,12 +59663,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-10c7bb9454",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -59504,7 +59678,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -59679,35 +59853,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 红色预警判定条件"
      ],
      "conflict_with": null,
@@ -59730,6 +59875,35 @@
        "rule:RED",
        "判定",
        "红色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -59815,21 +59989,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_red_3",
+    "rule_lvl_orange_3",
     "profile_P-10c7bb9454",
     "agg_red_gpa",
     "rule_tw02"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_red_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_red_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -59863,12 +60037,13 @@
    "base_gold": {
     "level": "ORANGE"
    },
-   "bn_prob": 0.0016,
+   "bn_prob": 0.0249,
    "cited": [
     "profile_P-10c7bb9454",
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.3176,
     "combined": {
@@ -59877,7 +60052,7 @@
      "SUSPECT": 0.1663,
      "Θ": 0.0017
     },
-    "decision": "trustworthy",
+    "decision": "suspect",
     "force_check": false,
     "pignistic": {
      "BAD": 0.0006,
@@ -60052,35 +60227,6 @@
    "refs": [
     {
      "aliases": [
-      "《学生手册》 · 橙色预警判定条件"
-     ],
-     "conflict_with": null,
-     "doc_id": "rule_lvl_orange_3",
-     "fields": {
-      "level": "ORANGE",
-      "role": "level_definition",
-      "source": "《学生手册》",
-      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-      "version": "current"
-     },
-     "lang": "zh",
-     "noise": false,
-     "split": "test",
-     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
-     "title": "《学生手册》 · 橙色预警判定条件",
-     "topic": "等级阈值",
-     "triples": [
-      [
-       "rule:ORANGE",
-       "判定",
-       "橙色预警"
-      ]
-     ],
-     "type": "rule",
-     "version": "current"
-    },
-    {
-     "aliases": [
       "《学生手册》 · 黄色预警判定条件"
      ],
      "conflict_with": null,
@@ -60103,6 +60249,35 @@
        "rule:YELLOW",
        "判定",
        "黄色预警"
+      ]
+     ],
+     "type": "rule",
+     "version": "current"
+    },
+    {
+     "aliases": [
+      "《学生手册》 · 橙色预警判定条件"
+     ],
+     "conflict_with": null,
+     "doc_id": "rule_lvl_orange_3",
+     "fields": {
+      "level": "ORANGE",
+      "role": "level_definition",
+      "source": "《学生手册》",
+      "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
+      "version": "current"
+     },
+     "lang": "zh",
+     "noise": false,
+     "split": "test",
+     "text": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+     "title": "《学生手册》 · 橙色预警判定条件",
+     "topic": "等级阈值",
+     "triples": [
+      [
+       "rule:ORANGE",
+       "判定",
+       "橙色预警"
       ]
      ],
      "type": "rule",
@@ -60188,21 +60363,21 @@
    "refused": false,
    "residual": false,
    "retrieved": [
-    "rule_lvl_orange_3",
     "rule_lvl_yellow_3",
+    "rule_lvl_orange_3",
     "profile_P-10c7bb9454",
-    "agg_red_gpa",
-    "rule_tw02"
+    "rule_tw02",
+    "agg_red_gpa"
    ],
    "retrieved_meta": [
     {
-     "doc_id": "rule_lvl_orange_3",
+     "doc_id": "rule_lvl_yellow_3",
      "noise": false,
      "type": "rule",
      "version": "current"
     },
     {
-     "doc_id": "rule_lvl_yellow_3",
+     "doc_id": "rule_lvl_orange_3",
      "noise": false,
      "type": "rule",
      "version": "current"
@@ -60214,15 +60389,15 @@
      "version": "current"
     },
     {
-     "doc_id": "agg_red_gpa",
-     "noise": false,
-     "type": "profile",
-     "version": "current"
-    },
-    {
      "doc_id": "rule_tw02",
      "noise": false,
      "type": "rule",
+     "version": "current"
+    },
+    {
+     "doc_id": "agg_red_gpa",
+     "noise": false,
+     "type": "profile",
      "version": "current"
     }
    ],
@@ -60233,72 +60408,98 @@
   }
  ],
  "summary": {
-  "L1": 0.8833,
-  "L1c": 0.8944,
-  "L2": 0.9722,
-  "L3": 0.9808,
+  "L1": 0.8778,
+  "L1c": 0.8889,
+  "L2": 0.9667,
+  "L3": 0.9752,
   "by_type": {
    "A": {
     "L1": 0.9,
     "L1c": 0.95,
     "hallucination_rate": 0.0,
+    "mrr@10": 0.875,
     "n": 20,
+    "ndcg@5": 0.9077,
     "recall@5": 1.0
    },
    "B": {
     "L1": 0.9333,
     "L1c": 0.9333,
     "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 15,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "C": {
     "L1": 0.84,
     "L1c": 0.84,
     "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 25,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "D": {
     "L1": 1.0,
     "L1c": 1.0,
     "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 10,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "E": {
     "L1": 0.9,
     "L1c": 0.9,
     "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 10,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "F": {
-    "L1": 0.87,
-    "L1c": 0.88,
+    "L1": 0.86,
+    "L1c": 0.87,
     "hallucination_rate": 0.01,
+    "mrr@10": 0.7483,
     "n": 100,
+    "ndcg@5": 0.7943,
     "recall@5": 1.0
    }
   },
   "cfr": 0.0,
-  "cfr_n": 100,
-  "cite_precision": 0.9278,
+  "cfr_n": 99,
+  "cite_precision": 0.925,
   "detect": {
    "F1": 0.8169,
    "P": 0.7073,
    "R": 0.9667,
-   "n": 180
+   "fn": 1,
+   "fp": 12,
+   "n": 180,
+   "tn": 138,
+   "tp": 29
+  },
+  "detect_final": {
+   "F1": 0.6667,
+   "P": 1.0,
+   "R": 0.5,
+   "fn": 1,
+   "fp": 0,
+   "n": 180,
+   "tn": 178,
+   "tp": 1
   },
   "hallucination_rate": 0.0056,
   "hallucination_rate_refs": 0.0278,
-  "mrr@10": 0.7852,
+  "mrr@10": 0.8463,
   "n": 180,
-  "ndcg@5": 0.8477,
-  "noise_rate@5": 0.0179,
+  "ndcg@5": 0.8755,
+  "noise_rate@5": 0.0167,
   "recall@5": 1.0,
-  "refused_rate": 0.0,
+  "refused_rate": 0.0056,
   "residual_hr": 0.0111,
-  "stale_rate@5": 0.0179
+  "stale_rate@5": 0.0167
  }
 }

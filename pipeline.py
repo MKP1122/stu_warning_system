@@ -28,6 +28,13 @@ from bayesian_network import (band_pass, band_top1, hallucination_prob,
                               load_hallucination_model)
 from verify import factcheck
 
+#: BN 门阈值。原值 0.5 / 0.75 是拍脑袋定的，实测 dev 48 题 bn_prob
+#: p50=0.013、p90=0.025、max=0.111，两个阈值永远够不着，门恒不动作。
+#: 现按 dev 分布标定到 p99 附近：0.10 触发强制复检、0.40 直接拒答。
+#: 置信度低是这个朴素贝叶斯的固有特性（先验极低），阈值必须跟着分布走。
+BN_REVISE = 0.10
+BN_REFUSE = 0.40
+
 #: mode → (组名, 落地步骤)
 MODE_INFO = {
     "A": ("原生生成（无检索）", 2),
@@ -35,7 +42,7 @@ MODE_INFO = {
     "C": ("全框架", 4),
     "C1": ("去对比重排", 4),
     "C2": ("去事实一致性校验", 5),
-    "C3": ("去双语对齐", 3),
+    "C3": ("去编码器训练", 3),
     "C4": ("去 D-S 可信度门", 5),
     "C5": ("去过期条例降权", 5),
     "C6": ("BFS 全展开替 A* 定向扩", 5),
@@ -44,31 +51,31 @@ MODE_INFO = {
 #: 九组只切开关（第 6 步要求「各组走同一代码路径」）
 MODE_SPEC = {
     "A": dict(retrieval="none", rerank=False, gate=False, check=False,
-              single_tower=False, drop_version=False, drop_terms=False,
+              dense="trained", drop_version=False, drop_terms=False,
               graph="astar"),
     "B": dict(retrieval="bm25", rerank=False, gate=False, check=False,
-              single_tower=False, drop_version=False, drop_terms=False,
+              dense="trained", drop_version=False, drop_terms=False,
               graph="astar"),
     "C": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-              single_tower=False, drop_version=False, drop_terms=False,
+              dense="trained", drop_version=False, drop_terms=False,
               graph="astar"),
     "C1": dict(retrieval="hybrid", rerank=False, gate=True, check=True,
-               single_tower=False, drop_version=False, drop_terms=False,
+               dense="trained", drop_version=False, drop_terms=False,
                graph="astar"),
     "C2": dict(retrieval="hybrid", rerank=True, gate=True, check=False,
-               single_tower=False, drop_version=False, drop_terms=False,
+               dense="trained", drop_version=False, drop_terms=False,
                graph="astar"),
     "C3": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-               single_tower=True, drop_version=False, drop_terms=True,
+               dense="untrained", drop_version=False, drop_terms=False,
                graph="astar"),
     "C4": dict(retrieval="hybrid", rerank=True, gate=False, check=True,
-               single_tower=False, drop_version=False, drop_terms=False,
+               dense="trained", drop_version=False, drop_terms=False,
                graph="astar"),
     "C5": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-               single_tower=False, drop_version=True, drop_terms=False,
+               dense="trained", drop_version=True, drop_terms=False,
                graph="astar"),
     "C6": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-               single_tower=False, drop_version=False, drop_terms=False,
+               dense="trained", drop_version=False, drop_terms=False,
                graph="bfs_full"),
 }
 
@@ -105,12 +112,15 @@ class Context(object):
     def source(self):
         return "live" if self.live else "mock"
 
-    def dense_channel(self, single_tower=False):
-        if not single_tower:
+    def dense_channel(self, variant="trained"):
+        """按消融开关返回稠密通道；trained 是共用实例，其余按变体缓存。"""
+        if variant == "trained":
             return self.dense
         if self._dense_single is None:
-            self._dense_single = DenseChannel(self.docs, use_terms=False)
-        return self._dense_single
+            self._dense_single = {}
+        if variant not in self._dense_single:
+            self._dense_single[variant] = DenseChannel(self.docs, variant=variant)
+        return self._dense_single[variant]
 
     def usage_line(self):
         return self.client.usage_line() if self.client else "mock：0 token"
@@ -163,11 +173,10 @@ class ContrastiveRAG(object):
                     [ctx.doc_by_id[i] for i, _ in hits[:k] if i in ctx.doc_by_id],
                     ranked, intent, candidates)
 
-        dense = ctx.dense_channel(spec["single_tower"])
+        dense = ctx.dense_channel(spec["dense"])
         candidates, intent = rerank.collect_candidates(
             question, ctx.index, dense, ctx.graph,
-            single_tower=spec["single_tower"], graph_mode=spec["graph"],
-            split=split)
+            graph_mode=spec["graph"], split=split)
 
         if spec["rerank"] and ctx.reranker is not None:
             ranked = rerank.rank(question, candidates, intent, ctx.reranker,
@@ -182,26 +191,27 @@ class ContrastiveRAG(object):
                 if r["doc_id"] in ctx.doc_by_id]
         return retrieved, refs, ranked, intent, candidates
 
-    # -- 主流程 -------------------------------------------------------
-    def answer(self, question, mode, k=3, split=None):
-        spec = MODE_SPEC.get(mode)
-        if spec is None:
-            raise ValueError("未知 mode：%s（可选 %s）"
-                             % (mode, "/".join(sorted(MODE_SPEC))))
-        ctx = self.ctx
-        retrieved, refs, ranked, intent, candidates = self._retrieve(
-            question, spec, k, split=split)
+    # -- 门证据（唯一口径，eval/gate_calib.py 也读这里） -----------------
+    @staticmethod
+    def build_evidence(question, ctx, spec, ranked, candidates, refs,
+                       banned=frozenset()):
+        """四源证据 + 通过率 + top1 重排分；pipeline 与阈值标定共用一个构造。
 
+        `banned` 只在阈值标定时用（模拟「语料里没有这条证据」），pipeline 不传。
+        """
         graph_score = 0.0
         if spec["retrieval"] == "hybrid":
             graph_score = max((c.get("graph", 0.0) for c in candidates.values()),
                               default=0.0)
         dense_top1 = 0.0
-        if ranked and ranked[0].get("features"):
-            dense_top1 = float(ranked[0]["features"][1])
         if spec["retrieval"] == "hybrid":
-            dense_scores = ctx.dense_channel(spec["single_tower"]).score(question)
+            dense_scores = ctx.dense_channel(spec["dense"]).score(question)
+            if banned:
+                dense_scores = {k: v for k, v in dense_scores.items()
+                                if k not in banned}
             dense_top1 = max(dense_scores.values()) if dense_scores else 0.0
+        elif ranked and ranked[0].get("features"):
+            dense_top1 = float(ranked[0]["features"][1])
         top_rerank = float(ranked[0]["score"]) if ranked else 0.0
 
         keep_n = int((ctx.reranker or {}).get("keep_n", 5))
@@ -219,6 +229,20 @@ class ContrastiveRAG(object):
             "term_coverage": _term_coverage(question, refs),
             "connectivity": connectivity,
         }
+        return evidence, pass_rate, top_rerank
+
+    # -- 主流程 -------------------------------------------------------
+    def answer(self, question, mode, k=3, split=None):
+        spec = MODE_SPEC.get(mode)
+        if spec is None:
+            raise ValueError("未知 mode：%s（可选 %s）"
+                             % (mode, "/".join(sorted(MODE_SPEC))))
+        ctx = self.ctx
+        retrieved, refs, ranked, intent, candidates = self._retrieve(
+            question, spec, k, split=split)
+
+        evidence, pass_rate, top_rerank = self.build_evidence(
+            question, ctx, spec, ranked, candidates, refs)
         gate = retrieval_gate(evidence)
 
         kind = "normal"
@@ -233,7 +257,8 @@ class ContrastiveRAG(object):
         # 校验器永远评估（供九组检出率列对比），只有 check=True 才执行修正 / 拒答
         checked = factcheck.check(question, text, refs, docs=ctx.docs,
                                   doc_by_id=ctx.doc_by_id)
-        detected = bool(checked["detected"])
+        #: 修正前文本的检出结果，衡量检测器对模型原始输出的能力
+        detected_raw = bool(checked["detected"])
         bn_evidence = {
             "top1_band": band_top1(top_rerank if ctx.reranker is not None else dense_top1),
             "pass_band": band_pass(pass_rate),
@@ -245,15 +270,23 @@ class ContrastiveRAG(object):
         bn_p = hallucination_prob(ctx.bn_model, bn_evidence)
 
         if spec["check"] and not refused:
-            if checked["halluc_score"] > factcheck.TAU_HALLUC or bn_p > 0.5:
+            # D-S 门的 force_check（K > K_CHECK）是「证据源互相冲突」的信号：
+            # 即便 halluc_score 没超阈值也强制走一遍修正。此前门只接了 refuse，
+            # force_check 算了却没人用，C4 消融因此与 C 组同分。
+            force = bool(spec["gate"] and gate.get("force_check"))
+            if checked["halluc_score"] > factcheck.TAU_HALLUC or bn_p > BN_REVISE or force:
                 new_text, changed = factcheck.revise(text, checked)
                 if changed:
                     text, revised = new_text, True
                     checked = factcheck.check(question, text, refs, docs=ctx.docs,
                                               doc_by_id=ctx.doc_by_id)
-            if bn_p > 0.75 and gate["decision"] == "suspect":
+            if bn_p > BN_REFUSE and gate["decision"] == "suspect":
                 text, cited = ABSTAIN_EVIDENCE, []
                 refused = True
+
+        #: 最终对外文本的检出结果（`checked` 已在修正分支内复检过；
+        #: 拒答文本不是模型输出，不计作检出）
+        detected_final = bool(checked["detected"]) and not refused
 
         if ctx.live:
             is_halluc = None
@@ -278,7 +311,8 @@ class ContrastiveRAG(object):
             "bn_prob": round(bn_p, 4),
             "term_coverage": round(evidence["term_coverage"], 4),
             "halluc_score": checked["halluc_score"],
-            "detected": detected,
+            "detected": detected_raw,
+            "detected_final": detected_final,
             "is_halluc": is_halluc,
             "residual": residual,
             "refused": refused,

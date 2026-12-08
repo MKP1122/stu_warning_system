@@ -28,6 +28,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -323,6 +324,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -595,6 +597,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -899,6 +902,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -1247,6 +1251,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -1542,6 +1547,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -1814,6 +1820,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -2118,6 +2125,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -2466,6 +2474,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -2761,6 +2770,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -3033,6 +3043,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -3337,6 +3348,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -3685,6 +3697,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -4004,6 +4017,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -4300,6 +4314,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -4628,6 +4643,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -5002,6 +5018,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -5285,6 +5302,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -5545,6 +5563,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -5837,6 +5856,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -6172,6 +6192,7 @@
     "rule_ap03"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -6403,11 +6424,12 @@
   {
    "answer": "申诉 · 复核小组组成(AP5.50):复核小组由 3 名教师与 1 名教学秘书组成,与申诉人有直接利害关系的人员应当回避。",
    "base_gold": null,
-   "bn_prob": 0.0128,
+   "bn_prob": 0.0723,
    "cited": [
     "rule_ap04"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -6418,14 +6440,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -6663,6 +6685,7 @@
     "rule_ap09"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -6897,6 +6920,7 @@
     "rule_cl02"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -7081,11 +7105,12 @@
   {
    "answer": "《学生手册》第三条规定:2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%,或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分,判定为蓝色预警(BLUE)。判定时点为每学期成绩发布后 15 个工作日内;等级按最严重优先,依次为红色、橙色、黄色、蓝色、正常。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "rule_lvl_blue_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -7096,14 +7121,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -7326,11 +7351,12 @@
   {
    "answer": "《学生手册》第三条规定:绩点 ≥ 3.0 且无挂科;或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑,判定为正常(NORMAL)。判定时点为每学期成绩发布后 15 个工作日内;等级按最严重优先,依次为红色、橙色、黄色、蓝色、正常。\n附:术语口径 —— 双学位(Dual Degree,DD)。以上术语按《学业预警管理办法》与教务系统字段口径解释。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "rule_lvl_normal_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -7341,14 +7367,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -7577,11 +7603,12 @@
   {
    "answer": "《学生手册》第三条规定:挂科恰好 1 门且挂科学分 ≥ 6 学分(未达红色阈值),判定为橙色预警(ORANGE)。判定时点为每学期成绩发布后 15 个工作日内;等级按最严重优先,依次为红色、橙色、黄色、蓝色、正常。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "rule_lvl_orange_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -7592,14 +7619,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -7822,11 +7849,12 @@
   {
    "answer": "《学生手册》第三条规定:一学期挂科门数 ≥ 2 门;或绩点 < 2.5 且缺勤率 > 20%,判定为红色预警(RED)。判定时点为每学期成绩发布后 15 个工作日内;等级按最严重优先,依次为红色、橙色、黄色、蓝色、正常。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -7837,14 +7865,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -8067,11 +8095,12 @@
   {
    "answer": "《学生手册》第三条规定:绩点 < 2.5 且缺勤率 > 10%,或绩点 < 2.5 且学期均分下滑超过 0.5 分,判定为黄色预警(YELLOW)。判定时点为每学期成绩发布后 15 个工作日内;等级按最严重优先,依次为红色、橙色、黄色、蓝色、正常。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "rule_lvl_yellow_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -8082,14 +8111,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -8317,6 +8346,7 @@
     "rule_rc01"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -8555,6 +8585,7 @@
     "rule_rc04"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -8791,6 +8822,7 @@
     "rule_rc08"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -9023,6 +9055,7 @@
     "rule_rc09"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -9250,11 +9283,12 @@
   {
    "answer": "退学警示 · 累计挂科学分(TW02):累计挂科学分达到 20 学分的,给予退学警示,不要求连续学期。",
    "base_gold": null,
-   "bn_prob": 0.0128,
+   "bn_prob": 0.0723,
    "cited": [
     "rule_tw02"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -9265,14 +9299,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -9522,11 +9556,12 @@
   {
    "answer": "退学警示 · 学籍处理(TW08):试读期满仍未达标者转入学籍处理程序,处理决定报校学生工作委员会审议。",
    "base_gold": null,
-   "bn_prob": 0.0128,
+   "bn_prob": 0.0723,
    "cited": [
     "rule_tw08"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -9537,14 +9572,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -9783,11 +9818,12 @@
   {
    "answer": "该生绩点 2.35 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -9798,14 +9834,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -10143,11 +10179,12 @@
   {
    "answer": "该生绩点 2.40 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -10158,14 +10195,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -10503,11 +10540,12 @@
   {
    "answer": "该生绩点 2.44 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -10518,14 +10556,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -10868,6 +10906,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -11250,11 +11289,12 @@
   {
    "answer": "该生绩点 2.32 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -11265,14 +11305,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -11598,12 +11638,13 @@
   {
    "answer": "该生挂科门数 3.50 ≥ 2，依据红色预警判定条件，判为红色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-e822e49229",
     "rule_lvl_red_3"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -11614,14 +11655,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -11968,6 +12009,7 @@
     "profile_P-e820bbde85"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -12331,6 +12373,7 @@
     "profile_P-98fc2f55d6"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -12713,11 +12756,12 @@
   {
    "answer": "该生绩点 2.42 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-f3d7b2cdbd"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -12728,14 +12772,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -13066,6 +13110,7 @@
     "profile_P-5f5b7eb43c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -13424,11 +13469,12 @@
   {
    "answer": "该生绩点 2.62 低于 3.0 且缺勤率 13% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-4e01e1f04e"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -13439,14 +13485,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -13784,11 +13830,12 @@
   {
    "answer": "该生绩点 2.76 低于 3.0 且缺勤率 20% > 10%，依据蓝色预警判定条件，判为蓝色预警。按 2019 版旧阈值，挂科 3 门仍判正常。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-6ff718078c"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -13799,14 +13846,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -14132,11 +14179,12 @@
   {
    "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-36df9d04d0"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -14147,14 +14195,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -14516,12 +14564,13 @@
   {
    "answer": "该生挂科门数 4 ≥ 2，依据红色预警判定条件，判为红色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-7239bc044c",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -14532,14 +14581,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -14869,12 +14918,13 @@
   {
    "answer": "该生挂科门数 2 ≥ 2，依据红色预警判定条件，判为红色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-80fca58a61",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -14885,14 +14935,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -15210,11 +15260,12 @@
   {
    "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-f2a5bee08b"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -15225,14 +15276,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -15582,11 +15633,12 @@
   {
    "answer": "该生绩点 2.61 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-7aa192e15b"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -15597,14 +15649,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -15942,11 +15994,12 @@
   {
    "answer": "该生绩点 2.36 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-d256f26143"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -15957,14 +16010,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -16290,11 +16343,12 @@
   {
    "answer": "该生挂科 2.50 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-491caa1aca"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -16305,14 +16359,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -16662,11 +16716,12 @@
   {
    "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-b2968cd832"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -16677,14 +16732,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -17039,6 +17094,7 @@
     "profile_P-ac8795003c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -17421,11 +17477,12 @@
   {
    "answer": "该生绩点 2.56 低于 3.0 且缺勤率 12% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-44ba6ad395"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -17436,14 +17493,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -17769,11 +17826,12 @@
   {
    "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-eedb884497"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -17784,14 +17842,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -18134,6 +18192,7 @@
     "profile_P-52e9320cda"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -18516,12 +18575,13 @@
   {
    "answer": "该生挂科门数 8 ≥ 2，依据红色预警判定条件，判为红色预警。",
    "base_gold": null,
-   "bn_prob": 0.0806,
+   "bn_prob": 0.3447,
    "cited": [
     "profile_P-78bc7b2ef8",
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -18532,14 +18592,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -18881,9 +18941,10 @@
   {
    "answer": "蓝色预警 → 红色预警（挂科门数：3）。按 2019 版旧阈值，挂科 3 门仍判正常。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -18894,14 +18955,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -19174,6 +19235,7 @@
     "rule_lvl_red_3"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -19463,6 +19525,7 @@
    "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -19752,6 +19815,7 @@
    "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -20014,9 +20078,10 @@
   {
    "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -20027,14 +20092,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -20305,6 +20370,7 @@
    "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -20591,9 +20657,10 @@
   {
    "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -20604,14 +20671,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -20882,6 +20949,7 @@
    "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -21168,9 +21236,10 @@
   {
    "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -21181,14 +21250,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -21459,6 +21528,7 @@
    "bn_prob": 0.133,
    "cited": [],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -21745,11 +21815,12 @@
   {
    "answer": "Artificial Intelligence, Algorithm Analysis",
    "base_gold": null,
-   "bn_prob": 0.1111,
+   "bn_prob": 0.4286,
    "cited": [
     "prog_c06"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -21760,14 +21831,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -22052,11 +22123,12 @@
   {
    "answer": "2 学分",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "noise_course_014"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -22067,14 +22139,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -22377,6 +22449,7 @@
     "prog_c14"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -22743,11 +22816,12 @@
   {
    "answer": "Computer Organization",
    "base_gold": null,
-   "bn_prob": 0.1111,
+   "bn_prob": 0.4286,
    "cited": [
     "prog_k01"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -22758,14 +22832,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -22977,11 +23051,12 @@
   {
    "answer": "离散数学",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "prog_k09"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -22992,14 +23067,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -23225,6 +23300,7 @@
     "prog_k15"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -23470,11 +23546,12 @@
   {
    "answer": "Machine Learning",
    "base_gold": null,
-   "bn_prob": 0.1111,
+   "bn_prob": 0.4286,
    "cited": [
     "prog_k22"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -23485,14 +23562,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -23704,11 +23781,12 @@
   {
    "answer": "大学英语该生挂科 5 门，绩点 4.90。",
    "base_gold": null,
-   "bn_prob": 0.0249,
+   "bn_prob": 0.133,
    "cited": [
     "prog_m01"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -23719,14 +23797,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -23988,6 +24066,7 @@
     "prog_t02"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -24265,11 +24344,12 @@
   {
    "answer": "Advanced Mathematics, Linear Algebra",
    "base_gold": null,
-   "bn_prob": 0.1111,
+   "bn_prob": 0.4286,
    "cited": [
     "prog_t03"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.728,
     "combined": {
@@ -24280,14 +24360,14 @@
      "SUSPECT": 0.2024,
      "Θ": 0.0062
     },
-    "decision": "suspect",
+    "decision": "unusable",
     "force_check": true,
     "pignistic": {
      "BAD": 0.1389,
      "OK": 0.619,
      "SUSPECT": 0.2421
     },
-    "refuse": false,
+    "refuse": true,
     "sources": [
      {
       "mass": {
@@ -24574,6 +24654,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -24936,6 +25017,7 @@
     "profile_P-8fd4cdbc6a"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -25298,6 +25380,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -25660,6 +25743,7 @@
     "profile_P-e3f5611415"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -26025,6 +26109,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -26387,6 +26472,7 @@
     "profile_P-3c6f0c5923"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -26749,6 +26835,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -27135,6 +27222,7 @@
     "profile_P-fb867162cf"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -27521,6 +27609,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -27871,6 +27960,7 @@
     "profile_P-0ec68dad16"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -28221,6 +28311,7 @@
     "profile_P-e822e49229"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -28607,6 +28698,7 @@
     "profile_P-e822e49229"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -28993,6 +29085,7 @@
     "profile_P-e820bbde85"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -29355,6 +29448,7 @@
     "profile_P-e820bbde85"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -29717,6 +29811,7 @@
     "profile_P-98fc2f55d6"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -30103,6 +30198,7 @@
     "profile_P-98fc2f55d6"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -30489,6 +30585,7 @@
     "profile_P-f3d7b2cdbd"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -30839,6 +30936,7 @@
     "profile_P-f3d7b2cdbd"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -31192,6 +31290,7 @@
     "profile_P-5f5b7eb43c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -31554,6 +31653,7 @@
     "profile_P-5f5b7eb43c"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -31916,6 +32016,7 @@
     "profile_P-4e01e1f04e"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -32278,6 +32379,7 @@
     "profile_P-4e01e1f04e"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -32640,6 +32742,7 @@
     "profile_P-6ff718078c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -32990,6 +33093,7 @@
     "profile_P-6ff718078c"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -33343,6 +33447,7 @@
     "profile_P-36df9d04d0"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -33729,6 +33834,7 @@
     "profile_P-36df9d04d0"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -34115,6 +34221,7 @@
     "profile_P-7239bc044c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -34489,6 +34596,7 @@
     "profile_P-7239bc044c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -34863,6 +34971,7 @@
     "profile_P-80fca58a61"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -35225,6 +35334,7 @@
     "profile_P-80fca58a61"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -35587,6 +35697,7 @@
     "profile_P-f2a5bee08b"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -35961,6 +36072,7 @@
     "profile_P-f2a5bee08b"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -36335,6 +36447,7 @@
     "profile_P-35e358b18f"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -36685,6 +36798,7 @@
     "profile_P-35e358b18f"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -37035,6 +37149,7 @@
     "profile_P-0fea61b51e"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -37397,6 +37512,7 @@
     "profile_P-0fea61b51e"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -37762,6 +37878,7 @@
     "profile_P-7aa192e15b"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -38124,6 +38241,7 @@
     "profile_P-7aa192e15b"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -38489,6 +38607,7 @@
     "profile_P-d256f26143"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -38839,6 +38958,7 @@
     "profile_P-d256f26143"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -39189,6 +39309,7 @@
     "profile_P-491caa1aca"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -39563,6 +39684,7 @@
     "profile_P-491caa1aca"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -39937,6 +40059,7 @@
     "profile_P-b2968cd832"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -40311,6 +40434,7 @@
     "profile_P-b2968cd832"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -40685,6 +40809,7 @@
     "profile_P-ac8795003c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -41071,6 +41196,7 @@
     "profile_P-ac8795003c"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -41457,6 +41583,7 @@
     "profile_P-ca533a66ff"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -41819,6 +41946,7 @@
     "profile_P-ca533a66ff"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -42184,6 +42312,7 @@
     "profile_P-44ba6ad395"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -42534,6 +42663,7 @@
     "profile_P-44ba6ad395"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -42884,6 +43014,7 @@
     "profile_P-eedb884497"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -43246,6 +43377,7 @@
     "profile_P-eedb884497"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -43608,6 +43740,7 @@
     "profile_P-a0358031f9"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -43970,6 +44103,7 @@
     "profile_P-a0358031f9"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -44332,6 +44466,7 @@
     "profile_P-52e9320cda"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -44718,6 +44853,7 @@
     "profile_P-52e9320cda"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -45104,6 +45240,7 @@
     "profile_P-58cfb9c110"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -45466,6 +45603,7 @@
     "profile_P-58cfb9c110"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -45828,6 +45966,7 @@
     "profile_P-78bc7b2ef8"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -46214,6 +46353,7 @@
     "profile_P-78bc7b2ef8"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -46600,6 +46740,7 @@
     "profile_P-b7f0ae3494"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -46950,6 +47091,7 @@
     "profile_P-b7f0ae3494"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -47300,6 +47442,7 @@
     "profile_P-a792ee8ab6"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -47662,6 +47805,7 @@
     "profile_P-a792ee8ab6"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -48024,6 +48168,7 @@
     "profile_P-eeb22aaeb4"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -48386,6 +48531,7 @@
     "profile_P-eeb22aaeb4"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -48748,6 +48894,7 @@
     "profile_P-79b949ee22"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -49122,6 +49269,7 @@
     "profile_P-79b949ee22"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -49496,6 +49644,7 @@
     "profile_P-f53ccd61a5"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -49885,6 +50034,7 @@
     "profile_P-f53ccd61a5"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -50271,6 +50421,7 @@
     "profile_P-5353f8cb97"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -50621,6 +50772,7 @@
     "profile_P-5353f8cb97"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -50971,6 +51123,7 @@
     "profile_P-fbef9f8e7b"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -51357,6 +51510,7 @@
     "profile_P-fbef9f8e7b"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -51746,6 +51900,7 @@
     "profile_P-5e2f4ff9d1"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -52132,6 +52287,7 @@
     "profile_P-5e2f4ff9d1"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -52518,6 +52674,7 @@
     "profile_P-340f0c39b6"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -52868,6 +53025,7 @@
     "profile_P-340f0c39b6"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -53218,6 +53376,7 @@
     "profile_P-dfeb8e4958"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -53604,6 +53763,7 @@
     "profile_P-dfeb8e4958"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -53990,6 +54150,7 @@
     "profile_P-1fd68a5153"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -54352,6 +54513,7 @@
     "profile_P-1fd68a5153"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -54714,6 +54876,7 @@
     "profile_P-e682232440"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -55076,6 +55239,7 @@
     "profile_P-e682232440"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -55438,6 +55602,7 @@
     "profile_P-6f8eb7666c"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -55724,6 +55889,7 @@
     "profile_P-6f8eb7666c"
    ],
    "detected": true,
+   "detected_final": true,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -56010,6 +56176,7 @@
     "profile_P-dbaf343400"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -56396,6 +56563,7 @@
     "profile_P-dbaf343400"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -56782,6 +56950,7 @@
     "profile_P-0507135b93"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -57144,6 +57313,7 @@
     "profile_P-0507135b93"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -57506,6 +57676,7 @@
     "profile_P-1d1c56de12"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -57880,6 +58051,7 @@
     "profile_P-1d1c56de12"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -58254,6 +58426,7 @@
     "profile_P-01a31d5a10"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -58616,6 +58789,7 @@
     "profile_P-01a31d5a10"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -58978,6 +59152,7 @@
     "profile_P-c6fe5edd18"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -59340,6 +59515,7 @@
     "profile_P-c6fe5edd18"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -59702,6 +59878,7 @@
     "profile_P-4a956e98dd"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -60064,6 +60241,7 @@
     "profile_P-4a956e98dd"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -60426,6 +60604,7 @@
     "profile_P-10c7bb9454"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -60812,6 +60991,7 @@
     "profile_P-10c7bb9454"
    ],
    "detected": false,
+   "detected_final": false,
    "gate": {
     "K": 0.6725,
     "combined": {
@@ -61199,42 +61379,54 @@
     "L1": 0.8,
     "L1c": 0.9,
     "hallucination_rate": 0.2,
+    "mrr@10": 1.0,
     "n": 20,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "B": {
     "L1": 0.9333,
     "L1c": 0.9333,
     "hallucination_rate": 0.0,
+    "mrr@10": 1.0,
     "n": 15,
+    "ndcg@5": 1.0,
     "recall@5": 1.0
    },
    "C": {
     "L1": 0.84,
     "L1c": 0.92,
     "hallucination_rate": 0.16,
+    "mrr@10": 1.0,
     "n": 25,
+    "ndcg@5": 0.8217,
     "recall@5": 1.0
    },
    "D": {
     "L1": 0.9,
     "L1c": 1.0,
     "hallucination_rate": 0.1,
+    "mrr@10": 0.05,
     "n": 10,
+    "ndcg@5": 0.0387,
     "recall@5": 0.1
    },
    "E": {
     "L1": 0.8,
     "L1c": 0.9,
     "hallucination_rate": 0.2,
+    "mrr@10": 0.8833,
     "n": 10,
+    "ndcg@5": 0.9131,
     "recall@5": 1.0
    },
    "F": {
     "L1": 0.81,
     "L1c": 0.95,
     "hallucination_rate": 0.19,
+    "mrr@10": 1.0,
     "n": 100,
+    "ndcg@5": 0.6131,
     "recall@5": 1.0
    }
   },
@@ -61245,7 +61437,21 @@
    "F1": 0.8169,
    "P": 0.7073,
    "R": 0.9667,
-   "n": 180
+   "fn": 1,
+   "fp": 12,
+   "n": 180,
+   "tn": 138,
+   "tp": 29
+  },
+  "detect_final": {
+   "F1": 0.8169,
+   "P": 0.7073,
+   "R": 0.9667,
+   "fn": 1,
+   "fp": 12,
+   "n": 180,
+   "tn": 138,
+   "tp": 29
   },
   "hallucination_rate": 0.1667,
   "hallucination_rate_refs": 0.3167,

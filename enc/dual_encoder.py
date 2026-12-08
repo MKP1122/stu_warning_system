@@ -71,6 +71,7 @@ TERMS_PATH = os.path.join(ROOT, "data", "langpacks", "zh_en.tsv")
 OUT_DIR = os.path.join(ROOT, "results", "rag")
 OUT_NPZ = os.path.join(OUT_DIR, "encoder.npz")
 OUT_JSON = os.path.join(OUT_DIR, "encoder.json")
+OUT_DIAG = os.path.join(OUT_DIR, "encoder_diag.json")
 
 #: 超参（与方案第 3 步表格一致）
 BUCKETS = 8192
@@ -155,9 +156,10 @@ class Featurizer(object):
     """
     文本 → 8192 维稀疏特征（float32，L2 归一化）。
 
-    术语先替换成占位符 `\x01编号\x01`，保证「数据结构」和「Data Structures」
-    落到同一个 TERM token；剩余文本再切中文 1~3 字元、英文词与词内 3~4 字元、
-    数字串。占位符在切分前剔除，不会把编号数字混进数字 token。
+    术语命中后**追加**一个 `TERM#编号` 对齐 token（「数据结构」和
+    「Data Structures」因此落到同一个桶），同时保留原词，剩余文本再切中文
+    1~3 字元、英文词与词内 3~4 字元、数字串。占位符在切分前剔除，不会把编号
+    数字混进数字 token。
     """
 
     def __init__(self, buckets=BUCKETS, terms_path=TERMS_PATH):
@@ -173,7 +175,9 @@ class Featurizer(object):
                 if term_id is None:
                     return match.group(0)
                 terms.append("TERM#%d" % term_id)
-                return " \x01%d\x01 " % term_id
+                # 原词保留 + 追加对齐 token。直接替换会连词面区分度一起抹掉：
+                # 实测替换式在 E 类（缩写 / 英文名查询）R@5 0.600，保留式 0.800。
+                return " %s \x01%d\x01 " % (match.group(0), term_id)
             text = self.term_re.sub(repl, text)
 
         # 等级词单独成 token：与术语表分开，避免污染 zh_en.tsv 的课程对照
@@ -729,6 +733,62 @@ def _gradcheck():
     print("梯度对拍通过")
 
 
+def diagnose(split="test"):
+    """纯稠密通道的组件级消融：训练权重 / 只关术语桥接 / 未训练底座。
+
+    为什么单独做这一张表：端到端九组里 C3（未训练双塔）只比 C 掉 0.001，
+    因为 BM25 通道把双塔的退化挡住了 —— 端到端差异量不出编码器价值。
+    这里固定「同一个稠密通道、同一批题、不混合不重排」，只换权重，
+    才能看出编码器到底贡献在哪类题上。
+    """
+    from data.qa_rag import load_qa
+    from eval import equivalence, metrics as M
+    from retrieve.dense import DenseChannel
+
+    corpus = load_corpus()
+    docs = corpus["docs"]
+    items = [it for it in load_qa()["items"] if it.get("split") == split]
+    mapping, _ = equivalence.gold_classes(docs)
+    types = sorted({it.get("type") for it in items if it.get("type")})
+
+    channels = [
+        ("trained", DenseChannel(docs, variant="trained")),
+        ("mono", DenseChannel(docs, variant="mono")),
+        ("untrained", DenseChannel(docs, variant="untrained")),
+    ]
+
+    out = {"split": split, "n": len(items), "variants": {}}
+    print("")
+    print("纯稠密通道组件消融（%s，n=%d；不混合、不重排、不置顶学号）"
+          % (split, len(items)))
+    print("-" * 72)
+    print("%-12s %8s" % ("变体", "ALL") + "".join("%8s" % t for t in types))
+    for name, ch in channels:
+        rows = []
+        for it in items:
+            hits = ch.search(it["question"], k=20)
+            rows.append({"retrieved": [doc_id for doc_id, _ in hits],
+                         "gold_docs": it.get("doc_ids") or [],
+                         "type": it.get("type")})
+        rows = equivalence.classify_rows(rows, mapping)
+        stats = {"all": {"n": len(rows),
+                         "recall@5": M.recall_at_k(rows, 5),
+                         "ndcg@5": M.ndcg(rows, 5)}}
+        for qtype in types:
+            sub = [r for r in rows if r["type"] == qtype]
+            stats[qtype] = {"n": len(sub),
+                            "recall@5": M.recall_at_k(sub, 5),
+                            "ndcg@5": M.ndcg(sub, 5)}
+        out["variants"][name] = stats
+        print("%-12s %8.3f" % (name, stats["all"]["ndcg@5"] or 0.0)
+              + "".join("%8.3f" % (stats[t]["ndcg@5"] or 0.0) for t in types))
+
+    with open(OUT_DIAG, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
+    print("  → %s" % OUT_DIAG)
+    return out
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="双语对比编码器（第 3 步）")
     parser.add_argument("--epochs", type=int, default=EPOCHS)
@@ -741,10 +801,15 @@ def main(argv=None):
     parser.add_argument("--lambda-fact", type=float, default=LAMBDA_FACT)
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--gradcheck", action="store_true", help="只做梯度对拍，不训练")
+    parser.add_argument("--diagnose", action="store_true",
+                        help="只做纯稠密通道的组件消融，不训练")
     args = parser.parse_args(argv)
 
     if args.gradcheck:
         _gradcheck()
+        return 0
+    if args.diagnose:
+        diagnose()
         return 0
 
     print("训练：%d 轮  dim=%d  buckets=%d  lr=%g  batch=%d  τ=%g  λ=%g/%g  seed=%d"

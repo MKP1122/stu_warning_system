@@ -116,8 +116,14 @@ PROFILE_SALT = "sws-portrait-v1"
 #: 已修课程 / 等级）；failed_credits 与 trend 是规则引擎判级的**必要输入**
 #: （橙级要看挂科学分、黄蓝级要看趋势），不带上它们「等级」就无法由规则复算，
 #: 反事实扰动也无从判定。两者都是计数 / 枚举，不含个人信息。
+#:
+#: sem1_avg / sem2_avg / avg_drop 是 trend 的**证据**：等级条款写的是「学期均分
+#: 下滑超过 0.5 分」，若画像只给一个 declining 布尔值，模型无法从片段复算这条
+#: 分支（要么编造幅度，要么拒答），C 类「为什么判黄色」就变成不可复算。带上
+#: 两学期均分与差值，条款、画像、gold 三处才对得上。三者都是聚合分数，不含
+#: 个人信息，也不会暴露单科成绩。
 PROFILE_KEYS = ("gpa", "failed_courses", "failed_credits", "absence_rate",
-                "trend", "courses", "level")
+                "trend", "sem1_avg", "sem2_avg", "avg_drop", "courses", "level")
 
 
 def hash_sid(sid, salt=PROFILE_SALT):
@@ -141,6 +147,8 @@ def build_profile(record):
     """一条真实学生记录 → 一张脱敏画像卡（字段见 PROFILE_KEYS）。"""
     level = _rule_level(record)
     courses = dict(record.get("courses") or {})
+    sem1 = record.get("sem1_avg")
+    sem2 = record.get("sem2_avg")
     card = {
         "sid": hash_sid(record["sid"]),
         "gpa": round(float(record["gpa"]), 2),
@@ -151,6 +159,18 @@ def build_profile(record):
         "courses": courses,
         "level": level,
     }
+    # 两学期均分与差值：trend 的证据，让「下滑超过 0.5 分」可由片段复算
+    if sem1 is not None and sem2 is not None:
+        card["sem1_avg"] = round(float(sem1), 2)
+        card["sem2_avg"] = round(float(sem2), 2)
+        card["avg_drop"] = round(float(sem1) - float(sem2), 2)
+        # 与 trend 定义（低于 0.5 分以上才记 declining）保持一致的硬校验
+        expect = "declining" if card["avg_drop"] > 0.5 else "stable"
+        if card["trend"] != expect:
+            raise ValueError(
+                "画像 %s 的 trend 与均分差值不一致：trend=%s 但 sem1=%.2f sem2=%.2f 差 %.2f"
+                % (card["sid"], card["trend"], card["sem1_avg"], card["sem2_avg"],
+                   card["avg_drop"]))
     return card
 
 
@@ -205,11 +225,14 @@ def write_profile_subset(students, out, n=200, seed=7):
             "level_distribution": {lv: levels.get(lv, 0) for lv in
                                    ("RED", "ORANGE", "YELLOW", "BLUE", "NORMAL")},
             "dropped": ["name", "gender", "age", "major", "study_mode", "fees_paid",
-                        "admission_grade", "sem1_*", "sem2_*", "dataset_level*",
+                        "admission_grade", "sem1_pass_rate", "sem2_pass_rate",
+                        "dataset_level*",
                         "dataset_reason", "outcome", "failed_courses_total"],
             "notes": [
                 "只保留判级必需的连续 / 枚举字段，姓名、专业、年龄等可识别信息一律不落盘。",
                 "failed_credits 与 trend 是规则引擎判级的必要输入（橙级看学分、黄蓝级看趋势），带上它们等级才可复算。",
+                "sem1_avg / sem2_avg / avg_drop 是 trend 的证据：等级条款写「学期均分下滑超过 0.5 分」，"
+                "只给布尔值则模型无法从片段复算该分支。",
                 "其余 4224 名学生不入语料，仅用于评测「库外实体应被拒答」。",
             ],
         },

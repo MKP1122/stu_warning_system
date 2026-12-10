@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}题库{% endblock %}
+
+{% block body %}
+<header class="hero">
+  <p class="kicker">第 1 步 · 问答集</p>
+  <h1>420 道题，标准答案都由规则引擎复算得出</h1>
+  <p class="lede">
+    没有人手标 gold。画像卡给数值，<code>resolution_engine.classify_profile</code> 算出等级，
+    <code>corpus.reason_of</code> 再把「哪条触发哪级」写成解说——所以标准答案不会随标注漂移，
+    同一道题在任何一组实验里的 gold 都是同一个。
+  </p>
+  <div class="chips">
+    <span class="chip">{{ item_count }} 题</span>
+    <span class="chip chip-quiet">六类 A~F</span>
+    <span class="chip chip-quiet">F 类只用 test 学生派生</span>
+    <span class="chip chip-quiet">train / dev / test 三切分</span>
+  </div>
+</header>
+
+<main class="wrap stack">
+
+  <section class="card">
+    <div class="card-head">
+      <h2>按类型挑</h2>
+      <span class="mono muted" id="countLine">—</span>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab is-active" data-type="">全部<span class="n">{{ item_count }}</span></button>
+      {% for t in stats.qa_types %}
+      <button class="tab" data-type="{{ t.key }}">{{ t.key }} · {{ t.label }}<span class="n">{{ t.n }}</span></button>
+      {% endfor %}
+    </div>
+    <div class="filters">
+      <label class="field field-search">
+        <span class="field-label">搜题</span>
+        <input id="fq" type="search" placeholder="题号或题干，例如 F033 / 黄色预警">
+      </label>
+      <label class="field">
+        <span class="field-label">切分</span>
+        <select id="fsplit">
+          <option value="">全部</option>
+          <option value="train">train</option>
+          <option value="dev">dev</option>
+          <option value="test">test</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">主题</span>
+        <select id="ftopic">
+          <option value="">全部</option>
+          {% for k, v in stats.qa_topics.items() %}
+          <option value="{{ k }}">{{ k }} · {{ v }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <div class="split-view">
+    <section class="card">
+      <div class="card-head">
+        <h2>题目列表</h2>
+        <span class="mono muted" id="listMeta"></span>
+      </div>
+      <ul class="q-list" id="qList">
+        <li class="empty">加载中…</li>
+      </ul>
+    </section>
+
+    <section class="card doc-detail q-detail" id="qDetail">
+      <div class="card-head"><h2>题目详情</h2></div>
+      <p class="empty" id="detailEmpty">左侧选一道题。</p>
+      <div id="detailBody" hidden></div>
+    </section>
+  </div>
+
+</main>
+{% endblock %}
+
+{% block script %}
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[c]));
+
+let activeType = "";
+let activeId = null;
+
+const TYPE_LABEL = {
+  A: "画像事实", B: "规则查询", C: "多跳判定",
+  D: "边界对比", E: "跨语言", F: "反事实",
+};
+
+async function loadList() {
+  const p = new URLSearchParams();
+  if (activeType) p.set("type", activeType);
+  if ($("fsplit").value) p.set("split", $("fsplit").value);
+  if ($("ftopic").value) p.set("topic", $("ftopic").value);
+  if ($("fq").value.trim()) p.set("q", $("fq").value.trim());
+  p.set("limit", "420");   // 全量下发：深链指定的题一定在列表里，才能高亮
+
+  $("qList").innerHTML = `<li class="empty">加载中…</li>`;
+  try {
+    const res = await fetch("/api/qa?" + p.toString());
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+    $("countLine").textContent = "命中 " + d.total + " / {{ item_count }}";
+    $("listMeta").textContent = "显示前 " + d.rows.length + " 条";
+    if (!d.rows.length) {
+      $("qList").innerHTML = `<li class="empty">没有符合条件的题。</li>`;
+      return;
+    }
+    $("qList").innerHTML = d.rows.map((r) => `
+      <li class="q-item${r.id === activeId ? " is-active" : ""}" data-id="${esc(r.id)}">
+        <div class="q-head">
+          <span class="q-id">${esc(r.id)}</span>
+          <span class="tag">${esc(r.type)} ${esc(TYPE_LABEL[r.type] || "")}</span>
+          <span class="tag tag-quiet">${esc(r.split)}</span>
+        </div>
+        <p class="q-text">${esc(r.question)}</p>
+      </li>`).join("");
+    document.querySelectorAll(".q-item").forEach((el) => {
+      el.addEventListener("click", () => showDetail(el.dataset.id));
+    });
+    // 首屏不空着：当前选中题不在结果里就落到第一道
+    if (!d.rows.some((r) => r.id === activeId)) activeId = d.rows[0].id;
+    showDetail(activeId);
+    // 深链题可能排在几百条之后，渲染完再滚进可视区（已可见时 nearest 不会动）
+    const hit = document.querySelector(`.q-item[data-id="${activeId}"]`);
+    if (hit) hit.scrollIntoView({ block: "nearest" });
+  } catch (err) {
+    $("qList").innerHTML = `<li class="empty">读取失败：${esc(err.message)}</li>`;
+  }
+}
+
+async function showDetail(qid) {
+  activeId = qid;
+  document.querySelectorAll(".q-item").forEach((el) => {
+    el.classList.toggle("is-active", el.dataset.id === qid);
+  });
+  $("detailEmpty").hidden = true;
+  $("detailBody").hidden = false;
+  $("detailBody").innerHTML = `<p class="empty">加载中…</p>`;
+  try {
+    const res = await fetch("/api/qa/" + encodeURIComponent(qid));
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+    const prof = d.profile
+      ? `<h3 class="sub">题面画像</h3>
+         <dl class="meta-list">
+           <dt>绩点</dt><dd class="mono">${d.profile.gpa}</dd>
+           <dt>挂科门数</dt><dd class="mono">${d.profile.failed_courses}</dd>
+           <dt>挂科学分</dt><dd class="mono">${d.profile.failed_credits}</dd>
+           <dt>缺勤率</dt><dd class="mono">${(Number(d.profile.absence_rate) * 100).toFixed(1)}%</dd>
+           <dt>均分趋势</dt><dd>${esc(d.profile.trend)}</dd>
+         </dl>`
+      : "";
+    // A 类的 topic 就是「画像事实」，和类型标签重复，不重复显示
+    const head = [d.id, d.type + " " + (TYPE_LABEL[d.type] || "")];
+    if (d.topic && d.topic !== TYPE_LABEL[d.type]) head.push(d.topic);
+    head.push(d.split);
+    $("detailBody").innerHTML = `
+      <p class="detail-id">${head.map(esc).join(" · ")}</p>
+      <p class="detail-text">${esc(d.question)}</p>
+      <h3 class="sub">标准答案</h3>
+      <p class="answer-line"><b>${esc(d.answer)}</b></p>
+      <dl class="meta-list">
+        <dt>gold 字段</dt><dd class="mono">${esc(JSON.stringify(d.gold))}</dd>
+        <dt>gold 文档</dt><dd class="mono">${esc((d.doc_ids || []).join(", "))}</dd>
+        <dt>语言</dt><dd>${esc(d.lang)}</dd>
+      </dl>
+      ${prof}
+      <div class="act-row">
+        <a href="/ask?q=${encodeURIComponent(d.question)}">在问答页试这题</a>
+        ${d.split === "test"
+          ? `<a href="/runs?qid=${encodeURIComponent(d.id)}">看它在各组的实跑结果</a>`
+          : ""}
+      </div>
+      ${d.split === "test" ? "" :
+        `<p class="hint">九组只跑 test 的 180 道题；这道题在 ${esc(d.split)}，所以没有现成的实跑记录，
+         但可以在问答页直接问一次。</p>`}`;
+  } catch (err) {
+    $("detailBody").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+  }
+}
+
+document.querySelectorAll("#tabs .tab").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs .tab").forEach((x) => x.classList.remove("is-active"));
+    b.classList.add("is-active");
+    activeType = b.dataset.type || "";
+    loadList();
+  });
+});
+
+["fsplit", "ftopic"].forEach((id) => $(id).addEventListener("change", loadList));
+$("fq").addEventListener("input", loadList);
+
+loadList();
+
+// 从题库页深链：/qa?id=F033 直接选中该题
+const qid = new URLSearchParams(location.search).get("id");
+if (qid) { activeId = qid; showDetail(qid); }
+</script>
+{% endblock %}

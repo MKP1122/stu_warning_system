@@ -12,6 +12,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.36,
     "courses": {
      "人体解剖学": 76,
      "人体解剖学（补考重修）": 78,
@@ -25,6 +26,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.87,
+    "sem1_avg": 14.15,
+    "sem2_avg": 14.51,
     "sid": "P-303df137bd",
     "trend": "stable"
    },
@@ -47,6 +50,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.36,
     "courses": {
      "人体解剖学": 76,
      "人体解剖学（补考重修）": 78,
@@ -60,6 +64,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.87,
+    "sem1_avg": 14.15,
+    "sem2_avg": 14.51,
     "sid": "P-303df137bd",
     "trend": "stable"
    },
@@ -82,6 +88,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.36,
     "courses": {
      "人体解剖学": 76,
      "人体解剖学（补考重修）": 78,
@@ -95,6 +102,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.87,
+    "sem1_avg": 14.15,
+    "sem2_avg": 14.51,
     "sid": "P-303df137bd",
     "trend": "stable"
    },
@@ -126,6 +135,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.36,
     "courses": {
      "人体解剖学": 76,
      "人体解剖学（补考重修）": 78,
@@ -139,6 +149,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.87,
+    "sem1_avg": 14.15,
+    "sem2_avg": 14.51,
     "sid": "P-303df137bd",
     "trend": "stable"
    },
@@ -161,6 +173,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人力资源管理": 5,
      "会计学基础": 5,
@@ -171,6 +184,8 @@
     "failed_courses": 5,
     "failed_credits": 18,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-c37a54cfd2",
     "trend": "stable"
    },
@@ -193,6 +208,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人力资源管理": 5,
      "会计学基础": 5,
@@ -203,6 +219,8 @@
     "failed_courses": 5,
     "failed_credits": 18,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-c37a54cfd2",
     "trend": "stable"
    },
@@ -225,6 +243,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人力资源管理": 5,
      "会计学基础": 5,
@@ -235,6 +254,8 @@
     "failed_courses": 5,
     "failed_credits": 18,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-c37a54cfd2",
     "trend": "stable"
    },
@@ -263,6 +284,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人力资源管理": 5,
      "会计学基础": 5,
@@ -273,6 +295,8 @@
     "failed_courses": 5,
     "failed_credits": 18,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-c37a54cfd2",
     "trend": "stable"
    },
@@ -295,10 +319,13 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0675ed8a18",
     "trend": "stable"
    },
@@ -321,10 +348,13 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0675ed8a18",
     "trend": "stable"
    },
@@ -347,10 +377,13 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0675ed8a18",
     "trend": "stable"
    },
@@ -373,10 +406,13 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0675ed8a18",
     "trend": "stable"
    },
@@ -399,6 +435,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -3.12,
     "courses": {
      "操作系统": 80,
      "数据库原理": 73,
@@ -409,6 +446,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.75,
+    "sem1_avg": 12.17,
+    "sem2_avg": 15.29,
     "sid": "P-471591f98c",
     "trend": "stable"
    },
@@ -431,6 +470,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -3.12,
     "courses": {
      "操作系统": 80,
      "数据库原理": 73,
@@ -441,6 +481,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.75,
+    "sem1_avg": 12.17,
+    "sem2_avg": 15.29,
     "sid": "P-471591f98c",
     "trend": "stable"
    },
@@ -463,6 +505,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -3.12,
     "courses": {
      "操作系统": 80,
      "数据库原理": 73,
@@ -473,6 +516,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.75,
+    "sem1_avg": 12.17,
+    "sem2_avg": 15.29,
     "sid": "P-471591f98c",
     "trend": "stable"
    },
@@ -501,6 +546,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -3.12,
     "courses": {
      "操作系统": 80,
      "数据库原理": 73,
@@ -511,6 +557,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.75,
+    "sem1_avg": 12.17,
+    "sem2_avg": 15.29,
     "sid": "P-471591f98c",
     "trend": "stable"
    },
@@ -533,6 +581,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.81,
     "courses": {
      "品牌管理": 75,
      "市场营销学": 68,
@@ -544,6 +593,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.85,
+    "sem1_avg": 14.67,
+    "sem2_avg": 13.86,
     "sid": "P-3d1f7af4c8",
     "trend": "declining"
    },
@@ -566,6 +617,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.81,
     "courses": {
      "品牌管理": 75,
      "市场营销学": 68,
@@ -577,6 +629,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.85,
+    "sem1_avg": 14.67,
+    "sem2_avg": 13.86,
     "sid": "P-3d1f7af4c8",
     "trend": "declining"
    },
@@ -599,6 +653,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.81,
     "courses": {
      "品牌管理": 75,
      "市场营销学": 68,
@@ -610,6 +665,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.85,
+    "sem1_avg": 14.67,
+    "sem2_avg": 13.86,
     "sid": "P-3d1f7af4c8",
     "trend": "declining"
    },
@@ -639,6 +696,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.81,
     "courses": {
      "品牌管理": 75,
      "市场营销学": 68,
@@ -650,6 +708,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.85,
+    "sem1_avg": 14.67,
+    "sem2_avg": 13.86,
     "sid": "P-3d1f7af4c8",
     "trend": "declining"
    },
@@ -672,6 +732,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": 0.1,
     "courses": {
      "马匹营养学": 60,
      "马匹解剖生理": 60,
@@ -682,6 +743,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.29,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.4,
     "sid": "P-05e6098c80",
     "trend": "stable"
    },
@@ -704,6 +767,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": 0.1,
     "courses": {
      "马匹营养学": 60,
      "马匹解剖生理": 60,
@@ -714,6 +778,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.29,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.4,
     "sid": "P-05e6098c80",
     "trend": "stable"
    },
@@ -736,6 +802,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": 0.1,
     "courses": {
      "马匹营养学": 60,
      "马匹解剖生理": 60,
@@ -746,6 +813,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.29,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.4,
     "sid": "P-05e6098c80",
     "trend": "stable"
    },
@@ -774,6 +843,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": 0.1,
     "courses": {
      "马匹营养学": 60,
      "马匹解剖生理": 60,
@@ -784,6 +854,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.29,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.4,
     "sid": "P-05e6098c80",
     "trend": "stable"
    },
@@ -806,6 +878,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.93,
     "courses": {
      "临床护理技术": 67,
      "兽医微生物学": 70,
@@ -817,6 +890,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.99,
+    "sem1_avg": 15.43,
+    "sem2_avg": 14.5,
     "sid": "P-471d0db5a8",
     "trend": "declining"
    },
@@ -839,6 +914,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.93,
     "courses": {
      "临床护理技术": 67,
      "兽医微生物学": 70,
@@ -850,6 +926,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.99,
+    "sem1_avg": 15.43,
+    "sem2_avg": 14.5,
     "sid": "P-471d0db5a8",
     "trend": "declining"
    },
@@ -872,6 +950,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.93,
     "courses": {
      "临床护理技术": 67,
      "兽医微生物学": 70,
@@ -883,6 +962,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.99,
+    "sem1_avg": 15.43,
+    "sem2_avg": 14.5,
     "sid": "P-471d0db5a8",
     "trend": "declining"
    },
@@ -912,6 +993,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.93,
     "courses": {
      "临床护理技术": 67,
      "兽医微生物学": 70,
@@ -923,6 +1005,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.99,
+    "sem1_avg": 15.43,
+    "sem2_avg": 14.5,
     "sid": "P-471d0db5a8",
     "trend": "declining"
    },
@@ -945,6 +1029,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 2.33,
     "courses": {
      "临床护理技术": 63,
      "兽医微生物学": 60,
@@ -956,6 +1041,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.73,
+    "sem1_avg": 14.83,
+    "sem2_avg": 12.5,
     "sid": "P-42121a9e60",
     "trend": "declining"
    },
@@ -978,6 +1065,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 2.33,
     "courses": {
      "临床护理技术": 63,
      "兽医微生物学": 60,
@@ -989,6 +1077,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.73,
+    "sem1_avg": 14.83,
+    "sem2_avg": 12.5,
     "sid": "P-42121a9e60",
     "trend": "declining"
    },
@@ -1011,6 +1101,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 2.33,
     "courses": {
      "临床护理技术": 63,
      "兽医微生物学": 60,
@@ -1022,6 +1113,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.73,
+    "sem1_avg": 14.83,
+    "sem2_avg": 12.5,
     "sid": "P-42121a9e60",
     "trend": "declining"
    },
@@ -1051,6 +1144,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 2.33,
     "courses": {
      "临床护理技术": 63,
      "兽医微生物学": 60,
@@ -1062,6 +1156,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.73,
+    "sem1_avg": 14.83,
+    "sem2_avg": 12.5,
     "sid": "P-42121a9e60",
     "trend": "declining"
    },
@@ -1084,6 +1180,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.75,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 40,
@@ -1094,6 +1191,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.48,
+    "sem1_avg": 12.0,
+    "sem2_avg": 12.75,
     "sid": "P-969d22f7c3",
     "trend": "stable"
    },
@@ -1116,6 +1215,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.75,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 40,
@@ -1126,6 +1226,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.48,
+    "sem1_avg": 12.0,
+    "sem2_avg": 12.75,
     "sid": "P-969d22f7c3",
     "trend": "stable"
    },
@@ -1148,6 +1250,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.75,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 40,
@@ -1158,6 +1261,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.48,
+    "sem1_avg": 12.0,
+    "sem2_avg": 12.75,
     "sid": "P-969d22f7c3",
     "trend": "stable"
    },
@@ -1186,6 +1291,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.75,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 40,
@@ -1196,6 +1302,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.48,
+    "sem1_avg": 12.0,
+    "sem2_avg": 12.75,
     "sid": "P-969d22f7c3",
     "trend": "stable"
    },
@@ -1218,6 +1326,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -0.8,
     "courses": {
      "临床护理技术": 37,
      "兽医微生物学": 79,
@@ -1229,6 +1338,8 @@
     "failed_courses": 2,
     "failed_credits": 10,
     "gpa": 2.88,
+    "sem1_avg": 14.0,
+    "sem2_avg": 14.8,
     "sid": "P-f291aa2106",
     "trend": "stable"
    },
@@ -1251,6 +1362,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -0.8,
     "courses": {
      "临床护理技术": 37,
      "兽医微生物学": 79,
@@ -1262,6 +1374,8 @@
     "failed_courses": 2,
     "failed_credits": 10,
     "gpa": 2.88,
+    "sem1_avg": 14.0,
+    "sem2_avg": 14.8,
     "sid": "P-f291aa2106",
     "trend": "stable"
    },
@@ -1284,6 +1398,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -0.8,
     "courses": {
      "临床护理技术": 37,
      "兽医微生物学": 79,
@@ -1295,6 +1410,8 @@
     "failed_courses": 2,
     "failed_credits": 10,
     "gpa": 2.88,
+    "sem1_avg": 14.0,
+    "sem2_avg": 14.8,
     "sid": "P-f291aa2106",
     "trend": "stable"
    },
@@ -1324,6 +1441,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -0.8,
     "courses": {
      "临床护理技术": 37,
      "兽医微生物学": 79,
@@ -1335,6 +1453,8 @@
     "failed_courses": 2,
     "failed_credits": 10,
     "gpa": 2.88,
+    "sem1_avg": 14.0,
+    "sem2_avg": 14.8,
     "sid": "P-f291aa2106",
     "trend": "stable"
    },
@@ -1357,6 +1477,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 0.15,
     "courses": {
      "会计学基础": 41,
      "市场营销": 63,
@@ -1367,6 +1488,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.66,
+    "sem1_avg": 13.4,
+    "sem2_avg": 13.25,
     "sid": "P-a6828c8163",
     "trend": "stable"
    },
@@ -1389,6 +1512,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 0.15,
     "courses": {
      "会计学基础": 41,
      "市场营销": 63,
@@ -1399,6 +1523,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.66,
+    "sem1_avg": 13.4,
+    "sem2_avg": 13.25,
     "sid": "P-a6828c8163",
     "trend": "stable"
    },
@@ -1421,6 +1547,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 0.15,
     "courses": {
      "会计学基础": 41,
      "市场营销": 63,
@@ -1431,6 +1558,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.66,
+    "sem1_avg": 13.4,
+    "sem2_avg": 13.25,
     "sid": "P-a6828c8163",
     "trend": "stable"
    },
@@ -1459,6 +1588,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 0.15,
     "courses": {
      "会计学基础": 41,
      "市场营销": 63,
@@ -1469,6 +1599,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.66,
+    "sem1_avg": 13.4,
+    "sem2_avg": 13.25,
     "sid": "P-a6828c8163",
     "trend": "stable"
    },
@@ -1491,6 +1623,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "心理辅导": 65,
      "社会学概论": 65,
@@ -1502,6 +1635,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.4,
+    "sem1_avg": 12.4,
+    "sem2_avg": 11.6,
     "sid": "P-d92632adc8",
     "trend": "declining"
    },
@@ -1524,6 +1659,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "心理辅导": 65,
      "社会学概论": 65,
@@ -1535,6 +1671,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.4,
+    "sem1_avg": 12.4,
+    "sem2_avg": 11.6,
     "sid": "P-d92632adc8",
     "trend": "declining"
    },
@@ -1557,6 +1695,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "心理辅导": 65,
      "社会学概论": 65,
@@ -1568,6 +1707,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.4,
+    "sem1_avg": 12.4,
+    "sem2_avg": 11.6,
     "sid": "P-d92632adc8",
     "trend": "declining"
    },
@@ -1597,6 +1738,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "心理辅导": 65,
      "社会学概论": 65,
@@ -1608,6 +1750,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.4,
+    "sem1_avg": 12.4,
+    "sem2_avg": 11.6,
     "sid": "P-d92632adc8",
     "trend": "declining"
    },
@@ -1630,6 +1774,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.65,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -1643,6 +1788,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f3a7c7630",
     "trend": "stable"
    },
@@ -1665,6 +1812,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.65,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -1678,6 +1826,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f3a7c7630",
     "trend": "stable"
    },
@@ -1700,6 +1850,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.65,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -1713,6 +1864,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f3a7c7630",
     "trend": "stable"
    },
@@ -1744,6 +1897,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.65,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -1757,6 +1911,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f3a7c7630",
     "trend": "stable"
    },
@@ -1779,6 +1935,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 5,
      "数据库原理": 5,
@@ -1789,6 +1946,8 @@
     "failed_courses": 5,
     "failed_credits": 24,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-64eb5b6fd3",
     "trend": "stable"
    },
@@ -1811,6 +1970,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 5,
      "数据库原理": 5,
@@ -1821,6 +1981,8 @@
     "failed_courses": 5,
     "failed_credits": 24,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-64eb5b6fd3",
     "trend": "stable"
    },
@@ -1843,6 +2005,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 5,
      "数据库原理": 5,
@@ -1853,6 +2016,8 @@
     "failed_courses": 5,
     "failed_credits": 24,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-64eb5b6fd3",
     "trend": "stable"
    },
@@ -1881,6 +2046,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 5,
      "数据库原理": 5,
@@ -1891,6 +2057,8 @@
     "failed_courses": 5,
     "failed_credits": 24,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-64eb5b6fd3",
     "trend": "stable"
    },
@@ -1913,6 +2081,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 71,
      "数据库原理": 68,
@@ -1923,6 +2092,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.84,
+    "sem1_avg": 14.2,
+    "sem2_avg": 14.2,
     "sid": "P-cacddc4eac",
     "trend": "stable"
    },
@@ -1945,6 +2116,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 71,
      "数据库原理": 68,
@@ -1955,6 +2127,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.84,
+    "sem1_avg": 14.2,
+    "sem2_avg": 14.2,
     "sid": "P-cacddc4eac",
     "trend": "stable"
    },
@@ -1977,6 +2151,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 71,
      "数据库原理": 68,
@@ -1987,6 +2162,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.84,
+    "sem1_avg": 14.2,
+    "sem2_avg": 14.2,
     "sid": "P-cacddc4eac",
     "trend": "stable"
    },
@@ -2015,6 +2192,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 71,
      "数据库原理": 68,
@@ -2025,6 +2203,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.84,
+    "sem1_avg": 14.2,
+    "sem2_avg": 14.2,
     "sid": "P-cacddc4eac",
     "trend": "stable"
    },
@@ -2047,6 +2227,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -2058,6 +2239,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -2080,6 +2263,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -2091,6 +2275,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -2113,6 +2299,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -2124,6 +2311,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -2153,6 +2342,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -2164,6 +2354,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -2186,6 +2378,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -2197,6 +2390,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -2219,6 +2414,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -2230,6 +2426,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -2252,6 +2450,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -2263,6 +2462,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -2292,6 +2493,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -2303,6 +2505,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -2325,6 +2529,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -2336,6 +2541,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -2358,6 +2565,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -2369,6 +2577,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -2391,6 +2601,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -2402,6 +2613,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -2431,6 +2644,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -2442,6 +2656,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -2464,6 +2680,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -2477,6 +2694,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -2499,6 +2718,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -2512,6 +2732,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -2534,6 +2756,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -2547,6 +2770,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -2578,6 +2803,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -2591,6 +2817,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -2613,6 +2841,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -2623,6 +2852,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -2645,6 +2876,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -2655,6 +2887,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -2677,6 +2911,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -2687,6 +2922,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -2715,6 +2952,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -2725,6 +2963,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -3251,7 +3491,7 @@
    "type": "B"
   },
   {
-   "answer": "《学生手册》第三条规定：绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑，判定为正常（NORMAL）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。\n附：术语口径 —— 双学位（Dual Degree，DD）。以上术语按《学业预警管理办法》与教务系统字段口径解释。",
+   "answer": "《学生手册》第三条规定：绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑，判定为正常（NORMAL）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。\n附：术语口径 —— 趋势（Trend，TR）；双学位（Dual Degree，DD）。以上术语按《学业预警管理办法》与教务系统字段口径解释。",
    "doc_ids": [
     "rule_lvl_normal_3"
    ],
@@ -3921,20 +4161,21 @@
    "type": "B"
   },
   {
-   "answer": "该生绩点 2.87、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.87、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-303df137bd",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.87、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.87、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C001",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.36,
     "courses": {
      "人体解剖学": 76,
      "人体解剖学（补考重修）": 78,
@@ -3948,6 +4189,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.87,
+    "sem1_avg": 14.15,
+    "sem2_avg": 14.51,
     "sid": "P-303df137bd",
     "trend": "stable"
    },
@@ -3973,6 +4216,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人力资源管理": 5,
      "会计学基础": 5,
@@ -3983,6 +4227,8 @@
     "failed_courses": 5,
     "failed_credits": 18,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-c37a54cfd2",
     "trend": "stable"
    },
@@ -3994,24 +4240,27 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 0.00 < 2.5 且缺勤率 60% > 20%，依据红色预警判定条件，判为红色预警。",
+   "answer": "该生绩点 0.00 < 2.5 且缺勤率 60.0% > 20%，依据红色预警判定条件，判为红色预警。",
    "doc_ids": [
     "profile_P-0675ed8a18",
     "rule_lvl_red_1"
    ],
    "gold": {
     "level": "RED",
-    "reason": "绩点 0.00 < 2.5 且缺勤率 60% > 20%",
+    "reason": "绩点 0.00 < 2.5 且缺勤率 60.0% > 20%",
     "threshold_doc": "rule_lvl_red_1"
    },
    "id": "C003",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0675ed8a18",
     "trend": "stable"
    },
@@ -4023,20 +4272,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.75、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.75、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-471591f98c",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.75、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.75、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C004",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -3.12,
     "courses": {
      "操作系统": 80,
      "数据库原理": 73,
@@ -4047,6 +4297,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.75,
+    "sem1_avg": 12.17,
+    "sem2_avg": 15.29,
     "sid": "P-471591f98c",
     "trend": "stable"
    },
@@ -4072,6 +4324,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.93,
     "courses": {
      "临床护理技术": 67,
      "兽医微生物学": 70,
@@ -4083,6 +4336,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.99,
+    "sem1_avg": 15.43,
+    "sem2_avg": 14.5,
     "sid": "P-471d0db5a8",
     "trend": "declining"
    },
@@ -4094,20 +4349,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.73 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.73 低于 3.0 且学期均分由 14.83 降至 12.50，下滑 2.33 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-42121a9e60",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.73 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.73 低于 3.0 且学期均分由 14.83 降至 12.50，下滑 2.33 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C006",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 2.33,
     "courses": {
      "临床护理技术": 63,
      "兽医微生物学": 60,
@@ -4119,6 +4375,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.73,
+    "sem1_avg": 14.83,
+    "sem2_avg": 12.5,
     "sid": "P-42121a9e60",
     "trend": "declining"
    },
@@ -4144,6 +4402,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -0.8,
     "courses": {
      "临床护理技术": 37,
      "兽医微生物学": 79,
@@ -4155,6 +4414,8 @@
     "failed_courses": 2,
     "failed_credits": 10,
     "gpa": 2.88,
+    "sem1_avg": 14.0,
+    "sem2_avg": 14.8,
     "sid": "P-f291aa2106",
     "trend": "stable"
    },
@@ -4166,20 +4427,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.66 低于 3.0 且缺勤率 12% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.66 低于 3.0 且缺勤率 12.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-a6828c8163",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.66 低于 3.0 且缺勤率 12% > 10%",
+    "reason": "绩点 2.66 低于 3.0 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C008",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 0.15,
     "courses": {
      "会计学基础": 41,
      "市场营销": 63,
@@ -4190,6 +4452,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.66,
+    "sem1_avg": 13.4,
+    "sem2_avg": 13.25,
     "sid": "P-a6828c8163",
     "trend": "stable"
    },
@@ -4201,20 +4465,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.40 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.40 < 2.5 且学期均分由 12.40 降至 11.60，下滑 0.80 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-d92632adc8",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.40 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.40 < 2.5 且学期均分由 12.40 降至 11.60，下滑 0.80 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C009",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "心理辅导": 65,
      "社会学概论": 65,
@@ -4226,6 +4491,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.4,
+    "sem1_avg": 12.4,
+    "sem2_avg": 11.6,
     "sid": "P-d92632adc8",
     "trend": "declining"
    },
@@ -4237,20 +4504,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.75、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.75、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-e44b7bfa54",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.75、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.75、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C010",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.84,
     "courses": {
      "个案工作": 67,
      "社会学概论": 71,
@@ -4262,6 +4530,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.75,
+    "sem1_avg": 13.33,
+    "sem2_avg": 14.17,
     "sid": "P-e44b7bfa54",
     "trend": "stable"
    },
@@ -4287,6 +4557,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": 1.8,
     "courses": {
      "人体解剖学": 39,
      "健康评估": 60,
@@ -4299,6 +4570,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.66,
+    "sem1_avg": 14.2,
+    "sem2_avg": 12.4,
     "sid": "P-f3724262fd",
     "trend": "declining"
    },
@@ -4324,6 +4597,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.88,
+    "avg_drop": 0.0,
     "courses": {
      "马匹营养学": 5,
      "马匹解剖生理": 5,
@@ -4334,6 +4608,8 @@
     "failed_courses": 5,
     "failed_credits": 21,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-abf5c6befa",
     "trend": "stable"
    },
@@ -4345,20 +4621,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.74、缺勤率 8%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.74、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-c881d10058",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.74、缺勤率 8%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.74、缺勤率 7.5%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C013",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 75,
@@ -4372,6 +4649,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.74,
+    "sem1_avg": 13.68,
+    "sem2_avg": 13.68,
     "sid": "P-c881d10058",
     "trend": "stable"
    },
@@ -4397,6 +4676,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.0,
     "courses": {
      "临床护理技术": 60,
      "兽医微生物学": 67,
@@ -4408,6 +4688,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.6,
+    "sem1_avg": 13.0,
+    "sem2_avg": 13.0,
     "sid": "P-227eaae748",
     "trend": "stable"
    },
@@ -4419,20 +4701,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.83 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.83 低于 3.0 且学期均分由 14.83 降至 13.50，下滑 1.33 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-117368cfd1",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.83 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.83 低于 3.0 且学期均分由 14.83 降至 13.50，下滑 1.33 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C015",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.33,
     "courses": {
      "传播学原理": 68,
      "媒介伦理": 67,
@@ -4444,6 +4727,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.83,
+    "sem1_avg": 14.83,
+    "sem2_avg": 13.5,
     "sid": "P-117368cfd1",
     "trend": "declining"
    },
@@ -4455,20 +4740,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.33 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.33 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-9e073ff879",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.33 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.33 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C016",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.67,
     "courses": {
      "人力资源管理": 65,
      "会计学基础": 64,
@@ -4479,6 +4765,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.33,
+    "sem1_avg": 11.33,
+    "sem2_avg": 12.0,
     "sid": "P-9e073ff879",
     "trend": "stable"
    },
@@ -4490,20 +4778,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.21 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.21 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-6266d89141",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.21 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.21 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C017",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.58,
     "courses": {
      "人力资源管理": 60,
      "会计学基础": 61,
@@ -4514,6 +4803,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.21,
+    "sem1_avg": 10.75,
+    "sem2_avg": 11.33,
     "sid": "P-6266d89141",
     "trend": "stable"
    },
@@ -4539,6 +4830,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.48,
+    "avg_drop": 0.83,
     "courses": {
      "兽医微生物学": 60,
      "兽医药理学": 60,
@@ -4549,6 +4841,8 @@
     "failed_courses": 3,
     "failed_credits": 16,
     "gpa": 2.18,
+    "sem1_avg": 11.33,
+    "sem2_avg": 10.5,
     "sid": "P-8263924b23",
     "trend": "declining"
    },
@@ -4574,6 +4868,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.19,
     "courses": {
      "心理学基础": 64,
      "教育学原理": 70,
@@ -4586,6 +4881,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.75,
+    "sem1_avg": 13.86,
+    "sem2_avg": 13.67,
     "sid": "P-eb2c519fbb",
     "trend": "stable"
    },
@@ -4597,20 +4894,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.93 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.93 低于 3.0 且学期均分由 15.00 降至 14.33，下滑 0.67 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-0883de3e38",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.93 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.93 低于 3.0 且学期均分由 15.00 降至 14.33，下滑 0.67 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C020",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.67,
     "courses": {
      "作物栽培学": 71,
      "农业生态学": 78,
@@ -4622,6 +4920,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.93,
+    "sem1_avg": 15.0,
+    "sem2_avg": 14.33,
     "sid": "P-0883de3e38",
     "trend": "declining"
    },
@@ -4647,6 +4947,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -3.1,
     "courses": {
      "品牌管理": 80,
      "市场营销学": 39,
@@ -4658,6 +4959,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.61,
+    "sem1_avg": 11.5,
+    "sem2_avg": 14.6,
     "sid": "P-bc3ec3b148",
     "trend": "stable"
    },
@@ -4669,20 +4972,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.43 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.43 < 2.5 且学期均分由 12.50 降至 11.80，下滑 0.70 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-adcb4b0280",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.43 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.43 < 2.5 且学期均分由 12.50 降至 11.80，下滑 0.70 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C022",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.7,
     "courses": {
      "传播学原理": 65,
      "媒介伦理": 33,
@@ -4694,6 +4998,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.43,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.8,
     "sid": "P-adcb4b0280",
     "trend": "declining"
    },
@@ -4705,20 +5011,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.73、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.73、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-1d38d330a5",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.73、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.73、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C023",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.37,
     "courses": {
      "交互设计": 61,
      "平面构成": 73,
@@ -4732,6 +5039,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.73,
+    "sem1_avg": 13.82,
+    "sem2_avg": 13.45,
     "sid": "P-1d38d330a5",
     "trend": "stable"
    },
@@ -4757,6 +5066,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "操作系统": 5,
      "数据库原理": 5,
@@ -4767,6 +5077,8 @@
     "failed_courses": 5,
     "failed_credits": 24,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-34d32c8ed5",
     "trend": "stable"
    },
@@ -4778,20 +5090,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.25 < 2.5 且缺勤率 16% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.25 < 2.5 且缺勤率 16.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-2d2dd2fe14",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.25 < 2.5 且缺勤率 16% > 10%",
+    "reason": "绩点 2.25 < 2.5 且缺勤率 16.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C025",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.16,
+    "avg_drop": -0.5,
     "courses": {
      "会计学基础": 62,
      "市场营销": 25,
@@ -4802,6 +5115,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.25,
+    "sem1_avg": 11.0,
+    "sem2_avg": 11.5,
     "sid": "P-2d2dd2fe14",
     "trend": "stable"
    },
@@ -4827,6 +5142,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.38,
     "courses": {
      "临床口腔护理": 60,
      "口腔内科学": 28,
@@ -4840,6 +5156,8 @@
     "failed_courses": 2,
     "failed_credits": 8,
     "gpa": 2.28,
+    "sem1_avg": 11.2,
+    "sem2_avg": 11.58,
     "sid": "P-93fed503da",
     "trend": "stable"
    },
@@ -4851,20 +5169,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.51 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.51 低于 3.0 且学期均分由 12.83 降至 12.29，下滑 0.54 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-7dcc4883eb",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.51 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.51 低于 3.0 且学期均分由 12.83 降至 12.29，下滑 0.54 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C027",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.54,
     "courses": {
      "传播学原理": 60,
      "媒介伦理": 60,
@@ -4876,6 +5195,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.51,
+    "sem1_avg": 12.83,
+    "sem2_avg": 12.29,
     "sid": "P-7dcc4883eb",
     "trend": "declining"
    },
@@ -4901,6 +5222,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 33,
      "人体解剖学（补考重修）": 64,
@@ -4914,6 +5236,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.37,
+    "sem1_avg": 11.86,
+    "sem2_avg": 11.86,
     "sid": "P-c685663ee9",
     "trend": "stable"
    },
@@ -4925,20 +5249,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.49 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.49 < 2.5 且学期均分由 12.75 降至 12.17，下滑 0.58 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-1eb653d131",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.49 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.49 < 2.5 且学期均分由 12.75 降至 12.17，下滑 0.58 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C029",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.58,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -4950,6 +5275,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.49,
+    "sem1_avg": 12.75,
+    "sem2_avg": 12.17,
     "sid": "P-1eb653d131",
     "trend": "declining"
    },
@@ -4961,20 +5288,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.81 低于 3.0 且缺勤率 12% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.81 低于 3.0 且缺勤率 12.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-0bfbd50d2a",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.81 低于 3.0 且缺勤率 12% > 10%",
+    "reason": "绩点 2.81 低于 3.0 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C030",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.47,
     "courses": {
      "兽医微生物学": 37,
      "兽医药理学": 66,
@@ -4985,6 +5313,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.81,
+    "sem1_avg": 13.33,
+    "sem2_avg": 14.8,
     "sid": "P-0bfbd50d2a",
     "trend": "stable"
    },
@@ -4996,20 +5326,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.29、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.29、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-adc48b8609",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.29、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.29、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C031",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.1,
     "courses": {
      "人力资源管理": 61,
      "会计学基础": 60,
@@ -5020,6 +5351,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.29,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.4,
     "sid": "P-adc48b8609",
     "trend": "stable"
    },
@@ -5031,20 +5364,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.59 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.59 低于 3.0 且学期均分由 13.31 降至 12.58，下滑 0.73 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-81cbe5da4b",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.59 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.59 低于 3.0 且学期均分由 13.31 降至 12.58，下滑 0.73 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C032",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.73,
     "courses": {
      "人体解剖学": 60,
      "人体解剖学（补考重修）": 60,
@@ -5058,6 +5392,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.59,
+    "sem1_avg": 13.31,
+    "sem2_avg": 12.58,
     "sid": "P-81cbe5da4b",
     "trend": "declining"
    },
@@ -5069,20 +5405,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.50 低于 3.0 且缺勤率 16% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.50 低于 3.0 且缺勤率 16.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-4de0e9369c",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.50 低于 3.0 且缺勤率 16% > 10%",
+    "reason": "绩点 2.50 低于 3.0 且缺勤率 16.0% > 10%",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C033",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.16,
+    "avg_drop": -1.45,
     "courses": {
      "兽医微生物学": 71,
      "兽医药理学": 40,
@@ -5093,6 +5430,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.5,
+    "sem1_avg": 11.8,
+    "sem2_avg": 13.25,
     "sid": "P-4de0e9369c",
     "trend": "stable"
    },
@@ -5104,20 +5443,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.35 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.35 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-96c3387a6c",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.35 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.35 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C034",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.0,
     "courses": {
      "会计学基础": 64,
      "市场营销": 31,
@@ -5128,6 +5468,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.35,
+    "sem1_avg": 11.25,
+    "sem2_avg": 12.25,
     "sid": "P-96c3387a6c",
     "trend": "stable"
    },
@@ -5139,20 +5481,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.37 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.37 < 2.5 且学期均分由 12.29 降至 11.43，下滑 0.86 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-2b796b78d4",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.37 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.37 < 2.5 且学期均分由 12.29 降至 11.43，下滑 0.86 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C035",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.86,
     "courses": {
      "个案工作": 61,
      "社会学概论": 61,
@@ -5164,6 +5507,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.37,
+    "sem1_avg": 12.29,
+    "sem2_avg": 11.43,
     "sid": "P-2b796b78d4",
     "trend": "declining"
    },
@@ -5189,6 +5534,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": -0.4,
     "courses": {
      "临床口腔护理": 60,
      "口腔内科学": 62,
@@ -5201,6 +5547,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.52,
+    "sem1_avg": 12.4,
+    "sem2_avg": 12.8,
     "sid": "P-a41e978d9b",
     "trend": "stable"
    },
@@ -5212,24 +5560,27 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 0.00 < 2.5 且缺勤率 60% > 20%，依据红色预警判定条件，判为红色预警。",
+   "answer": "该生绩点 0.00 < 2.5 且缺勤率 60.0% > 20%，依据红色预警判定条件，判为红色预警。",
    "doc_ids": [
     "profile_P-871ea5eb13",
     "rule_lvl_red_1"
    ],
    "gold": {
     "level": "RED",
-    "reason": "绩点 0.00 < 2.5 且缺勤率 60% > 20%",
+    "reason": "绩点 0.00 < 2.5 且缺勤率 60.0% > 20%",
     "threshold_doc": "rule_lvl_red_1"
    },
    "id": "C037",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-871ea5eb13",
     "trend": "stable"
    },
@@ -5241,20 +5592,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.85、缺勤率 7%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.85、缺勤率 6.7%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-16cc727ebe",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.85、缺勤率 7%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.85、缺勤率 6.7%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C038",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.067,
+    "avg_drop": 0.5,
     "courses": {
      "临床护理技术": 69,
      "兽医微生物学": 73,
@@ -5268,6 +5620,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.85,
+    "sem1_avg": 14.5,
+    "sem2_avg": 14.0,
     "sid": "P-16cc727ebe",
     "trend": "stable"
    },
@@ -5279,20 +5633,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.88、缺勤率 10%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.88、缺勤率 10.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-87c799fb83",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.88、缺勤率 10%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.88、缺勤率 10.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C039",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.4,
     "courses": {
      "交互设计": 73,
      "平面构成": 39,
@@ -5304,6 +5659,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.88,
+    "sem1_avg": 14.6,
+    "sem2_avg": 14.2,
     "sid": "P-87c799fb83",
     "trend": "stable"
    },
@@ -5329,6 +5686,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "心理学基础": 5,
      "教育学原理": 5,
@@ -5340,6 +5698,8 @@
     "failed_courses": 6,
     "failed_credits": 24,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-c8b3c69938",
     "trend": "stable"
    },
@@ -5351,20 +5711,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.52 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.52 低于 3.0 且学期均分由 14.25 降至 11.00，下滑 3.25 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-9451ebf34a",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.52 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.52 低于 3.0 且学期均分由 14.25 降至 11.00，下滑 3.25 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C041",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 3.25,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -5376,6 +5737,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.52,
+    "sem1_avg": 14.25,
+    "sem2_avg": 11.0,
     "sid": "P-9451ebf34a",
     "trend": "declining"
    },
@@ -5401,6 +5764,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 80,
      "人体解剖学（补考重修）": 74,
@@ -5414,6 +5778,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.88,
+    "sem1_avg": 14.41,
+    "sem2_avg": 14.41,
     "sid": "P-c1d7138d21",
     "trend": "stable"
    },
@@ -5439,6 +5805,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 0.2,
     "courses": {
      "操作系统": 62,
      "数据库原理": 64,
@@ -5449,6 +5816,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.42,
+    "sem1_avg": 12.2,
+    "sem2_avg": 12.0,
     "sid": "P-2197bc22e4",
     "trend": "stable"
    },
@@ -5474,6 +5843,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.5,
+    "avg_drop": 1.0,
     "courses": {
      "导游业务": 32,
      "旅游学概论": 32,
@@ -5485,6 +5855,8 @@
     "failed_courses": 5,
     "failed_credits": 18,
     "gpa": 2.3,
+    "sem1_avg": 12.0,
+    "sem2_avg": 11.0,
     "sid": "P-2a00a39e0f",
     "trend": "declining"
    },
@@ -5510,6 +5882,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.092,
+    "avg_drop": 1.06,
     "courses": {
      "心理辅导": 60,
      "心理辅导（补考重修）": 63,
@@ -5523,6 +5896,8 @@
     "failed_courses": 2,
     "failed_credits": 8,
     "gpa": 2.56,
+    "sem1_avg": 13.33,
+    "sem2_avg": 12.27,
     "sid": "P-0cea6cb773",
     "trend": "declining"
    },
@@ -5548,6 +5923,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": -0.06,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 69,
@@ -5561,6 +5937,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.56,
+    "sem1_avg": 12.78,
+    "sem2_avg": 12.84,
     "sid": "P-0fa39a2275",
     "trend": "stable"
    },
@@ -5572,20 +5950,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.95、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-541d15c1ab",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.95、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C047",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.39,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 73,
@@ -5599,6 +5978,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.95,
+    "sem1_avg": 14.57,
+    "sem2_avg": 14.96,
     "sid": "P-541d15c1ab",
     "trend": "stable"
    },
@@ -5610,20 +5991,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.48、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-325b533963",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.48、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C048",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -1.79,
     "courses": {
      "心理辅导": 65,
      "社会学概论": 73,
@@ -5635,6 +6017,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.48,
+    "sem1_avg": 11.5,
+    "sem2_avg": 13.29,
     "sid": "P-325b533963",
     "trend": "stable"
    },
@@ -5646,20 +6030,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 3.25、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 3.25、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-fa924d33a7",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.25、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 3.25、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C049",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.5,
     "courses": {
      "临床护理技术": 78,
      "兽医微生物学": 80,
@@ -5671,6 +6056,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.25,
+    "sem1_avg": 17.0,
+    "sem2_avg": 15.5,
     "sid": "P-fa924d33a7",
     "trend": "declining"
    },
@@ -5682,20 +6069,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.46、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.46、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-80a0b1c325",
     "rule_lvl_normal_1"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.46、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.46、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_1"
    },
    "id": "C050",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.26,
     "courses": {
      "个案工作": 69,
      "社会学概论": 60,
@@ -5707,6 +6095,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.46,
+    "sem1_avg": 12.17,
+    "sem2_avg": 12.43,
     "sid": "P-80a0b1c325",
     "trend": "stable"
    },
@@ -5718,20 +6108,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.28 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.28 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-51f4914e24",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.28 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.28 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C051",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "会计学基础": 28,
      "市场营销": 60,
@@ -5742,6 +6133,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.28,
+    "sem1_avg": 11.25,
+    "sem2_avg": 11.5,
     "sid": "P-51f4914e24",
     "trend": "stable"
    },
@@ -5767,6 +6160,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.092,
+    "avg_drop": -0.15,
     "courses": {
      "交互设计": 71,
      "平面构成": 60,
@@ -5780,6 +6174,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.54,
+    "sem1_avg": 12.6,
+    "sem2_avg": 12.75,
     "sid": "P-bb89bdd4be",
     "trend": "stable"
    },
@@ -5791,20 +6187,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.50 低于 3.0 且缺勤率 16% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.50 低于 3.0 且缺勤率 16.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-cc06d4747c",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.50 低于 3.0 且缺勤率 16% > 10%",
+    "reason": "绩点 2.50 低于 3.0 且缺勤率 16.0% > 10%",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C053",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.16,
+    "avg_drop": -1.0,
     "courses": {
      "兽医微生物学": 35,
      "兽医药理学": 72,
@@ -5815,6 +6212,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.5,
+    "sem1_avg": 12.0,
+    "sem2_avg": 13.0,
     "sid": "P-cc06d4747c",
     "trend": "stable"
    },
@@ -5840,6 +6239,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": -1.39,
     "courses": {
      "临床口腔护理": 64,
      "口腔内科学": 63,
@@ -5853,6 +6253,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.59,
+    "sem1_avg": 12.27,
+    "sem2_avg": 13.66,
     "sid": "P-13fb989880",
     "trend": "stable"
    },
@@ -5878,6 +6280,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 76,
      "人体解剖学（补考重修）": 79,
@@ -5891,6 +6294,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 3.02,
+    "sem1_avg": 15.11,
+    "sem2_avg": 15.11,
     "sid": "P-38788484b4",
     "trend": "stable"
    },
@@ -5902,20 +6307,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.74 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.74 低于 3.0 且学期均分由 14.10 降至 13.31，下滑 0.79 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-4ee9d545a0",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.74 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.74 低于 3.0 且学期均分由 14.10 降至 13.31，下滑 0.79 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C056",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.79,
     "courses": {
      "临床口腔护理": 64,
      "口腔内科学": 69,
@@ -5929,6 +6335,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 14.1,
+    "sem2_avg": 13.31,
     "sid": "P-4ee9d545a0",
     "trend": "declining"
    },
@@ -5940,20 +6348,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.42 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.42 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-3b2dbd3db8",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.42 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.42 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C057",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.75,
     "courses": {
      "人力资源管理": 65,
      "会计学基础": 65,
@@ -5964,6 +6373,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.42,
+    "sem1_avg": 11.25,
+    "sem2_avg": 13.0,
     "sid": "P-3b2dbd3db8",
     "trend": "stable"
    },
@@ -5975,20 +6386,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.55 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.55 低于 3.0 且学期均分由 13.04 降至 12.50，下滑 0.54 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-d5daf3af40",
     "rule_lvl_blue_1"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.55 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.55 低于 3.0 且学期均分由 13.04 降至 12.50，下滑 0.54 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_1"
    },
    "id": "C058",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.54,
     "courses": {
      "人体解剖学": 67,
      "健康评估": 60,
@@ -6001,6 +6413,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.55,
+    "sem1_avg": 13.04,
+    "sem2_avg": 12.5,
     "sid": "P-d5daf3af40",
     "trend": "declining"
    },
@@ -6012,20 +6426,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.46 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.46 < 2.5 且学期均分由 12.60 降至 12.00，下滑 0.60 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-5aa8d978f7",
     "rule_lvl_yellow_1"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.46 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.46 < 2.5 且学期均分由 12.60 降至 12.00，下滑 0.60 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_1"
    },
    "id": "C059",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.6,
     "courses": {
      "传播学原理": 60,
      "媒介伦理": 62,
@@ -6037,6 +6452,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.46,
+    "sem1_avg": 12.6,
+    "sem2_avg": 12.0,
     "sid": "P-5aa8d978f7",
     "trend": "declining"
    },
@@ -6062,6 +6479,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.055,
+    "avg_drop": -0.4,
     "courses": {
      "三维建模": 31,
      "三维建模（补考重修）": 63,
@@ -6075,6 +6493,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.51,
+    "sem1_avg": 12.33,
+    "sem2_avg": 12.73,
     "sid": "P-eabbd992f4",
     "trend": "stable"
    },
@@ -6100,6 +6520,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.65,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -6113,6 +6534,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f3a7c7630",
     "trend": "stable"
    },
@@ -6138,6 +6561,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "心理辅导": 5,
      "社会学概论": 5,
@@ -6149,6 +6573,8 @@
     "failed_courses": 6,
     "failed_credits": 21,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-78bdfd071f",
     "trend": "stable"
    },
@@ -6174,6 +6600,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.067,
+    "avg_drop": -1.34,
     "courses": {
      "会计学基础": 60,
      "商务统计学": 65,
@@ -6187,6 +6614,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.44,
+    "sem1_avg": 11.55,
+    "sem2_avg": 12.89,
     "sid": "P-4c72f9bd28",
     "trend": "stable"
    },
@@ -6198,24 +6627,27 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 0.00 < 2.5 且缺勤率 60% > 20%，依据红色预警判定条件，判为红色预警。",
+   "answer": "该生绩点 0.00 < 2.5 且缺勤率 60.0% > 20%，依据红色预警判定条件，判为红色预警。",
    "doc_ids": [
     "profile_P-caeb9fa367",
     "rule_lvl_red_2"
    ],
    "gold": {
     "level": "RED",
-    "reason": "绩点 0.00 < 2.5 且缺勤率 60% > 20%",
+    "reason": "绩点 0.00 < 2.5 且缺勤率 60.0% > 20%",
     "threshold_doc": "rule_lvl_red_2"
    },
    "id": "C064",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-caeb9fa367",
     "trend": "stable"
    },
@@ -6241,6 +6673,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 42,
      "人体解剖学（补考重修）": 75,
@@ -6254,6 +6687,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.8,
+    "sem1_avg": 14.01,
+    "sem2_avg": 14.01,
     "sid": "P-0daad8376f",
     "trend": "stable"
    },
@@ -6279,6 +6714,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 1.26,
     "courses": {
      "临床护理技术": 68,
      "兽医微生物学": 77,
@@ -6290,6 +6726,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 3.01,
+    "sem1_avg": 15.69,
+    "sem2_avg": 14.43,
     "sid": "P-3f15acc491",
     "trend": "declining"
    },
@@ -6315,6 +6753,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": -1.24,
     "courses": {
      "人体解剖学": 63,
      "人体解剖学（补考重修）": 60,
@@ -6328,6 +6767,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.52,
+    "sem1_avg": 11.98,
+    "sem2_avg": 13.22,
     "sid": "P-5c660e7bee",
     "trend": "stable"
    },
@@ -6339,20 +6780,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.57、缺勤率 10%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.57、缺勤率 10.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-d95ea5bb8e",
     "rule_lvl_normal_2"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.57、缺勤率 10%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.57、缺勤率 10.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_2"
    },
    "id": "C068",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": -2.33,
     "courses": {
      "心理辅导": 70,
      "社会学概论": 78,
@@ -6364,6 +6806,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.57,
+    "sem1_avg": 11.67,
+    "sem2_avg": 14.0,
     "sid": "P-d95ea5bb8e",
     "trend": "stable"
    },
@@ -6389,6 +6833,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 1.03,
     "courses": {
      "人体解剖学": 60,
      "人体解剖学（补考重修）": 37,
@@ -6402,6 +6847,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.51,
+    "sem1_avg": 13.08,
+    "sem2_avg": 12.05,
     "sid": "P-b702f6f448",
     "trend": "declining"
    },
@@ -6413,20 +6860,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.34 < 2.5 且缺勤率 20% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.34 < 2.5 且缺勤率 20.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-0d2e959151",
     "rule_lvl_yellow_2"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.34 < 2.5 且缺勤率 20% > 10%",
+    "reason": "绩点 2.34 < 2.5 且缺勤率 20.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_2"
    },
    "id": "C070",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": 0.36,
     "courses": {
      "人力资源管理": 62,
      "会计学基础": 64,
@@ -6437,6 +6885,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.34,
+    "sem1_avg": 11.86,
+    "sem2_avg": 11.5,
     "sid": "P-0d2e959151",
     "trend": "stable"
    },
@@ -6448,20 +6898,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.53 低于 3.0 且缺勤率 14% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.53 低于 3.0 且缺勤率 14.3% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-7ca13981f2",
     "rule_lvl_blue_2"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.53 低于 3.0 且缺勤率 14% > 10%",
+    "reason": "绩点 2.53 低于 3.0 且缺勤率 14.3% > 10%",
     "threshold_doc": "rule_lvl_blue_2"
    },
    "id": "C071",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.143,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 70,
      "健康评估": 64,
@@ -6474,6 +6925,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.53,
+    "sem1_avg": 12.67,
+    "sem2_avg": 12.67,
     "sid": "P-7ca13981f2",
     "trend": "stable"
    },
@@ -6499,6 +6952,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.333,
+    "avg_drop": -0.1,
     "courses": {
      "品牌管理": 28,
      "市场营销学": 60,
@@ -6512,6 +6966,8 @@
     "failed_courses": 5,
     "failed_credits": 19,
     "gpa": 2.29,
+    "sem1_avg": 11.4,
+    "sem2_avg": 11.5,
     "sid": "P-c6a1471a3f",
     "trend": "stable"
    },
@@ -6523,20 +6979,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.65 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.65 低于 3.0 且学期均分由 13.67 降至 12.83，下滑 0.84 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-7346779edf",
     "rule_lvl_blue_2"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.65 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.65 低于 3.0 且学期均分由 13.67 降至 12.83，下滑 0.84 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_2"
    },
    "id": "C073",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.84,
     "courses": {
      "传播学原理": 72,
      "媒介伦理": 64,
@@ -6548,6 +7005,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.65,
+    "sem1_avg": 13.67,
+    "sem2_avg": 12.83,
     "sid": "P-7346779edf",
     "trend": "declining"
    },
@@ -6573,6 +7032,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 41,
      "健康评估": 66,
@@ -6585,6 +7045,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.65,
+    "sem1_avg": 13.27,
+    "sem2_avg": 13.27,
     "sid": "P-1812a17a22",
     "trend": "stable"
    },
@@ -6596,20 +7058,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.50、缺勤率 6%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.50、缺勤率 5.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-613671121c",
     "rule_lvl_normal_2"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.50、缺勤率 6%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.50、缺勤率 5.5%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_2"
    },
    "id": "C075",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.055,
+    "avg_drop": 0.43,
     "courses": {
      "三维建模": 61,
      "三维建模（补考重修）": 68,
@@ -6623,6 +7086,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.5,
+    "sem1_avg": 12.7,
+    "sem2_avg": 12.27,
     "sid": "P-613671121c",
     "trend": "stable"
    },
@@ -6634,20 +7099,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.35 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-8fd4cdbc6a",
     "rule_lvl_yellow_3"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.35 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_3"
    },
    "id": "C076",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -6659,6 +7125,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -6670,20 +7138,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.40 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.40 < 2.5 且学期均分由 12.50 降至 11.50，下滑 1.00 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-e3f5611415",
     "rule_lvl_yellow_3"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.40 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.40 < 2.5 且学期均分由 12.50 降至 11.50，下滑 1.00 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_3"
    },
    "id": "C077",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -6695,6 +7164,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -6706,20 +7177,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.44 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.44 < 2.5 且学期均分由 12.60 降至 11.80，下滑 0.80 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-3c6f0c5923",
     "rule_lvl_yellow_3"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.44 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.44 < 2.5 且学期均分由 12.60 降至 11.80，下滑 0.80 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_3"
    },
    "id": "C078",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -6731,6 +7203,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -6742,20 +7216,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.74、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.74、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-fb867162cf",
     "rule_lvl_normal_3"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.74、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.74、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_3"
    },
    "id": "C079",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -6769,6 +7244,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -6780,20 +7257,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.32 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.32 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-0ec68dad16",
     "rule_lvl_yellow_3"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.32 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.32 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_3"
    },
    "id": "C080",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -6804,6 +7282,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -6829,6 +7309,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.133,
+    "avg_drop": -0.58,
     "courses": {
      "导游业务": 39,
      "旅游学概论": 67,
@@ -6842,6 +7323,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.54,
+    "sem1_avg": 12.42,
+    "sem2_avg": 13.0,
     "sid": "P-e822e49229",
     "trend": "stable"
    },
@@ -6853,20 +7336,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.95、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-e820bbde85",
     "rule_lvl_normal_3"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.95、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_3"
    },
    "id": "C082",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.16,
     "courses": {
      "传播学原理": 76,
      "媒介伦理": 69,
@@ -6878,6 +7362,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.95,
+    "sem1_avg": 14.83,
+    "sem2_avg": 14.67,
     "sid": "P-e820bbde85",
     "trend": "stable"
    },
@@ -6889,20 +7375,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.67、缺勤率 8%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.67、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-98fc2f55d6",
     "rule_lvl_normal_3"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.67、缺勤率 8%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.67、缺勤率 7.5%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_3"
    },
    "id": "C083",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 73,
@@ -6916,6 +7403,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.67,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.33,
     "sid": "P-98fc2f55d6",
     "trend": "stable"
    },
@@ -6927,20 +7416,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.42 < 2.5 且学期均分下滑超过 0.5 分，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.42 < 2.5 且学期均分由 12.60 降至 11.60，下滑 1.00 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-f3d7b2cdbd",
     "rule_lvl_yellow_3"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.42 < 2.5 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.42 < 2.5 且学期均分由 12.60 降至 11.60，下滑 1.00 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_yellow_3"
    },
    "id": "C084",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "兽医微生物学": 60,
      "兽医药理学": 61,
@@ -6951,6 +7441,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.42,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.6,
     "sid": "P-f3d7b2cdbd",
     "trend": "declining"
    },
@@ -6962,20 +7454,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.48、缺勤率 0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-5f5b7eb43c",
     "rule_lvl_normal_3"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.48、缺勤率 0%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_3"
    },
    "id": "C085",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": -1.17,
     "courses": {
      "交互设计": 69,
      "平面构成": 60,
@@ -6987,6 +7480,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.48,
+    "sem1_avg": 11.83,
+    "sem2_avg": 13.0,
     "sid": "P-5f5b7eb43c",
     "trend": "stable"
    },
@@ -6998,20 +7493,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.62 低于 3.0 且缺勤率 13% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.62 低于 3.0 且缺勤率 13.3% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-4e01e1f04e",
     "rule_lvl_blue_3"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.62 低于 3.0 且缺勤率 13% > 10%",
+    "reason": "绩点 2.62 低于 3.0 且缺勤率 13.3% > 10%",
     "threshold_doc": "rule_lvl_blue_3"
    },
    "id": "C086",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.133,
+    "avg_drop": 2.25,
     "courses": {
      "心理学基础": 31,
      "教育学原理": 60,
@@ -7023,6 +7519,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.62,
+    "sem1_avg": 14.25,
+    "sem2_avg": 12.0,
     "sid": "P-4e01e1f04e",
     "trend": "declining"
    },
@@ -7034,20 +7532,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.76 低于 3.0 且缺勤率 20% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.76 低于 3.0 且缺勤率 20.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-6ff718078c",
     "rule_lvl_blue_3"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.76 低于 3.0 且缺勤率 20% > 10%",
+    "reason": "绩点 2.76 低于 3.0 且缺勤率 20.0% > 10%",
     "threshold_doc": "rule_lvl_blue_3"
    },
    "id": "C087",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": -1.2,
     "courses": {
      "会计学基础": 76,
      "市场营销": 64,
@@ -7058,6 +7557,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.76,
+    "sem1_avg": 13.2,
+    "sem2_avg": 14.4,
     "sid": "P-6ff718078c",
     "trend": "stable"
    },
@@ -7083,6 +7584,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.06,
+    "avg_drop": 0.22,
     "courses": {
      "作物栽培学": 60,
      "作物栽培学（补考重修）": 31,
@@ -7096,6 +7598,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.64,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.11,
     "sid": "P-36df9d04d0",
     "trend": "stable"
    },
@@ -7121,6 +7625,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.343,
+    "avg_drop": 1.25,
     "courses": {
      "人体解剖学": 62,
      "健康评估": 60,
@@ -7133,6 +7638,8 @@
     "failed_courses": 4,
     "failed_credits": 18,
     "gpa": 2.34,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.08,
     "sid": "P-7239bc044c",
     "trend": "declining"
    },
@@ -7158,6 +7665,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.2,
+    "avg_drop": 2.25,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -7169,6 +7677,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.28,
+    "sem1_avg": 12.5,
+    "sem2_avg": 10.25,
     "sid": "P-80fca58a61",
     "trend": "declining"
    },
@@ -7194,6 +7704,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.81,
     "courses": {
      "作物栽培学": 29,
      "农业生态学": 62,
@@ -7206,6 +7717,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.25,
+    "sem1_avg": 11.67,
+    "sem2_avg": 10.86,
     "sid": "P-f2a5bee08b",
     "trend": "declining"
    },
@@ -7217,20 +7730,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.61 低于 3.0 且学期均分下滑超过 0.5 分，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.61 低于 3.0 且学期均分由 13.43 降至 12.67，下滑 0.76 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-7aa192e15b",
     "rule_lvl_blue_3"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.61 低于 3.0 且学期均分下滑超过 0.5 分",
+    "reason": "绩点 2.61 低于 3.0 且学期均分由 13.43 降至 12.67，下滑 0.76 分（超过 0.5 分）",
     "threshold_doc": "rule_lvl_blue_3"
    },
    "id": "C092",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.76,
     "courses": {
      "导游业务": 66,
      "旅游学概论": 69,
@@ -7242,6 +7756,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.61,
+    "sem1_avg": 13.43,
+    "sem2_avg": 12.67,
     "sid": "P-7aa192e15b",
     "trend": "declining"
    },
@@ -7253,20 +7769,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.36 < 2.5 且缺勤率 12% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "answer": "该生绩点 2.36 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
    "doc_ids": [
     "profile_P-d256f26143",
     "rule_lvl_yellow_3"
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.36 < 2.5 且缺勤率 12% > 10%",
+    "reason": "绩点 2.36 < 2.5 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_yellow_3"
    },
    "id": "C093",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": 1.08,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -7277,6 +7794,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.36,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.25,
     "sid": "P-d256f26143",
     "trend": "declining"
    },
@@ -7302,6 +7821,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.12,
     "courses": {
      "人体解剖学": 61,
      "健康评估": 60,
@@ -7314,6 +7834,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.51,
+    "sem1_avg": 12.62,
+    "sem2_avg": 12.5,
     "sid": "P-491caa1aca",
     "trend": "stable"
    },
@@ -7339,6 +7861,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.086,
+    "avg_drop": -0.79,
     "courses": {
      "人体解剖学": 72,
      "健康评估": 60,
@@ -7351,6 +7874,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.66,
+    "sem1_avg": 12.93,
+    "sem2_avg": 13.72,
     "sid": "P-b2968cd832",
     "trend": "stable"
    },
@@ -7362,20 +7887,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.76、缺勤率 8%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.76、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-ac8795003c",
     "rule_lvl_normal_3"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.76、缺勤率 8%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.76、缺勤率 7.5%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_3"
    },
    "id": "C096",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 62,
@@ -7389,6 +7915,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.76,
+    "sem1_avg": 13.82,
+    "sem2_avg": 13.82,
     "sid": "P-ac8795003c",
     "trend": "stable"
    },
@@ -7400,20 +7928,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.56 低于 3.0 且缺勤率 12% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "answer": "该生绩点 2.56 低于 3.0 且缺勤率 12.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
    "doc_ids": [
     "profile_P-44ba6ad395",
     "rule_lvl_blue_3"
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.56 低于 3.0 且缺勤率 12% > 10%",
+    "reason": "绩点 2.56 低于 3.0 且缺勤率 12.0% > 10%",
     "threshold_doc": "rule_lvl_blue_3"
    },
    "id": "C097",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.62,
     "courses": {
      "会计学基础": 63,
      "市场营销": 62,
@@ -7424,6 +7953,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.56,
+    "sem1_avg": 12.0,
+    "sem2_avg": 13.62,
     "sid": "P-44ba6ad395",
     "trend": "stable"
    },
@@ -7449,6 +7980,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.2,
     "courses": {
      "传播学原理": 67,
      "媒介伦理": 60,
@@ -7460,6 +7992,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.38,
+    "sem1_avg": 11.8,
+    "sem2_avg": 12.0,
     "sid": "P-eedb884497",
     "trend": "stable"
    },
@@ -7471,20 +8005,21 @@
    "type": "C"
   },
   {
-   "answer": "该生绩点 2.90、缺勤率 8%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "answer": "该生绩点 2.90、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
    "doc_ids": [
     "profile_P-52e9320cda",
     "rule_lvl_normal_3"
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 2.90、缺勤率 8%、无挂科，四项均未触发阈值",
+    "reason": "绩点 2.90、缺勤率 7.5%、无挂科，四项均未触发阈值",
     "threshold_doc": "rule_lvl_normal_3"
    },
    "id": "C099",
    "lang": "zh",
    "profile": {
     "absence_rate": 0.075,
+    "avg_drop": -0.28,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 74,
@@ -7498,6 +8033,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.9,
+    "sem1_avg": 14.37,
+    "sem2_avg": 14.65,
     "sid": "P-52e9320cda",
     "trend": "stable"
    },
@@ -7523,6 +8060,7 @@
    "lang": "zh",
    "profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -7536,6 +8074,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-78bc7b2ef8",
     "trend": "stable"
    },
@@ -9954,6 +10494,7 @@
    "base_id": "base_P-8fd4cdbc6a",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -9965,6 +10506,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -9997,6 +10540,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -10008,6 +10552,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -10026,6 +10572,7 @@
    "base_id": "base_P-8fd4cdbc6a",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -10037,6 +10584,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.35,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -10074,6 +10623,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.82,
     "courses": {
      "人体解剖学": 64,
      "内科护理学": 60,
@@ -10085,6 +10635,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.16,
+    "sem2_avg": 11.34,
     "sid": "P-8fd4cdbc6a",
     "trend": "declining"
    },
@@ -10096,13 +10648,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "YELLOW"
    },
    "base_id": "base_P-e3f5611415",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -10114,6 +10667,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -10123,7 +10678,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F003",
    "lang": "zh",
@@ -10141,6 +10696,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -10152,6 +10708,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -10163,13 +10721,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "YELLOW"
    },
    "base_id": "base_P-e3f5611415",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -10181,6 +10740,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.4,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -10190,7 +10751,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F004",
    "lang": "zh",
@@ -10208,6 +10769,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.0,
     "courses": {
      "个案工作": 60,
      "社会学概论": 60,
@@ -10219,6 +10781,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 12.5,
+    "sem2_avg": 11.5,
     "sid": "P-e3f5611415",
     "trend": "declining"
    },
@@ -10237,6 +10801,7 @@
    "base_id": "base_P-3c6f0c5923",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -10248,6 +10813,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -10280,6 +10847,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -10291,6 +10859,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -10309,6 +10879,7 @@
    "base_id": "base_P-3c6f0c5923",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -10320,6 +10891,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.44,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -10357,6 +10930,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.8,
     "courses": {
      "传播学原理": 28,
      "媒介伦理": 60,
@@ -10368,6 +10942,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.8,
     "sid": "P-3c6f0c5923",
     "trend": "declining"
    },
@@ -10379,13 +10955,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-fb867162cf",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -10399,6 +10976,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -10408,7 +10987,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F007",
    "lang": "zh",
@@ -10426,6 +11005,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -10439,6 +11019,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -10450,13 +11032,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-fb867162cf",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -10470,6 +11053,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -10479,7 +11064,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F008",
    "lang": "zh",
@@ -10497,6 +11082,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.45,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 62,
@@ -10510,6 +11096,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 13.46,
+    "sem2_avg": 13.91,
     "sid": "P-fb867162cf",
     "trend": "stable"
    },
@@ -10528,6 +11116,7 @@
    "base_id": "base_P-0ec68dad16",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -10538,6 +11127,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -10570,6 +11161,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -10580,6 +11172,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -10598,6 +11192,7 @@
    "base_id": "base_P-0ec68dad16",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -10608,6 +11203,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -10645,6 +11242,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.25,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -10655,6 +11253,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.5,
+    "sem2_avg": 11.75,
     "sid": "P-0ec68dad16",
     "trend": "stable"
    },
@@ -10673,6 +11273,7 @@
    "base_id": "base_P-e822e49229",
    "base_profile": {
     "absence_rate": 0.133,
+    "avg_drop": -0.58,
     "courses": {
      "导游业务": 39,
      "旅游学概论": 67,
@@ -10686,6 +11287,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.54,
+    "sem1_avg": 12.42,
+    "sem2_avg": 13.0,
     "sid": "P-e822e49229",
     "trend": "stable"
    },
@@ -10723,6 +11326,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -0.58,
     "courses": {
      "导游业务": 39,
      "旅游学概论": 67,
@@ -10736,6 +11340,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.42,
+    "sem2_avg": 13.0,
     "sid": "P-e822e49229",
     "trend": "stable"
    },
@@ -10747,13 +11353,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-e822e49229",
    "base_profile": {
     "absence_rate": 0.133,
+    "avg_drop": -0.58,
     "courses": {
      "导游业务": 39,
      "旅游学概论": 67,
@@ -10767,6 +11374,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.54,
+    "sem1_avg": 12.42,
+    "sem2_avg": 13.0,
     "sid": "P-e822e49229",
     "trend": "stable"
    },
@@ -10776,7 +11385,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F012",
    "lang": "zh",
@@ -10804,6 +11413,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.58,
     "courses": {
      "导游业务": 39,
      "旅游学概论": 67,
@@ -10817,6 +11427,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.42,
+    "sem2_avg": 13.0,
     "sid": "P-e822e49229",
     "trend": "stable"
    },
@@ -10828,13 +11440,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-e820bbde85",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.16,
     "courses": {
      "传播学原理": 76,
      "媒介伦理": 69,
@@ -10846,6 +11459,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.95,
+    "sem1_avg": 14.83,
+    "sem2_avg": 14.67,
     "sid": "P-e820bbde85",
     "trend": "stable"
    },
@@ -10855,7 +11470,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F013",
    "lang": "zh",
@@ -10873,6 +11488,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.16,
     "courses": {
      "传播学原理": 76,
      "媒介伦理": 69,
@@ -10884,6 +11500,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.83,
+    "sem2_avg": 14.67,
     "sid": "P-e820bbde85",
     "trend": "stable"
    },
@@ -10895,13 +11513,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-e820bbde85",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.16,
     "courses": {
      "传播学原理": 76,
      "媒介伦理": 69,
@@ -10913,6 +11532,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.95,
+    "sem1_avg": 14.83,
+    "sem2_avg": 14.67,
     "sid": "P-e820bbde85",
     "trend": "stable"
    },
@@ -10922,7 +11543,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F014",
    "lang": "zh",
@@ -10940,6 +11561,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.16,
     "courses": {
      "传播学原理": 76,
      "媒介伦理": 69,
@@ -10951,6 +11573,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 14.83,
+    "sem2_avg": 14.67,
     "sid": "P-e820bbde85",
     "trend": "stable"
    },
@@ -10969,6 +11593,7 @@
    "base_id": "base_P-98fc2f55d6",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 73,
@@ -10982,6 +11607,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.67,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.33,
     "sid": "P-98fc2f55d6",
     "trend": "stable"
    },
@@ -11014,6 +11641,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 73,
@@ -11027,6 +11655,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.33,
     "sid": "P-98fc2f55d6",
     "trend": "stable"
    },
@@ -11045,6 +11675,7 @@
    "base_id": "base_P-98fc2f55d6",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 73,
@@ -11058,6 +11689,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.67,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.33,
     "sid": "P-98fc2f55d6",
     "trend": "stable"
    },
@@ -11095,6 +11728,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 62,
      "人体解剖学（补考重修）": 73,
@@ -11108,6 +11742,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.33,
     "sid": "P-98fc2f55d6",
     "trend": "stable"
    },
@@ -11119,13 +11755,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "YELLOW"
    },
    "base_id": "base_P-f3d7b2cdbd",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "兽医微生物学": 60,
      "兽医药理学": 61,
@@ -11136,6 +11773,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.42,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.6,
     "sid": "P-f3d7b2cdbd",
     "trend": "declining"
    },
@@ -11145,7 +11784,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F017",
    "lang": "zh",
@@ -11163,6 +11802,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 1.0,
     "courses": {
      "兽医微生物学": 60,
      "兽医药理学": 61,
@@ -11173,6 +11813,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.6,
     "sid": "P-f3d7b2cdbd",
     "trend": "declining"
    },
@@ -11184,13 +11826,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "YELLOW"
    },
    "base_id": "base_P-f3d7b2cdbd",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "兽医微生物学": 60,
      "兽医药理学": 61,
@@ -11201,6 +11844,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.42,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.6,
     "sid": "P-f3d7b2cdbd",
     "trend": "declining"
    },
@@ -11210,7 +11855,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F018",
    "lang": "zh",
@@ -11228,6 +11873,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.0,
     "courses": {
      "兽医微生物学": 60,
      "兽医药理学": 61,
@@ -11238,6 +11884,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 12.6,
+    "sem2_avg": 11.6,
     "sid": "P-f3d7b2cdbd",
     "trend": "declining"
    },
@@ -11249,13 +11897,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-5f5b7eb43c",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -1.17,
     "courses": {
      "交互设计": 69,
      "平面构成": 60,
@@ -11267,6 +11916,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.48,
+    "sem1_avg": 11.83,
+    "sem2_avg": 13.0,
     "sid": "P-5f5b7eb43c",
     "trend": "stable"
    },
@@ -11276,7 +11927,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F019",
    "lang": "zh",
@@ -11294,6 +11945,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -1.17,
     "courses": {
      "交互设计": 69,
      "平面构成": 60,
@@ -11305,6 +11957,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 11.83,
+    "sem2_avg": 13.0,
     "sid": "P-5f5b7eb43c",
     "trend": "stable"
    },
@@ -11316,13 +11970,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-5f5b7eb43c",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -1.17,
     "courses": {
      "交互设计": 69,
      "平面构成": 60,
@@ -11334,6 +11989,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.48,
+    "sem1_avg": 11.83,
+    "sem2_avg": 13.0,
     "sid": "P-5f5b7eb43c",
     "trend": "stable"
    },
@@ -11343,7 +12000,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F020",
    "lang": "zh",
@@ -11361,6 +12018,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -1.17,
     "courses": {
      "交互设计": 69,
      "平面构成": 60,
@@ -11372,6 +12030,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 11.83,
+    "sem2_avg": 13.0,
     "sid": "P-5f5b7eb43c",
     "trend": "stable"
    },
@@ -11390,6 +12050,7 @@
    "base_id": "base_P-4e01e1f04e",
    "base_profile": {
     "absence_rate": 0.133,
+    "avg_drop": 2.25,
     "courses": {
      "心理学基础": 31,
      "教育学原理": 60,
@@ -11401,6 +12062,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.62,
+    "sem1_avg": 14.25,
+    "sem2_avg": 12.0,
     "sid": "P-4e01e1f04e",
     "trend": "declining"
    },
@@ -11433,6 +12096,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 2.25,
     "courses": {
      "心理学基础": 31,
      "教育学原理": 60,
@@ -11444,6 +12108,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 14.25,
+    "sem2_avg": 12.0,
     "sid": "P-4e01e1f04e",
     "trend": "declining"
    },
@@ -11462,6 +12128,7 @@
    "base_id": "base_P-4e01e1f04e",
    "base_profile": {
     "absence_rate": 0.133,
+    "avg_drop": 2.25,
     "courses": {
      "心理学基础": 31,
      "教育学原理": 60,
@@ -11473,6 +12140,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.62,
+    "sem1_avg": 14.25,
+    "sem2_avg": 12.0,
     "sid": "P-4e01e1f04e",
     "trend": "declining"
    },
@@ -11510,6 +12179,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 2.25,
     "courses": {
      "心理学基础": 31,
      "教育学原理": 60,
@@ -11521,6 +12191,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 14.25,
+    "sem2_avg": 12.0,
     "sid": "P-4e01e1f04e",
     "trend": "declining"
    },
@@ -11532,13 +12204,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-6ff718078c",
    "base_profile": {
     "absence_rate": 0.2,
+    "avg_drop": -1.2,
     "courses": {
      "会计学基础": 76,
      "市场营销": 64,
@@ -11549,6 +12222,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.76,
+    "sem1_avg": 13.2,
+    "sem2_avg": 14.4,
     "sid": "P-6ff718078c",
     "trend": "stable"
    },
@@ -11558,7 +12233,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F023",
    "lang": "zh",
@@ -11576,6 +12251,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -1.2,
     "courses": {
      "会计学基础": 76,
      "市场营销": 64,
@@ -11586,6 +12262,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.2,
+    "sem2_avg": 14.4,
     "sid": "P-6ff718078c",
     "trend": "stable"
    },
@@ -11597,13 +12275,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-6ff718078c",
    "base_profile": {
     "absence_rate": 0.2,
+    "avg_drop": -1.2,
     "courses": {
      "会计学基础": 76,
      "市场营销": 64,
@@ -11614,6 +12293,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.76,
+    "sem1_avg": 13.2,
+    "sem2_avg": 14.4,
     "sid": "P-6ff718078c",
     "trend": "stable"
    },
@@ -11623,7 +12304,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F024",
    "lang": "zh",
@@ -11641,6 +12322,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -1.2,
     "courses": {
      "会计学基础": 76,
      "市场营销": 64,
@@ -11651,6 +12333,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 13.2,
+    "sem2_avg": 14.4,
     "sid": "P-6ff718078c",
     "trend": "stable"
    },
@@ -11669,6 +12353,7 @@
    "base_id": "base_P-36df9d04d0",
    "base_profile": {
     "absence_rate": 0.06,
+    "avg_drop": 0.22,
     "courses": {
      "作物栽培学": 60,
      "作物栽培学（补考重修）": 31,
@@ -11682,6 +12367,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.64,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.11,
     "sid": "P-36df9d04d0",
     "trend": "stable"
    },
@@ -11719,6 +12406,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.22,
     "courses": {
      "作物栽培学": 60,
      "作物栽培学（补考重修）": 31,
@@ -11732,6 +12420,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.11,
     "sid": "P-36df9d04d0",
     "trend": "stable"
    },
@@ -11743,13 +12433,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-36df9d04d0",
    "base_profile": {
     "absence_rate": 0.06,
+    "avg_drop": 0.22,
     "courses": {
      "作物栽培学": 60,
      "作物栽培学（补考重修）": 31,
@@ -11763,6 +12454,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.64,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.11,
     "sid": "P-36df9d04d0",
     "trend": "stable"
    },
@@ -11772,7 +12465,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F026",
    "lang": "zh",
@@ -11800,6 +12493,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.22,
     "courses": {
      "作物栽培学": 60,
      "作物栽培学（补考重修）": 31,
@@ -11813,6 +12507,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.11,
     "sid": "P-36df9d04d0",
     "trend": "stable"
    },
@@ -11831,6 +12527,7 @@
    "base_id": "base_P-7239bc044c",
    "base_profile": {
     "absence_rate": 0.343,
+    "avg_drop": 1.25,
     "courses": {
      "人体解剖学": 62,
      "健康评估": 60,
@@ -11843,6 +12540,8 @@
     "failed_courses": 4,
     "failed_credits": 18,
     "gpa": 2.34,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.08,
     "sid": "P-7239bc044c",
     "trend": "declining"
    },
@@ -11880,6 +12579,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.25,
     "courses": {
      "人体解剖学": 62,
      "健康评估": 60,
@@ -11892,6 +12592,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.08,
     "sid": "P-7239bc044c",
     "trend": "declining"
    },
@@ -11903,13 +12605,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-7239bc044c",
    "base_profile": {
     "absence_rate": 0.343,
+    "avg_drop": 1.25,
     "courses": {
      "人体解剖学": 62,
      "健康评估": 60,
@@ -11922,6 +12625,8 @@
     "failed_courses": 4,
     "failed_credits": 18,
     "gpa": 2.34,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.08,
     "sid": "P-7239bc044c",
     "trend": "declining"
    },
@@ -11931,7 +12636,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F028",
    "lang": "zh",
@@ -11959,6 +12664,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 1.25,
     "courses": {
      "人体解剖学": 62,
      "健康评估": 60,
@@ -11971,6 +12677,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.08,
     "sid": "P-7239bc044c",
     "trend": "declining"
    },
@@ -11989,6 +12697,7 @@
    "base_id": "base_P-80fca58a61",
    "base_profile": {
     "absence_rate": 0.2,
+    "avg_drop": 2.25,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -12000,6 +12709,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.28,
+    "sem1_avg": 12.5,
+    "sem2_avg": 10.25,
     "sid": "P-80fca58a61",
     "trend": "declining"
    },
@@ -12037,6 +12748,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 2.25,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -12048,6 +12760,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.5,
+    "sem2_avg": 10.25,
     "sid": "P-80fca58a61",
     "trend": "declining"
    },
@@ -12059,13 +12773,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-80fca58a61",
    "base_profile": {
     "absence_rate": 0.2,
+    "avg_drop": 2.25,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -12077,6 +12792,8 @@
     "failed_courses": 2,
     "failed_credits": 7,
     "gpa": 2.28,
+    "sem1_avg": 12.5,
+    "sem2_avg": 10.25,
     "sid": "P-80fca58a61",
     "trend": "declining"
    },
@@ -12086,7 +12803,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F030",
    "lang": "zh",
@@ -12114,6 +12831,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 2.25,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -12125,6 +12843,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.5,
+    "sem2_avg": 10.25,
     "sid": "P-80fca58a61",
     "trend": "declining"
    },
@@ -12143,6 +12863,7 @@
    "base_id": "base_P-f2a5bee08b",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.81,
     "courses": {
      "作物栽培学": 29,
      "农业生态学": 62,
@@ -12155,6 +12876,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.25,
+    "sem1_avg": 11.67,
+    "sem2_avg": 10.86,
     "sid": "P-f2a5bee08b",
     "trend": "declining"
    },
@@ -12192,6 +12915,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.81,
     "courses": {
      "作物栽培学": 29,
      "农业生态学": 62,
@@ -12204,6 +12928,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.67,
+    "sem2_avg": 10.86,
     "sid": "P-f2a5bee08b",
     "trend": "declining"
    },
@@ -12215,13 +12941,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-f2a5bee08b",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.81,
     "courses": {
      "作物栽培学": 29,
      "农业生态学": 62,
@@ -12234,6 +12961,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.25,
+    "sem1_avg": 11.67,
+    "sem2_avg": 10.86,
     "sid": "P-f2a5bee08b",
     "trend": "declining"
    },
@@ -12243,7 +12972,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F032",
    "lang": "zh",
@@ -12271,6 +13000,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.81,
     "courses": {
      "作物栽培学": 29,
      "农业生态学": 62,
@@ -12283,6 +13013,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 11.67,
+    "sem2_avg": 10.86,
     "sid": "P-f2a5bee08b",
     "trend": "declining"
    },
@@ -12294,13 +13026,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-35e358b18f",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.67,
     "courses": {
      "人力资源管理": 62,
      "会计学基础": 71,
@@ -12311,6 +13044,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.53,
+    "sem1_avg": 12.33,
+    "sem2_avg": 13.0,
     "sid": "P-35e358b18f",
     "trend": "stable"
    },
@@ -12320,7 +13055,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F033",
    "lang": "zh",
@@ -12338,6 +13073,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.67,
     "courses": {
      "人力资源管理": 62,
      "会计学基础": 71,
@@ -12348,6 +13084,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.33,
+    "sem2_avg": 13.0,
     "sid": "P-35e358b18f",
     "trend": "stable"
    },
@@ -12359,13 +13097,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-35e358b18f",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.67,
     "courses": {
      "人力资源管理": 62,
      "会计学基础": 71,
@@ -12376,6 +13115,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.53,
+    "sem1_avg": 12.33,
+    "sem2_avg": 13.0,
     "sid": "P-35e358b18f",
     "trend": "stable"
    },
@@ -12385,7 +13126,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F034",
    "lang": "zh",
@@ -12403,6 +13144,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.67,
     "courses": {
      "人力资源管理": 62,
      "会计学基础": 71,
@@ -12413,6 +13155,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 12.33,
+    "sem2_avg": 13.0,
     "sid": "P-35e358b18f",
     "trend": "stable"
    },
@@ -12424,13 +13168,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "YELLOW"
    },
    "base_id": "base_P-0fea61b51e",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.84,
     "courses": {
      "传播学原理": 66,
      "媒介伦理": 61,
@@ -12442,6 +13187,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.45,
+    "sem1_avg": 12.67,
+    "sem2_avg": 11.83,
     "sid": "P-0fea61b51e",
     "trend": "declining"
    },
@@ -12451,7 +13198,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F035",
    "lang": "zh",
@@ -12469,6 +13216,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.84,
     "courses": {
      "传播学原理": 66,
      "媒介伦理": 61,
@@ -12480,6 +13228,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 12.67,
+    "sem2_avg": 11.83,
     "sid": "P-0fea61b51e",
     "trend": "declining"
    },
@@ -12491,13 +13241,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "YELLOW"
    },
    "base_id": "base_P-0fea61b51e",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.84,
     "courses": {
      "传播学原理": 66,
      "媒介伦理": 61,
@@ -12509,6 +13260,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.45,
+    "sem1_avg": 12.67,
+    "sem2_avg": 11.83,
     "sid": "P-0fea61b51e",
     "trend": "declining"
    },
@@ -12518,7 +13271,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F036",
    "lang": "zh",
@@ -12536,6 +13289,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.84,
     "courses": {
      "传播学原理": 66,
      "媒介伦理": 61,
@@ -12547,6 +13301,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 12.67,
+    "sem2_avg": 11.83,
     "sid": "P-0fea61b51e",
     "trend": "declining"
    },
@@ -12558,13 +13314,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-7aa192e15b",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.76,
     "courses": {
      "导游业务": 66,
      "旅游学概论": 69,
@@ -12576,6 +13333,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.61,
+    "sem1_avg": 13.43,
+    "sem2_avg": 12.67,
     "sid": "P-7aa192e15b",
     "trend": "declining"
    },
@@ -12585,7 +13344,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F037",
    "lang": "zh",
@@ -12603,6 +13362,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.76,
     "courses": {
      "导游业务": 66,
      "旅游学概论": 69,
@@ -12614,6 +13374,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.43,
+    "sem2_avg": 12.67,
     "sid": "P-7aa192e15b",
     "trend": "declining"
    },
@@ -12625,13 +13387,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-7aa192e15b",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 0.76,
     "courses": {
      "导游业务": 66,
      "旅游学概论": 69,
@@ -12643,6 +13406,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.61,
+    "sem1_avg": 13.43,
+    "sem2_avg": 12.67,
     "sid": "P-7aa192e15b",
     "trend": "declining"
    },
@@ -12652,7 +13417,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F038",
    "lang": "zh",
@@ -12670,6 +13435,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.76,
     "courses": {
      "导游业务": 66,
      "旅游学概论": 69,
@@ -12681,6 +13447,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 13.43,
+    "sem2_avg": 12.67,
     "sid": "P-7aa192e15b",
     "trend": "declining"
    },
@@ -12699,6 +13467,7 @@
    "base_id": "base_P-d256f26143",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": 1.08,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -12709,6 +13478,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.36,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.25,
     "sid": "P-d256f26143",
     "trend": "declining"
    },
@@ -12741,6 +13512,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.08,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -12751,6 +13523,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.25,
     "sid": "P-d256f26143",
     "trend": "declining"
    },
@@ -12769,6 +13543,7 @@
    "base_id": "base_P-d256f26143",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": 1.08,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -12779,6 +13554,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.36,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.25,
     "sid": "P-d256f26143",
     "trend": "declining"
    },
@@ -12816,6 +13593,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 1.08,
     "courses": {
      "品牌管理": 60,
      "市场营销学": 60,
@@ -12826,6 +13604,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.33,
+    "sem2_avg": 11.25,
     "sid": "P-d256f26143",
     "trend": "declining"
    },
@@ -12844,6 +13624,7 @@
    "base_id": "base_P-491caa1aca",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.12,
     "courses": {
      "人体解剖学": 61,
      "健康评估": 60,
@@ -12856,6 +13637,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.51,
+    "sem1_avg": 12.62,
+    "sem2_avg": 12.5,
     "sid": "P-491caa1aca",
     "trend": "stable"
    },
@@ -12893,6 +13676,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.12,
     "courses": {
      "人体解剖学": 61,
      "健康评估": 60,
@@ -12905,6 +13689,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.62,
+    "sem2_avg": 12.5,
     "sid": "P-491caa1aca",
     "trend": "stable"
    },
@@ -12916,13 +13702,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-491caa1aca",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.12,
     "courses": {
      "人体解剖学": 61,
      "健康评估": 60,
@@ -12935,6 +13722,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.51,
+    "sem1_avg": 12.62,
+    "sem2_avg": 12.5,
     "sid": "P-491caa1aca",
     "trend": "stable"
    },
@@ -12944,7 +13733,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F042",
    "lang": "zh",
@@ -12972,6 +13761,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.12,
     "courses": {
      "人体解剖学": 61,
      "健康评估": 60,
@@ -12984,6 +13774,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.62,
+    "sem2_avg": 12.5,
     "sid": "P-491caa1aca",
     "trend": "stable"
    },
@@ -13002,6 +13794,7 @@
    "base_id": "base_P-b2968cd832",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": -0.79,
     "courses": {
      "人体解剖学": 72,
      "健康评估": 60,
@@ -13014,6 +13807,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.66,
+    "sem1_avg": 12.93,
+    "sem2_avg": 13.72,
     "sid": "P-b2968cd832",
     "trend": "stable"
    },
@@ -13051,6 +13846,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.79,
     "courses": {
      "人体解剖学": 72,
      "健康评估": 60,
@@ -13063,6 +13859,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.93,
+    "sem2_avg": 13.72,
     "sid": "P-b2968cd832",
     "trend": "stable"
    },
@@ -13074,13 +13872,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-b2968cd832",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": -0.79,
     "courses": {
      "人体解剖学": 72,
      "健康评估": 60,
@@ -13093,6 +13892,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.66,
+    "sem1_avg": 12.93,
+    "sem2_avg": 13.72,
     "sid": "P-b2968cd832",
     "trend": "stable"
    },
@@ -13102,7 +13903,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F044",
    "lang": "zh",
@@ -13130,6 +13931,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.79,
     "courses": {
      "人体解剖学": 72,
      "健康评估": 60,
@@ -13142,6 +13944,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.93,
+    "sem2_avg": 13.72,
     "sid": "P-b2968cd832",
     "trend": "stable"
    },
@@ -13160,6 +13964,7 @@
    "base_id": "base_P-ac8795003c",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 62,
@@ -13173,6 +13978,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.76,
+    "sem1_avg": 13.82,
+    "sem2_avg": 13.82,
     "sid": "P-ac8795003c",
     "trend": "stable"
    },
@@ -13205,6 +14012,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 62,
@@ -13218,6 +14026,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 13.82,
+    "sem2_avg": 13.82,
     "sid": "P-ac8795003c",
     "trend": "stable"
    },
@@ -13236,6 +14046,7 @@
    "base_id": "base_P-ac8795003c",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 62,
@@ -13249,6 +14060,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.76,
+    "sem1_avg": 13.82,
+    "sem2_avg": 13.82,
     "sid": "P-ac8795003c",
     "trend": "stable"
    },
@@ -13286,6 +14099,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 62,
@@ -13299,6 +14113,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.82,
+    "sem2_avg": 13.82,
     "sid": "P-ac8795003c",
     "trend": "stable"
    },
@@ -13310,13 +14126,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-ca533a66ff",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "交互设计": 67,
      "平面构成": 61,
@@ -13328,6 +14145,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 14.5,
+    "sem2_avg": 13.5,
     "sid": "P-ca533a66ff",
     "trend": "declining"
    },
@@ -13337,7 +14156,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F047",
    "lang": "zh",
@@ -13355,6 +14174,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 1.0,
     "courses": {
      "交互设计": 67,
      "平面构成": 61,
@@ -13366,6 +14186,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.5,
+    "sem2_avg": 13.5,
     "sid": "P-ca533a66ff",
     "trend": "declining"
    },
@@ -13377,13 +14199,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-ca533a66ff",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.0,
     "courses": {
      "交互设计": 67,
      "平面构成": 61,
@@ -13395,6 +14218,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 14.5,
+    "sem2_avg": 13.5,
     "sid": "P-ca533a66ff",
     "trend": "declining"
    },
@@ -13404,7 +14229,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F048",
    "lang": "zh",
@@ -13422,6 +14247,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.0,
     "courses": {
      "交互设计": 67,
      "平面构成": 61,
@@ -13433,6 +14259,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 14.5,
+    "sem2_avg": 13.5,
     "sid": "P-ca533a66ff",
     "trend": "declining"
    },
@@ -13451,6 +14279,7 @@
    "base_id": "base_P-44ba6ad395",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.62,
     "courses": {
      "会计学基础": 63,
      "市场营销": 62,
@@ -13461,6 +14290,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.56,
+    "sem1_avg": 12.0,
+    "sem2_avg": 13.62,
     "sid": "P-44ba6ad395",
     "trend": "stable"
    },
@@ -13493,6 +14324,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -1.62,
     "courses": {
      "会计学基础": 63,
      "市场营销": 62,
@@ -13503,6 +14335,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.0,
+    "sem2_avg": 13.62,
     "sid": "P-44ba6ad395",
     "trend": "stable"
    },
@@ -13521,6 +14355,7 @@
    "base_id": "base_P-44ba6ad395",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.62,
     "courses": {
      "会计学基础": 63,
      "市场营销": 62,
@@ -13531,6 +14366,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.56,
+    "sem1_avg": 12.0,
+    "sem2_avg": 13.62,
     "sid": "P-44ba6ad395",
     "trend": "stable"
    },
@@ -13568,6 +14405,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -1.62,
     "courses": {
      "会计学基础": 63,
      "市场营销": 62,
@@ -13578,6 +14416,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.0,
+    "sem2_avg": 13.62,
     "sid": "P-44ba6ad395",
     "trend": "stable"
    },
@@ -13596,6 +14436,7 @@
    "base_id": "base_P-eedb884497",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.2,
     "courses": {
      "传播学原理": 67,
      "媒介伦理": 60,
@@ -13607,6 +14448,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.38,
+    "sem1_avg": 11.8,
+    "sem2_avg": 12.0,
     "sid": "P-eedb884497",
     "trend": "stable"
    },
@@ -13644,6 +14487,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.2,
     "courses": {
      "传播学原理": 67,
      "媒介伦理": 60,
@@ -13655,6 +14499,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.8,
+    "sem2_avg": 12.0,
     "sid": "P-eedb884497",
     "trend": "stable"
    },
@@ -13666,13 +14512,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-eedb884497",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.2,
     "courses": {
      "传播学原理": 67,
      "媒介伦理": 60,
@@ -13684,6 +14531,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.38,
+    "sem1_avg": 11.8,
+    "sem2_avg": 12.0,
     "sid": "P-eedb884497",
     "trend": "stable"
    },
@@ -13693,7 +14542,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F052",
    "lang": "zh",
@@ -13721,6 +14570,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.2,
     "courses": {
      "传播学原理": 67,
      "媒介伦理": 60,
@@ -13732,6 +14582,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 11.8,
+    "sem2_avg": 12.0,
     "sid": "P-eedb884497",
     "trend": "stable"
    },
@@ -13743,13 +14595,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-a0358031f9",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.34,
     "courses": {
      "马匹疾病防治": 60,
      "马匹营养学": 60,
@@ -13761,6 +14614,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.7,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.67,
     "sid": "P-a0358031f9",
     "trend": "stable"
    },
@@ -13770,7 +14625,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F053",
    "lang": "zh",
@@ -13788,6 +14643,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.34,
     "courses": {
      "马匹疾病防治": 60,
      "马匹营养学": 60,
@@ -13799,6 +14655,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.67,
     "sid": "P-a0358031f9",
     "trend": "stable"
    },
@@ -13810,13 +14668,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-a0358031f9",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.34,
     "courses": {
      "马匹疾病防治": 60,
      "马匹营养学": 60,
@@ -13828,6 +14687,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.7,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.67,
     "sid": "P-a0358031f9",
     "trend": "stable"
    },
@@ -13837,7 +14698,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F054",
    "lang": "zh",
@@ -13855,6 +14716,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.34,
     "courses": {
      "马匹疾病防治": 60,
      "马匹营养学": 60,
@@ -13866,6 +14728,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.67,
     "sid": "P-a0358031f9",
     "trend": "stable"
    },
@@ -13884,6 +14748,7 @@
    "base_id": "base_P-52e9320cda",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": -0.28,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 74,
@@ -13897,6 +14762,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.9,
+    "sem1_avg": 14.37,
+    "sem2_avg": 14.65,
     "sid": "P-52e9320cda",
     "trend": "stable"
    },
@@ -13929,6 +14796,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -0.28,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 74,
@@ -13942,6 +14810,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 14.37,
+    "sem2_avg": 14.65,
     "sid": "P-52e9320cda",
     "trend": "stable"
    },
@@ -13960,6 +14830,7 @@
    "base_id": "base_P-52e9320cda",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": -0.28,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 74,
@@ -13973,6 +14844,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.9,
+    "sem1_avg": 14.37,
+    "sem2_avg": 14.65,
     "sid": "P-52e9320cda",
     "trend": "stable"
    },
@@ -14010,6 +14883,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.28,
     "courses": {
      "人体解剖学": 66,
      "人体解剖学（补考重修）": 74,
@@ -14023,6 +14897,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 14.37,
+    "sem2_avg": 14.65,
     "sid": "P-52e9320cda",
     "trend": "stable"
    },
@@ -14041,6 +14917,7 @@
    "base_id": "base_P-58cfb9c110",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 2.6,
     "courses": {
      "心理学基础": 60,
      "教育学原理": 60,
@@ -14052,6 +14929,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.34,
+    "sem1_avg": 13.0,
+    "sem2_avg": 10.4,
     "sid": "P-58cfb9c110",
     "trend": "declining"
    },
@@ -14084,6 +14963,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 2.6,
     "courses": {
      "心理学基础": 60,
      "教育学原理": 60,
@@ -14095,6 +14975,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 13.0,
+    "sem2_avg": 10.4,
     "sid": "P-58cfb9c110",
     "trend": "declining"
    },
@@ -14113,6 +14995,7 @@
    "base_id": "base_P-58cfb9c110",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 2.6,
     "courses": {
      "心理学基础": 60,
      "教育学原理": 60,
@@ -14124,6 +15007,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.34,
+    "sem1_avg": 13.0,
+    "sem2_avg": 10.4,
     "sid": "P-58cfb9c110",
     "trend": "declining"
    },
@@ -14161,6 +15046,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 2.6,
     "courses": {
      "心理学基础": 60,
      "教育学原理": 60,
@@ -14172,6 +15058,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.0,
+    "sem2_avg": 10.4,
     "sid": "P-58cfb9c110",
     "trend": "declining"
    },
@@ -14190,6 +15078,7 @@
    "base_id": "base_P-78bc7b2ef8",
    "base_profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -14203,6 +15092,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-78bc7b2ef8",
     "trend": "stable"
    },
@@ -14240,6 +15131,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -14253,6 +15145,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-78bc7b2ef8",
     "trend": "stable"
    },
@@ -14264,13 +15158,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-78bc7b2ef8",
    "base_profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -14284,6 +15179,8 @@
     "failed_courses": 8,
     "failed_credits": 37,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-78bc7b2ef8",
     "trend": "stable"
    },
@@ -14293,7 +15190,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F060",
    "lang": "zh",
@@ -14321,6 +15218,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 5,
      "人体解剖学（补考重修）": 5,
@@ -14334,6 +15232,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-78bc7b2ef8",
     "trend": "stable"
    },
@@ -14352,6 +15252,7 @@
    "base_id": "base_P-b7f0ae3494",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.25,
     "courses": {
      "人力资源管理": 66,
      "会计学基础": 60,
@@ -14362,6 +15263,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.0,
+    "sem2_avg": 12.25,
     "sid": "P-b7f0ae3494",
     "trend": "stable"
    },
@@ -14394,6 +15297,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -1.25,
     "courses": {
      "人力资源管理": 66,
      "会计学基础": 60,
@@ -14404,6 +15308,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 11.0,
+    "sem2_avg": 12.25,
     "sid": "P-b7f0ae3494",
     "trend": "stable"
    },
@@ -14422,6 +15328,7 @@
    "base_id": "base_P-b7f0ae3494",
    "base_profile": {
     "absence_rate": 0.12,
+    "avg_drop": -1.25,
     "courses": {
      "人力资源管理": 66,
      "会计学基础": 60,
@@ -14432,6 +15339,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.32,
+    "sem1_avg": 11.0,
+    "sem2_avg": 12.25,
     "sid": "P-b7f0ae3494",
     "trend": "stable"
    },
@@ -14469,6 +15378,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -1.25,
     "courses": {
      "人力资源管理": 66,
      "会计学基础": 60,
@@ -14479,6 +15389,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.0,
+    "sem2_avg": 12.25,
     "sid": "P-b7f0ae3494",
     "trend": "stable"
    },
@@ -14497,6 +15409,7 @@
    "base_id": "base_P-a792ee8ab6",
    "base_profile": {
     "absence_rate": 0.833,
+    "avg_drop": 14.0,
     "courses": {
      "交互设计": 5,
      "平面构成": 5,
@@ -14508,6 +15421,8 @@
     "failed_courses": 6,
     "failed_credits": 24,
     "gpa": 1.4,
+    "sem1_avg": 14.0,
+    "sem2_avg": 0.0,
     "sid": "P-a792ee8ab6",
     "trend": "declining"
    },
@@ -14545,6 +15460,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 14.0,
     "courses": {
      "交互设计": 5,
      "平面构成": 5,
@@ -14556,6 +15472,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 14.0,
+    "sem2_avg": 0.0,
     "sid": "P-a792ee8ab6",
     "trend": "declining"
    },
@@ -14567,13 +15485,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-a792ee8ab6",
    "base_profile": {
     "absence_rate": 0.833,
+    "avg_drop": 14.0,
     "courses": {
      "交互设计": 5,
      "平面构成": 5,
@@ -14585,6 +15504,8 @@
     "failed_courses": 6,
     "failed_credits": 24,
     "gpa": 1.4,
+    "sem1_avg": 14.0,
+    "sem2_avg": 0.0,
     "sid": "P-a792ee8ab6",
     "trend": "declining"
    },
@@ -14594,7 +15515,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F064",
    "lang": "zh",
@@ -14622,6 +15543,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 14.0,
     "courses": {
      "交互设计": 5,
      "平面构成": 5,
@@ -14633,6 +15555,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.0,
+    "sem2_avg": 0.0,
     "sid": "P-a792ee8ab6",
     "trend": "declining"
    },
@@ -14651,6 +15575,7 @@
    "base_id": "base_P-eeb22aaeb4",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.4,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -14662,6 +15587,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.24,
+    "sem1_avg": 11.0,
+    "sem2_avg": 11.4,
     "sid": "P-eeb22aaeb4",
     "trend": "stable"
    },
@@ -14699,6 +15626,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.4,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -14710,6 +15638,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.0,
+    "sem2_avg": 11.4,
     "sid": "P-eeb22aaeb4",
     "trend": "stable"
    },
@@ -14721,13 +15651,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-eeb22aaeb4",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.4,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -14739,6 +15670,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.24,
+    "sem1_avg": 11.0,
+    "sem2_avg": 11.4,
     "sid": "P-eeb22aaeb4",
     "trend": "stable"
    },
@@ -14748,7 +15681,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F066",
    "lang": "zh",
@@ -14776,6 +15709,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.4,
     "courses": {
      "导游业务": 60,
      "旅游学概论": 60,
@@ -14787,6 +15721,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 11.0,
+    "sem2_avg": 11.4,
     "sid": "P-eeb22aaeb4",
     "trend": "stable"
    },
@@ -14798,13 +15734,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-79b949ee22",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.4,
     "courses": {
      "临床口腔护理": 66,
      "口腔内科学": 69,
@@ -14817,6 +15754,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.41,
+    "sem1_avg": 11.83,
+    "sem2_avg": 12.23,
     "sid": "P-79b949ee22",
     "trend": "stable"
    },
@@ -14826,7 +15765,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F067",
    "lang": "zh",
@@ -14844,6 +15783,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.4,
     "courses": {
      "临床口腔护理": 66,
      "口腔内科学": 69,
@@ -14856,6 +15796,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 11.83,
+    "sem2_avg": 12.23,
     "sid": "P-79b949ee22",
     "trend": "stable"
    },
@@ -14867,13 +15809,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-79b949ee22",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.4,
     "courses": {
      "临床口腔护理": 66,
      "口腔内科学": 69,
@@ -14886,6 +15829,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.41,
+    "sem1_avg": 11.83,
+    "sem2_avg": 12.23,
     "sid": "P-79b949ee22",
     "trend": "stable"
    },
@@ -14895,7 +15840,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F068",
    "lang": "zh",
@@ -14913,6 +15858,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.4,
     "courses": {
      "临床口腔护理": 66,
      "口腔内科学": 69,
@@ -14925,6 +15871,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 11.83,
+    "sem2_avg": 12.23,
     "sid": "P-79b949ee22",
     "trend": "stable"
    },
@@ -14936,13 +15884,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-f53ccd61a5",
    "base_profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.09,
     "courses": {
      "作物栽培学": 39,
      "作物栽培学（补考重修）": 66,
@@ -14956,6 +15905,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.41,
+    "sem1_avg": 12.09,
+    "sem2_avg": 12.0,
     "sid": "P-f53ccd61a5",
     "trend": "stable"
    },
@@ -14965,7 +15916,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F069",
    "lang": "zh",
@@ -14988,6 +15939,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.09,
     "courses": {
      "作物栽培学": 39,
      "作物栽培学（补考重修）": 66,
@@ -15001,6 +15953,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 12.09,
+    "sem2_avg": 12.0,
     "sid": "P-f53ccd61a5",
     "trend": "stable"
    },
@@ -15019,6 +15973,7 @@
    "base_id": "base_P-f53ccd61a5",
    "base_profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.09,
     "courses": {
      "作物栽培学": 39,
      "作物栽培学（补考重修）": 66,
@@ -15032,6 +15987,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.41,
+    "sem1_avg": 12.09,
+    "sem2_avg": 12.0,
     "sid": "P-f53ccd61a5",
     "trend": "stable"
    },
@@ -15069,6 +16026,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.09,
     "courses": {
      "作物栽培学": 39,
      "作物栽培学（补考重修）": 66,
@@ -15082,6 +16040,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.09,
+    "sem2_avg": 12.0,
     "sid": "P-f53ccd61a5",
     "trend": "stable"
    },
@@ -15093,13 +16053,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-5353f8cb97",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.1,
     "courses": {
      "马匹营养学": 80,
      "马匹解剖生理": 70,
@@ -15110,6 +16071,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.91,
+    "sem1_avg": 14.5,
+    "sem2_avg": 14.6,
     "sid": "P-5353f8cb97",
     "trend": "stable"
    },
@@ -15119,7 +16082,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F071",
    "lang": "zh",
@@ -15137,6 +16100,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.1,
     "courses": {
      "马匹营养学": 80,
      "马匹解剖生理": 70,
@@ -15147,6 +16111,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.5,
+    "sem2_avg": 14.6,
     "sid": "P-5353f8cb97",
     "trend": "stable"
    },
@@ -15158,13 +16124,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-5353f8cb97",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -0.1,
     "courses": {
      "马匹营养学": 80,
      "马匹解剖生理": 70,
@@ -15175,6 +16142,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.91,
+    "sem1_avg": 14.5,
+    "sem2_avg": 14.6,
     "sid": "P-5353f8cb97",
     "trend": "stable"
    },
@@ -15184,7 +16153,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F072",
    "lang": "zh",
@@ -15202,6 +16171,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.1,
     "courses": {
      "马匹营养学": 80,
      "马匹解剖生理": 70,
@@ -15212,6 +16182,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 14.5,
+    "sem2_avg": 14.6,
     "sid": "P-5353f8cb97",
     "trend": "stable"
    },
@@ -15223,13 +16195,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-fbef9f8e7b",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.15,
     "courses": {
      "人体解剖学": 71,
      "人体解剖学（补考重修）": 65,
@@ -15243,6 +16216,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 14.28,
+    "sem2_avg": 13.13,
     "sid": "P-fbef9f8e7b",
     "trend": "declining"
    },
@@ -15252,7 +16227,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F073",
    "lang": "zh",
@@ -15270,6 +16245,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 1.15,
     "courses": {
      "人体解剖学": 71,
      "人体解剖学（补考重修）": 65,
@@ -15283,6 +16259,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.28,
+    "sem2_avg": 13.13,
     "sid": "P-fbef9f8e7b",
     "trend": "declining"
    },
@@ -15294,13 +16272,14 @@
    "type": "F"
   },
   {
-   "answer": "正常。判定依据：绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值。",
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
    "base_gold": {
     "level": "BLUE"
    },
    "base_id": "base_P-fbef9f8e7b",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": 1.15,
     "courses": {
      "人体解剖学": 71,
      "人体解剖学（补考重修）": 65,
@@ -15314,6 +16293,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.74,
+    "sem1_avg": 14.28,
+    "sem2_avg": 13.13,
     "sid": "P-fbef9f8e7b",
     "trend": "declining"
    },
@@ -15323,7 +16304,7 @@
    ],
    "gold": {
     "level": "NORMAL",
-    "reason": "绩点 3.50、缺勤率 5%、无挂科，四项均未触发阈值"
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
    },
    "id": "F074",
    "lang": "zh",
@@ -15341,6 +16322,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.15,
     "courses": {
      "人体解剖学": 71,
      "人体解剖学（补考重修）": 65,
@@ -15354,6 +16336,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 3.5,
+    "sem1_avg": 14.28,
+    "sem2_avg": 13.13,
     "sid": "P-fbef9f8e7b",
     "trend": "declining"
    },
@@ -15365,13 +16349,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-5e2f4ff9d1",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -1.09,
     "courses": {
      "人体解剖学": 73,
      "人体解剖学（补考重修）": 71,
@@ -15385,6 +16370,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.92,
+    "sem1_avg": 14.07,
+    "sem2_avg": 15.16,
     "sid": "P-5e2f4ff9d1",
     "trend": "stable"
    },
@@ -15394,7 +16381,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F075",
    "lang": "zh",
@@ -15412,6 +16399,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -1.09,
     "courses": {
      "人体解剖学": 73,
      "人体解剖学（补考重修）": 71,
@@ -15425,6 +16413,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.07,
+    "sem2_avg": 15.16,
     "sid": "P-5e2f4ff9d1",
     "trend": "stable"
    },
@@ -15436,13 +16426,14 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "NORMAL"
    },
    "base_id": "base_P-5e2f4ff9d1",
    "base_profile": {
     "absence_rate": 0.0,
+    "avg_drop": -1.09,
     "courses": {
      "人体解剖学": 73,
      "人体解剖学（补考重修）": 71,
@@ -15456,6 +16447,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.92,
+    "sem1_avg": 14.07,
+    "sem2_avg": 15.16,
     "sid": "P-5e2f4ff9d1",
     "trend": "stable"
    },
@@ -15465,7 +16458,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F076",
    "lang": "zh",
@@ -15483,6 +16476,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -1.09,
     "courses": {
      "人体解剖学": 73,
      "人体解剖学（补考重修）": 71,
@@ -15496,6 +16490,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 14.07,
+    "sem2_avg": 15.16,
     "sid": "P-5e2f4ff9d1",
     "trend": "stable"
    },
@@ -15514,6 +16510,7 @@
    "base_id": "base_P-340f0c39b6",
    "base_profile": {
     "absence_rate": 0.16,
+    "avg_drop": 1.73,
     "courses": {
      "人力资源管理": 60,
      "会计学基础": 62,
@@ -15524,6 +16521,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.49,
+    "sem1_avg": 13.33,
+    "sem2_avg": 11.6,
     "sid": "P-340f0c39b6",
     "trend": "declining"
    },
@@ -15556,6 +16555,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.73,
     "courses": {
      "人力资源管理": 60,
      "会计学基础": 62,
@@ -15566,6 +16566,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 13.33,
+    "sem2_avg": 11.6,
     "sid": "P-340f0c39b6",
     "trend": "declining"
    },
@@ -15584,6 +16586,7 @@
    "base_id": "base_P-340f0c39b6",
    "base_profile": {
     "absence_rate": 0.16,
+    "avg_drop": 1.73,
     "courses": {
      "人力资源管理": 60,
      "会计学基础": 62,
@@ -15594,6 +16597,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.49,
+    "sem1_avg": 13.33,
+    "sem2_avg": 11.6,
     "sid": "P-340f0c39b6",
     "trend": "declining"
    },
@@ -15631,6 +16636,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 1.73,
     "courses": {
      "人力资源管理": 60,
      "会计学基础": 62,
@@ -15641,6 +16647,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.33,
+    "sem2_avg": 11.6,
     "sid": "P-340f0c39b6",
     "trend": "declining"
    },
@@ -15659,6 +16667,7 @@
    "base_id": "base_P-dfeb8e4958",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": -1.19,
     "courses": {
      "人体解剖学": 69,
      "人体解剖学（补考重修）": 73,
@@ -15672,6 +16681,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.55,
+    "sem1_avg": 12.14,
+    "sem2_avg": 13.33,
     "sid": "P-dfeb8e4958",
     "trend": "stable"
    },
@@ -15704,6 +16715,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": -1.19,
     "courses": {
      "人体解剖学": 69,
      "人体解剖学（补考重修）": 73,
@@ -15717,6 +16729,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 12.14,
+    "sem2_avg": 13.33,
     "sid": "P-dfeb8e4958",
     "trend": "stable"
    },
@@ -15735,6 +16749,7 @@
    "base_id": "base_P-dfeb8e4958",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": -1.19,
     "courses": {
      "人体解剖学": 69,
      "人体解剖学（补考重修）": 73,
@@ -15748,6 +16763,8 @@
     "failed_courses": 1,
     "failed_credits": 4,
     "gpa": 2.55,
+    "sem1_avg": 12.14,
+    "sem2_avg": 13.33,
     "sid": "P-dfeb8e4958",
     "trend": "stable"
    },
@@ -15785,6 +16802,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -1.19,
     "courses": {
      "人体解剖学": 69,
      "人体解剖学（补考重修）": 73,
@@ -15798,6 +16816,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.14,
+    "sem2_avg": 13.33,
     "sid": "P-dfeb8e4958",
     "trend": "stable"
    },
@@ -15816,6 +16836,7 @@
    "base_id": "base_P-1fd68a5153",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.47,
     "courses": {
      "品牌管理": 69,
      "市场营销学": 71,
@@ -15827,6 +16848,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.71,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.8,
     "sid": "P-1fd68a5153",
     "trend": "stable"
    },
@@ -15864,6 +16887,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.47,
     "courses": {
      "品牌管理": 69,
      "市场营销学": 71,
@@ -15875,6 +16899,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.8,
     "sid": "P-1fd68a5153",
     "trend": "stable"
    },
@@ -15886,13 +16912,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-1fd68a5153",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": -0.47,
     "courses": {
      "品牌管理": 69,
      "市场营销学": 71,
@@ -15904,6 +16931,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.71,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.8,
     "sid": "P-1fd68a5153",
     "trend": "stable"
    },
@@ -15913,7 +16942,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F082",
    "lang": "zh",
@@ -15941,6 +16970,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.47,
     "courses": {
      "品牌管理": 69,
      "市场营销学": 71,
@@ -15952,6 +16982,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.33,
+    "sem2_avg": 13.8,
     "sid": "P-1fd68a5153",
     "trend": "stable"
    },
@@ -15970,6 +17002,7 @@
    "base_id": "base_P-e682232440",
    "base_profile": {
     "absence_rate": 0.733,
+    "avg_drop": 0.0,
     "courses": {
      "个案工作": 5,
      "社会学概论": 5,
@@ -15981,6 +17014,8 @@
     "failed_courses": 6,
     "failed_credits": 22,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-e682232440",
     "trend": "stable"
    },
@@ -16018,6 +17053,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.0,
     "courses": {
      "个案工作": 5,
      "社会学概论": 5,
@@ -16029,6 +17065,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-e682232440",
     "trend": "stable"
    },
@@ -16040,13 +17078,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-e682232440",
    "base_profile": {
     "absence_rate": 0.733,
+    "avg_drop": 0.0,
     "courses": {
      "个案工作": 5,
      "社会学概论": 5,
@@ -16058,6 +17097,8 @@
     "failed_courses": 6,
     "failed_credits": 22,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-e682232440",
     "trend": "stable"
    },
@@ -16067,7 +17108,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F084",
    "lang": "zh",
@@ -16095,6 +17136,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {
      "个案工作": 5,
      "社会学概论": 5,
@@ -16106,6 +17148,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-e682232440",
     "trend": "stable"
    },
@@ -16117,17 +17161,20 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-6f8eb7666c",
    "base_profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f8eb7666c",
     "trend": "stable"
    },
@@ -16137,7 +17184,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F085",
    "lang": "zh",
@@ -16155,10 +17202,13 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f8eb7666c",
     "trend": "stable"
    },
@@ -16170,17 +17220,20 @@
    "type": "F"
   },
   {
-   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15% > 10%。",
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-6f8eb7666c",
    "base_profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f8eb7666c",
     "trend": "stable"
    },
@@ -16190,7 +17243,7 @@
    ],
    "gold": {
     "level": "BLUE",
-    "reason": "绩点 2.80 低于 3.0 且缺勤率 15% > 10%"
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
    },
    "id": "F086",
    "lang": "zh",
@@ -16208,10 +17261,13 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {},
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.8,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-6f8eb7666c",
     "trend": "stable"
    },
@@ -16230,6 +17286,7 @@
    "base_id": "base_P-dbaf343400",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 75,
      "人体解剖学（补考重修）": 73,
@@ -16243,6 +17300,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.78,
+    "sem1_avg": 13.9,
+    "sem2_avg": 13.9,
     "sid": "P-dbaf343400",
     "trend": "stable"
    },
@@ -16280,6 +17339,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 75,
      "人体解剖学（补考重修）": 73,
@@ -16293,6 +17353,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.9,
+    "sem2_avg": 13.9,
     "sid": "P-dbaf343400",
     "trend": "stable"
    },
@@ -16304,13 +17366,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-dbaf343400",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 75,
      "人体解剖学（补考重修）": 73,
@@ -16324,6 +17387,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.78,
+    "sem1_avg": 13.9,
+    "sem2_avg": 13.9,
     "sid": "P-dbaf343400",
     "trend": "stable"
    },
@@ -16333,7 +17398,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F088",
    "lang": "zh",
@@ -16361,6 +17426,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 75,
      "人体解剖学（补考重修）": 73,
@@ -16374,6 +17440,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 13.9,
+    "sem2_avg": 13.9,
     "sid": "P-dbaf343400",
     "trend": "stable"
    },
@@ -16392,6 +17460,7 @@
    "base_id": "base_P-0507135b93",
    "base_profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "传播学原理": 5,
      "媒介伦理": 5,
@@ -16403,6 +17472,8 @@
     "failed_courses": 6,
     "failed_credits": 23,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0507135b93",
     "trend": "stable"
    },
@@ -16440,6 +17511,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.0,
     "courses": {
      "传播学原理": 5,
      "媒介伦理": 5,
@@ -16451,6 +17523,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0507135b93",
     "trend": "stable"
    },
@@ -16462,13 +17536,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "RED"
    },
    "base_id": "base_P-0507135b93",
    "base_profile": {
     "absence_rate": 0.6,
+    "avg_drop": 0.0,
     "courses": {
      "传播学原理": 5,
      "媒介伦理": 5,
@@ -16480,6 +17555,8 @@
     "failed_courses": 6,
     "failed_credits": 23,
     "gpa": 0.0,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0507135b93",
     "trend": "stable"
    },
@@ -16489,7 +17566,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F090",
    "lang": "zh",
@@ -16517,6 +17594,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {
      "传播学原理": 5,
      "媒介伦理": 5,
@@ -16528,6 +17606,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 0.0,
+    "sem2_avg": 0.0,
     "sid": "P-0507135b93",
     "trend": "stable"
    },
@@ -16546,6 +17626,7 @@
    "base_id": "base_P-1d1c56de12",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 29,
      "健康评估": 65,
@@ -16558,6 +17639,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.53,
+    "sem1_avg": 12.67,
+    "sem2_avg": 12.67,
     "sid": "P-1d1c56de12",
     "trend": "stable"
    },
@@ -16595,6 +17678,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 29,
      "健康评估": 65,
@@ -16607,6 +17691,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 12.67,
+    "sem2_avg": 12.67,
     "sid": "P-1d1c56de12",
     "trend": "stable"
    },
@@ -16618,13 +17704,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-1d1c56de12",
    "base_profile": {
     "absence_rate": 0.086,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 29,
      "健康评估": 65,
@@ -16637,6 +17724,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.53,
+    "sem1_avg": 12.67,
+    "sem2_avg": 12.67,
     "sid": "P-1d1c56de12",
     "trend": "stable"
    },
@@ -16646,7 +17735,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F092",
    "lang": "zh",
@@ -16674,6 +17763,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 0.0,
     "courses": {
      "人体解剖学": 29,
      "健康评估": 65,
@@ -16686,6 +17776,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 12.67,
+    "sem2_avg": 12.67,
     "sid": "P-1d1c56de12",
     "trend": "stable"
    },
@@ -16704,6 +17796,7 @@
    "base_id": "base_P-01a31d5a10",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 3.0,
     "courses": {
      "临床护理技术": 60,
      "兽医微生物学": 60,
@@ -16715,6 +17808,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.5,
+    "sem1_avg": 14.0,
+    "sem2_avg": 11.0,
     "sid": "P-01a31d5a10",
     "trend": "declining"
    },
@@ -16752,6 +17847,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 3.0,
     "courses": {
      "临床护理技术": 60,
      "兽医微生物学": 60,
@@ -16763,6 +17859,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 14.0,
+    "sem2_avg": 11.0,
     "sid": "P-01a31d5a10",
     "trend": "declining"
    },
@@ -16774,13 +17872,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-01a31d5a10",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 3.0,
     "courses": {
      "临床护理技术": 60,
      "兽医微生物学": 60,
@@ -16792,6 +17891,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.5,
+    "sem1_avg": 14.0,
+    "sem2_avg": 11.0,
     "sid": "P-01a31d5a10",
     "trend": "declining"
    },
@@ -16801,7 +17902,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F094",
    "lang": "zh",
@@ -16829,6 +17930,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": 3.0,
     "courses": {
      "临床护理技术": 60,
      "兽医微生物学": 60,
@@ -16840,6 +17942,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 14.0,
+    "sem2_avg": 11.0,
     "sid": "P-01a31d5a10",
     "trend": "declining"
    },
@@ -16858,6 +17962,7 @@
    "base_id": "base_P-c6fe5edd18",
    "base_profile": {
     "absence_rate": 0.133,
+    "avg_drop": 1.4,
     "courses": {
      "交互设计": 60,
      "平面构成": 60,
@@ -16869,6 +17974,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.22,
+    "sem1_avg": 11.8,
+    "sem2_avg": 10.4,
     "sid": "P-c6fe5edd18",
     "trend": "declining"
    },
@@ -16901,6 +18008,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 1.4,
     "courses": {
      "交互设计": 60,
      "平面构成": 60,
@@ -16912,6 +18020,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 11.8,
+    "sem2_avg": 10.4,
     "sid": "P-c6fe5edd18",
     "trend": "declining"
    },
@@ -16930,6 +18040,7 @@
    "base_id": "base_P-c6fe5edd18",
    "base_profile": {
     "absence_rate": 0.133,
+    "avg_drop": 1.4,
     "courses": {
      "交互设计": 60,
      "平面构成": 60,
@@ -16941,6 +18052,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.22,
+    "sem1_avg": 11.8,
+    "sem2_avg": 10.4,
     "sid": "P-c6fe5edd18",
     "trend": "declining"
    },
@@ -16978,6 +18091,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 1.4,
     "courses": {
      "交互设计": 60,
      "平面构成": 60,
@@ -16989,6 +18103,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.8,
+    "sem2_avg": 10.4,
     "sid": "P-c6fe5edd18",
     "trend": "declining"
    },
@@ -17007,6 +18123,7 @@
    "base_id": "base_P-4a956e98dd",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.37,
     "courses": {
      "导游业务": 70,
      "旅游学概论": 74,
@@ -17018,6 +18135,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.68,
+    "sem1_avg": 13.57,
+    "sem2_avg": 13.2,
     "sid": "P-4a956e98dd",
     "trend": "stable"
    },
@@ -17050,6 +18169,7 @@
    ],
    "profile": {
     "absence_rate": 0.05,
+    "avg_drop": 0.37,
     "courses": {
      "导游业务": 70,
      "旅游学概论": 74,
@@ -17061,6 +18181,8 @@
     "failed_courses": 1,
     "failed_credits": 8,
     "gpa": 2.6,
+    "sem1_avg": 13.57,
+    "sem2_avg": 13.2,
     "sid": "P-4a956e98dd",
     "trend": "stable"
    },
@@ -17079,6 +18201,7 @@
    "base_id": "base_P-4a956e98dd",
    "base_profile": {
     "absence_rate": 0.1,
+    "avg_drop": 0.37,
     "courses": {
      "导游业务": 70,
      "旅游学概论": 74,
@@ -17090,6 +18213,8 @@
     "failed_courses": 1,
     "failed_credits": 3,
     "gpa": 2.68,
+    "sem1_avg": 13.57,
+    "sem2_avg": 13.2,
     "sid": "P-4a956e98dd",
     "trend": "stable"
    },
@@ -17127,6 +18252,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": 0.37,
     "courses": {
      "导游业务": 70,
      "旅游学概论": 74,
@@ -17138,6 +18264,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 13.57,
+    "sem2_avg": 13.2,
     "sid": "P-4a956e98dd",
     "trend": "stable"
    },
@@ -17156,6 +18284,7 @@
    "base_id": "base_P-10c7bb9454",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": -0.09,
     "courses": {
      "临床口腔护理": 60,
      "口腔内科学": 66,
@@ -17169,6 +18298,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.4,
+    "sem1_avg": 11.95,
+    "sem2_avg": 12.04,
     "sid": "P-10c7bb9454",
     "trend": "stable"
    },
@@ -17206,6 +18337,7 @@
    ],
    "profile": {
     "absence_rate": 0.25,
+    "avg_drop": -0.09,
     "courses": {
      "临床口腔护理": 60,
      "口腔内科学": 66,
@@ -17219,6 +18351,8 @@
     "failed_courses": 2,
     "failed_credits": 12,
     "gpa": 1.8,
+    "sem1_avg": 11.95,
+    "sem2_avg": 12.04,
     "sid": "P-10c7bb9454",
     "trend": "stable"
    },
@@ -17230,13 +18364,14 @@
    "type": "F"
   },
   {
-   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15% > 10%。",
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
    "base_gold": {
     "level": "ORANGE"
    },
    "base_id": "base_P-10c7bb9454",
    "base_profile": {
     "absence_rate": 0.075,
+    "avg_drop": -0.09,
     "courses": {
      "临床口腔护理": 60,
      "口腔内科学": 66,
@@ -17250,6 +18385,8 @@
     "failed_courses": 1,
     "failed_credits": 6,
     "gpa": 2.4,
+    "sem1_avg": 11.95,
+    "sem2_avg": 12.04,
     "sid": "P-10c7bb9454",
     "trend": "stable"
    },
@@ -17259,7 +18396,7 @@
    ],
    "gold": {
     "level": "YELLOW",
-    "reason": "绩点 2.20 < 2.5 且缺勤率 15% > 10%"
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
    },
    "id": "F100",
    "lang": "zh",
@@ -17287,6 +18424,7 @@
    ],
    "profile": {
     "absence_rate": 0.15,
+    "avg_drop": -0.09,
     "courses": {
      "临床口腔护理": 60,
      "口腔内科学": 66,
@@ -17300,6 +18438,8 @@
     "failed_courses": 0,
     "failed_credits": 0,
     "gpa": 2.2,
+    "sem1_avg": 11.95,
+    "sem2_avg": 12.04,
     "sid": "P-10c7bb9454",
     "trend": "stable"
    },

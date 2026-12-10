@@ -10,9 +10,14 @@ LLM 文本通道（llm/client.py）
 1. 默认离线：不构造就不发请求；`configured` 为假时 `complete()` 直接抛错，
    不做「静默退回 mock」—— mock 与 live 的数字必须能区分来源；
 2. 密钥只从环境变量读，不落盘、不进 CSV；
-3. 端点自动补 `/chat/completions`（百炼等兼容端点常只给到 `/v1`）；
+3. 端点自动补 `/chat/completions`（官方与各家兼容端点常只给到 `/v1`）；
 4. TLS 校验证书，不提供关闭通道——端点证书链正常，关校验只会把风险留在代码里；
-5. usage 一律累计服务端返回的 token 数，失败请求也计（可能已计费）。
+5. usage 一律累计服务端返回的 token 数，失败请求也计（可能已计费）；
+6. **思考模式显式关闭**：DeepSeek 官方 `deepseek-flash` 默认开启 thinking，
+   开启后 ① `temperature` 被忽略（本项目靠 temp=0 保可复现）② 推理 token 计入
+   completion（单题成本涨数倍）③ `max_tokens=512` 可能全被推理吃掉、正文被截断。
+   本项目的任务是「按片段给一句话结论」，不需要思维链，所以默认发
+   `{"thinking": {"type": "disabled"}}`。要开就设 `LLM_THINKING=enabled`。
 
 环境变量
 --------
@@ -20,6 +25,7 @@ LLM_ENDPOINT   兼容 /chat/completions 的端点（可只给到 base）
 LLM_MODEL      模型名
 LLM_API_KEY    密钥
 LLM_TIMEOUT    超时秒数，默认 60
+LLM_THINKING   enabled / disabled，默认 disabled（见约束 6）
 """
 
 import json
@@ -31,6 +37,7 @@ import urllib.request
 DEFAULT_LLM_ENDPOINT = (
     "https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
 DEFAULT_LLM_MODEL = "deepseek-v4.1-flash"
+DEFAULT_LLM_THINKING = "disabled"
 
 
 class LLMError(RuntimeError):
@@ -79,6 +86,8 @@ class LLMClient(object):
                                  else os.environ.get("LLM_TIMEOUT", 60))
         except (TypeError, ValueError):
             self.timeout = 60.0
+        self.thinking = (os.environ.get("LLM_THINKING", DEFAULT_LLM_THINKING)
+                         or DEFAULT_LLM_THINKING).strip().lower()
 
         self.calls = 0
         self.failures = 0
@@ -100,10 +109,22 @@ class LLMClient(object):
     def status(self):
         """一行可读状态，供实验入口打印（不含密钥本体）。"""
         key = "(未设置)" if not self.api_key else "已设置（长度 %d）" % len(self.api_key)
-        return "endpoint=%s model=%s key=%s tls=校验证书" % (
-            self.endpoint or "(空)", self.model or "(空)", key)
+        return "endpoint=%s model=%s key=%s thinking=%s tls=校验证书" % (
+            self.endpoint or "(空)", self.model or "(空)", key, self.thinking)
 
     # -- 主入口 -------------------------------------------------------
+    def _send_thinking(self):
+        """是否带 `thinking` 字段：只在 DeepSeek 官方端点或显式设了环境变量时带。
+
+        别家兼容端点（百炼、自建代理、vLLM）见到不认识的字段可能直接 400，
+        所以默认不污染请求体。`LLM_THINKING=enabled` 属显式覆盖，才无条件带。
+        """
+        if self.thinking not in ("enabled", "disabled"):
+            return False
+        if os.environ.get("LLM_THINKING"):
+            return True
+        return "deepseek.com" in (self.endpoint or "")
+
     def complete(self, messages, temperature=0.0, max_tokens=None):
         """
         messages: [{"role": ..., "content": ...}]，返回模型文本。
@@ -121,6 +142,8 @@ class LLMClient(object):
 
         body = {"model": self.model, "messages": messages,
                 "temperature": float(temperature)}
+        if self._send_thinking():
+            body["thinking"] = {"type": self.thinking}
         if max_tokens:
             body["max_tokens"] = int(max_tokens)
         payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
@@ -205,7 +228,11 @@ def build_client():
     """从环境变量造客户端；配置不全返回 (None, 原因)，由调用方显式报错。"""
     client = LLMClient()
     if not client.configured:
-        return None, "缺少环境变量 LLM_ENDPOINT / LLM_MODEL"
+        # 端点与模型都有内置默认值，只有显式设成空串才会走到这里；
+        # 别再说成「缺少环境变量」，那会把排查引到错方向。
+        return None, ("端点或模型名为空（当前 endpoint=%r model=%r）："
+                      "两者未设置时用内置默认值，显式设成空串会覆盖掉默认值"
+                      % (client.endpoint_raw, client.model))
     ok, reason = check_api_key(client.api_key)
     if not ok:
         return None, "LLM_API_KEY 格式异常：%s" % reason

@@ -388,7 +388,11 @@ SYSTEM_PROMPT = (
     "1. 只依据【参考片段】回答，片段里没有的事实一律不说，宁可回答「片段未覆盖，无法作答」；\n"
     "2. 每个结论后用 [片段编号] 标注依据，编号必须来自给出的片段；\n"
     "3. 数值（绩点、挂科门数、缺勤率、阈值）必须与片段完全一致，不得改写或推算；\n"
-    "4. 用中文一句话作答，不解释推理过程。"
+    "4. 用一句话作答，不解释推理过程；\n"
+    "5. 无论问题使用何种语言，答案必须用中文表述，不得出现英文句子或英文开头；"
+    "但课程名、专业名、机构名等专有名词必须原样保留片段中的写法（如 Artificial "
+    "Intelligence），不得译成中文；\n"
+    "6. 直接给出结论，不得复述或转写问题，不得以「用户问」「问题是」开头。"
 )
 
 
@@ -409,7 +413,7 @@ class LLMGenerator(object):
     注入参数。调用失败时抛异常，由实验入口标为该题失败，不静默退回 mock。
     """
 
-    def __init__(self, client=None, max_refs=3, temperature=0.0, max_tokens=256):
+    def __init__(self, client=None, max_refs=3, temperature=0.0, max_tokens=512):
         self.client = client
         self.max_refs = max_refs
         self.temperature = temperature

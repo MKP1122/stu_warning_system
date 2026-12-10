@@ -50,7 +50,7 @@ from search import astar, bfs                                        # noqa: E40
 OUT_DIR = os.path.join(ROOT, "results", "rag")
 RERANK_JSON = os.path.join(OUT_DIR, "rerank.json")
 
-#: 12 维特征；第 8 维是「版本现行」，C5 消融就把它置 0
+#: 12 维特征；第 8 维是「版本现行」，过期条例记 0、现行记 1
 FEATURES = [
     "bm25", "cosine", "bm25_rank", "dense_rank", "type_match", "term_hit",
     "field_completeness", "version_current", "entity_exact", "length",
@@ -96,8 +96,8 @@ def _terms():
 
 
 # ---------------------------------------------------------------- 召回
-def collect_candidates(question, index, dense, doc_graph, single_tower=False,
-                       graph_mode="astar", split=None):
+def collect_candidates(question, index, dense, doc_graph, graph_mode="astar",
+                       split=None):
     """
     返回 (candidates, intent)。
 
@@ -319,8 +319,8 @@ def fit_logistic(samples, all_x, l2=1e-3, steps=900, lr=0.2):
         p = 1.0 / (1.0 + np.exp(-np.clip(Z @ w, -40.0, 40.0)))
         grad = Z.T @ (weights * (p - y)) / n + l2 * w
         w -= lr * grad
-    # 单调先验下限：版本 / 非噪声两维若被相关特征挤到 0，C5 消融会失效。
-    # 这是领域方向约束（过期条例与噪声必须降权），不是从测试集调参。
+    # 单调先验下限：版本 / 非噪声两维若被相关特征挤到 0，过期条例与噪声
+    # 就挡不住了。这是领域方向约束，不是从测试集调参。
     w[7] = max(float(w[7]), 0.15)
     w[10] = max(float(w[10]), 0.15)
     return w, mean, std
@@ -481,8 +481,9 @@ def main(argv=None):
     path = save(model)
     print("重排权重：%s" % path)
     print("  dev 四档：BM25 → Dense → +重排")
-    print("  B 组 dev nDCG@5 0.6762（严格口径），Dense %.4f，+重排 %.4f"
-          % (model["dev_dense"]["ndcg@5"], model["dev_final"]["ndcg@5"]))
+    print("  dev nDCG@5：BM25 %.4f → Dense %.4f → +重排 %.4f"
+          % (model["dev_bm25"]["ndcg@5"], model["dev_dense"]["ndcg@5"],
+             model["dev_final"]["ndcg@5"]))
     return 0
 
 

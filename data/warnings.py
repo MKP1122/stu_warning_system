@@ -15,7 +15,6 @@
   uncertainty_reasoning.py  D-S 识别框架 Θ 与焦元排序
   bayesian_network.py    朴素贝叶斯标签与平局规则
   expert/rules.py        R5 专家风险表
-  app.py / templates/    Web 配色与等级列表
   eval/ · experiments.py  报告里的中文标签
 
 橙级判定（与真实数据集「橙」等价的分档语义）

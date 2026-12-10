@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}评测{% endblock %}
+
+{% block body %}
+<header class="hero">
+  <p class="kicker">第 6 步 · 九组消融</p>
+  <h1>只切开关，走同一条代码路径</h1>
+  <p class="lede">
+    九组共用 <code>pipeline.answer()</code>，差异全在 <code>MODE_SPEC</code> 的六个开关上。
+    指标表与控制台同源，逐题明细落在 <code>results/rag/runs/&lt;组&gt;.json</code>，所以表里任何一格都能点回具体某一题。
+  </p>
+  <div class="chips">
+    <span class="chip chip-source">数据来源 {{ source }}</span>
+    <span class="chip">test 180 题</span>
+    <span class="chip chip-quiet">k = 3 · seed = 7 · 注入率 0.15</span>
+    <span class="chip chip-quiet" id="metricsUpdated">—</span>
+  </div>
+</header>
+
+<main class="wrap stack">
+
+  <section class="card">
+    <div class="card-head">
+      <h2>九组指标</h2>
+      <span class="mono muted" id="metricsMeta"></span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="metricsTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="legend-row">
+      <span>R@5 / nDCG@5 走等价类（同义条款同正类）</span>
+      <span>噪声率按原始文档算</span>
+      <span>检出 F1 取 <code>detected_final</code>，即修正/拒答后的残留</span>
+      <span>CSV 里另有 B_dev / B_live_probe 两行，不混入九组</span>
+    </div>
+    <p class="hint">mock 的幻觉率是按注入率造出来的，只能证明机制有效，不能当模型能力读数；真实模型请看 CSV 的 <code>source=live</code> 行。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>九组只差在哪</h2>
+      <span class="mono muted">pipeline.MODE_SPEC</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="left">组</th>
+            <th class="left">说明</th>
+            <th>检索</th>
+            <th>重排</th>
+            <th>门</th>
+            <th>校验</th>
+            <th>编码器</th>
+            <th>过期降权</th>
+            <th>图扩展</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in mode_specs %}
+          <tr>
+            <td class="left"><span class="mono">{{ m.value }}</span></td>
+            <td class="left">{{ m.label }}</td>
+            <td>{{ m.retrieval }}</td>
+            <td class="{{ 'switch-on' if m.rerank else 'switch-off' }}">{{ '开' if m.rerank else '关' }}</td>
+            <td class="{{ 'switch-on' if m.gate else 'switch-off' }}">{{ '开' if m.gate else '关' }}</td>
+            <td class="{{ 'switch-on' if m.check else 'switch-off' }}">{{ '开' if m.check else '关' }}</td>
+            <td class="{{ 'switch-off' if m.dense != 'trained' else 'switch-on' }}">{{ '训练' if m.dense == 'trained' else '随机' }}</td>
+            <td class="{{ 'switch-on' if m.drop_version else 'switch-off' }}">{{ '关' if m.drop_version else '开' }}</td>
+            <td>{{ 'A* 定向' if m.graph == 'astar' else 'BFS 全展开' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      C3 的「随机」是压根不加载 <code>encoder.npz</code>，不是只关术语包——后者只掉 0.0014，等于没做消融。
+      C5 的「过期降权 关」才是消融方向：把 stale 片段也当现行条款参与排序。
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>按题号回看</h2>
+      <span class="mono muted" id="caseMeta"></span>
+    </div>
+    <div class="row">
+      <label class="field field-inline">
+        <span class="field-label">题号</span>
+        <input id="qid" type="text" placeholder="F033 / D031 / B007">
+      </label>
+      <label class="field field-inline">
+        <span class="field-label">组</span>
+        <select id="group">
+          {% for m in modes %}
+          <option value="{{ m.value }}"{% if m.value == default_mode %} selected{% endif %}>{{ m.value }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button id="lookup" type="button">查询</button>
+    </div>
+    <div id="caseBody" class="case-body">
+      <p class="empty">输入题号看它在某一组的实跑结果：答案、gold、门判决、注入与残留。</p>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block script %}
+<script>
+const $ = (id) => document.getElementById(id);
+
+const METRIC_COLS = [
+  ["run", "组"], ["source", "来源"], ["n", "n"], ["recall@5", "R@5"], ["ndcg@5", "nDCG@5"],
+  ["noise_rate@5", "噪声"], ["L1", "L1"], ["hallucination_rate", "HR"],
+  ["cfr", "CFR"], ["refused_rate", "拒答"], ["detect_final_f1", "检出F1"],
+];
+
+const NUMERIC = ["recall@5", "ndcg@5", "noise_rate@5", "L1", "hallucination_rate",
+                 "cfr", "refused_rate", "detect_final_f1"];
+
+const GROUPS = ["A", "B", "C", "C1", "C2", "C3", "C4", "C5", "C6"];
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
+function num(v, digits) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toFixed(digits) : "—";
+}
+
+function pct(v) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  return Number.isFinite(n) ? (n * 100).toFixed(1) + "%" : "—";
+}
+
+async function fetchJSON(url) {
+  const res = await fetch(url);
+  const data = await res.json().catch(() => ({ error: "响应不是 JSON" }));
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+async function loadMetrics() {
+  try {
+    const d = await fetchJSON("/api/metrics");
+    const rows = d.rows.filter((r) => GROUPS.includes(r.run));
+    if (!rows.length) {
+      $("metricsTable").querySelector("tbody").innerHTML =
+        `<tr><td class="empty">还没有九组数据，先跑 experiments.py。</td></tr>`;
+      return;
+    }
+    $("metricsTable").querySelector("thead").innerHTML =
+      "<tr>" + METRIC_COLS.map(([, label], i) =>
+        `<th class="${i === 0 ? "left" : ""}">${esc(label)}</th>`).join("") + "</tr>";
+    $("metricsTable").querySelector("tbody").innerHTML = rows.map((r) => {
+      const cells = METRIC_COLS.map(([key], i) => {
+        let v = r[key];
+        if (NUMERIC.includes(key)) v = num(v, 3);
+        return `<td class="${i === 0 ? "left mono" : "mono"}" data-col="${esc(key)}">${esc(v === "" ? "—" : v)}</td>`;
+      }).join("");
+      return `<tr data-run="${esc(r.run)}" title="${esc(d.mode_labels[r.run] || "")}">${cells}</tr>`;
+    }).join("");
+    const live = rows.filter((r) => r.source === "live").map((r) => r.run);
+    const text = "更新 " + (d.updated || "—") + (live.length ? " · live：" + live.join(", ") : " · 全部 mock");
+    $("metricsMeta").textContent = live.length ? "含 live：" + live.join(", ") : "全部 mock";
+    $("metricsUpdated").textContent = text;
+  } catch (err) {
+    $("metricsMeta").textContent = "指标读取失败：" + err.message;
+  }
+}
+
+async function lookup() {
+  const qid = $("qid").value.trim();
+  const group = $("group").value;
+  if (!qid) { $("qid").focus(); return; }
+  $("caseBody").innerHTML = `<p class="empty">查询中…</p>`;
+  try {
+    const d = await fetchJSON(`/api/case/${encodeURIComponent(qid)}?group=${encodeURIComponent(group)}`);
+    const f = d.flags || {};
+    const chips = [
+      `<span class="chip chip-mode">${esc(d.type || "?")} 类 · ${esc(d.split || "?")}</span>`,
+      `<span class="chip">${esc(d.id)}</span>`,
+      `<span class="chip chip-quiet">${esc(d.file)}</span>`,
+    ];
+    if (f.refused) chips.push(`<span class="chip chip-bad">拒答</span>`);
+    if (f.revised) chips.push(`<span class="chip chip-warn">已修正</span>`);
+    if (f.is_halluc) chips.push(`<span class="chip chip-warn">注入 ${esc(d.injection)}</span>`);
+    if (f.residual) chips.push(`<span class="chip chip-bad">残留</span>`);
+    else if (f.is_halluc) chips.push(`<span class="chip chip-ok">已消解</span>`);
+    $("caseBody").innerHTML = `
+      <div class="chips" style="margin-bottom:10px">${chips.join("")}</div>
+      <p class="case-q">${esc(d.question)}</p>
+      <dl class="kv">
+        <dt>答案</dt><dd>${esc(d.answer)}</dd>
+        <dt>gold</dt><dd>${esc(d.gold_answer)}</dd>
+        <dt>门</dt><dd class="mono">${esc((d.gate || {}).decision)} · K ${num((d.gate || {}).K, 3)} · OK ${num((d.gate || {}).OK, 3)}</dd>
+        <dt>BN</dt><dd class="mono">${num(d.bn_prob, 3)}</dd>
+        <dt>术语覆盖</dt><dd class="mono">${pct(d.term_coverage)}</dd>
+        <dt>gold 文档</dt><dd class="mono">${esc((d.gold_docs || []).join(", ") || "—")}</dd>
+      </dl>
+      <h3 class="sub">实际引用 ${d.refs.length} 条</h3>
+      <ol class="refs">${d.refs.map((r) => `
+        <li>
+          <div class="ref-head"><span class="ref-title">${esc(r.title || r.doc_id)}</span>
+            <span class="mono muted">${r.noise ? "噪声 " : ""}${esc(r.doc_id)}</span></div>
+          <p class="ref-text">${esc(r.text)}</p>
+        </li>`).join("") || `<li class="empty">该组未检索。</li>`}</ol>`;
+  } catch (err) {
+    $("caseBody").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+  }
+}
+
+$("lookup").addEventListener("click", lookup);
+$("qid").addEventListener("keydown", (e) => { if (e.key === "Enter") lookup(); });
+
+loadMetrics();
+
+// 深链：题库页把题号送过来，/runs?qid=F033
+const deep = new URLSearchParams(location.search);
+if (deep.get("qid")) {
+  $("qid").value = deep.get("qid");
+  if (deep.get("group")) $("group").value = deep.get("group");
+  lookup();
+}
+</script>
+{% endblock %}

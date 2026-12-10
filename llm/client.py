@@ -18,13 +18,16 @@ LLM 文本通道（llm/client.py）
    completion（单题成本涨数倍）③ `max_tokens=512` 可能全被推理吃掉、正文被截断。
    本项目的任务是「按片段给一句话结论」，不需要思维链，所以默认发
    `{"thinking": {"type": "disabled"}}`。要开就设 `LLM_THINKING=enabled`。
+7. **失败自动重试 3 次**：超时/连接中断/5xx 重发；4xx 直接抛（鉴权或参数错，
+   重发无意义）。重试只在「这次请求没成功」时发生，成功路径与单次发送完全一致，
+   因此不影响已跑产物的可比性。
 
 环境变量
 --------
 LLM_ENDPOINT   兼容 /chat/completions 的端点（可只给到 base）
 LLM_MODEL      模型名
 LLM_API_KEY    密钥
-LLM_TIMEOUT    超时秒数，默认 60
+LLM_TIMEOUT    超时秒数，默认 120
 LLM_THINKING   enabled / disabled，默认 disabled（见约束 6）
 """
 
@@ -36,8 +39,14 @@ import urllib.request
 
 DEFAULT_LLM_ENDPOINT = (
     "https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
-DEFAULT_LLM_MODEL = "deepseek-v4.1-flash"
+DEFAULT_LLM_MODEL = "deepseek-v4.1-flash-1017"
 DEFAULT_LLM_THINKING = "disabled"
+
+#: 单次请求的尝试次数与退避基数（秒）。一次 180 题的跑批要 20 分钟以上，
+#: 不该被某一题的瞬时读超时整组废掉：超时的请求服务端多半已丢弃，重发即可。
+#: 4xx（鉴权、参数）不重试——那是配置问题，重发只会把同一个错误再撞一遍。
+RETRY_ATTEMPTS = 3
+RETRY_BACKOFF = 5.0
 
 
 class LLMError(RuntimeError):
@@ -83,9 +92,9 @@ class LLMClient(object):
         self.api_key = (api_key or "").strip()
         try:
             self.timeout = float(timeout if timeout is not None
-                                 else os.environ.get("LLM_TIMEOUT", 60))
+                                 else os.environ.get("LLM_TIMEOUT", 120))
         except (TypeError, ValueError):
-            self.timeout = 60.0
+            self.timeout = 120.0
         self.thinking = (os.environ.get("LLM_THINKING", DEFAULT_LLM_THINKING)
                          or DEFAULT_LLM_THINKING).strip().lower()
 
@@ -154,27 +163,34 @@ class LLMClient(object):
                                      headers=headers, method="POST")
 
         self.calls += 1
-        t0 = time.time()
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            detail = ""
+        for attempt in range(1, RETRY_ATTEMPTS + 1):
+            t0 = time.time()
             try:
-                err = json.loads(exc.read().decode("utf-8", "ignore")).get("error", {})
-                msg = str(err.get("message", ""))
-                code = str(err.get("code", ""))
-                if msg:
-                    detail = " | 服务端：%s%s" % (msg, " (%s)" % code if code else "")
-            except Exception:
-                pass
-            self.failures += 1
-            self.last_error = "HTTP %d: %s%s" % (exc.code, exc.reason, detail)
-            raise LLMError(self.last_error)
-        except Exception as exc:
-            self.failures += 1
-            self.last_error = "%s: %s" % (type(exc).__name__, str(exc)[:220])
-            raise LLMError(self.last_error)
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                detail = ""
+                try:
+                    err = json.loads(exc.read().decode("utf-8", "ignore")).get("error", {})
+                    msg = str(err.get("message", ""))
+                    code = str(err.get("code", ""))
+                    if msg:
+                        detail = " | 服务端：%s%s" % (msg, " (%s)" % code if code else "")
+                except Exception:
+                    pass
+                self.failures += 1
+                self.last_error = "HTTP %d: %s%s" % (exc.code, exc.reason, detail)
+                # 4xx 是配置/鉴权错误，重试只会把同一个错误再发一遍
+                if 400 <= exc.code < 500:
+                    raise LLMError(self.last_error)
+            except Exception as exc:
+                self.failures += 1
+                self.last_error = "%s: %s" % (type(exc).__name__, str(exc)[:220])
+            if attempt < RETRY_ATTEMPTS:
+                time.sleep(RETRY_BACKOFF * attempt)
+        else:
+            raise LLMError("重试 %d 次仍失败：%s" % (RETRY_ATTEMPTS, self.last_error))
 
         self.last_latency = time.time() - t0
         self._accumulate_usage(data)

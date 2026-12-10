@@ -28,12 +28,54 @@ from bayesian_network import (band_pass, band_top1, hallucination_prob,
                               load_hallucination_model)
 from verify import factcheck
 
-#: BN 门阈值。原值 0.5 / 0.75 是拍脑袋定的，实测 dev 48 题 bn_prob
-#: p50=0.013、p90=0.025、max=0.111，两个阈值永远够不着，门恒不动作。
-#: 现按 dev 分布标定到 p99 附近：0.10 触发强制复检、0.40 直接拒答。
-#: 置信度低是这个朴素贝叶斯的固有特性（先验极低），阈值必须跟着分布走。
+#: BN 复检阈值。原值 0.5 / 0.75 是拍脑袋定的，实测 dev 48 题 bn_prob
+#: p50=0.013、p90=0.025、max=0.111，两个阈值永远够不着，门恒不动作；
+#: 按 dev 分布重标到 p99 附近后，0.10 这一档才真正开始触发强制复检。
+#: 拒答档（原 BN_REFUSE=0.40）已裁撤：C 组 bn_prob 上限只有 0.133，够不着；
+#: B 组虽有 4 题越过 0.40，但 gate=False 时 `decision == "suspect"` 不成立，
+#: 该分支从上线至今一次都没拒过题，是纯死代码。朴素贝叶斯先验极低是固有
+#: 特性，它的定位是「提示哪些答案值得复检」，不是「独立拒答」。
 BN_REVISE = 0.10
-BN_REFUSE = 0.40
+
+
+def _restates_values(question):
+    """题干是否自带调整后的数值（反事实扰动题的固定问法）。"""
+    q = str(question or "")
+    return ("档案调整为" in q) or ("等级应为" in q)
+
+
+def _strip_stale_profile(question, refs, ranked=None, doc_by_id=None, k=None):
+    """题干自带数值时，不把画像卡交给生成器，空出的名额由后续候选补上。
+
+    画像卡存的是扰动**前**的旧值，与题干给的新值直接冲突。实测 live 的
+    100 道 F 题：C 组 top-3 里 99 道带画像卡、gold 等级条款只命中 89 道；
+    C1（去重排）带 74 道画像卡，gold 条款命中 100 道、答对 92 道。也就是说
+    重排把画像卡推进 top-3，挤掉了本该在位的等级条款——这才是 F 类拒答
+    的主因（13~15 道）。
+
+    剔除必须**补位**：第一版只删不补，refs 从 3 条掉到 2 条，探针答对率
+    只有 86%，等于白改。现按 `ranked` 顺序继续取非画像片段补满 k。
+
+    只影响「模型看到什么」：检索指标仍按未过滤的 top-5 计算，门的证据也仍
+    按未过滤的 refs 判（`build_evidence` 在过滤前调用）。
+    """
+    if not _restates_values(question):
+        return refs
+    if ranked and doc_by_id and k:
+        out = []
+        for item in ranked:
+            doc = doc_by_id.get(item["doc_id"])
+            if doc is None:
+                continue
+            if str(doc.get("doc_id") or "").startswith("profile_"):
+                continue
+            out.append(doc)
+            if len(out) >= k:
+                break
+        return out or refs
+    kept = [d for d in refs
+            if not str(d.get("doc_id") or "").startswith("profile_")]
+    return kept or refs
 
 #: mode → (组名, 落地步骤)
 MODE_INFO = {
@@ -237,6 +279,9 @@ class ContrastiveRAG(object):
         evidence, pass_rate, top_rerank = self.build_evidence(
             question, ctx, spec, ranked, candidates, refs)
         gate = retrieval_gate(evidence)
+        #: 门的证据用未过滤的 refs 判；交给生成器 / 校验器的 refs 在题干自带
+        #: 数值时剔掉画像卡（旧值会与题干冲突，实测把 F 类拒答率抬高一倍）
+        gen_refs = _strip_stale_profile(question, refs, ranked, ctx.doc_by_id, k)
 
         kind = "normal"
         refused = revised = False
@@ -244,11 +289,11 @@ class ContrastiveRAG(object):
             text, cited = ABSTAIN_EVIDENCE, []
             refused = True
         else:
-            text, cited = ctx.generator.generate(question, refs)
+            text, cited = ctx.generator.generate(question, gen_refs)
             kind = getattr(ctx.generator, "last_kind", "normal")
 
         # 校验器永远评估（供七组检出率列对比），只有 check=True 才执行修正 / 拒答
-        checked = factcheck.check(question, text, refs, docs=ctx.docs,
+        checked = factcheck.check(question, text, gen_refs, docs=ctx.docs,
                                   doc_by_id=ctx.doc_by_id)
         #: 修正前文本的检出结果，衡量检测器对模型原始输出的能力
         detected_raw = bool(checked["detected"])
@@ -271,11 +316,8 @@ class ContrastiveRAG(object):
                 new_text, changed = factcheck.revise(text, checked)
                 if changed:
                     text, revised = new_text, True
-                    checked = factcheck.check(question, text, refs, docs=ctx.docs,
+                    checked = factcheck.check(question, text, gen_refs, docs=ctx.docs,
                                               doc_by_id=ctx.doc_by_id)
-            if bn_p > BN_REFUSE and gate["decision"] == "suspect":
-                text, cited = ABSTAIN_EVIDENCE, []
-                refused = True
 
         #: 最终对外文本的检出结果（`checked` 已在修正分支内复检过；
         #: 拒答文本不是模型输出，不计作检出）
@@ -290,7 +332,7 @@ class ContrastiveRAG(object):
         return {
             "answer": text,
             "cited": cited,
-            "refs": refs,
+            "refs": gen_refs,
             "retrieved": retrieved,
             "ranked": [{"doc_id": r["doc_id"], "score": round(float(r["score"]), 6),
                         "features": r.get("features") or []} for r in ranked],

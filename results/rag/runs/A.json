@@ -31834,8 +31834,8 @@
     "recall@5": 0.0
    }
   },
-  "cfr": 0.0909,
-  "cfr_n": 11,
+  "cfr": 0.01,
+  "cfr_n": 100,
   "cite_precision": 0.0,
   "detect": {
    "F1": 1.0,

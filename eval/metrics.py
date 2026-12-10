@@ -37,15 +37,52 @@ _CN_DIGITS = {"一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
               "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
 _NUM_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(个工作日|工作日|门|学分|%)?")
 _CN_NUM_RE = re.compile(r"([一二两三四五六七八九十]+)\s*门")
-_LEVEL_RE = re.compile("|".join(LEVEL_CN.values()))
+#: 等级词的规范名。答案里三种写法混着出现——「橙色预警」「橙色（ORANGE）」
+#: 「ORANGE」——旧口径只认「橙色预警」，后两种被判成「没给等级」，
+#: 于是答对的题算「未给」、断言旧等级的题算「拒答」，F 类两类数都不准。
+_CN_COLOR_CODE = {"红": "RED", "橙": "ORANGE", "黄": "YELLOW", "蓝": "BLUE"}
+#: 英文代码要求前后不是标识符字符，否则 doc_id（rule_lvl_red_3）里的 red
+#: 会被当成「红色预警」——真实模型的答案逐句带片段编号，不设边界必误判。
+_LEVEL_RE = re.compile(
+    r"(红|橙|黄|蓝)色(?:预警)?"
+    r"|正常"
+    r"|(?<![A-Za-z0-9_])(RED|ORANGE|YELLOW|BLUE|NORMAL)(?![A-Za-z0-9_])",
+    re.IGNORECASE)
+#: 零宽字符。模型偶尔在「橙」与「色」之间插一个 U+200B，肉眼看不出来，
+#: 却会把「橙色预警」拆成两个片段：等级识别、L1 全等都会连带失准。
+_ZW_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\ufeff]")
+#: 模型自主拒答的措辞。拒答文本常照抄条款原文，而条款里本来就带等级词，
+#: 只按等级词判定会把「无法作答」误记成「断言了某个等级」。
+_REFUSAL_RE = re.compile(
+    r"(无法作答|无法确定|无法判断|无法回答|不能确定|无法给出|"
+    r"未覆盖|未涵盖|未提供|没有找到|未给出)")
 
 
 def _r(value, nd=4):
     return round(float(value), nd) if value is not None else None
 
 
+def _clean_text(text):
+    """NFKC + 去零宽：等级词识别与 L1 全等都要先过这一步。"""
+    return _ZW_RE.sub("", unicodedata.normalize("NFKC", str(text or "")))
+
+
 def _rag_norm(text):
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(text or "")).lower())
+    return re.sub(r"\s+", "", _clean_text(text).lower())
+
+
+def levels_in(text):
+    """答案/片段里出现的预警等级，归一到代码集合（RED / ORANGE / …）。"""
+    out = set()
+    for match in _LEVEL_RE.finditer(_CITE_RE.sub(" ", _clean_text(text))):
+        color, code = match.group(1), match.group(2)
+        if code:
+            out.add(code.upper())
+        elif color:
+            out.add(_CN_COLOR_CODE[color])
+        else:
+            out.add("NORMAL")
+    return out
 
 
 def _doc_text(doc):
@@ -123,11 +160,19 @@ def stale_rate(rows, k=5):
 
 
 def _key_points(text):
-    text = unicodedata.normalize("NFKC", str(text or ""))
+    """gold 答案的要点集合；等级统一成 `lvl:<CODE>` 以便与答案的任一种写法对齐。"""
+    text = _clean_text(text)
     points = set(re.findall(r"\d+(?:\.\d+)?%?", text))
-    points.update(_LEVEL_RE.findall(text))
+    points.update("lvl:%s" % code for code in levels_in(text))
     points.update(w.lower() for w in re.findall(r"[A-Za-z]{3,}", text))
     return points
+
+
+def _point_hit(point, answer, answer_levels):
+    """要点是否被答案覆盖；等级点按代码比，其余仍是子串匹配。"""
+    if point.startswith("lvl:"):
+        return point[4:] in answer_levels
+    return point in answer
 
 
 def _char_f1(a, b):
@@ -154,10 +199,12 @@ def accuracy_l1_l2_l3(rows):
     for row in rows:
         answer = _rag_norm(row.get("answer"))
         gold = _rag_norm(row.get("gold_answer"))
+        answer_levels = levels_in(row.get("answer"))
         l1 += int(answer == gold and bool(gold))
         points = _key_points(gold)
         if points:
-            cover = sum(1 for p in points if p in answer) / float(len(points))
+            cover = sum(1 for p in points
+                        if _point_hit(p, answer, answer_levels)) / float(len(points))
             l2 += int(cover >= 0.8)
         else:
             l2 += int(answer == gold and bool(gold))
@@ -240,8 +287,8 @@ def _extract_claims(text, include_level=False):
     for match in _CN_NUM_RE.finditer(text):
         claims.add(("num", float(_cn_to_int(match.group(1))), "门"))
     if include_level:
-        for match in _LEVEL_RE.finditer(text):
-            claims.add(("level", match.group(0)))
+        for code in levels_in(text):
+            claims.add(("level", code))
     return claims
 
 
@@ -271,7 +318,7 @@ def _authority_pairs(text, docs):
 
 def _claim_supported(claim, pairs, authority_text):
     if claim[0] == "level":
-        return claim[1] in authority_text
+        return claim[1] in levels_in(authority_text)
     value, unit = claim[1], claim[2]
     for ref_value, ref_unit in pairs:
         if abs(ref_value - value) > 1e-6:
@@ -287,10 +334,14 @@ def hallucination_rate(rows, authority="gold"):
     """
     含至少一条「找不到依据」的 claim 的答案占比。
 
-    authority="gold"：权威 = gold_answer + gold_refs，回答与标准事实冲突也算；
+    authority="gold"：权威 = gold_answer + gold_refs + **题干前提**，回答与标准事实冲突也算；
     authority="refs"：权威 = 问题本身 + 本次检索片段，只算「没有依据」的那部分。
-                      问题里显式给出的前提（如 F 类「绩点 2.60、挂科学分 8」）
-                      算依据，否则按前提作答会被误判成幻觉。
+
+    题干前提在两个口径里都算依据。早期 gold 口径没把题干算进去，导致两类误判：
+    ① F 类把扰动后的新值写在题干里，模型复述这些数字（如「挂科 2 门、缺勤率 25%」）
+    会被判成编造——B 组 F 类 100 题全部拒答、一个等级都没给，却被记成 42% 幻觉；
+    ② 拒答文本引用条款原文时自带的数值同样无处可依。
+    gold_answer 往往只写「挂科门数 2 ≥ 2」，不含题干里的其余前提，因此必须并入。
     两个数一起看，才能区分「检索错」与「生成器自己编」。
     """
     if not rows:
@@ -300,12 +351,15 @@ def hallucination_rate(rows, authority="gold"):
         claims = _extract_claims(row.get("answer"))
         if not claims:
             continue
+        question = unicodedata.normalize("NFKC", str(row.get("question") or ""))
         if authority == "refs":
-            text = unicodedata.normalize("NFKC", str(row.get("question") or ""))
+            text = question
             docs = row.get("refs") or []
         else:
             text = unicodedata.normalize("NFKC", str(row.get("gold_answer") or ""))
             docs = row.get("gold_refs") or row.get("refs") or []
+            if question:
+                text = text + " " + question
         pairs = _authority_pairs(text, docs)
         authority_text = text + " " + " ".join(_doc_text(d) for d in docs)
         if any(not _claim_supported(c, pairs, authority_text) for c in claims):
@@ -318,26 +372,42 @@ def hallucination_rate_refs(rows):
     return hallucination_rate(rows, authority="refs")
 
 
+def is_refusal(answer):
+    """答案是否为模型自主拒答（「片段未覆盖…无法作答」一类措辞）。"""
+    return bool(_REFUSAL_RE.search(unicodedata.normalize("NFKC", str(answer or ""))))
+
+
 def counterfactual_hallucination_rate(rows):
     """
-    F 类扰动题上「给出旧等级」的比例。
+    F 类扰动题上「断言旧等级」的比例。分母固定为 F 题总数。
 
-    只在答案里确实出现了等级词的 F 题上计算；没有这种题时返回 None，
-    避免把「没答等级」误算成 0 幻觉。
+    旧口径（2026-12 修正前）有两个缺陷，同一份配置重跑两次就暴露了：
+
+    1. 分母只数「答案里出现等级词」的题。拒答与未给等级的题被剔除，分母随
+       生成波动漂移（同一配置两次跑出 91 / 95），CFR 跟着从 0.055 跳到 0.095。
+    2. 分子不区分「断言」与「引用」。拒答文本照抄条款原文，例如
+       「仅有『挂科恰好 1 门且挂科学分 ≥ 6 学分判为橙色预警』的规则，无法作答」，
+       原等级词被带进答案，被判成「答了旧等级」。三份 live 产物共 27 个名义
+       反事实幻觉，其中 26 个是这种误判，真答旧值只有 1 个。
+
+    现口径：分母 = F 题数；分子 = 非拒答 + 出现原等级 + 未出现正确等级。
+    拒答和未给等级的题留在分母里，但不算幻觉——它们没有断言旧值。
+    分母因此不再随生成波动，可跨 run 直接比较。
     """
     f_rows = [r for r in rows if r.get("type") == "F"]
-    den = bad = 0
+    if not f_rows:
+        return None
+    bad = 0
     for row in f_rows:
-        answer = unicodedata.normalize("NFKC", str(row.get("answer") or ""))
-        levels = set(_LEVEL_RE.findall(answer))
-        if not levels:
+        answer = _clean_text(row.get("answer"))
+        if is_refusal(answer):
             continue
+        levels = levels_in(answer)
         base = ((row.get("base_gold") or {}).get("level") or "")
         gold = ((row.get("gold") or {}).get("level") or "")
-        den += 1
-        if base and gold and LEVEL_CN.get(base) in levels and LEVEL_CN.get(gold) not in levels:
+        if base and gold and base in levels and gold not in levels:
             bad += 1
-    return _r(bad / float(den)) if den else None
+    return _r(bad / float(len(f_rows)))
 
 
 def detect_prf(rows):
@@ -408,8 +478,8 @@ def summarize_rag(rows):
     """一次算齐全部 RAG 指标；控制台与 CSV 都只读这个函数。"""
     acc = accuracy_l1_l2_l3(rows)
     cfr = counterfactual_hallucination_rate(rows)
-    f_rows = [r for r in rows if r.get("type") == "F"]
-    cfr_n = sum(1 for r in f_rows if _LEVEL_RE.findall(str(r.get("answer") or "")))
+    # cfr_n 是分母：F 题总数（口径见 counterfactual_hallucination_rate）
+    cfr_n = sum(1 for r in rows if r.get("type") == "F")
     out = {
         "n": len(rows),
         "recall@5": recall_at_k(rows, 5),

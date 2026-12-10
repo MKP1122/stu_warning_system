@@ -39,9 +39,17 @@ TAU_HALLUC = 0.34
 SEMANTIC_CUTOFF = 0.55
 ABSTAIN = "检索到的片段未覆盖该问题，无法作答。"
 
-LEVEL_WORDS = sorted(set(LEVEL_CN.values()), key=len, reverse=True)
-_LEVEL_WORD_TO_CODE = {v: k for k, v in LEVEL_CN.items()}
-_LEVEL_RE = re.compile("|".join(re.escape(w) for w in LEVEL_WORDS))
+_CN_COLOR_CODE = {"红": "RED", "橙": "ORANGE", "黄": "YELLOW", "蓝": "BLUE"}
+#: 等级词三种写法都要认：「橙色预警」「橙色（ORANGE）」「ORANGE」。旧口径只认
+#: 全称，真实模型常写「预警等级为橙色（ORANGE）」，claim 抽不出来就等于不校验。
+#: 英文代码前后不能是标识符字符，否则 doc_id（rule_lvl_red_3）里的 red 会误中。
+_LEVEL_RE = re.compile(
+    r"(红|橙|黄|蓝)色(?:预警)?"
+    r"|正常"
+    r"|(?<![A-Za-z0-9_])(RED|ORANGE|YELLOW|BLUE|NORMAL)(?![A-Za-z0-9_])",
+    re.IGNORECASE)
+#: 零宽字符（模型偶尔插在「橙」与「色」之间），先剥掉再做任何匹配。
+_ZW_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\ufeff]")
 _SID_RE = re.compile(r"P-[0-9a-f]{10}")
 _CITE_RE = re.compile(r"[A-Za-z]+_[A-Za-z0-9_\-]+")
 _LABEL_RE = re.compile(r"[A-Z]{2,}\d+(?:\.\d+)?")
@@ -54,7 +62,7 @@ _KEYS = (("failed_credits", ("挂科学分", "挂科学分")),
 
 
 def _norm(text):
-    return unicodedata.normalize("NFKC", str(text or ""))
+    return _ZW_RE.sub("", unicodedata.normalize("NFKC", str(text or "")))
 
 
 def _clean(text):
@@ -132,14 +140,31 @@ def _is_threshold(text, pos):
     return re.search(r"[<>≤≥]\s*$", text[max(0, pos - 3):pos]) is not None
 
 
+def _level_code(match):
+    """把匹配到的等级词归一成代码；认不出的返回 None。"""
+    color, code = match.group(1), match.group(2)
+    if code:
+        return code.upper()
+    if color:
+        return _CN_COLOR_CODE[color]
+    return "NORMAL"     # 只剩「正常」这一支
+
+
+def _levels_in(text):
+    return {c for c in (_level_code(m) for m in _LEVEL_RE.finditer(_clean(text))) if c}
+
+
 def split_claims(answer):
     """把答案拆成可核验 claim；带句子下标，供 revise 定位。"""
     claims = []
     for idx, sentence in enumerate(_sentences(answer)):
         clean = _clean(sentence)
         for match in _LEVEL_RE.finditer(clean):
+            code = _level_code(match)
+            if code is None:
+                continue
             claims.append({"kind": "level", "raw": match.group(0),
-                           "value": match.group(0), "sentence_idx": idx,
+                           "value": code, "sentence_idx": idx,
                            "text": sentence})
         for match in _NUM_RE.finditer(clean):
             raw = match.group(0)
@@ -243,13 +268,10 @@ def _verify_num(claim, profile, thresholds, qvals, cur_vals, stale_vals, vary):
 
 
 def _verify_level(claim, expected, refs_text, question):
-    word = claim["value"]
+    code = claim["value"]                      # split_claims 已归一成代码
     if expected:
-        code = _LEVEL_WORD_TO_CODE.get(word)
-        if code in expected:
-            return SUPPORT
-        return CONTRADICT
-    if word in refs_text or word in question:
+        return SUPPORT if code in expected else CONTRADICT
+    if code in _levels_in(refs_text) or code in _levels_in(question):
         return SUPPORT
     return UNVERIFIED
 

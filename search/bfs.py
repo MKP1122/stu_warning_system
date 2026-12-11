@@ -104,7 +104,7 @@ def collect(graph, question, hops=3, budget=40, intent=None, use_intent=True):
     第 4 步的 BFS 收集模式：从锚点出发，把 2~3 跳内的片段收进候选。
 
     与上面的路径搜索不同，这里不要求到达单个目标，返回的是
-    [(doc_id, score)]。`use_intent=False` 时退化为全展开（C6 消融）。
+    [(doc_id, score)]。`use_intent=False` 时退化为全展开（C5 消融）。
     """
     return graph.collect(question, hops=hops, budget=budget,
                          intent=intent, use_intent=use_intent)

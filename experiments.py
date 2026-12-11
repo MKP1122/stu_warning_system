@@ -10,8 +10,7 @@
     python experiments.py --groups all                        # 所有已落地组
     python experiments.py --groups B --live --n 40            # 真实模型，需环境变量
 
-组定义见 pipeline.MODE_INFO：A 原生生成 / B BM25 单语 RAG / C 与 C1、C2、C3、C6
-四个消融组（C4 去门、C5 去过期降权在 mock 下与 C 无区分度，已裁撤）。
+组定义见 pipeline.MODE_INFO：A 原生生成 / B BM25 单语 RAG / C 与 C1、C2、C3、C5 四个消融组。
 C 及消融按方案第 4~5 步落地，未落地时明确报缺哪一步，不静默降级成 B。
 
 默认离线 mock（幻觉率是注入参数，只能证明机制有效）；`--live` 走 llm/client.py
@@ -80,12 +79,21 @@ def pick_items(items, n=0, split="test", types=None):
 
 # -- 跑一组 -------------------------------------------------------------
 def run_group(mode, n=0, split="test", types=None, k=3, seed=7,
-              inject_rate=0.15, live=False):
+              inject_rate=0.15, live=False, ids=None):
     qa = load_qa()
     ctx = pipeline.Context(seed=seed, inject_rate=inject_rate, live=live)
     rows = []
+    items = pick_items(qa["items"], n, split, types)
+    if ids:
+        #: 定点探针用（tools/probe_c4_live.py）：只跑指定题号，题号必须存在
+        wanted = set(ids)
+        items = [it for it in items if it["id"] in wanted]
+        missing = wanted - {it["id"] for it in items}
+        if missing:
+            raise SystemExit("题号不存在或不在 split=%s 里：%s"
+                             % (split, ",".join(sorted(missing))))
 
-    for item in pick_items(qa["items"], n, split, types):
+    for item in items:
         try:
             out = pipeline.answer(item["question"], mode, ctx, k,
                                   split=item.get("split") or split)
@@ -304,7 +312,7 @@ def parse_groups(text):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="对比式 RAG 实验入口")
     parser.add_argument("--groups", default="B",
-                        help="组名，逗号分隔：A,B,C,C1,C2,C3,C6 或 all")
+                        help="组名，逗号分隔：A,B,C,C1,C2,C3,C5 或 all")
     parser.add_argument("--n", type=int, default=0, help="取题数，0 表示全取")
     parser.add_argument("--split", default="test", choices=("train", "dev", "test"))
     parser.add_argument("--types", default="", help="只跑指定题型，如 A,B,C,D,E")

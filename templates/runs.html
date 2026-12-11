@@ -78,7 +78,7 @@
     </div>
     <p class="hint">
       C3 的「随机」是压根不加载 <code>encoder.npz</code>，不是只关术语包——后者只掉 0.0014，等于没做消融。
-      C5 的「过期降权 关」才是消融方向：把 stale 片段也当现行条款参与排序。
+      「过期降权 关」的消融方向：把 stale 片段也当现行条款参与排序。
     </p>
   </section>
 
@@ -123,7 +123,7 @@ const METRIC_COLS = [
 const NUMERIC = ["recall@5", "ndcg@5", "noise_rate@5", "L1", "hallucination_rate",
                  "cfr", "refused_rate", "detect_final_f1"];
 
-const GROUPS = ["A", "B", "C", "C1", "C2", "C3", "C4", "C5", "C6"];
+const GROUPS = ["A", "B", "C", "C1", "C2", "C3", "C5"];
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({

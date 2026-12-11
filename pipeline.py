@@ -85,11 +85,10 @@ MODE_INFO = {
     "C1": ("去对比重排", 4),
     "C2": ("去事实一致性校验", 5),
     "C3": ("去编码器训练", 3),
-    "C6": ("BFS 全展开替 A* 定向扩", 5),
+    "C5": ("BFS 全展开替 A* 定向扩展", 5),
 }
 
-#: 七组只切开关（第 6 步要求「各组走同一代码路径」）；消融只留四个：
-#: C4（去门）与 C5（去过期降权）在 mock 下与 C 几乎同分、无区分度，已裁撤。
+#: 七组只切开关（第 6 步要求「各组走同一代码路径」）。
 MODE_SPEC = {
     "A": dict(retrieval="none", rerank=False, gate=False, check=False,
               dense="trained", drop_version=False, drop_terms=False,
@@ -109,7 +108,7 @@ MODE_SPEC = {
     "C3": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
                dense="untrained", drop_version=False, drop_terms=False,
                graph="astar"),
-    "C6": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
+    "C5": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
                dense="trained", drop_version=False, drop_terms=False,
                graph="bfs_full"),
 }

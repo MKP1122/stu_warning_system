@@ -262,7 +262,7 @@ def _read_run(group):
 def _modes():
     """mode 列表从 MODE_SPEC 现取，页面不另写一份开关表。"""
     out = []
-    for mode in ("A", "B", "C", "C1", "C2", "C3", "C6"):
+    for mode in ("A", "B", "C", "C1", "C2", "C3", "C5"):
         if mode not in pipeline.MODE_SPEC:
             continue
         label, step = pipeline.MODE_INFO.get(mode, (mode, 0))

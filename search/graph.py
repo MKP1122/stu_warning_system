@@ -291,7 +291,7 @@ class DocGraph(object):
 
         这是「收集模式」而不是路径搜索：不求到达单个目标，而是把 2~3 跳内
         触达节点上挂着的片段全部收进来。`use_intent=True` 时给意图期望的类型 /
-        关系 / 等级加偏置（A* 意图先验）；`False` 即 BFS 全展开（C6 消融）。
+        关系 / 等级加偏置（A* 意图先验）；`False` 即 BFS 全展开（C5 消融）。
         """
         intent = intent or {}
         types = set(intent.get("types") or [])

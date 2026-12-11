@@ -1,6 +1,6 @@
 {
  "config": {
-  "group": "C6",
+  "group": "C5",
   "inject_rate": 0.15,
   "k": 3,
   "n": 180,
@@ -18,7 +18,7 @@
    "total_tokens": 0
   }
  },
- "label": "C6",
+ "label": "C5",
  "rows": [
   {
    "answer": "2.35",

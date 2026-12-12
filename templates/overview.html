@@ -8,13 +8,13 @@
   <p class="lede">
     以学业预警为试验域：答案里的绩点、挂科门数、缺勤率、等级都有权威值，
     于是「模型说的是不是真的」可以不复用第二个模型来判，而是拿断言去和证据、和规则引擎复算的结果对撞。
-    九组消融只切开关、走同一条代码路径，用来证明每个部件都不是摆设。
+    七组消融只切开关、走同一条代码路径，用来证明每个部件都不是摆设。
   </p>
   <div class="chips">
     <span class="chip chip-source">数据来源 {{ source }}</span>
     <span class="chip">{{ doc_count }} 个片段</span>
     <span class="chip">{{ item_count }} 道题</span>
-    <span class="chip">9 组实验</span>
+    <span class="chip">7 组实验</span>
     <span class="chip chip-quiet">k = 3 · seed = 7 · 注入率 0.15</span>
   </div>
 </header>
@@ -61,7 +61,7 @@
     </div>
     <p class="hint">
       第 6 步用四源证据做 D-S 合成，判「可信 / 可疑 / 不可用」；第 8 步三值判定
-      SUPPORT / CONTRADICT / UNVERIFIED，冲突句替换或删除，删空即拒答。九组只切第 3~8 步的开关。
+      SUPPORT / CONTRADICT / UNVERIFIED，冲突句替换或删除，删空即拒答。七组只切第 3~8 步的开关。
     </p>
   </section>
 
@@ -120,7 +120,7 @@
       <div class="finding">
         <span class="finding-h">门重标后的误拒率</span>
         <span class="finding-v" id="fRefuse">—</span>
-        <p class="finding-p">按 ROC 工作点扫出的阈值（K&gt;0.30 且 OK&lt;0.75 才拒答），不再落在分布外导致九组全 0。</p>
+        <p class="finding-p">按 ROC 工作点扫出的阈值（K&gt;0.30 且 OK&lt;0.75 才拒答），不再落在分布外导致七组全 0。</p>
       </div>
     </div>
   </section>
@@ -144,7 +144,7 @@
       </a>
       <a class="entry" href="/runs">
         <div class="entry-h"><span>评测</span><span class="arrow">→</span></div>
-        <p class="entry-p">九组指标、每组的开关组合、逐题回看某组的实跑结果。</p>
+        <p class="entry-p">七组指标、每组的开关组合、逐题回看某组的实跑结果。</p>
       </a>
     </div>
   </section>

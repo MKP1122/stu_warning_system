@@ -3,10 +3,10 @@
 
 {% block body %}
 <header class="hero">
-  <p class="kicker">第 6 步 · 九组消融</p>
+  <p class="kicker">第 6 步 · 七组消融</p>
   <h1>只切开关，走同一条代码路径</h1>
   <p class="lede">
-    九组共用 <code>pipeline.answer()</code>，差异全在 <code>MODE_SPEC</code> 的六个开关上。
+    七组共用 <code>pipeline.answer()</code>，差异全在 <code>MODE_SPEC</code> 的六个开关上。
     指标表与控制台同源，逐题明细落在 <code>results/rag/runs/&lt;组&gt;.json</code>，所以表里任何一格都能点回具体某一题。
   </p>
   <div class="chips">
@@ -21,7 +21,7 @@
 
   <section class="card">
     <div class="card-head">
-      <h2>九组指标</h2>
+      <h2>七组指标</h2>
       <span class="mono muted" id="metricsMeta"></span>
     </div>
     <div class="table-wrap">
@@ -34,14 +34,14 @@
       <span>R@5 / nDCG@5 走等价类（同义条款同正类）</span>
       <span>噪声率按原始文档算</span>
       <span>检出 F1 取 <code>detected_final</code>，即修正/拒答后的残留</span>
-      <span>CSV 里另有 B_dev / B_live_probe 两行，不混入九组</span>
+      <span>CSV 里另有 B_dev / B_live 两行，不混入七组</span>
     </div>
     <p class="hint">mock 的幻觉率是按注入率造出来的，只能证明机制有效，不能当模型能力读数；真实模型请看 CSV 的 <code>source=live</code> 行。</p>
   </section>
 
   <section class="card">
     <div class="card-head">
-      <h2>九组只差在哪</h2>
+      <h2>七组只差在哪</h2>
       <span class="mono muted">pipeline.MODE_SPEC</span>
     </div>
     <div class="table-wrap">
@@ -55,7 +55,6 @@
             <th>门</th>
             <th>校验</th>
             <th>编码器</th>
-            <th>过期降权</th>
             <th>图扩展</th>
           </tr>
         </thead>
@@ -69,7 +68,6 @@
             <td class="{{ 'switch-on' if m.gate else 'switch-off' }}">{{ '开' if m.gate else '关' }}</td>
             <td class="{{ 'switch-on' if m.check else 'switch-off' }}">{{ '开' if m.check else '关' }}</td>
             <td class="{{ 'switch-off' if m.dense != 'trained' else 'switch-on' }}">{{ '训练' if m.dense == 'trained' else '随机' }}</td>
-            <td class="{{ 'switch-on' if m.drop_version else 'switch-off' }}">{{ '关' if m.drop_version else '开' }}</td>
             <td>{{ 'A* 定向' if m.graph == 'astar' else 'BFS 全展开' }}</td>
           </tr>
           {% endfor %}
@@ -77,8 +75,7 @@
       </table>
     </div>
     <p class="hint">
-      C3 的「随机」是压根不加载 <code>encoder.npz</code>，不是只关术语包——后者只掉 0.0014，等于没做消融。
-      「过期降权 关」的消融方向：把 stale 片段也当现行条款参与排序。
+      C3 的「随机」是压根不加载 <code>encoder.npz</code>，与「只关术语包」不是一回事：后者训练出的投影仍在，E 类照样命中。
     </p>
   </section>
 
@@ -156,7 +153,7 @@ async function loadMetrics() {
     const rows = d.rows.filter((r) => GROUPS.includes(r.run));
     if (!rows.length) {
       $("metricsTable").querySelector("tbody").innerHTML =
-        `<tr><td class="empty">还没有九组数据，先跑 experiments.py。</td></tr>`;
+        `<tr><td class="empty">还没有七组数据，先跑 experiments.py。</td></tr>`;
       return;
     }
     $("metricsTable").querySelector("thead").innerHTML =

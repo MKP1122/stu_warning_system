@@ -282,19 +282,18 @@ GATE_THETA = ("OK", "SUSPECT", "BAD")
 _GATE_SET = frozenset(GATE_THETA)
 
 #: 门的判定阈值（`python -m eval.gate_calib` 标定，见 results/rag/gate_calib.json）
+#: 阈值本体已集中到 config/params.py，此处按名导入，数值与原先一致。
 #: 标定方法：dev 造「可答 / 屏蔽 gold」两集，扫 (K, OK) 网格，取误拒 ≤2% 的工作点。
-#: 判据是 `refuse = K > GATE_REFUSE_K and OK < GATE_REFUSE_OK`——**OK 越小才越容易拒**，
+#: 判据本体只有一处：`gate_refuse()`（pipeline 用默认阈值，gate_calib 扫网格时
+#: 传阈值覆盖）。`refuse = K > GATE_REFUSE_K and OK < GATE_REFUSE_OK`——**OK 越小才越容易拒**，
 #: 别把「阈值下调」当成「更容易拒」。dev 人造集上 OK<0.75 拒 37.5%、OK<0.60 拒 29.2%，
 #: 两者误拒预算分别是 2.1% 和 0%（见 results/rag/gate_calib.json 的 scan）。
 #: 真实 test 集（180 题）实测：OK<0.75 触发 2 题、OK<0.60 触发 0 题、OK<0.85 触发 114 题
 #: （F 类 100 题全中）——真实题集几乎没有「该拒」的样本，门只拦得住 F 类的证据冲突。
 #: 2026-12 语料补两学期均分后 OK 信号尾部抬高，test 拒答一度掉到 0；但下调阈值是反方向，
 #: 试过 0.60 后拒答归零，已回滚。
-GATE_SUSPECT_K = 0.40      # dev 可答 K 的 p50 档位：一半的题送强制校验
-GATE_SUSPECT_OK = 0.85     # 可信质量掉到 0.85 以下即标可疑（但还不到拒答）
-GATE_SUSPECT_MASS = 0.45   # 单独由 SUSPECT 质量触发的下限
-GATE_REFUSE_K = 0.30       # 拒答主判据是 OK，K 只要求「存在冲突」
-GATE_REFUSE_OK = 0.75      # 可信质量低于此档才拒答
+from config.params import (GATE_REFUSE_K, GATE_REFUSE_OK, GATE_SUSPECT_K,
+                           GATE_SUSPECT_MASS, GATE_SUSPECT_OK)
 
 
 def _gate_fs(*elems):
@@ -345,6 +344,15 @@ def _gate_belief(m, target):
     return sum(v for B, v in m.items() if B and B.issubset(target))
 
 
+def gate_refuse(K, ok, k_th=GATE_REFUSE_K, ok_th=GATE_REFUSE_OK):
+    """拒答判据的唯一实现：冲突质量高 **且** 可信质量低。
+
+    pipeline 用默认阈值；`eval/gate_calib.py` 在网格上重算时传 k_th / ok_th
+    覆盖，两边读同一条规则，判据改动不会只有一边跟着动。
+    """
+    return bool(K > k_th and ok < ok_th)
+
+
 def retrieval_gate(evidence):
     """
     四源证据融合：双塔分档 / 重排分档 / 术语覆盖率 / 证据链连通性。
@@ -381,7 +389,7 @@ def retrieval_gate(evidence):
 
     # 拒答要同时满足「冲突高」与「可信质量低」；只看 K 会把 top1 已经正确、
     # 但术语覆盖偏低的题（B/E 类）误杀。
-    refuse = bool(K > GATE_REFUSE_K and bet["OK"] < GATE_REFUSE_OK)
+    refuse = gate_refuse(K, bet["OK"])
     if refuse:
         decision = "unusable"
     elif (K > GATE_SUSPECT_K or bet["SUSPECT"] >= GATE_SUSPECT_MASS

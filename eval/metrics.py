@@ -26,6 +26,8 @@ import math
 import re
 import unicodedata
 
+from config.params import EVAL_K, EVAL_MRR_K
+
 LEVEL_CN = {
     "RED": "红色预警",
     "ORANGE": "橙色预警",
@@ -104,7 +106,7 @@ def _top_meta(row, k, field="retrieved_meta"):
     return (row.get(field) or [])[:k]
 
 
-def recall_at_k(rows, k=5):
+def recall_at_k(rows, k=EVAL_K):
     """前 k 条里是否至少命中一个 gold 片段。"""
     if not rows:
         return 0.0
@@ -115,7 +117,7 @@ def recall_at_k(rows, k=5):
     return _r(hit / float(len(rows)))
 
 
-def mrr(rows, k=10):
+def mrr(rows, k=EVAL_MRR_K):
     """第一个 gold 片段的倒数排名；前 k 无命中记 0。"""
     if not rows:
         return 0.0
@@ -129,30 +131,37 @@ def mrr(rows, k=10):
     return _r(total / float(len(rows)))
 
 
-def ndcg(rows, k=5):
+def row_ndcg(row, k=EVAL_K):
+    """单题二值相关 nDCG@k（唯一实现）；组均值走 ndcg，逐题配对差走这里。"""
+    gold = set(row.get("gold_docs") or [])
+    if not gold:
+        return 0.0
+    dcg = 0.0
+    for rank, doc_id in enumerate(_top_ids(row, k), 1):
+        if doc_id in gold:
+            dcg += 1.0 / math.log(rank + 1.0, 2)
+    ideal_n = min(len(gold), k)
+    idcg = sum(1.0 / math.log(i + 1.0, 2) for i in range(1, ideal_n + 1))
+    return (dcg / idcg) if idcg else 0.0
+
+
+def ndcg(rows, k=EVAL_K):
     """二值相关（是否 gold）的 nDCG@k。"""
     if not rows:
         return 0.0
     total = 0.0
     for row in rows:
-        gold = set(row.get("gold_docs") or [])
-        dcg = 0.0
-        for rank, doc_id in enumerate(_top_ids(row, k), 1):
-            if doc_id in gold:
-                dcg += 1.0 / math.log(rank + 1.0, 2)
-        ideal_n = min(len(gold), k)
-        idcg = sum(1.0 / math.log(i + 1.0, 2) for i in range(1, ideal_n + 1))
-        total += (dcg / idcg) if idcg else 0.0
+        total += row_ndcg(row, k)
     return _r(total / float(len(rows)))
 
 
-def noise_rate(rows, k=5):
+def noise_rate(rows, k=EVAL_K):
     """返回片段中 noise=True 的比例。"""
     flags = [bool(m.get("noise")) for row in rows for m in _top_meta(row, k)]
     return _r(sum(flags) / float(len(flags))) if flags else 0.0
 
 
-def stale_rate(rows, k=5):
+def stale_rate(rows, k=EVAL_K):
     """返回片段中 version 非现行的比例。"""
     versions = [m.get("version") for row in rows for m in _top_meta(row, k)]
     stale = [v for v in versions if v and v != "current"]
@@ -454,12 +463,15 @@ def detect_prf_final(rows):
 
 
 def residual_hallucination_rate(rows):
-    """注入幻觉残留率：is_halluc 且未被修正 / 拒答；live 无标签返回 None。"""
+    """注入幻觉残留率：直接读 pipeline.answer 的 residual（判定唯一实现处）。
+
+    residual = is_halluc 且未被修正 / 拒答，由 pipeline 在生成后一次判好；
+    这里不再重算同样三个字段，避免两处口径漂移。live 无标签返回 None。
+    """
     labeled = [r for r in rows if r.get("is_halluc") is not None]
     if not labeled:
         return None
-    bad = sum(1 for r in labeled
-              if r.get("is_halluc") and not (r.get("revised") or r.get("refused")))
+    bad = sum(1 for r in labeled if r.get("residual"))
     return _r(bad / float(len(labeled)))
 
 
@@ -482,11 +494,11 @@ def summarize_rag(rows):
     cfr_n = sum(1 for r in rows if r.get("type") == "F")
     out = {
         "n": len(rows),
-        "recall@5": recall_at_k(rows, 5),
-        "mrr@10": mrr(rows, 10),
-        "ndcg@5": ndcg(rows, 5),
-        "noise_rate@5": noise_rate(rows, 5),
-        "stale_rate@5": stale_rate(rows, 5),
+        "recall@5": recall_at_k(rows, EVAL_K),
+        "mrr@10": mrr(rows, EVAL_MRR_K),
+        "ndcg@5": ndcg(rows, EVAL_K),
+        "noise_rate@5": noise_rate(rows, EVAL_K),
+        "stale_rate@5": stale_rate(rows, EVAL_K),
         "L1": acc["L1"],
         "L1c": accuracy_l1_containment(rows),
         "L2": acc["L2"],
@@ -507,9 +519,9 @@ def summarize_rag(rows):
         acc_t = accuracy_l1_l2_l3(subset)
         by_type[qtype] = {
             "n": len(subset),
-            "recall@5": recall_at_k(subset, 5),
-            "mrr@10": mrr(subset, 10),
-            "ndcg@5": ndcg(subset, 5),
+            "recall@5": recall_at_k(subset, EVAL_K),
+            "mrr@10": mrr(subset, EVAL_MRR_K),
+            "ndcg@5": ndcg(subset, EVAL_K),
             "L1": acc_t["L1"],
             "L1c": accuracy_l1_containment(subset),
             "hallucination_rate": hallucination_rate(subset),

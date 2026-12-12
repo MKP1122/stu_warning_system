@@ -29,13 +29,14 @@ import re
 import unicodedata
 from collections import Counter
 
+from config.params import TAU_HALLUC
 from data.corpus import LEVEL_CN
 from expert.rules import predict_levels
 from llm.generator import _parse_stated_profile, _vary_pair
 from retrieve.entity_key import sid_of
 
 SUPPORT, CONTRADICT, UNVERIFIED = "SUPPORT", "CONTRADICT", "UNVERIFIED"
-TAU_HALLUC = 0.34
+#: 触发修正的阈值本体见 config/params.py 的 TAU_HALLUC（当前 0.34）
 SEMANTIC_CUTOFF = 0.55
 ABSTAIN = "检索到的片段未覆盖该问题，无法作答。"
 

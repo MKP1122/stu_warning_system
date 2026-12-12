@@ -13,7 +13,7 @@
   data/warnings.py       ← 唯一定义
   resolution_engine.py   归结结论谓词与最严重优先
   uncertainty_reasoning.py  D-S 识别框架 Θ 与焦元排序
-  bayesian_network.py    朴素贝叶斯标签与平局规则
+  reasoning/bn.py        朴素贝叶斯标签与平局规则
   expert/rules.py        R5 专家风险表
   eval/ · experiments.py  报告里的中文标签
 

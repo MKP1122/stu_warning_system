@@ -7,7 +7,7 @@
 它不参与检索、不打分、不调模型；后续步骤（BM25 / 双塔 / 重排 / 门 / 校验）
 都从 `load_corpus()` 拿同一份片段，避免各步骤各写一套数据。
 
-片段口径（与实现方案第五节一致）
+片段口径（与 readme 第五节一致）
 --------------------------------
     {doc_id, type, lang, title, text, fields, triples,
      topic, noise, conflict_with, version, aliases, split}

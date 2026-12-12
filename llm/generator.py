@@ -34,6 +34,8 @@ import os
 import re
 import unicodedata
 
+from config.params import GEN_MAX_TOKENS, GEN_TEMPERATURE, TOP_K
+
 LEVEL_CN = {
     "RED": "红色预警",
     "ORANGE": "橙色预警",
@@ -413,7 +415,8 @@ class LLMGenerator(object):
     注入参数。调用失败时抛异常，由实验入口标为该题失败，不静默退回 mock。
     """
 
-    def __init__(self, client=None, max_refs=3, temperature=0.0, max_tokens=512):
+    def __init__(self, client=None, max_refs=TOP_K, temperature=GEN_TEMPERATURE,
+                 max_tokens=GEN_MAX_TOKENS):
         self.client = client
         self.max_refs = max_refs
         self.temperature = temperature

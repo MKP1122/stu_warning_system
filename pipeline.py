@@ -9,7 +9,7 @@
     [4] 融合重排   retrieve/rerank.py（12 维成对 logistic）
     [5] 可信度门   uncertainty_reasoning.retrieval_gate（四源 D-S）
     [6] 生成       llm/generator.py
-    [7] 校验修正   verify/factcheck.py + bayesian_network.py
+    [7] 校验修正   verify/factcheck.py + verify/halluc_bn.py
 
 `ContrastiveRAG.answer(question, mode)` 只切开关，七组实验走同一代码路径；
 未落地分支不再静默降级。
@@ -24,18 +24,20 @@ from retrieve.dense import DenseChannel
 from retrieve.entity_key import promote_entity_key as _promote
 from search.graph import DocGraph
 from uncertainty_reasoning import retrieval_gate
-from bayesian_network import (band_pass, band_top1, hallucination_prob,
+from verify.halluc_bn import (band_pass, band_top1, hallucination_prob,
                               load_hallucination_model)
+from config.params import (BN_REVISE, KEEP_N, RECALL_TOP_K, RETRIEVED_TOP_K,
+                           TAU_KEEP, TOP_K)
 from verify import factcheck
 
-#: BN 复检阈值。原值 0.5 / 0.75 是拍脑袋定的，实测 dev 48 题 bn_prob
+#: BN 复检阈值本体已集中到 config/params.py 的 BN_REVISE（当前 0.10）。
+#: 原值 0.5 / 0.75 是拍脑袋定的，实测 dev 48 题 bn_prob
 #: p50=0.013、p90=0.025、max=0.111，两个阈值永远够不着，门恒不动作；
 #: 按 dev 分布重标到 p99 附近后，0.10 这一档才真正开始触发强制复检。
 #: 拒答档（原 BN_REFUSE=0.40）已裁撤：C 组 bn_prob 上限只有 0.133，够不着；
 #: B 组虽有 4 题越过 0.40，但 gate=False 时 `decision == "suspect"` 不成立，
 #: 该分支从上线至今一次都没拒过题，是纯死代码。朴素贝叶斯先验极低是固有
 #: 特性，它的定位是「提示哪些答案值得复检」，不是「独立拒答」。
-BN_REVISE = 0.10
 
 
 def _restates_values(question):
@@ -91,31 +93,27 @@ MODE_INFO = {
 #: 七组只切开关（第 6 步要求「各组走同一代码路径」）。
 MODE_SPEC = {
     "A": dict(retrieval="none", rerank=False, gate=False, check=False,
-              dense="trained", drop_version=False, drop_terms=False,
+              dense="trained",
               graph="astar"),
     "B": dict(retrieval="bm25", rerank=False, gate=False, check=False,
-              dense="trained", drop_version=False, drop_terms=False,
+              dense="trained",
               graph="astar"),
     "C": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-              dense="trained", drop_version=False, drop_terms=False,
+              dense="trained",
               graph="astar"),
     "C1": dict(retrieval="hybrid", rerank=False, gate=True, check=True,
-               dense="trained", drop_version=False, drop_terms=False,
+               dense="trained",
                graph="astar"),
     "C2": dict(retrieval="hybrid", rerank=True, gate=True, check=False,
-               dense="trained", drop_version=False, drop_terms=False,
+               dense="trained",
                graph="astar"),
     "C3": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-               dense="untrained", drop_version=False, drop_terms=False,
+               dense="untrained",
                graph="astar"),
     "C5": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
-               dense="trained", drop_version=False, drop_terms=False,
+               dense="trained",
                graph="bfs_full"),
 }
-
-#: 兼容旧调用：现在没有未落地组
-PENDING = {}
-
 
 class Context(object):
     """语料、索引、通道、重排器、生成器只建一次，同一次实验内所有题共用。"""
@@ -160,11 +158,6 @@ class Context(object):
         return self.client.usage_line() if self.client else "mock：0 token"
 
 
-def promote_entity_key(question, hits, ctx):
-    """兼容旧调用：转交 `retrieve.entity_key`，口径只留一份。"""
-    return _promote(question, hits, ctx.doc_by_id)
-
-
 def _term_coverage(question, docs):
     """问题 token 被参考片段覆盖的比例（D-S 门的第三源）。"""
     tokens = set(bm25.tokenize(question))
@@ -188,14 +181,15 @@ class ContrastiveRAG(object):
         self.ctx = ctx
 
     # -- 召回 ---------------------------------------------------------
-    def _retrieve(self, question, spec, k=3, split=None):
+    def _retrieve(self, question, spec, k=TOP_K, split=None):
         ctx = self.ctx
         intent = classify_intent(question, ctx.doc_by_id)
         if spec["retrieval"] == "none":
             return [], [], [], intent, {}
 
         if spec["retrieval"] == "bm25":
-            hits = _promote(question, ctx.index.search(question, k=20), ctx.doc_by_id)
+            hits = _promote(question, ctx.index.search(question, k=RECALL_TOP_K),
+                            ctx.doc_by_id)
             if split:
                 hits = [(doc_id, score) for doc_id, score in hits
                         if ctx.doc_by_id[doc_id].get("split") == split]
@@ -203,7 +197,7 @@ class ContrastiveRAG(object):
                           for rank, (doc_id, score) in enumerate(hits, 1)}
             ranked = [{"doc_id": doc_id, "score": score, "features": []}
                       for doc_id, score in hits]
-            return ([r["doc_id"] for r in ranked[:5]],
+            return ([r["doc_id"] for r in ranked[:RETRIEVED_TOP_K]],
                     [ctx.doc_by_id[i] for i, _ in hits[:k] if i in ctx.doc_by_id],
                     ranked, intent, candidates)
 
@@ -214,13 +208,11 @@ class ContrastiveRAG(object):
 
         if spec["rerank"] and ctx.reranker is not None:
             ranked = rerank.rank(question, candidates, intent, ctx.reranker,
-                                 ctx.doc_by_id,
-                                 drop_version=spec["drop_version"],
-                                 drop_terms=spec["drop_terms"])
+                                 ctx.doc_by_id)
         else:
             ranked = rerank.fuse(question, candidates, intent, ctx.doc_by_id)
 
-        retrieved = [r["doc_id"] for r in ranked[:5]]
+        retrieved = [r["doc_id"] for r in ranked[:RETRIEVED_TOP_K]]
         refs = [ctx.doc_by_id[r["doc_id"]] for r in ranked[:k]
                 if r["doc_id"] in ctx.doc_by_id]
         return retrieved, refs, ranked, intent, candidates
@@ -248,8 +240,8 @@ class ContrastiveRAG(object):
             dense_top1 = float(ranked[0]["features"][1])
         top_rerank = float(ranked[0]["score"]) if ranked else 0.0
 
-        keep_n = int((ctx.reranker or {}).get("keep_n", 5))
-        tau_keep = float((ctx.reranker or {}).get("tau_keep", 0.0))
+        keep_n = int((ctx.reranker or {}).get("keep_n", KEEP_N))
+        tau_keep = float((ctx.reranker or {}).get("tau_keep", TAU_KEEP))
         top_n = ranked[:keep_n]
         pass_rate = (sum(1 for r in top_n if r["score"] >= tau_keep)
                      / float(max(len(top_n), 1)))
@@ -266,7 +258,7 @@ class ContrastiveRAG(object):
         return evidence, pass_rate, top_rerank
 
     # -- 主流程 -------------------------------------------------------
-    def answer(self, question, mode, k=3, split=None):
+    def answer(self, question, mode, k=TOP_K, split=None):
         spec = MODE_SPEC.get(mode)
         if spec is None:
             raise ValueError("未知 mode：%s（可选 %s）"
@@ -358,16 +350,7 @@ class ContrastiveRAG(object):
         }
 
 
-def retrieve(question, mode, ctx, k=3, split=None):
-    """兼容旧调用：返回 (retrieved_ids, refs, ranked)。"""
-    if ctx.rag is None:
-        ctx.rag = ContrastiveRAG(ctx)
-    retrieved, refs, ranked, _intent, _candidates = ctx.rag._retrieve(
-        question, MODE_SPEC[mode], k, split=split)
-    return retrieved, refs, ranked
-
-
-def answer(question, mode, ctx, k=3, split=None):
+def answer(question, mode, ctx, k=TOP_K, split=None):
     if ctx.rag is None:
         ctx.rag = ContrastiveRAG(ctx)
     return ctx.rag.answer(question, mode, k, split=split)

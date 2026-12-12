@@ -18,31 +18,22 @@ import math
 import os
 import random
 
+from eval import metrics as M
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RUNS_DIR = os.path.join(ROOT, "results", "rag", "runs")
 OUT_JSON = os.path.join(ROOT, "results", "rag", "ablation.json")
 
 
-def row_ndcg(row, k=5):
-    gold = set(row.get("gold_docs") or [])
-    if not gold:
-        return 0.0
-    retrieved = (row.get("retrieved") or [])[:k]
-    dcg = sum(1.0 / math.log2(i + 2) for i, doc_id in enumerate(retrieved)
-              if doc_id in gold)
-    ideal = sum(1.0 / math.log2(i + 2) for i in range(min(k, len(gold))))
-    return dcg / ideal if ideal else 0.0
-
-
 def paired_diffs(rows_a, rows_b, k=5):
-    """逐题配对差 a-b；只比较两组都有的题号。"""
+    """逐题配对差 a-b；只比较两组都有的题号。单题 nDCG 走 metrics.row_ndcg。"""
     by_id = {r["id"]: r for r in rows_b}
     diffs = []
     for row in rows_a:
         other = by_id.get(row.get("id"))
         if other is not None:
-            diffs.append(row_ndcg(row, k) - row_ndcg(other, k))
+            diffs.append(M.row_ndcg(row, k) - M.row_ndcg(other, k))
     return diffs
 
 

@@ -42,11 +42,12 @@ ROOT = os.path.dirname(HERE)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from config.params import TOP_K                        # noqa: E402
 from data.qa_rag import load_qa                     # noqa: E402
 from pipeline import MODE_SPEC, Context, ContrastiveRAG  # noqa: E402
 from retrieve import rerank                          # noqa: E402
 from uncertainty_reasoning import (GATE_REFUSE_K, GATE_REFUSE_OK,  # noqa: E402
-                                   GATE_SUSPECT_K, retrieval_gate)
+                                   GATE_SUSPECT_K, gate_refuse, retrieval_gate)
 
 OUT_JSON = os.path.join(ROOT, "results", "rag", "gate_calib.json")
 SPEC = MODE_SPEC["C"]
@@ -65,12 +66,12 @@ def _views(items, ctx, split):
                 q, ctx.index, ctx.dense, ctx.graph, split=split)
             cands = {k: v for k, v in cands.items() if k not in banned}
             ranked = rerank.rank(q, cands, intent, ctx.reranker, ctx.doc_by_id)
-            refs = [ctx.doc_by_id[r["doc_id"]] for r in ranked[:3]
+            refs = [ctx.doc_by_id[r["doc_id"]] for r in ranked[:TOP_K]
                     if r["doc_id"] in ctx.doc_by_id]
             ev, _pass, _top1 = ContrastiveRAG.build_evidence(
                 q, ctx, SPEC, ranked, cands, refs, banned=banned)
             gate = retrieval_gate(ev)
-            top = [r["doc_id"] for r in ranked[:3]]
+            top = [r["doc_id"] for r in ranked[:TOP_K]]
             extra = {
                 "type_cons": _type_consistency(top, ctx.doc_by_id),
                 "purity": _purity(top, ctx.doc_by_id),
@@ -117,13 +118,17 @@ def _pct(xs, q):
 
 
 def _scan(ans, una):
-    """在 (K, OK) 网格上扫拒答工作点：可答误拒率 vs 不可答拒答率。"""
+    """在 (K, OK) 网格上扫拒答工作点：可答误拒率 vs 不可答拒答率。
+
+    判据本体不在这里复写，直接按阈值覆盖调用 uncertainty_reasoning.gate_refuse。
+    """
     rows = []
     for k_th in (0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60):
         for ok_th in (0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90):
             def hit(views):
                 return sum(1 for v in views
-                           if v[1]["K"] > k_th and v[1]["pignistic"]["OK"] < ok_th)
+                           if gate_refuse(v[1]["K"], v[1]["pignistic"]["OK"],
+                                          k_th, ok_th))
             fpr = hit(ans) / float(max(len(ans), 1))
             tpr = hit(una) / float(max(len(una), 1))
             rows.append({"k": k_th, "ok": ok_th, "fpr": round(fpr, 3),
@@ -210,8 +215,8 @@ def calibrate(split="dev", report_split="test"):
             if not views:
                 return None
             return sum(1 for v in views
-                       if v[1]["K"] > work["k"]
-                       and v[1]["pignistic"]["OK"] < work["ok"]) / float(len(views))
+                       if gate_refuse(v[1]["K"], v[1]["pignistic"]["OK"],
+                                      work["k"], work["ok"])) / float(len(views))
 
         holdout = {"split": report_split,
                    "fpr_fact": rate(h_ans), "fpr_all": rate(h_ans, only_fact=False),

@@ -179,7 +179,7 @@ async function showDetail(qid) {
           : ""}
       </div>
       ${d.split === "test" ? "" :
-        `<p class="hint">九组只跑 test 的 180 道题；这道题在 ${esc(d.split)}，所以没有现成的实跑记录，
+        `<p class="hint">七组只跑 test 的 180 道题；这道题在 ${esc(d.split)}，所以没有现成的实跑记录，
          但可以在问答页直接问一次。</p>`}`;
   } catch (err) {
     $("detailBody").innerHTML = `<p class="empty">${esc(err.message)}</p>`;

@@ -38,6 +38,8 @@ ROOT = os.path.dirname(HERE)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from config.params import (BUDGET, FUSE_TOP_K, HOPS, RECALL_TOP_K,  # noqa: E402
+                           RERANK_L2, RERANK_LR, RETRIEVED_TOP_K)
 from data.corpus import load_corpus, load_terms                      # noqa: E402
 from data.qa_rag import load_qa                                      # noqa: E402
 from eval import metrics as M                                        # noqa: E402
@@ -107,23 +109,24 @@ def collect_candidates(question, index, dense, doc_graph, graph_mode="astar",
     intent = classify_intent(question, doc_graph.doc_by_id)
     candidates = {}
 
-    for rank, (doc_id, score) in enumerate(index.search(question, k=20), 1):
+    for rank, (doc_id, score) in enumerate(index.search(question, k=RECALL_TOP_K), 1):
         candidates.setdefault(doc_id, {})["bm25"] = (score, rank)
 
     scores = dense.score(question)
-    top_dense = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:20]
+    top_dense = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:RECALL_TOP_K]
     for rank, (doc_id, score) in enumerate(top_dense, 1):
         candidates.setdefault(doc_id, {})["dense"] = (score, rank)
 
     if graph_mode == "bfs_full":
-        graph_hits = bfs.collect(doc_graph, question, hops=3, budget=40,
+        graph_hits = bfs.collect(doc_graph, question, hops=HOPS, budget=BUDGET,
                                  intent=intent, use_intent=False)
-    elif graph_mode == "bfs":
-        graph_hits = bfs.collect(doc_graph, question, hops=3, budget=40,
-                                 intent=intent, use_intent=True)
+    elif graph_mode == "astar":
+        graph_hits = astar.collect_intent(doc_graph, question, hops=HOPS,
+                                          budget=BUDGET, intent=intent)
     else:
-        graph_hits = astar.collect_intent(doc_graph, question, hops=3, budget=40,
-                                          intent=intent)
+        # 只有这两种取值（MODE_SPEC 的 graph 字段），传错就显式报错，
+        # 不静默退回 A*——否则消融组会悄悄跑成同一套逻辑。
+        raise ValueError("未知 graph_mode：%s（只接受 astar / bfs_full）" % graph_mode)
     for doc_id, score in graph_hits:
         candidates.setdefault(doc_id, {})["graph"] = score
 
@@ -191,7 +194,7 @@ def _term_hit(doc, question):
     return hit / float(total) if total else 0.0
 
 
-def features_for(doc, cand, intent, question, drop_version=False, drop_terms=False):
+def features_for(doc, cand, intent, question):
     bm25_score, bm25_rank = cand.get("bm25", (0.0, 0))
     cos, dense_rank = cand.get("dense", (0.0, 0))
     return [
@@ -200,9 +203,9 @@ def features_for(doc, cand, intent, question, drop_version=False, drop_terms=Fal
         (1.0 / bm25_rank) if bm25_rank else 0.0,
         (1.0 / dense_rank) if dense_rank else 0.0,
         1.0 if doc.get("type") in (intent.get("types") or set()) else 0.0,
-        0.0 if drop_terms else _term_hit(doc, question),
+        _term_hit(doc, question),
         _field_completeness(doc),
-        0.0 if drop_version else (1.0 if doc.get("version") in (None, "current") else 0.0),
+        1.0 if doc.get("version") in (None, "current") else 0.0,
         _entity_exact(doc, question, intent),
         min(len(_norm(doc.get("text"))) / 300.0, 2.0),
         0.0 if doc.get("noise") else 1.0,
@@ -218,23 +221,21 @@ def score_features(x, model):
     return 1.0 / (1.0 + math.exp(-max(min(z, 40.0), -40.0)))
 
 
-def rank(question, candidates, intent, model, doc_by_id,
-         drop_version=False, drop_terms=False):
+def rank(question, candidates, intent, model, doc_by_id):
     """按重排分排序；返回 [{doc_id, score, features}]，确定性同分按 doc_id。"""
     out = []
     for doc_id, cand in candidates.items():
         doc = doc_by_id.get(doc_id)
         if doc is None:
             continue
-        x = features_for(doc, cand, intent, question,
-                         drop_version=drop_version, drop_terms=drop_terms)
+        x = features_for(doc, cand, intent, question)
         out.append({"doc_id": doc_id, "score": score_features(x, model),
                     "features": x})
     out.sort(key=lambda r: (-r["score"], r["doc_id"]))
     return out
 
 
-def fuse(question, candidates, intent, doc_by_id, k=40):
+def fuse(question, candidates, intent, doc_by_id, k=FUSE_TOP_K):
     """无重排消融（C1）：RRF 融合三路名次 + 实体精确命中加成。"""
     out = []
     for doc_id, cand in candidates.items():
@@ -300,7 +301,7 @@ def _pairs_from_rows(docs, items, index, dense, doc_graph, split="train"):
     return samples, all_x
 
 
-def fit_logistic(samples, all_x, l2=1e-3, steps=900, lr=0.2):
+def fit_logistic(samples, all_x, l2=RERANK_L2, steps=900, lr=RERANK_LR):
     """成对 logistic（RankNet）；初值给可解释先验，避免小样本把符号学翻。"""
     X = np.asarray(all_x, dtype=np.float64)
     mean = X.mean(axis=0)
@@ -326,8 +327,7 @@ def fit_logistic(samples, all_x, l2=1e-3, steps=900, lr=0.2):
     return w, mean, std
 
 
-def _metric_rows(docs, items, index, dense, doc_graph, model, split,
-                 drop_version=False, drop_terms=False):
+def _metric_rows(docs, items, index, dense, doc_graph, model, split):
     doc_by_id = {d["doc_id"]: d for d in docs}
     rows, dense_rows = [], []
     for item in items:
@@ -335,8 +335,7 @@ def _metric_rows(docs, items, index, dense, doc_graph, model, split,
             continue
         candidates, intent = collect_candidates(
             item["question"], index, dense, doc_graph, split=split)
-        ranked = rank(item["question"], candidates, intent, model, doc_by_id,
-                      drop_version=drop_version, drop_terms=drop_terms)
+        ranked = rank(item["question"], candidates, intent, model, doc_by_id)
         rows.append({"id": item["id"], "type": item.get("type"),
                      "question": item["question"],
                      "gold_docs": item.get("doc_ids") or [],
@@ -365,12 +364,13 @@ def _bm25_rows(docs, items, index, split="dev"):
     for item in items:
         if item.get("split") != split:
             continue
-        hits = [(doc_id, score) for doc_id, score in index.search(item["question"], k=20)
+        hits = [(doc_id, score) for doc_id, score in
+                index.search(item["question"], k=RECALL_TOP_K)
                 if doc_by_id[doc_id].get("split") == split]
         rows.append({"id": item["id"], "type": item.get("type"),
                      "question": item["question"],
                      "gold_docs": item.get("doc_ids") or [],
-                     "retrieved": [doc_id for doc_id, _s in hits[:5]]})
+                     "retrieved": [doc_id for doc_id, _s in hits[:RETRIEVED_TOP_K]]})
     return rows
 
 
@@ -386,7 +386,7 @@ def _hybrid_rows(docs, items, index, dense, doc_graph, split="dev"):
         rows.append({"id": item["id"], "type": item.get("type"),
                      "question": item["question"],
                      "gold_docs": item.get("doc_ids") or [],
-                     "retrieved": [r["doc_id"] for r in ranked[:5]]})
+                     "retrieved": [r["doc_id"] for r in ranked[:RETRIEVED_TOP_K]]})
     return rows
 
 

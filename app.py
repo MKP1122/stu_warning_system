@@ -283,7 +283,6 @@ def _mode_specs():
             "gate": bool(spec.get("gate")),
             "check": bool(spec.get("check")),
             "dense": spec.get("dense") or "trained",
-            "drop_version": bool(spec.get("drop_version")),
             # 原始值下发，中文标签交给模板判断，避免这里映射完模板再比一次图标
             "graph": spec.get("graph") or "astar",
         })

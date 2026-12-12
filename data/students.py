@@ -33,9 +33,14 @@
     dataset_level / dataset_level_raw / dataset_reason / outcome
 
 其中 ``gpa / failed_courses / failed_credits / absence_rate / trend`` 是三种
-预警推理方法使用的输入；``courses`` 是各专业真实课程目录（仅详情页展示），
-``sem*``、``dataset_*``、``outcome`` 只作展示与口径对照，不参与推理
-（``outcome`` 是事后标签，泄露会构成作弊）。
+预警推理方法使用的输入；``courses`` 是各专业真实课程目录，只在给 35 名 KG
+学生回填真实分数时被读取（``_restore_kg_courses``），其余学生的目录仅存档备查。
+
+``sem*``、``dataset_*``、``outcome`` 留在原始数据文件里备查，不参与推理，
+也不在任何页面或接口展示（``outcome`` 是事后标签，泄露会构成作弊）；
+其中 ``dataset_level`` 另被 KG 分层抽样用作分档依据（``_select_kg_students``），
+``dataset_level_raw`` 与 ``dataset_reason`` 只存档。仅有 ``sem1_avg / sem2_avg``
+会随画像进语料（``trend`` 的定义依据），``sem*_pass_rate`` 与其余字段无消费方。
 
 ``KG_STUDENTS`` 另带两个字段：``source_courses`` 存档上面的真实课程目录，
 ``courses`` 是图谱口径的选课明细（供 ``data/kg.py`` 生成三元组）。两者含义

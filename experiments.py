@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+from config.params import TOP_K
 from data.qa_rag import load_qa
 from eval import metrics as M
 import pipeline
@@ -78,7 +79,7 @@ def pick_items(items, n=0, split="test", types=None):
 
 
 # -- 跑一组 -------------------------------------------------------------
-def run_group(mode, n=0, split="test", types=None, k=3, seed=7,
+def run_group(mode, n=0, split="test", types=None, k=TOP_K, seed=7,
               inject_rate=0.15, live=False, ids=None):
     qa = load_qa()
     ctx = pipeline.Context(seed=seed, inject_rate=inject_rate, live=live)
@@ -219,27 +220,20 @@ def _csv_row(label, config, summary, stats=None):
 
 
 def sync_metrics_csv():
-    """把 runs/ 下全部明细汇总成一张表，保证 CSV、控制台、明细三者同源。"""
+    """把 runs/ 下全部明细汇总成一张表，保证 CSV、控制台、明细三者同源。
+
+    runs 的读取与组间对比都交给 eval/ablation.py（同一实现），本函数只负责
+    把 summary + 配对统计摊平成 CSV 行。
+    """
     from eval import ablation
 
     os.makedirs(RUNS_DIR, exist_ok=True)
-    loaded, rows = {}, []
-    for name in sorted(os.listdir(RUNS_DIR)):
-        if not name.endswith(".json") or name.startswith("_"):
-            continue
-        with open(os.path.join(RUNS_DIR, name), encoding="utf-8") as f:
-            data = json.load(f)
-        if "config" not in data or "summary" not in data:
-            continue
-        label = data.get("label") or name[:-5]
-        loaded[label] = data
-        rows.append((label, data))
+    loaded = ablation.load_runs(RUNS_DIR)
 
     # 与 B 组逐题配对：nDCG 差 + 1000 次 bootstrap 95% CI + 幻觉 McNemar
     stats = ablation.compare(loaded, base="B")
-    out = [_csv_row(label, data["config"], data["summary"], stats.get(label))
-           for label, data in rows]
-    rows = out
+    rows = [_csv_row(label, data["config"], data["summary"], stats.get(label))
+            for label, data in loaded.items()]
     rows.sort(key=lambda r: r["run"])
     with open(METRICS_CSV, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=COLUMNS)
@@ -316,7 +310,7 @@ def main(argv=None):
     parser.add_argument("--n", type=int, default=0, help="取题数，0 表示全取")
     parser.add_argument("--split", default="test", choices=("train", "dev", "test"))
     parser.add_argument("--types", default="", help="只跑指定题型，如 A,B,C,D,E")
-    parser.add_argument("--k", type=int, default=3, help="送入生成器的参考片段数")
+    parser.add_argument("--k", type=int, default=TOP_K, help="送入生成器的参考片段数")
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--inject-rate", type=float, default=0.15)
     parser.add_argument("--live", action="store_true",
@@ -330,15 +324,8 @@ def main(argv=None):
     if "ALL" in groups:
         groups = list(pipeline.MODE_INFO)
 
-    for mode in groups:
-        if mode in pipeline.PENDING:
-            print("[跳过] %s（%s）未落地：%s"
-                  % (mode, pipeline.MODE_INFO[mode][0], pipeline.PENDING[mode]))
-
     ran = []
     for mode in groups:
-        if mode in pipeline.PENDING:
-            continue
         try:
             summary, rows, config = run_group(mode, args.n, args.split, types,
                                               args.k, args.seed, args.inject_rate,

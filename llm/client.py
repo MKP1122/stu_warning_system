@@ -37,16 +37,17 @@ import time
 import urllib.error
 import urllib.request
 
+from config.params import (GEN_TEMPERATURE, RETRY_ATTEMPTS, RETRY_BACKOFF)
+
 DEFAULT_LLM_ENDPOINT = (
     "https://llm-6lf2g6hiwn653y3o.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
 DEFAULT_LLM_MODEL = "deepseek-v4.1-flash-1017"
 DEFAULT_LLM_THINKING = "disabled"
 
-#: 单次请求的尝试次数与退避基数（秒）。一次 180 题的跑批要 20 分钟以上，
-#: 不该被某一题的瞬时读超时整组废掉：超时的请求服务端多半已丢弃，重发即可。
-#: 4xx（鉴权、参数）不重试——那是配置问题，重发只会把同一个错误再撞一遍。
-RETRY_ATTEMPTS = 3
-RETRY_BACKOFF = 5.0
+#: 单次请求的尝试次数与退避基数（秒）已集中到 config/params.py。一次 180 题的
+#: 跑批要 20 分钟以上，不该被某一题的瞬时读超时整组废掉：超时的请求服务端多半
+#: 已丢弃，重发即可。4xx（鉴权、参数）不重试——那是配置问题，重发只会把同一个
+#: 错误再撞一遍。
 
 
 class LLMError(RuntimeError):
@@ -134,7 +135,7 @@ class LLMClient(object):
             return True
         return "deepseek.com" in (self.endpoint or "")
 
-    def complete(self, messages, temperature=0.0, max_tokens=None):
+    def complete(self, messages, temperature=GEN_TEMPERATURE, max_tokens=None):
         """
         messages: [{"role": ..., "content": ...}]，返回模型文本。
 

@@ -49,6 +49,8 @@
       <h2>八步流水线</h2>
       <span class="mono muted">pipeline.py 是唯一编排入口</span>
     </div>
+    <details class="fold">
+      <summary><span class="fold-open">展开 8 步与关键设计</span><span class="fold-close">收起 8 步与关键设计</span></summary>
     <div class="steps">
       <div class="step"><span class="step-no">01</span><span class="step-name">意图识别</span><span class="step-mod">expert/rules.py</span></div>
       <div class="step"><span class="step-no">02</span><span class="step-name">实体链接</span><span class="step-mod">retrieve/entity_key.py</span></div>
@@ -63,8 +65,11 @@
       第 6 步用四源证据做 D-S 合成，判「可信 / 可疑 / 不可用」；第 8 步三值判定
       SUPPORT / CONTRADICT / UNVERIFIED，冲突句替换或删除，删空即拒答。七组只切第 3~8 步的开关。
     </p>
+    </details>
   </section>
 
+  <details class="fold">
+    <summary><span class="fold-open">语料与题库构成（{{ doc_count }} 片段 / {{ item_count }} 题）</span><span class="fold-close">收起语料与题库构成</span></summary>
   <div class="two-col">
     <section class="card">
       <div class="card-head">
@@ -100,6 +105,7 @@
       <p class="hint">六类分别压测不同能力：事实直取、条款查询、多跳判级、边界扰动、跨语言、反事实上推。</p>
     </section>
   </div>
+  </details>
 
   <section class="card">
     <div class="card-head">
@@ -125,30 +131,6 @@
     </div>
   </section>
 
-  <section class="card">
-    <div class="card-head">
-      <h2>往下看</h2>
-    </div>
-    <div class="entry-grid">
-      <a class="entry" href="/ask">
-        <div class="entry-h"><span>问答</span><span class="arrow">→</span></div>
-        <p class="entry-p">提问、切实验组、看回答附带的四源证据与引用片段。每个回答都能展开它自己的判决。</p>
-      </a>
-      <a class="entry" href="/corpus">
-        <div class="entry-h"><span>语料</span><span class="arrow">→</span></div>
-        <p class="entry-p">520 个片段按类型、主题、语言、版本筛，看正文、结构化字段与三元组。</p>
-      </a>
-      <a class="entry" href="/qa">
-        <div class="entry-h"><span>题库</span><span class="arrow">→</span></div>
-        <p class="entry-p">420 道题按六类分组，看标准答案怎么由规则复算得出，一键送去问答页试跑。</p>
-      </a>
-      <a class="entry" href="/runs">
-        <div class="entry-h"><span>评测</span><span class="arrow">→</span></div>
-        <p class="entry-p">七组指标、每组的开关组合、逐题回看某组的实跑结果。</p>
-      </a>
-    </div>
-  </section>
-
 </main>
 {% endblock %}
 
@@ -160,7 +142,9 @@ const num = (v, d) => (v === null || v === undefined || v === "" || !Number.isFi
 
 fetch("/api/metrics").then((r) => r.json()).then((d) => {
   const rows = d.rows || [];
-  const pick = (g) => rows.find((r) => r.run === g) || {};
+  // 有 live 行就用 live，别把 mock 的幻觉率当结论展示
+  const pick = (g) => rows.find((r) => r.run === g + "_live")
+    || rows.find((r) => r.run === g) || {};
   const C = pick("C"), C3 = pick("C3");
   $("fC").textContent = num(C["ndcg@5"], 3) + " nDCG@5";
   $("fC").title = "R@5 " + num(C["recall@5"], 3);

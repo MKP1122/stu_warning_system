@@ -4,7 +4,7 @@
 
 任务从「判预警等级」换成「答预警问题」，判等级仍由规则引擎做、只用来生成标准答案。
 域数据沿用 4424 名真实学生（UCI #697），检索语料 520 片段、问答集 420 题。
-**交付物是代码与指标，不产出报告、不出图**。
+**交付物是代码与指标**：结论以 `results/rag/metrics.csv` 与逐题明细为准；图由 `eval/figures.py` 从同一份 CSV 重绘，落在 `results/figures/live/`，只服务于评测页，不另出报告。
 
 | 迁移步骤 | 状态 |
 | --- | --- |
@@ -14,7 +14,7 @@
 | 4 混合召回与重排（test nDCG@5 0.949，B 组 0.716） | ✅ 完成 |
 | 5 门与校验（检出 F1 0.812，CFR 0，门按 ROC 工作点重标） | ✅ 完成 |
 | 6 实验编排与落盘（七组无空缺，重跑逐位一致） | ✅ 完成 |
-| 7 页面（`app.py` + 5 页模板 + `base.css`/`pages.css`，问答走真实 pipeline） | ✅ 完成 |
+| 7 页面（`app.py` 装配 + `web/` 四模块 + 6 页模板，问答与工作台都走既有模块） | ✅ 完成 |
 
 ## 二、环境要求
 
@@ -43,31 +43,63 @@ python app.py                    # http://127.0.0.1:8080，mock 生成器
 python app.py --live             # 同上但接真实模型；缺配置启动即报错退出
 ```
 
-页面拆成五个，一个页面一件事：
+页面拆成六个，一个页面一件事：
 
 | 路由 | 页面 | 内容 |
 | --- | --- | --- |
-| `/` | 概览 | 四个规模数字、八步流水线、语料与题目分布、三条结论、四个入口 |
+| `/` | 概览 | 四个规模数字、八步流水线、语料与题目分布、三条主要结论 |
+| `/desk` | 工作台 | 4424 人按规则复算 5 级、五档分布、筛选名单、个案卡（处置建议 / 命中条款）、导出 CSV |
 | `/ask` | 问答 | 提问 + 切实验组 + 回答卡（门证据 / 引用）；mock 下首屏自动跑一条示例，live 不跑（会烧 token） |
 | `/corpus` | 语料 | 520 片段按类型/主题/语言/版本/噪声筛，看正文、结构化字段、三元组、别名 |
 | `/qa` | 题库 | 420 题按六类挑，看 gold 怎么由规则复算得出；test 题可直接送去评测页回看 |
-| `/runs` | 评测 | 七组指标、七组开关对照（MODE_SPEC）、按题号回看某组实跑结果 |
+| `/runs` | 评测 | 七组主指标（8 列，完整 11 列可展开）、总览图 + 六张折叠图、七组开关对照（MODE_SPEC）、按题号回看 |
 
-接口 9 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
-`GET /api/corpus/<doc_id>`、`GET /api/qa`、`GET /api/qa/<qid>`、`GET /api/stats`、`GET /api/health`。
-页面只负责排版，检索/门/校验/指标全在既有模块里，这里不复制任何口径。
+另有两条辅助路由：`/desk/export.csv` 导出当前筛选名单、`/figures/<name>` 出评测图。
+
+接口 11 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
+`GET /api/corpus/<doc_id>`、`GET /api/qa`、`GET /api/qa/<qid>`、`GET /api/stats`、`GET /api/health`、
+`GET /api/desk`、`GET /api/desk/<sid>`。
+页面只负责排版，检索/门/校验/指标/判级全在既有模块里，这里不复制任何口径。
 
 - `experiments.py` 是唯一实验入口（`--groups A,B,C,C1,C2,C3,C5,all` / `--live` / `--tag`），控制台一张表、`results/rag/metrics.csv` 同源、逐题明细落 `results/rag/runs/<run>.json`。
 - 默认离线 mock（幻觉率是注入参数，只能证明机制有效）；`--live` 请求真实模型，配置缺失或调用失败一律显式报错，不退回 mock。CSV 的 `source` 列区分两批数字，不可混读。
+
+### 工作台 `/desk`：批量判级与处置队列
+
+业务侧入口，不进实验链：判级直接调 `resolution_engine.classify_profile`（与问答 gold、实验口径同一个函数），
+只读 `data/students_real.json`，不经过 `pipeline.answer()`、不调模型、不烧 token。全量结果按文件 mtime + size 缓存，
+首次算 4424 人约 60 ms，命中缓存约 0.1 ms。
+
+五档分布（2026-12 口径）：红 1892 / 橙 229 / 黄 295 / 蓝 399 / 正常 1609。规则 6 条，命中取最严重的一条作生效依据：
+
+| 规则 | 等级 | 触发条件 |
+| --- | --- | --- |
+| R1 | 红 | 挂科门数 ≥ 2 |
+| R2 | 红 | 绩点 < 2.5 且缺勤率 > 20%（且不满足 R3） |
+| R3 | 橙 | 挂 1 门且挂科学分 ≥ 6 |
+| R4 | 黄 | 绩点 < 2.5 且（缺勤率 > 10% 或均分下滑） |
+| R5 | 蓝 | 绩点 < 3.0 且（缺勤率 > 10% 或均分下滑） |
+| R6 | 正常 | 以上均未触发 |
+
+名单按「等级严重度 → 挂科门数降序 → 绩点升序 → 学号」排，可按学号/专业/等级筛，单页 120 条；
+`/desk/export.csv` 导出当前筛选的全量（UTF-8 BOM，Excel 直接开）。处置建议是按等级写死的业务动作文本，不是推理结论。
+
+与数据集原标注一致率 2218/4424（50.1%），差异来自口径不同（原标注按二学期通过率/学期均分/欠费），不代表错判；
+个案卡上的「原标注」标签只作对照。
 
 ## 四、目录结构
 
 ```
 student_warning_system/
-├── app.py                   # 第 7 步页面：5 个页面 + 9 个接口，见下表
-├── templates/               # base.html 共用导航，overview / ask / corpus / qa / runs 各一页
+├── app.py                   # 第 7 步页面：装配 Flask + 注册两个蓝图，只解析启动参数
+├── web/                     # 页面与接口的实现（契约见第三节）
+│   ├── store.py             # 语料/题库/指标/学生档案读取 + mtime 缓存 + 工作台判级
+│   ├── context.py           # 推理上下文懒建、页面公共上下文
+│   ├── pages.py             # 页面路由：/ /ask /corpus /qa /runs /desk + 导出 + 图
+│   └── api.py               # 11 个 JSON 接口
+├── templates/               # base.html 共用导航，overview / desk / ask / corpus / qa / runs 各一页
 ├── static/base.css          # 组件层：卡片、表单、标签、表格、门证据条
-├── static/pages.css         # 版面层：问答两栏、概览 KPI、语料/题库分栏
+├── static/pages.css         # 版面层：问答两栏、概览 KPI、语料/题库分栏、工作台分栏
 ├── experiments.py           # 唯一实验入口：七组、--live、CSV/明细落盘
 ├── pipeline.py              # 八步流水线编排：意图 → 实体链接 → 混合召回 → 定向扩展
 │                            #   → 融合重排 → 可信度门 → 生成 → 校验修正
@@ -104,8 +136,11 @@ student_warning_system/
 │   ├── equivalence.py       # 同义条款压等价类
 │   ├── gate_calib.py        # 门阈值标定（可答 / 屏蔽 gold 双集 + ROC 工作点）
 │   ├── tune_lam.py          # λ1 / λ2 网格标定（替代原第 6 步 GA）
-│   └── ablation.py          # 与 B 组逐题配对：nDCG 差 + bootstrap CI + McNemar
-└── results/rag/             # metrics.csv、runs/*.json、encoder.npz、rerank.json、ablation.json
+│   ├── ablation.py          # 与 B 组逐题配对：nDCG 差 + bootstrap CI + McNemar
+│   └── figures.py           # 读 metrics.csv 重绘 7 张图 → results/figures/live/
+└── results/
+    ├── rag/                 # metrics.csv、runs/*.json、encoder.npz、rerank.json、ablation.json
+    └── figures/live/        # fig1~fig7，评测页直接引用，随 metrics.csv 重绘
 ```
 
 ## 五、核心模块与实现落点
@@ -137,7 +172,7 @@ student_warning_system/
 | `avg_drop` | `sem1_avg − sem2_avg`，即 `trend` 的依据：> 0.5 记 `declining` |
 | `name` | 源数据不含姓名，按学号确定性生成脱敏化名 |
 
-`dataset_level`（原表按通过率/学期均分/欠费判的等级）只用于 KG 分层抽样的分档和口径对照，`outcome`（事后标签）只留在原始数据文件备查；两者都绝不进入推理，也不在任何页面或接口展示。`dataset_level_raw`、`dataset_reason`、`study_mode`、`fees_paid`、`admission_grade`、`sem1_pass_rate`、`sem2_pass_rate`、`failed_courses_total` 同理，目前无消费方，保留只为原始映射可追溯。
+`dataset_level`（原表按通过率/学期均分/欠费判的等级）用于 KG 分层抽样的分档，另在工作台里作为「口径对照」显式展示：`/api/desk` 每行带 `dataset_level`，个案卡渲染成「原标注 …」标签、并给出与规则复算的一致率。`outcome`（事后标签）同样只在工作台露出——个案卡一行「事后结果（仅作校验，不参与推理）」、导出 CSV 的「事后结果」列。两者都不进检索语料、不进问答 gold、不进 `pipeline.answer()` 的任何一步，概览/问答/语料/题库/评测五页完全不出现。`dataset_level_raw`、`dataset_reason`、`study_mode`、`fees_paid`、`admission_grade`、`sem1_pass_rate`、`sem2_pass_rate`、`failed_courses_total` 则仍无消费方，保留只为原始映射可追溯。
 
 除压缩后的真实学生表外，语料与题目全部自建：规则 60（15 条等级阈值 + 45 条细则）、培养方案 45（来自 `data/kg.py`）、画像 220、案例 55、噪声 140、术语表 120 行手写；题目 A80/B60/C100 模板生成、D40 人工撰写、E40 术语表轮换、F100 由 test 画像扰动后重算 gold。
 
@@ -434,7 +469,7 @@ python experiments.py --groups B --live --n 40 --tag probe
 
 ## 十一、已知缺口
 
-1. **页面只在 mock 上验过**：`python app.py` 的九个接口都用 mock 跑通（五个页面、七组可切换、片段/题目浏览、题号回看都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。
+1. **页面只在 mock 上验过**：`python app.py` 的十一个接口都用 mock 跑通（六个页面、七组可切换、片段/题目浏览、题号回看、工作台筛选与导出都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。
 2. **门的判据在 F 类上偏低**：反事实题的证据结构是「画像 + 案例 + 条款」，术语覆盖天然低，可信质量与「证据缺失」同档。重标后 test 上只误拒 1 道 F 题，但要让门在 F 类上稳定工作，得换证据源（答案侧冲突），不是调阈值。
 3. **候选证据源两个都无效**：`type_consistency`（AUC 0.465）与 `purity`（AUC 0.501）对「有无答案」没有信息，已记录在 `gate_calib.json`，不要再用。
 4. **λ1 / λ2 对检索没有影响**：`python -m eval.tune_lam` 在 3×3 网格上跑了 9 次 24 轮训练，9 组 dev 指标逐位相同（nDCG 0.9715 / MRR 0.9688 / 无学号 R@5 0.9524，极差 0.0000），只有最优轮次落在 8 / 11 / 24 轮上不同。原第 6 步的 GA 已删除：它要搜的 4 个基因里，τ_keep / keep_n 早被 `rerank.calibrate` 穷举，λ1 / λ2 本身不可分，搜不出东西。

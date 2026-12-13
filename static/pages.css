@@ -283,7 +283,7 @@
 
 .meta-list {
   display: grid;
-  grid-template-columns: 84px 1fr;
+  grid-template-columns: max-content 1fr;
   gap: 5px 12px;
   margin: 0 0 12px;
   font-size: 12.5px;
@@ -385,6 +385,123 @@
 .legend-row span { display: inline-flex; align-items: center; gap: 5px; }
 .legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 
+/* 评测图：PNG 是 200dpi 白底，铺成两列，首图（总览）占整行 */
+.fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 4px; }
+.fig { margin: 0; }
+.fig-grid .fig:first-child { grid-column: 1 / -1; }
+.fig a {
+  display: block;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.fig a:hover { border-color: rgba(233, 69, 96, 0.45); }
+.fig img { display: block; width: 100%; height: auto; }
+.fig figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 7px; }
+.fig-h { font-size: 12.5px; color: var(--text); }
+.fig-p { font-size: 11.5px; color: var(--muted); }
+
+/* ==================================================================
+   折叠区：实验细节默认收起，页面先给结论
+   ================================================================== */
+.fold { margin-top: 4px; }
+.fold > summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: none;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "▸"; font-size: 10px; }
+.fold[open] > summary::before { content: "▾"; }
+.fold .fold-close { display: none; }
+.fold[open] .fold-open { display: none; }
+.fold[open] .fold-close { display: inline; }
+.fold > summary:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+.fold[open] > summary { margin-bottom: 12px; }
+
+/* ==================================================================
+   预警工作台（业务页）
+   ================================================================== */
+.desk-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
+.split-view > * { min-width: 0; }
+.desk-bar-row { display: grid; grid-template-columns: 132px 1fr 96px; align-items: center; gap: 12px; }
+.desk-bar-label { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.desk-bar-track { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.desk-bar-fill { height: 100%; border-radius: 999px; opacity: 0.9; }
+.desk-bar-val { text-align: right; font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+/* 主从布局：两栏各自内部滚动、高度对齐，右侧个案再长也不会把左栏拉出一块空白 */
+.desk-split { --desk-h: clamp(440px, calc(100vh - 170px), 780px); }
+.desk-split > .card { height: var(--desk-h); display: flex; flex-direction: column; }
+.desk-split > .card:first-child .doc-list { flex: 1 1 auto; min-height: 0; max-height: none; }
+/* 滚动条贴边：容器右缘外扩到卡片内边 4px，同时用等量右内边距保持正文位置不变 */
+.desk-split .doc-list,
+.desk-split #detailBody { margin-right: -18px; padding-right: 22px; }
+.desk-split .doc-detail { position: static; min-height: 0; }
+.desk-split #detailBody { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+.lvl-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.desk-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 2px 0 14px;
+}
+.desk-metrics > div {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.desk-metrics span { display: block; font-size: 11px; color: var(--muted); }
+.desk-metrics b { display: block; margin-top: 3px; font-size: 15px; color: var(--text); }
+
+.rule-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rule-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.rule-text { min-width: 0; overflow-wrap: anywhere; }
+.rule-flag { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.rule-hit { color: rgba(233, 236, 243, 0.95); }
+.rule-hit .rule-flag:last-child { color: var(--accent); }
+.rule-miss { color: rgba(151, 161, 179, 0.55); }
+
+.advice {
+  margin: 2px 0 14px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: rgba(233, 69, 96, 0.07);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(233, 236, 243, 0.92);
+}
+
 /* ==================================================================
    窄屏
    ================================================================== */
@@ -397,13 +514,20 @@
   .ask, .guide, .answer { grid-area: auto; }
   .doc-detail { position: static; }
   .doc-list, .q-list { max-height: none; }
+  .desk-split > .card { height: auto; }
+  .desk-split #detailBody { overflow: visible; }
   .q-list { grid-template-columns: 1fr; }
   .dist-row { grid-template-columns: 92px 1fr 62px; }
   .kpi-v { font-size: 24px; }
+  .fig-grid { grid-template-columns: 1fr; }
+  .fig-grid .fig:first-child { grid-column: auto; }
+  .desk-bar-row { grid-template-columns: 126px 1fr 92px; }
+  .desk-metrics { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 620px) {
   .wrap, .ask-grid { padding-left: 18px; padding-right: 18px; }
   .filters { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: repeat(2, 1fr); }
+  .desk-bar-row { grid-template-columns: 126px 1fr 86px; gap: 8px; }
 }

@@ -3,16 +3,16 @@
 
 {% block body %}
 <header class="hero">
-  <p class="kicker">第 6 步 · 七组消融</p>
+  <p class="kicker">七组消融</p>
   <h1>只切开关，走同一条代码路径</h1>
   <p class="lede">
-    七组共用 <code>pipeline.answer()</code>，差异全在 <code>MODE_SPEC</code> 的六个开关上。
-    指标表与控制台同源，逐题明细落在 <code>results/rag/runs/&lt;组&gt;.json</code>，所以表里任何一格都能点回具体某一题。
+    七组共用 <code>pipeline.answer()</code>，差异只在 <code>MODE_SPEC</code> 的六个开关。
+    这里只放区分度高的指标与主证据图，完整表格、其余图表和开关对照都收在下面。
   </p>
   <div class="chips">
     <span class="chip chip-source">数据来源 {{ source }}</span>
     <span class="chip">test 180 题</span>
-    <span class="chip chip-quiet">k = 3 · seed = 7 · 注入率 0.15</span>
+    <span class="chip chip-quiet">k = 3 · seed = 7</span>
     <span class="chip chip-quiet" id="metricsUpdated">—</span>
   </div>
 </header>
@@ -21,7 +21,7 @@
 
   <section class="card">
     <div class="card-head">
-      <h2>七组指标</h2>
+      <h2>七组主指标</h2>
       <span class="mono muted" id="metricsMeta"></span>
     </div>
     <div class="table-wrap">
@@ -30,13 +30,71 @@
         <tbody></tbody>
       </table>
     </div>
-    <div class="legend-row">
-      <span>R@5 / nDCG@5 走等价类（同义条款同正类）</span>
-      <span>噪声率按原始文档算</span>
-      <span>检出 F1 取 <code>detected_final</code>，即修正/拒答后的残留</span>
-      <span>CSV 里另有 B_dev / B_live 两行，不混入七组</span>
+    <p class="hint">
+      主表只留五列有区分度的指标；<code>L1</code> 在 live 恒为 0、检出 F1 全空、R@5 只有 1.000 / 0.956 两档，收进完整表。
+      逐组优先取 live 行，没跑过 live 的组才回落 mock。
+    </p>
+    <details class="fold">
+      <summary><span class="fold-open">展开完整指标表（11 列）</span><span class="fold-close">收起完整指标表</span></summary>
+      <div class="table-wrap">
+        <table class="data-table" id="metricsFull">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="legend-row">
+        <span>R@5 / nDCG@5 走等价类（同义条款同正类）</span>
+        <span>噪声率按原始文档算</span>
+        <span>检出 F1 取 <code>detected_final</code>，即修正/拒答后的残留</span>
+        <span>CSV 里另有 B_dev / B_live 两行，不混入七组</span>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>评测图表</h2>
+      <span class="mono muted">eval/figures.py · 点图看原图</span>
     </div>
-    <p class="hint">mock 的幻觉率是按注入率造出来的，只能证明机制有效，不能当模型能力读数；真实模型请看 CSV 的 <code>source=live</code> 行。</p>
+    {% if figures %}
+    <div class="fig-grid">
+      {% for f in figures[:1] %}
+      <figure class="fig">
+        <a href="/figures/{{ f.src }}" target="_blank" rel="noopener">
+          <img src="/figures/{{ f.src }}" alt="{{ f.title }}" loading="lazy">
+        </a>
+        <figcaption>
+          <span class="fig-h">{{ f.title }}</span>
+          <span class="fig-p">{{ f.note }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="hint">
+      主图是七组四层指标的总览，字小可点开原图；其余六张（消融代价、题型热力图、mock 对照、校验链路、
+      逐题分布、门控分辨率）可按需展开。重新生成执行 <code>python -m eval.figures</code>。
+    </p>
+    {% if figures|length > 1 %}
+    <details class="fold">
+      <summary><span class="fold-open">展开其余 {{ figures|length - 1 }} 张图</span><span class="fold-close">收起其余 {{ figures|length - 1 }} 张图</span></summary>
+      <div class="fig-grid">
+        {% for f in figures[1:] %}
+        <figure class="fig">
+          <a href="/figures/{{ f.src }}" target="_blank" rel="noopener">
+            <img src="/figures/{{ f.src }}" alt="{{ f.title }}" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-h">{{ f.title }}</span>
+            <span class="fig-p">{{ f.note }}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+    {% else %}
+    <p class="empty">还没有图表，先执行 <code>python -m eval.figures</code>。</p>
+    {% endif %}
   </section>
 
   <section class="card">
@@ -44,6 +102,11 @@
       <h2>七组只差在哪</h2>
       <span class="mono muted">pipeline.MODE_SPEC</span>
     </div>
+    <p class="hint">
+      七组跑的是同一个 <code>pipeline.answer()</code>，差别只在 MODE_SPEC 的六个开关：检索入口、重排、门控、校验、编码器、图扩展。
+    </p>
+    <details class="fold">
+      <summary><span class="fold-open">展开七组开关对照表</span><span class="fold-close">收起七组开关对照表</span></summary>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -68,7 +131,7 @@
             <td class="{{ 'switch-on' if m.gate else 'switch-off' }}">{{ '开' if m.gate else '关' }}</td>
             <td class="{{ 'switch-on' if m.check else 'switch-off' }}">{{ '开' if m.check else '关' }}</td>
             <td class="{{ 'switch-off' if m.dense != 'trained' else 'switch-on' }}">{{ '训练' if m.dense == 'trained' else '随机' }}</td>
-            <td>{{ 'A* 定向' if m.graph == 'astar' else 'BFS 全展开' }}</td>
+            <td>{{ '定向扩展' if m.graph == 'astar' else 'BFS 全展开' }}</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -77,6 +140,7 @@
     <p class="hint">
       C3 的「随机」是压根不加载 <code>encoder.npz</code>，与「只关术语包」不是一回事：后者训练出的投影仍在，E 类照样命中。
     </p>
+    </details>
   </section>
 
   <section class="card">
@@ -111,16 +175,39 @@
 <script>
 const $ = (id) => document.getElementById(id);
 
-const METRIC_COLS = [
+// 主表只放有区分度的五列（题型/来源/n 之外）；L1、R@5、噪声、CFR、检出 F1 进完整表
+const COLS_MAIN = [
+  ["run", "组"], ["source", "来源"], ["n", "n"], ["ndcg@5", "nDCG@5"],
+  ["L2", "要点覆盖 L2"], ["cite_precision", "引用精确率"],
+  ["hallucination_rate", "幻觉率 HR"], ["refused_rate", "拒答率"],
+];
+
+const COLS_FULL = [
   ["run", "组"], ["source", "来源"], ["n", "n"], ["recall@5", "R@5"], ["ndcg@5", "nDCG@5"],
   ["noise_rate@5", "噪声"], ["L1", "L1"], ["hallucination_rate", "HR"],
   ["cfr", "CFR"], ["refused_rate", "拒答"], ["detect_final_f1", "检出F1"],
 ];
 
-const NUMERIC = ["recall@5", "ndcg@5", "noise_rate@5", "L1", "hallucination_rate",
-                 "cfr", "refused_rate", "detect_final_f1"];
+const NUMERIC = ["recall@5", "ndcg@5", "noise_rate@5", "L1", "L2", "cite_precision",
+                 "hallucination_rate", "cfr", "refused_rate", "detect_final_f1"];
 
 const GROUPS = ["A", "B", "C", "C1", "C2", "C3", "C5"];
+
+// 每组只留一行：C_live 优先于 C；没跑过 live 的组才回落 mock。
+// metrics.csv 里 live 行带 _live 后缀，这里按下划线前缀归一后对齐 GROUPS 顺序。
+function pickRows(all) {
+  const best = {};
+  (all || []).forEach((r) => {
+    const run = String(r.run || "");
+    const base = run.replace(/_live$/, "");
+    if (!GROUPS.includes(base)) return;
+    const isLive = /_live$/.test(run) || r.source === "live";
+    if (!best[base] || (isLive && !best[base]._live)) {
+      best[base] = Object.assign({ _live: isLive }, r);
+    }
+  });
+  return GROUPS.map((g) => best[g]).filter(Boolean);
+}
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
@@ -147,30 +234,38 @@ async function fetchJSON(url) {
   return data;
 }
 
+function renderTable(tableId, cols, rows) {
+  const table = $(tableId);
+  table.querySelector("thead").innerHTML =
+    "<tr>" + cols.map(([, label], i) =>
+      `<th class="${i === 0 ? "left" : ""}">${esc(label)}</th>`).join("") + "</tr>";
+  table.querySelector("tbody").innerHTML = rows.map((r) => {
+    const cells = cols.map(([key], i) => {
+      let v = r[key];
+      if (key === "run") v = String(v == null ? "" : v).replace(/_live$/, "");
+      else if (NUMERIC.includes(key)) v = num(v, 3);
+      return `<td class="${i === 0 ? "left mono" : "mono"}" data-col="${esc(key)}">${esc(v === "" ? "—" : v)}</td>`;
+    }).join("");
+    return `<tr data-run="${esc(r.run)}" title="${esc((window.__modeLabels || {})[String(r.run).replace(/_live$/, "")] || "")}">${cells}</tr>`;
+  }).join("");
+}
+
 async function loadMetrics() {
   try {
     const d = await fetchJSON("/api/metrics");
-    const rows = d.rows.filter((r) => GROUPS.includes(r.run));
+    const rows = pickRows(d.rows);
     if (!rows.length) {
       $("metricsTable").querySelector("tbody").innerHTML =
         `<tr><td class="empty">还没有七组数据，先跑 experiments.py。</td></tr>`;
       return;
     }
-    $("metricsTable").querySelector("thead").innerHTML =
-      "<tr>" + METRIC_COLS.map(([, label], i) =>
-        `<th class="${i === 0 ? "left" : ""}">${esc(label)}</th>`).join("") + "</tr>";
-    $("metricsTable").querySelector("tbody").innerHTML = rows.map((r) => {
-      const cells = METRIC_COLS.map(([key], i) => {
-        let v = r[key];
-        if (NUMERIC.includes(key)) v = num(v, 3);
-        return `<td class="${i === 0 ? "left mono" : "mono"}" data-col="${esc(key)}">${esc(v === "" ? "—" : v)}</td>`;
-      }).join("");
-      return `<tr data-run="${esc(r.run)}" title="${esc(d.mode_labels[r.run] || "")}">${cells}</tr>`;
-    }).join("");
+    window.__modeLabels = d.mode_labels || {};
+    renderTable("metricsTable", COLS_MAIN, rows);
+    renderTable("metricsFull", COLS_FULL, rows);
     const live = rows.filter((r) => r.source === "live").map((r) => r.run);
-    const text = "更新 " + (d.updated || "—") + (live.length ? " · live：" + live.join(", ") : " · 全部 mock");
-    $("metricsMeta").textContent = live.length ? "含 live：" + live.join(", ") : "全部 mock";
-    $("metricsUpdated").textContent = text;
+    const stamp = "更新 " + (d.updated || "—");
+    $("metricsMeta").textContent = live.length ? live.length + " 组 live" : "全部 mock";
+    $("metricsUpdated").textContent = live.length ? stamp + " · " + live.length + " 组 live" : stamp + " · 全部 mock";
   } catch (err) {
     $("metricsMeta").textContent = "指标读取失败：" + err.message;
   }

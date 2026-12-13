@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}预警工作台{% endblock %}
+
+{% block body %}
+<header class="hero">
+  <p class="kicker">业务 · 学业预警工作台</p>
+  <h1>{{ desk.total }} 名学生按规则复算到 5 级，逐条给处置建议</h1>
+  <p class="lede">
+    判级不另写一套阈值，直接调 <code>resolution_engine.classify_profile</code>——和归结证明器同一份一阶规则。
+    左边筛名单，右边看个案：命中了哪几条、为什么是这个等级、下一步该谁做什么。
+  </p>
+  <div class="chips">
+    <span class="chip">{{ desk.total }} 名学生</span>
+    {% for lv in desk.by_level %}
+    <span class="chip" style="color: {{ lv.color }}; border-color: {{ lv.color }}66">{{ lv.cn }} {{ lv.n }}</span>
+    {% endfor %}
+  </div>
+</header>
+
+<main class="wrap stack">
+
+  <section class="card">
+    <div class="card-head">
+      <h2>等级分布</h2>
+      <span class="mono muted">与数据集自带标注一致 {{ desk.agree }} / {{ desk.total }}（{{ desk.agree_pct }}%）</span>
+    </div>
+    <div class="desk-bars">
+      {% for lv in desk.by_level %}
+      <div class="desk-bar-row">
+        <span class="desk-bar-label" title="{{ lv.label }}">{{ lv.label }}</span>
+        <div class="desk-bar-track">
+          <div class="desk-bar-fill" style="width: {{ lv.pct }}%; background: {{ lv.color }}"></div>
+        </div>
+        <span class="desk-bar-val">{{ lv.n }} · {{ lv.pct }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="hint">
+      百分比为该等级人数占全体学生的比例，条形长度与之一致。一致率偏低不是错判：数据集标注用的是「二学期通过率 / 学期均分 / 欠费」口径，
+      本页用「挂科门数 / 绩点 / 缺勤 / 趋势」口径，两者的差集恰好是需要人工复核的那部分学生。
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>筛名单</h2>
+      <span class="mono muted" id="countLine">—</span>
+    </div>
+    <div class="filters">
+      <label class="field field-search">
+        <span class="field-label">学号 / 专业</span>
+        <input id="dq" type="search" placeholder="例如 U00016，或 护理学">
+      </label>
+      <label class="field">
+        <span class="field-label">预警等级</span>
+        <select id="dlevel">
+          <option value="">全部等级</option>
+          {% for lv in desk.by_level %}
+          <option value="{{ lv.code }}">{{ lv.label }} · {{ lv.n }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">专业</span>
+        <select id="dmajor">
+          <option value="">全部专业</option>
+          {% for name, n in desk.majors %}
+          <option value="{{ name }}">{{ name }} · {{ n }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="filter-foot">
+      <span>名单按严重度排序，同级内挂科多的在前；点一条看个案与处置建议。</span>
+      <button id="exportBtn" class="btn-quiet" type="button">导出当前名单 CSV</button>
+    </div>
+  </section>
+
+  <div class="split-view desk-split">
+    <section class="card">
+      <div class="card-head">
+        <h2>预警名单</h2>
+        <span class="mono muted" id="listMeta"></span>
+      </div>
+      <ul class="doc-list" id="caseList">
+        <li class="empty">加载中…</li>
+      </ul>
+      <p class="hint">学号是脱敏主键，页面不出现姓名。</p>
+    </section>
+
+    <section class="card doc-detail" id="caseDetail">
+      <div class="card-head"><h2>个案</h2></div>
+      <p class="empty" id="detailEmpty">左侧选一名学生。</p>
+      <div id="detailBody" hidden></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>判级口径（5 级 · 最严重优先）</h2>
+      <span class="mono muted">6 条规则 · 与归结知识库同源</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+      <thead>
+        <tr>
+          <th>条款</th>
+          <th class="left">触发条件</th>
+          <th>结论等级</th>
+          <th class="left">处置动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for key, level, text in rules %}
+        <tr>
+          <td class="mono">{{ key }}</td>
+          <td class="left">{{ text }}</td>
+          <td style="color: {{ level_colors[level] }}">{{ level_labels[level] }}</td>
+          <td class="left">{{ advice[level] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      </table>
+    </div>
+    <p class="hint">等级从高到低取第一条命中项；同一学生可能同时满足多条，页面在个案里全部列出并标出「本次生效」的那条。</p>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block script %}
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[c]));
+
+const LEVELS = {{ desk.by_level|tojson }};
+const LEVEL_MAP = Object.fromEntries(LEVELS.map((l) => [l.code, l]));
+const DS_LEVEL = { RED: "红", ORANGE: "橙", YELLOW: "黄", BLUE: "蓝", NORMAL: "正常" };
+let activeSid = null;
+
+function levelChip(code) {
+  const l = LEVEL_MAP[code] || { cn: code, color: "#8b95a7" };
+  return `<span class="lvl-chip" style="color:${l.color};border-color:${l.color}66">${esc(l.cn)}</span>`;
+}
+
+function query() {
+  const p = new URLSearchParams();
+  if ($("dlevel").value) p.set("level", $("dlevel").value);
+  if ($("dmajor").value) p.set("major", $("dmajor").value);
+  const q = $("dq").value.trim();
+  if (q) p.set("q", q);
+  return p;
+}
+
+async function loadList() {
+  const p = query();
+  p.set("limit", "120");
+  $("caseList").innerHTML = `<li class="empty">加载中…</li>`;
+  try {
+    const res = await fetch("/api/desk?" + p.toString());
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+    $("countLine").textContent = "命中 " + d.total + " 人";
+    $("listMeta").textContent = "显示前 " + d.rows.length + " 条";
+    if (!d.rows.length) {
+      $("caseList").innerHTML = `<li class="empty">没有符合条件的学生。</li>`;
+      return;
+    }
+    $("caseList").innerHTML = d.rows.map((r) => `
+      <li class="doc-item${r.sid === activeSid ? " is-active" : ""}" data-id="${esc(r.sid)}">
+        <div class="doc-t">
+          <span class="t-name mono">${esc(r.sid)}</span>
+          ${levelChip(r.level)}
+        </div>
+        <div class="doc-s">${esc(r.major)} · 绩点 ${r.gpa} · 挂科 ${r.failed_courses} 门 / ${r.failed_credits} 学分 · 缺勤 ${r.absence}%</div>
+        <div class="doc-tags">
+          <span class="tag tag-quiet">${esc(r.trend === "declining" ? "均分下滑" : "均分平稳")}</span>
+          ${r.dataset_level ? `<span class="tag tag-quiet" title="源数据集自带的预警等级，口径与本页复算不同，仅作对照">原标注 ${esc(DS_LEVEL[r.dataset_level] || r.dataset_level)}</span>` : ""}
+        </div>
+      </li>`).join("");
+    document.querySelectorAll(".doc-item").forEach((el) => {
+      el.addEventListener("click", () => showDetail(el.dataset.id));
+    });
+    if (!d.rows.some((r) => r.sid === activeSid)) activeSid = d.rows[0].sid;
+    showDetail(activeSid);
+  } catch (err) {
+    $("caseList").innerHTML = `<li class="empty">读取失败：${esc(err.message)}</li>`;
+  }
+}
+
+async function showDetail(sid) {
+  activeSid = sid;
+  document.querySelectorAll(".doc-item").forEach((el) => {
+    el.classList.toggle("is-active", el.dataset.id === sid);
+  });
+  $("detailEmpty").hidden = true;
+  $("detailBody").hidden = false;
+  $("detailBody").innerHTML = `<p class="empty">加载中…</p>`;
+  try {
+    const res = await fetch("/api/desk/" + encodeURIComponent(sid));
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+    if (!document.querySelector(`.doc-item[data-id="${sid}"]`)) activeSid = sid;
+
+    const rules = d.rules.map((r) => `
+      <li class="${r.hit ? "rule-hit" : "rule-miss"}">
+        <span class="rule-flag mono">${r.key}</span>
+        <span class="rule-text">${esc(r.text)}</span>
+        <span class="rule-flag">${r.key === d.basis ? "本次生效" : (r.hit ? "同时命中" : "未命中")}</span>
+      </li>`).join("");
+
+    const courses = Object.entries(d.courses || {});
+    const courseBlock = courses.length ? `
+      <h3 class="sub">课程成绩（${courses.length} 门）</h3>
+      <dl class="meta-list">${courses.map(([k, v]) => {
+        const fail = Number(v) < 60;
+        return `<dt>${esc(k)}</dt><dd class="mono"${fail ? ' style="color:#e94560"' : ''}>${esc(v)}${fail ? " · 未通过" : ""}</dd>`;
+      }).join("")}</dl>` : "";
+
+    $("detailBody").innerHTML = `
+      <p class="detail-h mono">${esc(d.sid)} ${levelChip(d.level)}</p>
+      <p class="detail-id">${esc(d.major)} · ${esc(d.study_mode)} · ${esc(d.age)} 岁 · 学费${d.fees_paid === "是" ? "已缴" : esc(d.fees_paid || "—")}</p>
+      <div class="desk-metrics">
+        <div><span>绩点</span><b class="mono">${d.gpa}</b></div>
+        <div><span>挂科门数</span><b class="mono">${d.failed_courses}</b></div>
+        <div><span>挂科学分</span><b class="mono">${d.failed_credits}</b></div>
+        <div><span>缺勤率</span><b class="mono">${d.absence}%</b></div>
+      </div>
+
+      <h3 class="sub">处置建议 · ${esc(d.level_label)}</h3>
+      <p class="advice">${esc(d.advice)}</p>
+
+      <h3 class="sub">规则命中</h3>
+      <ul class="rule-list">${rules}</ul>
+
+      <h3 class="sub">学期表现</h3>
+      <dl class="meta-list">
+        <dt>一 / 二学期均分</dt><dd class="mono">${d.sem1_avg} → ${d.sem2_avg}</dd>
+        <dt>一 / 二学期通过率</dt><dd class="mono">${d.sem1_pass_rate}% → ${d.sem2_pass_rate}%</dd>
+        <dt>两学期累计未通过</dt><dd class="mono">${d.failed_courses_total} 门</dd>
+        <dt>均分趋势</dt><dd>${d.trend === "declining" ? "下滑（二学期低于一学期 0.5 分以上）" : "平稳"}</dd>
+      </dl>
+
+      ${courseBlock}
+
+      <h3 class="sub">与数据集标注对照</h3>
+      <dl class="meta-list">
+        <dt>数据集标注</dt><dd>${esc(d.dataset.label || "—")}${d.agrees ? "（与本页复算一致）" : "（与本页复算不同口径）"}</dd>
+        <dt>数据集理由</dt><dd>${esc(d.dataset.reason || "—")}</dd>
+        <dt>事后结果</dt><dd>${esc(d.dataset.outcome || "—")} · 仅作校验，不参与推理</dd>
+      </dl>
+      <p class="hint">口径不同时以本页复算为准：复算用的是评审时就能拿到的当期指标，事后结果不能回填成判级依据。</p>`;
+  } catch (err) {
+    $("detailBody").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+  }
+}
+
+["dq"].forEach((id) => $(id).addEventListener("input", loadList));
+["dlevel", "dmajor"].forEach((id) => $(id).addEventListener("change", () => {
+  activeSid = null;
+  loadList();
+}));
+$("exportBtn").addEventListener("click", () => {
+  window.location = "/desk/export.csv?" + query().toString();
+});
+
+loadList();
+</script>
+{% endblock %}

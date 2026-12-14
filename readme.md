@@ -15,6 +15,7 @@
 | 5 门与校验（检出 F1 0.812，CFR 0，门按 ROC 工作点重标） | ✅ 完成 |
 | 6 实验编排与落盘（七组无空缺，重跑逐位一致） | ✅ 完成 |
 | 7 页面（`app.py` 装配 + `web/` 四模块 + 6 页模板，问答与工作台都走既有模块） | ✅ 完成 |
+| 8 业务化（数据集导入 `ingest/`、判级阈值与规则外置 `rules/`、归结子句由规则集编译） | ✅ 完成 |
 
 ## 二、环境要求
 
@@ -41,7 +42,21 @@ python experiments.py --groups B --live --n 40     # 真实模型，需环境变
 # —— 页面（步骤七）——
 python app.py                    # http://127.0.0.1:8080，mock 生成器
 python app.py --live             # 同上但接真实模型；缺配置启动即报错退出
+
+# —— 数据集导入（可选：让工作台换一份学生表）——
+python -m ingest --file 新表.csv --dataset ds_2026 --name "2026 级"          # 先猜列名 + 出校验报告
+python -m ingest --file 新表.csv --dataset ds_2026 --name "2026 级" --auto   # 确认后写入
+
+# —— 判级规则集（可选：换一套阈值）——
+# 阈值写在 rules/default.rules.json 的 params 里，改完不必动代码；
+# 想整套换口径（比如另一所学校）就复制一份，用环境变量指过去：
+$env:WARN_RULES = "D:\student_warning_system\rules\school_b.json"
+python -c "from resolution_engine import classify_profile; print(classify_profile({'gpa':2.6,'absence_rate':0.15,'failed_courses':0,'failed_credits':0,'trend':'stable'}))"
 ```
+
+导入把「列名 → 内部字段」交给映射（`--map` 或按列名猜），公式写成 transform（`div:5`、`expr:0.6*(1-a)+0.4*b`、`declining_if:lt:-0.5`），枚举取值按 `ENUM_ALIASES` 归一（「下滑」→`declining`）。
+**越界值或认不出的枚举取值默认中断导入（退出码 4）**，先修数据或映射；确认就是要按原值入库再加 `--force`。写入后 `/desk?ds=ds_2026` 即可看到该数据集的名单，默认数据集仍是 `uci697`（`data/students_real.json`，判级基线不变）。
+数据集文件支持两种写法：`{"meta": …, "students": {"学号": {…}}}`，或直接一个记录数组 `[{sid, gpa, …}, …]`。
 
 页面拆成六个，一个页面一件事：
 
@@ -70,7 +85,8 @@ python app.py --live             # 同上但接真实模型；缺配置启动即
 只读 `data/students_real.json`，不经过 `pipeline.answer()`、不调模型、不烧 token。全量结果按文件 mtime + size 缓存，
 首次算 4424 人约 60 ms，命中缓存约 0.1 ms。
 
-五档分布（2026-12 口径）：红 1892 / 橙 229 / 黄 295 / 蓝 399 / 正常 1609。规则 6 条，命中取最严重的一条作生效依据：
+五档分布（2026-12 口径）：红 1892 / 橙 229 / 黄 295 / 蓝 399 / 正常 1609。规则 6 条，命中取最严重的一条作生效依据。
+下表就是 `rules/default.rules.json` 的内容（改 JSON 即改判级，页面无需改）：
 
 | 规则 | 等级 | 触发条件 |
 | --- | --- | --- |
@@ -81,8 +97,28 @@ python app.py --live             # 同上但接真实模型；缺配置启动即
 | R5 | 蓝 | 绩点 < 3.0 且（缺勤率 > 10% 或均分下滑） |
 | R6 | 正常 | 以上均未触发 |
 
-名单按「等级严重度 → 挂科门数降序 → 绩点升序 → 学号」排，可按学号/专业/等级筛，单页 120 条；
-`/desk/export.csv` 导出当前筛选的全量（UTF-8 BOM，Excel 直接开）。处置建议是按等级写死的业务动作文本，不是推理结论。
+名单按「等级严重度 → 挂科门数降序 → 绩点升序 → 学号」排，可按学号/专业/等级筛，单页 50 条；
+`/desk/export.csv` 导出当前筛选的全量（UTF-8 BOM，Excel 直接开）；待补学生在 CSV 里等级列为
+`UNKNOWN`、等级说明列写「数据不足，无法判级」，不参与五档统计。处置建议是按等级写在规则集里的业务动作文本，不是推理结论。
+
+**缺字段不兜底成 0。** 判级要的五个字段（`gpa` / `failed_courses` / `failed_credits` /
+`absence_rate` / `trend`）只要缺一个，该生等级记为「待补」而不是按 0 复算：
+若「判不了的那条规则」比已判出的等级更严重，结论直接作废（例如缺绩点时，红/黄/蓝三条都判不了，
+不能因为其余条件成立就说他正常）。页面在名单条目和个案卡上标「缺 X」，个案卡顶部给橙色提示，
+逐条规则显示第三态「缺字段」。整表缺列时顶部还有红标签汇总。
+
+兜底也堵死了：判级函数对缺失字段既不取 0 也不取 `stable`（`gpa` / `absence_rate` 等保持 `None`），
+「缺哪些字段」由规则表达式里的字段自动推导（`rules/engine.py` 的 `_field_deps`），`requires` 只是显式补充；
+列表排序对缺值单独给位次，不会跟数字比大小。证明侧同一口径：`build_kb` 不给缺失的属性谓词编事实
+（既不真也不假），兜底条款额外要求 `Known` 事实（只在五个字段齐全时给出），所以缺字段的学生
+既不会被证成 `NORMAL`，也不会去证一个不存在的等级——`infer_student` 直接返回「数据不足，无法判级」。
+
+**规则与阈值来自 `rules/default.rules.json`**：6 条规则、7 个属性谓词、5 段处置建议、`params` 阈值表。
+`resolution_engine` 的归结子句由同一份文件编译（`rules_from_ruleset`），所以改 JSON 后
+分类结论与归结证明同步变化，不会再出现「分类说红、证明证不出」。改阈值只动 `params`；
+新增判据要先在 `attributes` 里登记谓词（如 `"GPAnearZero": "gpa < 2.0"`），规则条件只引用谓词名——
+证明器的事实是谓词真值，条件里写裸比较会明确报错而不是静默跳过。
+默认规则集下 4424 人逐人对拍：`classify_profile` 给出的等级全部能被 `prove()` 证出（0 例外），五档计数与改造前一致。
 
 与数据集原标注一致率 2218/4424（50.1%），差异来自口径不同（原标注按二学期通过率/学期均分/欠费），不代表错判；
 个案卡上的「原标注」标签只作对照。
@@ -106,7 +142,16 @@ student_warning_system/
 ├── reasoning/               # 学生风险 BN（演示/报告对照，主链不调用）
 │   └── bn.py                # 5 级概率化推断：贝叶斯网络（朴素贝叶斯）
 ├── uncertainty_reasoning.py # 四源 D-S 证据融合（retrieval_gate）
-├── resolution_engine.py     # 归结判级（等级口径唯一来源）
+├── resolution_engine.py     # 归结判级；规则子句由 rules/ 编译而来（阈值/结构唯一来源）
+├── rules/                   # 判级规则集：阈值与规则结构放 JSON，代码只解释执行
+│   ├── default.rules.json   # 7 个属性谓词 + 6 条规则 + 5 级处置建议 + params 阈值表
+│   └── engine.py            # 表达式 AST 白名单校验、加载即校验、按 mtime 缓存；$WARN_RULES 换口径；缺字段依赖自动推导
+├── ingest/                  # 外部学生表 → 工作台可用的数据集（P0：导入 + 映射 + 校验）
+│   ├── reader.py            # csv / xlsx / json 读取，编码探测（utf-8 / gbk）
+│   ├── mapping.py           # 列名 → 标准字段；transform：div / mul / int / expr / declining_if / map；枚举取值归一
+│   ├── schema.py            # 标准字段定义、列名别名、ENUM_ALIASES（下滑→declining 等）
+│   ├── validate.py          # 缺失 / 越界 / 重复学号 / 枚举异常，出报告并判是否阻断
+│   └── __main__.py          # CLI：python -m ingest --file x.csv --dataset ds_2026
 ├── data/
 │   ├── students_real.json   # 4424 名真实学生（tools/ 脚本从 Excel 生成）
 │   ├── students.py          # STUDENTS（4424）+ KG_STUDENTS（35 名接入图谱）
@@ -115,6 +160,7 @@ student_warning_system/
 │   ├── corpus.py / .json    # ★ RAG 语料层：380 干净 + 140 噪声
 │   ├── qa_rag.py / .json    # ★ RAG 问答集：A~E 320 + F 反事实 100
 │   ├── profile_subset.json  # 200 张哈希脱敏画像（五档各 40）
+│   ├── datasets/index.json  # 数据集索引：default 指向 students_real.json，新数据集登记在案
 │   └── langpacks/zh_en.tsv  # 术语表：120 行 4 列（中文/英文/缩写/主题）
 ├── tools/import_students_xlsx.py  # Excel → JSON；--sample 200 --seed 7 出画像子集
 ├── tools/probe_c4_live.py   # C4（去门）live 定点探针 + 重建 C4_live 全表（见第九节末）

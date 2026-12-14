@@ -60,6 +60,10 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from rules import engine as rule_engine  # noqa: E402
+
 CORPUS_PATH = os.path.join(HERE, "corpus.json")
 PROFILE_PATH = os.path.join(HERE, "profile_subset.json")
 TERMS_PATH = os.path.join(HERE, "langpacks", "zh_en.tsv")
@@ -85,13 +89,27 @@ COURSE_CREDITS = {
     "机器学习": 3, "深度学习": 3,
 }
 
+#: 判级阈值取自规则集（rules/default.rules.json 的 params），
+#: 这样换一套阈值重建语料时，条款正文与判级口径不会各说各话。
+_PARAMS = (rule_engine.ruleset().get("params") or {})
+GPA_LOW = _PARAMS.get("GPA_LOW", 2.5)
+GPA_BELOW_AVG = _PARAMS.get("GPA_BELOW_AVG", 3.0)
+ABSENT_HIGH = _PARAMS.get("ABSENT_HIGH", 0.20)
+ABSENT_ANY = _PARAMS.get("ABSENT_ANY", 0.10)
+FAIL_MANY = _PARAMS.get("FAIL_MANY", 2)
+ORANGE_CREDITS = _PARAMS.get("ORANGE_CREDITS", 6)
+
 #: 五级判定条件（等级阈值卡的正文、C 类标准答案都从这里取，只有一处定义）
 LEVEL_COND = {
-    "RED": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%",
-    "ORANGE": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）",
-    "YELLOW": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分",
-    "BLUE": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分",
-    "NORMAL": "绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑",
+    "RED": "一学期挂科门数 ≥ %d 门；或绩点 < %g 且缺勤率 > %g%%"
+           % (FAIL_MANY, GPA_LOW, ABSENT_HIGH * 100),
+    "ORANGE": "挂科恰好 1 门且挂科学分 ≥ %d 学分（未达红色阈值）" % ORANGE_CREDITS,
+    "YELLOW": "绩点 < %g 且缺勤率 > %g%%，或绩点 < %g 且学期均分下滑超过 0.5 分"
+              % (GPA_LOW, ABSENT_ANY * 100, GPA_LOW),
+    "BLUE": "%g ≤ 绩点 < %g 且缺勤率 > %g%%，或 %g ≤ 绩点 < %g 且学期均分下滑超过 0.5 分"
+            % (GPA_LOW, GPA_BELOW_AVG, ABSENT_ANY * 100, GPA_LOW, GPA_BELOW_AVG),
+    "NORMAL": "绩点 ≥ %g 且无挂科；或低于 %g 但缺勤率 ≤ %g%% 且学期均分未下滑"
+              % (GPA_BELOW_AVG, GPA_BELOW_AVG, ABSENT_ANY * 100),
 }
 LEVEL_EN = {"RED": "Red Warning", "ORANGE": "Orange Warning",
             "YELLOW": "Yellow Warning", "BLUE": "Blue Warning",
@@ -263,19 +281,22 @@ def _reason(profile, level):
     fc = profile["failed_courses"]
     fcr = profile.get("failed_credits", 0)
     declining = profile.get("trend") == "declining"
-    orange = (fc == 1 and fcr >= 6)
-    if fc >= 2:
-        return "挂科门数 %d ≥ 2" % fc
-    if gpa < 2.5 and ab > 0.20 and not orange:
-        return "绩点 %.2f < 2.5 且缺勤率 %.1f%% > 20%%" % (gpa, ab * 100)
+    orange = (fc == 1 and fcr >= ORANGE_CREDITS)
+    if fc >= FAIL_MANY:
+        return "挂科门数 %d ≥ %d" % (fc, FAIL_MANY)
+    if gpa < GPA_LOW and ab > ABSENT_HIGH and not orange:
+        return "绩点 %.2f < %g 且缺勤率 %.1f%% > %g%%" % (
+            gpa, GPA_LOW, ab * 100, ABSENT_HIGH * 100)
     if orange:
-        return "挂科 1 门且挂科学分 %d ≥ 6" % fcr
-    if gpa < 2.5 and (ab > 0.10 or declining):
-        return "绩点 %.2f < 2.5 且%s" % (gpa, "缺勤率 %.1f%% > 10%%" % (ab * 100)
-                                         if ab > 0.10 else _trend_clause(profile))
-    if gpa < 3.0 and (ab > 0.10 or declining):
-        return "绩点 %.2f 低于 3.0 且%s" % (gpa, "缺勤率 %.1f%% > 10%%" % (ab * 100)
-                                            if ab > 0.10 else _trend_clause(profile))
+        return "挂科 1 门且挂科学分 %d ≥ %d" % (fcr, ORANGE_CREDITS)
+    if gpa < GPA_LOW and (ab > ABSENT_ANY or declining):
+        return "绩点 %.2f < %g 且%s" % (
+            gpa, GPA_LOW, "缺勤率 %.1f%% > %g%%" % (ab * 100, ABSENT_ANY * 100)
+            if ab > ABSENT_ANY else _trend_clause(profile))
+    if gpa < GPA_BELOW_AVG and (ab > ABSENT_ANY or declining):
+        return "绩点 %.2f 低于 %g 且%s" % (
+            gpa, GPA_BELOW_AVG, "缺勤率 %.1f%% > %g%%" % (ab * 100, ABSENT_ANY * 100)
+            if ab > ABSENT_ANY else _trend_clause(profile))
     return "绩点 %.2f、缺勤率 %.1f%%、无挂科，四项均未触发阈值" % (gpa, ab * 100)
 
 

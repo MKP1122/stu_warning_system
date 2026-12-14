@@ -75,28 +75,77 @@
       </label>
     </div>
     <div class="filter-foot">
-      <span>列表按训练 / 验证 / 测试的 split 标注，方便确认某片段是否会被当作 gold。</span>
-      <button id="freset" class="btn-quiet" type="button">重置</button>
+      <span>默认不列全量：输入关键词、选条件或点下方标签才会出列表。</span>
+      <span class="filter-acts">
+        <button id="fall" class="btn-quiet" type="button">浏览全部 {{ doc_count }} 条</button>
+        <button id="freset" class="btn-quiet" type="button">重置</button>
+      </span>
     </div>
   </section>
 
-  <div class="split-view">
+  <div id="idleView" class="stack">
     <section class="card">
       <div class="card-head">
-        <h2>片段列表</h2>
-        <span class="mono muted" id="listMeta"></span>
+        <h2>语料构成</h2>
+        <span class="muted">点标签直接检索</span>
       </div>
-      <ul class="doc-list" id="docList">
-        <li class="empty">加载中…</li>
-      </ul>
-      <p class="hint">点一条看正文、结构化字段与三元组。</p>
+      <div class="facet-block">
+        <p class="facet-label">按类型</p>
+        <div class="chips" id="typeChips">
+          {% for k, v in stats.facets.type.items() %}
+          <button class="chip chip-btn" type="button" data-k="type" data-v="{{ k }}">{{ k }} · {{ v }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="facet-block">
+        <p class="facet-label">按主题</p>
+        <div class="chips" id="topicChips">
+          {% for k, v in stats.facets.topic.items() %}
+          <button class="chip chip-btn chip-quiet" type="button" data-k="topic" data-v="{{ k }}">{{ k }} · {{ v }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="hint">类型决定片段在判级里承担什么角色；主题是素材来源。两者可叠加，再配合上方筛选精确定位。</p>
     </section>
 
-    <section class="card doc-detail" id="docDetail">
-      <div class="card-head"><h2>片段详情</h2></div>
-      <p class="empty" id="detailEmpty">左侧选一个片段。</p>
-      <div id="detailBody" hidden></div>
+    <section class="card">
+      <div class="card-head">
+        <h2>示例片段</h2>
+        <span class="muted">每种类型各一条，点开看正文与结构化字段</span>
+      </div>
+      <ul class="doc-list" id="sampleList">
+        <li class="empty">加载中…</li>
+      </ul>
     </section>
+
+    <section class="card doc-detail" id="idleDetail" hidden>
+      <div class="card-head">
+        <h2>片段详情</h2>
+        <button id="idleClose" class="btn-quiet" type="button">关闭</button>
+      </div>
+      <div id="idleDetailBody"></div>
+    </section>
+  </div>
+
+  <div id="searchView" class="stack" hidden>
+    <div class="split-view">
+      <section class="card">
+        <div class="card-head">
+          <h2>片段列表</h2>
+          <span class="mono muted" id="listMeta"></span>
+        </div>
+        <ul class="doc-list" id="docList">
+          <li class="empty">加载中…</li>
+        </ul>
+        <p class="hint">点一条看正文、结构化字段与三元组。</p>
+      </section>
+
+      <section class="card doc-detail" id="docDetail">
+        <div class="card-head"><h2>片段详情</h2></div>
+        <p class="empty" id="detailEmpty">左侧选一个片段。</p>
+        <div id="detailBody" hidden></div>
+      </section>
+    </div>
   </div>
 
 </main>
@@ -109,7 +158,12 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[c]));
 
+const FILTERS = { q: "fq", type: "ftype", topic: "ftopic", lang: "flang", version: "fver", noise: "fnoise" };
+const TYPE_WORD = { profile: "学生画像", rule: "制度条款", case: "判级案例", program: "培养方案", noise: "噪声" };
+const SAMPLE_TYPES = ["profile", "rule", "case", "program", "noise"];
+
 let activeId = null;
+let browseAll = false;
 
 function tagsOf(d) {
   const out = [`<span class="tag">${esc(d.type)}</span>`];
@@ -121,10 +175,113 @@ function tagsOf(d) {
   return out.join("");
 }
 
+function itemHtml(r) {
+  return `
+    <li class="doc-item${r.doc_id === activeId ? " is-active" : ""}" data-id="${esc(r.doc_id)}">
+      <div class="doc-t"><span class="t-name">${esc(r.title)}</span></div>
+      <div class="doc-s">${esc(r.text)}</div>
+      <div class="doc-tags">${tagsOf(r)}</div>
+    </li>`;
+}
+
+function renderDetail(d) {
+  // 画像卡的 fields 里 courses 是一整张分数表，单独摊开；判级四字段按固定顺序排在前
+  const raw = Object.assign({}, d.fields || {});
+  const courses = raw.courses && typeof raw.courses === "object" ? raw.courses : null;
+  delete raw.courses;
+  const ORDER = [["gpa", "绩点"], ["failed_courses", "挂科门数"], ["failed_credits", "挂科学分"],
+                 ["absence_rate", "缺勤率"], ["trend", "均分趋势"], ["role", "角色"], ["sid", "学号"]];
+  const seen = new Set();
+  const fieldRows = [];
+  ORDER.forEach(([k, cn]) => {
+    if (raw[k] === undefined) return;
+    seen.add(k);
+    const v = k === "absence_rate" ? (Number(raw[k]) * 100).toFixed(1) + "%" : raw[k];
+    fieldRows.push([cn, v]);
+  });
+  Object.entries(raw).forEach(([k, v]) => {
+    if (!seen.has(k)) fieldRows.push([k, typeof v === "object" ? JSON.stringify(v) : v]);
+  });
+  const fields = fieldRows.length
+    ? `<h3 class="sub">结构化字段</h3>
+       <dl class="meta-list">${fieldRows.map(([k, v]) =>
+         `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join("")}</dl>`
+    : "";
+  const courseBlock = courses
+    ? `<h3 class="sub">课程成绩（${Object.keys(courses).length} 门）</h3>
+       <dl class="meta-list">${Object.entries(courses).map(([k, v]) =>
+         `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join("")}</dl>`
+    : "";
+  const triples = (d.triples || []).length
+    ? `<h3 class="sub">三元组</h3>
+       <ul class="triple-list">${d.triples.map((t) =>
+         `<li>${esc(t[0])} <span class="rel">—${esc(t[1])}→</span> ${esc(t[2])}</li>`).join("")}</ul>`
+    : "";
+  const aliases = (d.aliases || []).length
+    ? `<h3 class="sub">别名索引</h3>
+       <div class="alias-cloud">${d.aliases.map((a) => `<span class="tag tag-quiet">${esc(a)}</span>`).join("")}</div>`
+    : "";
+  return `
+    <p class="detail-h">${esc(d.title)}</p>
+    <p class="detail-id">${esc(d.doc_id)}${d.conflict_with ? " · 冲突指向 " + esc(d.conflict_with) : ""}</p>
+    <div class="chips" style="margin-bottom:12px">${tagsOf(d)}</div>
+    <p class="detail-text">${esc(d.text)}</p>
+    <dl class="meta-list">
+      <dt>类型 / 主题</dt><dd>${esc(d.type)} · ${esc(d.topic)}</dd>
+      <dt>语言 / split</dt><dd>${esc(d.lang)} · ${esc(d.split)}</dd>
+      <dt>版本</dt><dd class="mono">${esc(d.version)}</dd>
+      <dt>噪声</dt><dd>${d.noise ? "是（同 split 的干扰卡）" : "否"}</dd>
+      <dt>被引用</dt><dd>${d.referenced_by} 次（在 420 题里作 gold 文档）</dd>
+    </dl>
+    ${fields}${courseBlock}${triples}${aliases}`;
+}
+
+async function showDetail(docId, inSearch) {
+  activeId = docId;
+  document.querySelectorAll(".doc-item").forEach((el) => {
+    el.classList.toggle("is-active", el.dataset.id === docId);
+  });
+  const emptyEl = inSearch ? $("detailEmpty") : null;
+  const bodyEl = inSearch ? $("detailBody") : $("idleDetailBody");
+  if (emptyEl) emptyEl.hidden = true;
+  if (!inSearch) $("idleDetail").hidden = false;
+  bodyEl.hidden = false;
+  bodyEl.innerHTML = `<p class="empty">加载中…</p>`;
+  try {
+    const res = await fetch("/api/corpus/" + encodeURIComponent(docId));
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+    bodyEl.innerHTML = renderDetail(d);
+  } catch (err) {
+    bodyEl.innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+  }
+}
+
+function bindItems(scope, inSearch) {
+  scope.querySelectorAll(".doc-item").forEach((el) => {
+    el.addEventListener("click", () => showDetail(el.dataset.id, inSearch));
+  });
+}
+
+// ---------------------------------------------------------------- 首屏示例
+async function loadSamples() {
+  const parts = await Promise.all(SAMPLE_TYPES.map((t) =>
+    fetch("/api/corpus?type=" + encodeURIComponent(t) + "&limit=1")
+      .then((r) => r.json())
+      .catch(() => null)));
+  const rows = parts.filter((d) => d && d.rows && d.rows.length).map((d) => d.rows[0]);
+  if (!rows.length) {
+    $("sampleList").innerHTML = `<li class="empty">示例读取失败，请直接在筛选里检索。</li>`;
+    return;
+  }
+  $("sampleList").innerHTML = rows.map(itemHtml).join("");
+  bindItems($("sampleList"), false);
+}
+
+// ---------------------------------------------------------------- 检索列表
 async function loadList() {
   const p = new URLSearchParams();
-  const map = { q: "fq", type: "ftype", topic: "ftopic", lang: "flang", version: "fver", noise: "fnoise" };
-  Object.entries(map).forEach(([k, id]) => {
+  Object.entries(FILTERS).forEach(([k, id]) => {
     const v = $(id).value.trim();
     if (v !== "") p.set(k, v);
   });
@@ -140,102 +297,71 @@ async function loadList() {
       $("docList").innerHTML = `<li class="empty">没有符合条件的片段。</li>`;
       return;
     }
-    $("docList").innerHTML = d.rows.map((r) => `
-      <li class="doc-item${r.doc_id === activeId ? " is-active" : ""}" data-id="${esc(r.doc_id)}">
-        <div class="doc-t"><span class="t-name">${esc(r.title)}</span></div>
-        <div class="doc-s">${esc(r.text)}</div>
-        <div class="doc-tags">${tagsOf(r)}</div>
-      </li>`).join("");
-    document.querySelectorAll(".doc-item").forEach((el) => {
-      el.addEventListener("click", () => showDetail(el.dataset.id));
-    });
+    $("docList").innerHTML = d.rows.map(itemHtml).join("");
+    bindItems($("docList"), true);
     // 首屏不空着：当前选中项不在结果里就落到第一条
     if (!d.rows.some((r) => r.doc_id === activeId)) activeId = d.rows[0].doc_id;
-    showDetail(activeId);
+    showDetail(activeId, true);
   } catch (err) {
     $("docList").innerHTML = `<li class="empty">读取失败：${esc(err.message)}</li>`;
   }
 }
 
-async function showDetail(docId) {
-  activeId = docId;
-  document.querySelectorAll(".doc-item").forEach((el) => {
-    el.classList.toggle("is-active", el.dataset.id === docId);
-  });
-  $("detailEmpty").hidden = true;
-  $("detailBody").hidden = false;
-  $("detailBody").innerHTML = `<p class="empty">加载中…</p>`;
-  try {
-    const res = await fetch("/api/corpus/" + encodeURIComponent(docId));
-    const d = await res.json();
-    if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+// ------------------------------------------------------------ 首屏 / 检索态
+function hasFilter() {
+  return Object.values(FILTERS).some((id) => $(id).value.trim() !== "");
+}
 
-    // 画像卡的 fields 里 courses 是一整张分数表，单独摊开；判级四字段按固定顺序排在前
-    const raw = Object.assign({}, d.fields || {});
-    const courses = raw.courses && typeof raw.courses === "object" ? raw.courses : null;
-    delete raw.courses;
-    const ORDER = [["gpa", "绩点"], ["failed_courses", "挂科门数"], ["failed_credits", "挂科学分"],
-                   ["absence_rate", "缺勤率"], ["trend", "均分趋势"], ["role", "角色"], ["sid", "学号"]];
-    const seen = new Set();
-    const fieldRows = [];
-    ORDER.forEach(([k, cn]) => {
-      if (raw[k] === undefined) return;
-      seen.add(k);
-      const v = k === "absence_rate" ? (Number(raw[k]) * 100).toFixed(1) + "%" : raw[k];
-      fieldRows.push([cn, v]);
-    });
-    Object.entries(raw).forEach(([k, v]) => {
-      if (!seen.has(k)) fieldRows.push([k, typeof v === "object" ? JSON.stringify(v) : v]);
-    });
-    const fields = fieldRows.length
-      ? `<h3 class="sub">结构化字段</h3>
-         <dl class="meta-list">${fieldRows.map(([k, v]) =>
-           `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join("")}</dl>`
-      : "";
-    const courseBlock = courses
-      ? `<h3 class="sub">课程成绩（${Object.keys(courses).length} 门）</h3>
-         <dl class="meta-list">${Object.entries(courses).map(([k, v]) =>
-           `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join("")}</dl>`
-      : "";
-    const triples = (d.triples || []).length
-      ? `<h3 class="sub">三元组</h3>
-         <ul class="triple-list">${d.triples.map((t) =>
-           `<li>${esc(t[0])} <span class="rel">—${esc(t[1])}→</span> ${esc(t[2])}</li>`).join("")}</ul>`
-      : "";
-    const aliases = (d.aliases || []).length
-      ? `<h3 class="sub">别名索引</h3>
-         <div class="alias-cloud">${d.aliases.map((a) => `<span class="tag tag-quiet">${esc(a)}</span>`).join("")}</div>`
-      : "";
-    $("detailBody").innerHTML = `
-      <p class="detail-h">${esc(d.title)}</p>
-      <p class="detail-id">${esc(d.doc_id)}${d.conflict_with ? " · 冲突指向 " + esc(d.conflict_with) : ""}</p>
-      <div class="chips" style="margin-bottom:12px">${tagsOf(d)}</div>
-      <p class="detail-text">${esc(d.text)}</p>
-      <dl class="meta-list">
-        <dt>类型 / 主题</dt><dd>${esc(d.type)} · ${esc(d.topic)}</dd>
-        <dt>语言 / split</dt><dd>${esc(d.lang)} · ${esc(d.split)}</dd>
-        <dt>版本</dt><dd class="mono">${esc(d.version)}</dd>
-        <dt>噪声</dt><dd>${d.noise ? "是（同 split 的干扰卡）" : "否"}</dd>
-        <dt>被引用</dt><dd>${d.referenced_by} 次（在 420 题里作 gold 文档）</dd>
-      </dl>
-      ${fields}${courseBlock}${triples}${aliases}`;
-  } catch (err) {
-    $("detailBody").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
+function syncMode() {
+  const search = browseAll || hasFilter();
+  $("idleView").hidden = search;
+  $("searchView").hidden = !search;
+  if (search) {
+    loadList();
+  } else {
+    $("idleDetail").hidden = true;
+    $("countLine").textContent = "—";
   }
 }
 
-["fq", "ftype", "ftopic", "flang", "fver", "fnoise"].forEach((id) => {
+Object.entries(FILTERS).forEach(([, id]) => {
   const el = $(id);
-  el.addEventListener(el.tagName === "SELECT" ? "change" : "input", loadList);
-});
-$("freset").addEventListener("click", () => {
-  ["fq", "ftype", "ftopic", "flang", "fver", "fnoise"].forEach((id) => { $(id).value = ""; });
-  activeId = null;
-  $("detailBody").hidden = true;
-  $("detailEmpty").hidden = false;
-  loadList();
+  el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
+    browseAll = false;
+    syncMode();
+  });
 });
 
-loadList();
+document.querySelectorAll(".chip-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.k === "type" ? "ftype" : "ftopic";
+    $(target).value = btn.dataset.v;
+    browseAll = false;
+    syncMode();
+  });
+});
+
+$("fall").addEventListener("click", () => {
+  browseAll = true;
+  syncMode();
+});
+
+$("freset").addEventListener("click", () => {
+  Object.values(FILTERS).forEach((id) => { $(id).value = ""; });
+  activeId = null;
+  browseAll = false;
+  $("detailBody").hidden = true;
+  $("detailEmpty").hidden = false;
+  syncMode();
+});
+
+$("idleClose").addEventListener("click", () => {
+  $("idleDetail").hidden = true;
+  activeId = null;
+  document.querySelectorAll(".doc-item").forEach((el) => el.classList.remove("is-active"));
+});
+
+loadSamples();
+syncMode();
 </script>
 {% endblock %}

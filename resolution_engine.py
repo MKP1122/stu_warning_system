@@ -66,9 +66,12 @@
   只与公理集相关的线性量级，因此 4424 人也能按需逐个证明（见 build_kb 的切片说明）。
 ==========================================================================
 """
+import ast
+import json
 import time
 from data.students import STUDENTS
-from data.warnings import LEVEL_ORDER, WARNING_LEVELS, orange_risk
+from data.warnings import LEVEL_ORDER, WARNING_LEVELS
+from rules import engine as rule_engine
 
 VARPREFIX = "?"          # 变量以 '?' 开头；其余为常量
 _MAX_ITER = 200000       # 安全上限，避免极端情况下死循环
@@ -304,89 +307,126 @@ def resolve(c1, c2):
 
 # 注意：结论谓词必须与 LEVEL_ORDER / WARNING_LEVELS 的键（全大写）保持一致，
 # 否则查询 Red/Yellow/Blue/Normal 与规则中的结论谓词大小写不一致，归结无法匹配。
-# 橙级插入红与黄之间：R_R2 / R_Y* / R_B* / R_N 都加 ¬OrangeRisk 前提，
-# 保证一个学生只会被一条等级规则命中（最严重优先的语义由 classify_profile 给出）。
-RULES = [
-    # R_R1: FailMany(s) → RED(s)
-    [Literal.neg_lit("FailMany", "?s"), Literal.pos("RED", "?s")],
-    # R_R2: GPAlow(s) ∧ AbsentHigh(s) ∧ ¬OrangeRisk(s) → RED(s)
-    [Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("AbsentHigh", "?s"),
-     Literal.pos("OrangeRisk", "?s"), Literal.pos("RED", "?s")],
-    # R_O1: OrangeRisk(s) ∧ ¬FailMany(s) → ORANGE(s)
-    [Literal.neg_lit("OrangeRisk", "?s"), Literal.pos("FailMany", "?s"),
-     Literal.pos("ORANGE", "?s")],
-    # R_Y1: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAlow(s) ∧ AbsentAny(s) → YELLOW(s)
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("AbsentAny", "?s"),
-     Literal.pos("YELLOW", "?s")],
-    # R_Y2: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAlow(s) ∧ TrendBad(s) → YELLOW(s)
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.neg_lit("GPAlow", "?s"), Literal.neg_lit("TrendBad", "?s"),
-     Literal.pos("YELLOW", "?s")],
-    # R_B1: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAbelowAvg(s) ∧ AbsentAny(s) → BLUE(s)
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.neg_lit("GPAbelowAvg", "?s"), Literal.neg_lit("AbsentAny", "?s"),
-     Literal.pos("BLUE", "?s")],
-    # R_B2: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAbelowAvg(s) ∧ TrendBad(s) → BLUE(s)
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.neg_lit("GPAbelowAvg", "?s"), Literal.neg_lit("TrendBad", "?s"),
-     Literal.pos("BLUE", "?s")],
-    # R_N: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ ¬GPAlow(s) ∧ ¬AbsentAny(s) ∧ ¬TrendBad(s) → NORMAL(s)
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.pos("GPAlow", "?s"), Literal.pos("AbsentAny", "?s"),
-     Literal.pos("TrendBad", "?s"), Literal.pos("NORMAL", "?s")],
-    # R_N2: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ GPAlow(s) ∧ ¬AbsentAny(s) ∧ ¬TrendBad(s) → NORMAL(s)
-    #   4424 人真实数据里有一批「绩点 < 2.5 但无挂科、无缺勤、趋势平稳」的学生，
-    #   classify_profile 的兜底把它们判为正常；若规则集不覆盖这一类，反证法就永远
-    #   导不出空子句（会跑到迭代上限）。R_N2 把这条兜底显式写成规则。
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.neg_lit("GPAlow", "?s"), Literal.pos("AbsentAny", "?s"),
-     Literal.pos("TrendBad", "?s"), Literal.pos("NORMAL", "?s")],
-    # R_N3: ¬FailMany(s) ∧ ¬OrangeRisk(s) ∧ ¬GPAbelowAvg(s) → NORMAL(s)
-    #   绩点已达线（≥3.0）时，缺勤/趋势不再把等级抬到黄蓝（蓝级要求 GPAbelowAvg），
-    #   因此这一类同样是正常；缺少这条规则时，绩点高但缺勤的学生也会证不出来。
-    [Literal.pos("FailMany", "?s"), Literal.pos("OrangeRisk", "?s"),
-     Literal.pos("GPAbelowAvg", "?s"), Literal.pos("NORMAL", "?s")],
-]
+#
+# 规则子句不再手写：由 rules/default.rules.json 编译而成（见 rules_from_ruleset）。
+# 每条规则 Cᵢ → Lᵢ 编译为「¬C₁ ∨ … ∨ ¬Cᵢ ∨ Lᵢ」的 CNF——前提展开成 DNF，
+# 每个合取项给出一条子句，「最严重优先、一个学生只命中一条等级规则」的语义由此保住；
+# 兜底规则只带守卫（前面所有规则都不成立时成立），并额外要求 `Known` 事实——
+# 该生判级字段齐全时才给出，因此缺字段的学生在证明侧同样不可判，不会被证成 NORMAL。
+# 加规则只改 JSON，证明器同步生效。
+
+_W = "?s"           # 学生变量
+
+
+def _merge_terms(a, b):
+    """合并两个合取项；同一属性要求正反并存说明前提恒假，返回 None（子句重言）。"""
+    out = dict(a)
+    for name, pol in b.items():
+        if name in out and out[name] != pol:
+            return None
+        out[name] = pol
+    return out
+
+
+def _dnf(text, negate=False):
+    """条件表达式 → DNF 项列表；每项是 {属性名: 前提中的极性}。
+
+    只接受属性名、and/or/not 与 True/False；出现比较或算术时直接报错——
+    知识库的事实已经是属性谓词真值，比较不该出现在规则条件里。
+    """
+    tree = ast.parse(text, mode="eval").body
+
+    def walk(node, neg):
+        if isinstance(node, ast.Name):
+            return [{node.id: neg}]
+        if isinstance(node, ast.Constant):
+            return [{}] if bool(node.value) != neg else []
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            return walk(node.operand, not neg)
+        if isinstance(node, ast.BoolOp):
+            is_and = isinstance(node.op, ast.And) != neg
+            parts = [walk(v, neg) for v in node.values]
+            if not is_and:
+                return [t for p in parts for t in p]
+            out = [{}]
+            for part in parts:
+                merged = []
+                for a in out:
+                    for b in part:
+                        m = _merge_terms(a, b)
+                        if m is not None:
+                            merged.append(m)
+                out = merged
+            return out
+        raise ValueError("证明器只支持属性名与 and/or/not 的组合，不支持：%s"
+                         % ast.dump(node)[:60])
+
+    return walk(tree, negate)
+
+
+_rule_cache = {"key": None, "value": None}
+
+
+def rules_from_ruleset(rs=None):
+    """把规则集编译成一阶子句：改 JSON 即改知识库，不必再同步手写子句。"""
+    rs = rs or rule_engine.ruleset()
+    rules = rs.get("rules") or []
+    key = json.dumps({"levels": rs.get("levels"), "rules": rules},
+                     sort_keys=True, ensure_ascii=False)
+    if _rule_cache["key"] == key and _rule_cache["value"] is not None:
+        return _rule_cache["value"]
+
+    clauses, seen = [], set()
+
+    def emit(term, level, name, need_known=False):
+        lits = [Literal(name_, [_W], neg=not pol) for name_, pol in term.items()]
+        lits.append(Literal.pos(level, _W))
+        if need_known:
+            # 兜底条款额外要求「该生判级字段齐全」（Known 事实由 build_kb 只在无缺失时给出）：
+            # 缺字段的学生不能被证成 NORMAL，与 classify_profile 的「待补」保持同一口径
+            lits.append(Literal.neg_lit("Known", _W))
+        ckey = frozenset((l.pred, l.neg) for l in lits)
+        if ckey in seen:
+            return
+        seen.add(ckey)
+        clauses.append({"lits": lits, "name": name})
+
+    for i, rule in enumerate(rules):
+        guards = [{}]
+        for prev in rules[:i]:
+            terms = _dnf(prev.get("when", "False"), negate=True)
+            guards = [m for g in guards for t in terms
+                      for m in [_merge_terms(g, t)] if m is not None]
+        # 前提 = 守卫 ∧ 本条条件；其 DNF 的每个合取项给出一条「否定的析取」子句
+        own = [{}] if rule.get("fallback") else _dnf(rule.get("when", "False"))
+        for g in guards:
+            for t in own:
+                term = _merge_terms(g, t)
+                if term is not None:
+                    emit(term, rule["level"], "Rule:%s" % rule["id"],
+                         need_known=bool(rule.get("fallback")))
+
+    _rule_cache["key"], _rule_cache["value"] = key, clauses
+    return clauses
 
 
 def _attr_predicates(sdata):
-    """六个属性谓词的真值；sdata 可以是学生字典，也可以是学号（向后兼容）。"""
+    """七个属性谓词的真值；表达式来自 rules/default.rules.json，阈值只有一处。"""
     if isinstance(sdata, str):
         sdata = STUDENTS[sdata]
-    gpa = sdata["gpa"]
-    ab = sdata["absence_rate"]
-    fc = sdata["failed_courses"]
-    trend = sdata["trend"]
-    return {
-        "FailMany": fc >= 2,
-        "OrangeRisk": orange_risk(sdata),
-        "GPAlow": gpa < 2.5,
-        "AbsentHigh": ab > 0.20,
-        "TrendBad": trend == "declining",
-        "GPAbelowAvg": gpa < 3.0,
-        "AbsentAny": ab > 0.10,
-    }
+    return rule_engine.evaluate(sdata)["attrs"]
 
 
-def classify_profile(sdata):
-    """按一阶规则条件直接判断任意学生档案应属等级（最严重优先）。
+def classify_profile(sdata, ruleset=None):
+    """按规则集判断学生等级（最严重优先）；规则可从 JSON 覆盖，签名保持兼容。
 
-    与 RULES 一一对应；接受字典，因此可以给「不在 STUDENTS 里的反事实样例」
-    定级（例如 data/warnings.py 的 ORANGE_EXAMPLE），不污染示例数据。
+    `ruleset` 传 dict 或路径；不传则用 rules/default.rules.json（或 $WARN_RULES）。
+    接受字典，因此可以给「不在 STUDENTS 里的反事实样例」定级。
     """
-    a = _attr_predicates(sdata)
-    if a["FailMany"]:
-        return "RED"
-    if a["GPAlow"] and a["AbsentHigh"] and not a["OrangeRisk"]:
-        return "RED"
-    if a["OrangeRisk"]:
-        return "ORANGE"
-    if a["GPAlow"] and (a["AbsentAny"] or a["TrendBad"]):
-        return "YELLOW"
-    if a["GPAbelowAvg"] and (a["AbsentAny"] or a["TrendBad"]):
-        return "BLUE"
-    return "NORMAL"
+    if isinstance(sdata, str):
+        sdata = STUDENTS[sdata]
+    rs = rule_engine.ruleset(ruleset) if isinstance(ruleset, str) else ruleset
+    return rule_engine.evaluate(sdata, rs)["level"]
 
 
 def _classify_level(sid):
@@ -398,31 +438,38 @@ def _classify_level(sid):
 
 
 def build_kb(sids=None):
-    """构建子句集：指定学生的事实（正负文字）+ 10 条一阶规则（含橙级与正常兜底）。
+    """构建子句集：指定学生的事实（正负文字）+ 由规则集编译出的一阶规则。
 
     ``sids=None`` 时把全部学生的事实都编进知识库；也可以只传一个学号列表。
     生产路径（``infer_student`` / ``optimization_compare``）一律按学生切片：
-    10 条规则都是一元谓词、只出现一个学生常量 ?s，因此「别的学生的事实」在
-    本生的任何归结证明里都不会被用到——切片后子句集缩小到 7×n+8，结论与
-    全量知识库完全一致，却避免了 4424 人全量知识库下 O(N²) 的子句对爆炸。
+    规则都是一元谓词、只出现一个学生常量 ?s，因此「别的学生的事实」在
+    本生的任何归结证明里都不会被用到——切片后子句集只与本生 7 个事实相关，
+    结论与全量知识库完全一致，却避免了 4424 人全量知识库下 O(N²) 的子句对爆炸。
     """
     clauses = []  # 每个元素: {lits, name}
 
     if sids is None:
         sids = STUDENTS.keys()
 
-    # 事实（每个学生 7 个属性，真为肯定文字、假为否定文字——闭世界假设下的完全实例化）
+    # 事实（每个学生 7 个属性，真为肯定文字、假为否定文字——闭世界假设下的完全实例化；
+    # 外加一条 Known：判级字段齐全才给，兜底条款要它）
     for sid in sids:
         attrs = _attr_predicates(sid)
         for pred, val in attrs.items():
+            if val is None:
+                # 判该属性要的字段缺失：真假未知，不能编假事实，否则缺 gpa 的学生会被
+                # 「¬GPAlow ∧ ¬GPAbelowAvg ∧ …」证成 NORMAL（与 classify 的待补分叉）
+                continue
             lit = Literal.pos(pred, sid) if val else Literal.neg_lit(pred, sid)
             clauses.append({"lits": [lit], "name": f"Fact:{pred}({sid})={val}"})
+        if all(v is not None for v in attrs.values()):
+            # 判级字段齐全才给 Known 事实；兜底条款靠它才可能成立
+            clauses.append({"lits": [Literal.pos("Known", sid)],
+                            "name": f"Fact:Known({sid})=True"})
 
-    # 规则
-    rule_names = ["R_R1", "R_R2", "R_O1", "R_Y1", "R_Y2",
-                  "R_B1", "R_B2", "R_N", "R_N2", "R_N3"]
-    for name, rl in zip(rule_names, RULES):
-        clauses.append({"lits": standardize(rl), "name": name})
+    # 规则（由规则集编译，条数随 JSON 变化）
+    for rc in rules_from_ruleset():
+        clauses.append({"lits": standardize(rc["lits"]), "name": rc["name"]})
 
     return clauses
 
@@ -688,6 +735,23 @@ def infer_student(sid, kb=None):
         # 只编入本生事实：规则是一元的，别生事实参与不到本生的证明里
         kb = build_kb([sid])
     target = _classify_level(sid)
+    if target is None:
+        # 缺字段 → 判级不可判：没有待证等级，也不该拿「未证出」去证 NORMAL
+        ev = rule_engine.evaluate(STUDENTS[sid])
+        empty = {"iterations": 0, "runtime_ms": 0.0, "search_space": len(kb), "proved": False}
+        return {
+            "sid": sid,
+            "name": STUDENTS[sid]["name"],
+            "level": "UNKNOWN",
+            "level_name": "数据不足，无法判级",
+            "proof": [],
+            "tree": None,
+            "optimized": empty,
+            "baseline": dict(empty),
+            "proved": False,
+            "missing": ev["missing"],
+            "reason": "缺 %s，不做 0 兜底，也不进入归结" % "、".join(ev["missing"] or ["判级字段"]),
+        }
     query = Literal.pos(target, sid)
     # 优化版：给出证明路径 / 步骤 / 指标
     proved, steps, metrics_opt, tree = prove(query, mode="optimized", kb=kb, record_proof=True)

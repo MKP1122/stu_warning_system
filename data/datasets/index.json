@@ -1,0 +1,12 @@
+{
+  "default": "uci697",
+  "datasets": [
+    {
+      "id": "uci697",
+      "name": "UCI #697 · 内置基线",
+      "path": "data/students_real.json",
+      "source": "UCI ML Repository · Predict Students' Dropout and Academic Success（CC BY 4.0）",
+      "note": "项目内置数据集，判级基线以它为准；新增数据集写入 data/datasets/<id>/students.json，本文件不动。"
+    }
+  ]
+}

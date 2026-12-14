@@ -55,17 +55,19 @@ def runs_page():
 # ------------------------------------------------------------ 预警工作台
 @bp.route("/desk")
 def desk_page():
-    """名单 + 个案 + 处置建议，判级口径走 resolution_engine。"""
+    """名单 + 个案 + 处置建议，判级口径走 resolution_engine；?ds= 切换数据集。"""
+    ds_id = request.args.get("ds", "").strip() or None
+    cur = store.dataset(ds_id)
     return render_template("desk.html", **base(
-        "desk", desk=store.desk()["info"], rules=store.RULE_SPEC,
-        advice=store.DESK_ADVICE, level_labels=WARNING_LEVELS,
-        level_colors=LEVEL_COLORS))
+        "desk", desk=store.desk(cur["id"])["info"], rules=store.rule_rows(),
+        advice=store.advice_map(), level_labels=WARNING_LEVELS,
+        level_colors=LEVEL_COLORS, datasets=store.datasets(), cur_ds=cur["id"]))
 
 
 @bp.route("/desk/export.csv")
 def desk_export():
     """把当前筛选出的名单导成 CSV（Excel 直接开，带 BOM）。"""
-    cache = store.desk()
+    cache = store.desk(request.args.get("ds", "").strip() or None)
     rows = store.desk_filter(cache["rows"], request.args.get("level", "").strip(),
                              request.args.get("major", "").strip(),
                              request.args.get("q", "").strip())
@@ -75,7 +77,8 @@ def desk_export():
                      "缺勤率(%)", "均分趋势", "专业", "数据集标注", "事后结果"])
     for r in rows:
         s = cache["by_sid"][r["sid"]]
-        writer.writerow([r["sid"], r["level"], WARNING_LEVELS.get(r["level"], ""),
+        writer.writerow([r["sid"], r["level"],
+                         (store.LEVEL_META.get(r["level"]) or {}).get("label", ""),
                          r["gpa"], r["failed_courses"], r["failed_credits"],
                          r["absence"], r["trend"], r["major"],
                          s.get("dataset_level"), s.get("outcome")])

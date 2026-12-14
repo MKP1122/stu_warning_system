@@ -1,0 +1,65 @@
+{
+  "id": "default",
+  "name": "内置判级口径（与 resolution_engine 一阶规则同源）",
+  "levels": ["RED", "ORANGE", "YELLOW", "BLUE", "NORMAL"],
+  "params": {
+    "GPA_LOW": 2.5,
+    "GPA_BELOW_AVG": 3.0,
+    "ABSENT_HIGH": 0.2,
+    "ABSENT_ANY": 0.1,
+    "FAIL_MANY": 2,
+    "ORANGE_CREDITS": 6
+  },
+  "attributes": {
+    "FailMany": "failed_courses >= FAIL_MANY",
+    "OrangeRisk": "failed_courses == 1 and failed_credits >= ORANGE_CREDITS",
+    "GPAlow": "gpa < GPA_LOW",
+    "AbsentHigh": "absence_rate > ABSENT_HIGH",
+    "TrendBad": "trend == 'declining'",
+    "GPAbelowAvg": "gpa < GPA_BELOW_AVG",
+    "AbsentAny": "absence_rate > ABSENT_ANY"
+  },
+  "rules": [
+    {
+      "id": "R1", "level": "RED", "when": "FailMany",
+      "text": "挂科门数 ≥ 2",
+      "requires": ["failed_courses"]
+    },
+    {
+      "id": "R2", "level": "RED",
+      "when": "GPAlow and AbsentHigh and not OrangeRisk",
+      "text": "绩点 < 2.5 且缺勤率 > 20%（且不满足 R3）",
+      "requires": ["gpa", "absence_rate", "failed_courses", "failed_credits"]
+    },
+    {
+      "id": "R3", "level": "ORANGE", "when": "OrangeRisk",
+      "text": "挂 1 门且挂科学分 ≥ 6",
+      "requires": ["failed_courses", "failed_credits"]
+    },
+    {
+      "id": "R4", "level": "YELLOW",
+      "when": "GPAlow and (AbsentAny or TrendBad)",
+      "text": "绩点 < 2.5 且（缺勤率 > 10% 或均分下滑）",
+      "requires": ["gpa", "absence_rate", "trend"]
+    },
+    {
+      "id": "R5", "level": "BLUE",
+      "when": "GPAbelowAvg and (AbsentAny or TrendBad)",
+      "text": "绩点 < 3.0 且（缺勤率 > 10% 或均分下滑）",
+      "requires": ["gpa", "absence_rate", "trend"]
+    },
+    {
+      "id": "R6", "level": "NORMAL", "when": "True", "fallback": true,
+      "text": "以上均未触发",
+      "requires": []
+    }
+  ],
+  "advice": {
+    "RED": "3 日内辅导员约谈并联系家长，同步教务锁定重修名单，纳入一级学业帮扶，双周回访。",
+    "ORANGE": "一周内约谈，核查高学分课程（≥6 学分）重修安排，指定学习小组并每周签到。",
+    "YELLOW": "两周内约谈，督促补考重修，按周跟踪缺勤与作业提交，期中后再复算一次。",
+    "BLUE": "纳入常规关注名单，推送学业辅导资源，期末前复算一次即可。",
+    "NORMAL": "无需干预，保持每学期常规复算。"
+  },
+  "note": "改阈值只改 params；改判级结构（增删规则、改组合）需要同步 resolution_engine 的 RULES 子句模板，否则归结证明与分类结论会漂移。归结证明器本身不读本文件的条件表达式，只读 attributes 的真值。"
+}

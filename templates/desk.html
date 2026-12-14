@@ -10,10 +10,14 @@
     左边筛名单，右边看个案：命中了哪几条、为什么是这个等级、下一步该谁做什么。
   </p>
   <div class="chips">
+    <span class="chip">{{ desk.name }}</span>
     <span class="chip">{{ desk.total }} 名学生</span>
     {% for lv in desk.by_level %}
     <span class="chip" style="color: {{ lv.color }}; border-color: {{ lv.color }}66">{{ lv.cn }} {{ lv.n }}</span>
     {% endfor %}
+    {% if desk.missing_fields %}
+    <span class="chip chip-bad" title="该数据集整表缺少这些字段，判级按 0 兜底，结果仅供参考">缺 {{ desk.missing_fields|join(" / ") }}</span>
+    {% endif %}
   </div>
 </header>
 
@@ -22,7 +26,11 @@
   <section class="card">
     <div class="card-head">
       <h2>等级分布</h2>
+      {% if desk.agree is none %}
+      <span class="mono muted">该数据集无自带标注，不做对照</span>
+      {% else %}
       <span class="mono muted">与数据集自带标注一致 {{ desk.agree }} / {{ desk.total }}（{{ desk.agree_pct }}%）</span>
+      {% endif %}
     </div>
     <div class="desk-bars">
       {% for lv in desk.by_level %}
@@ -36,8 +44,10 @@
       {% endfor %}
     </div>
     <p class="hint">
-      百分比为该等级人数占全体学生的比例，条形长度与之一致。一致率偏低不是错判：数据集标注用的是「二学期通过率 / 学期均分 / 欠费」口径，
-      本页用「挂科门数 / 绩点 / 缺勤 / 趋势」口径，两者的差集恰好是需要人工复核的那部分学生。
+      百分比为该等级人数占全体学生的比例，条形长度与之一致。{% if desk.agree is not none %}一致率偏低不是错判：数据集标注用的是它自己的口径
+      （内置数据集为「二学期通过率 / 学期均分 / 欠费」），本页统一用「挂科门数 / 绩点 / 缺勤 / 趋势」，
+      两者的差集恰好是需要人工复核的那部分学生。{% endif %}{% if desk.missing_fields %}该数据集整表缺 {{ desk.missing_fields|join(" / ") }}，
+      判级时按 0 兜底，名单只能当线索用。{% endif %}
     </p>
   </section>
 
@@ -47,6 +57,14 @@
       <span class="mono muted" id="countLine">—</span>
     </div>
     <div class="filters">
+      <label class="field">
+        <span class="field-label">数据集</span>
+        <select id="ddataset">
+          {% for d in datasets %}
+          <option value="{{ d.id }}"{% if d.id == cur_ds %} selected{% endif %}>{{ d.name }}{% if d.rows %} · {{ d.rows }} 人{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
       <label class="field field-search">
         <span class="field-label">学号 / 专业</span>
         <input id="dq" type="search" placeholder="例如 U00016，或 护理学">
@@ -71,7 +89,7 @@
       </label>
     </div>
     <div class="filter-foot">
-      <span>名单按严重度排序，同级内挂科多的在前；点一条看个案与处置建议。</span>
+      <span>{{ desk.source }}{% if desk.imported_at %} · 导入于 {{ desk.imported_at }}{% endif %}</span>
       <button id="exportBtn" class="btn-quiet" type="button">导出当前名单 CSV</button>
     </div>
   </section>
@@ -85,7 +103,6 @@
       <ul class="doc-list" id="caseList">
         <li class="empty">加载中…</li>
       </ul>
-      <p class="hint">学号是脱敏主键，页面不出现姓名。</p>
     </section>
 
     <section class="card doc-detail" id="caseDetail">
@@ -137,8 +154,11 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
 
 const LEVELS = {{ desk.by_level|tojson }};
 const LEVEL_MAP = Object.fromEntries(LEVELS.map((l) => [l.code, l]));
-const DS_LEVEL = { RED: "红", ORANGE: "橙", YELLOW: "黄", BLUE: "蓝", NORMAL: "正常" };
+const DS_LEVEL = { RED: "红", ORANGE: "橙", YELLOW: "黄", BLUE: "蓝", NORMAL: "正常", UNKNOWN: "待补" };
+const DS = {{ cur_ds|tojson }};
 let activeSid = null;
+
+const num = (v, unit = "") => (v === null || v === undefined || v === "" ? "—" : v + unit);
 
 function levelChip(code) {
   const l = LEVEL_MAP[code] || { cn: code, color: "#8b95a7" };
@@ -147,6 +167,7 @@ function levelChip(code) {
 
 function query() {
   const p = new URLSearchParams();
+  p.set("ds", DS);
   if ($("dlevel").value) p.set("level", $("dlevel").value);
   if ($("dmajor").value) p.set("major", $("dmajor").value);
   const q = $("dq").value.trim();
@@ -156,7 +177,7 @@ function query() {
 
 async function loadList() {
   const p = query();
-  p.set("limit", "120");
+  p.set("limit", "50");
   $("caseList").innerHTML = `<li class="empty">加载中…</li>`;
   try {
     const res = await fetch("/api/desk?" + p.toString());
@@ -174,10 +195,11 @@ async function loadList() {
           <span class="t-name mono">${esc(r.sid)}</span>
           ${levelChip(r.level)}
         </div>
-        <div class="doc-s">${esc(r.major)} · 绩点 ${r.gpa} · 挂科 ${r.failed_courses} 门 / ${r.failed_credits} 学分 · 缺勤 ${r.absence}%</div>
+        <div class="doc-s">${esc(r.major)} · 绩点 ${num(r.gpa)} · 挂科 ${num(r.failed_courses)} 门 / ${num(r.failed_credits)} 学分 · 缺勤 ${num(r.absence, "%")}</div>
         <div class="doc-tags">
           <span class="tag tag-quiet">${esc(r.trend === "declining" ? "均分下滑" : "均分平稳")}</span>
           ${r.dataset_level ? `<span class="tag tag-quiet" title="源数据集自带的预警等级，口径与本页复算不同，仅作对照">原标注 ${esc(DS_LEVEL[r.dataset_level] || r.dataset_level)}</span>` : ""}
+          ${(r.missing && r.missing.length) ? `<span class="tag tag-bad" title="缺判级字段，等级记为待补">缺 ${r.missing.map(esc).join("/")}</span>` : ""}
         </div>
       </li>`).join("");
     document.querySelectorAll(".doc-item").forEach((el) => {
@@ -199,17 +221,24 @@ async function showDetail(sid) {
   $("detailBody").hidden = false;
   $("detailBody").innerHTML = `<p class="empty">加载中…</p>`;
   try {
-    const res = await fetch("/api/desk/" + encodeURIComponent(sid));
+    const res = await fetch("/api/desk/" + encodeURIComponent(sid) + "?ds=" + encodeURIComponent(DS));
     const d = await res.json();
     if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
     if (!document.querySelector(`.doc-item[data-id="${sid}"]`)) activeSid = sid;
 
-    const rules = d.rules.map((r) => `
-      <li class="${r.hit ? "rule-hit" : "rule-miss"}">
+    const rules = d.rules.map((r) => {
+      const word = r.state === "unknown" ? "缺字段"
+        : (r.key === d.basis ? "本次生效" : (r.state === "hit" ? "同时命中" : "未命中"));
+      const cls = r.state === "unknown" ? "rule-unknown" : (r.state === "hit" ? "rule-hit" : "rule-miss");
+      return `
+      <li class="${cls}">
         <span class="rule-flag mono">${r.key}</span>
         <span class="rule-text">${esc(r.text)}</span>
-        <span class="rule-flag">${r.key === d.basis ? "本次生效" : (r.hit ? "同时命中" : "未命中")}</span>
-      </li>`).join("");
+        <span class="rule-flag">${word}</span>
+      </li>`;
+    }).join("");
+    const missNote = (d.missing && d.missing.length)
+      ? `<p class="warn">该生缺 ${d.missing.map(esc).join("、")}，无法判级，先补数据。</p>` : "";
 
     const courses = Object.entries(d.courses || {});
     const courseBlock = courses.length ? `
@@ -223,13 +252,14 @@ async function showDetail(sid) {
       <p class="detail-h mono">${esc(d.sid)} ${levelChip(d.level)}</p>
       <p class="detail-id">${esc(d.major)} · ${esc(d.study_mode)} · ${esc(d.age)} 岁 · 学费${d.fees_paid === "是" ? "已缴" : esc(d.fees_paid || "—")}</p>
       <div class="desk-metrics">
-        <div><span>绩点</span><b class="mono">${d.gpa}</b></div>
-        <div><span>挂科门数</span><b class="mono">${d.failed_courses}</b></div>
-        <div><span>挂科学分</span><b class="mono">${d.failed_credits}</b></div>
-        <div><span>缺勤率</span><b class="mono">${d.absence}%</b></div>
+        <div><span>绩点</span><b class="mono">${num(d.gpa)}</b></div>
+        <div><span>挂科门数</span><b class="mono">${num(d.failed_courses)}</b></div>
+        <div><span>挂科学分</span><b class="mono">${num(d.failed_credits)}</b></div>
+        <div><span>缺勤率</span><b class="mono">${num(d.absence, "%")}</b></div>
       </div>
 
       <h3 class="sub">处置建议 · ${esc(d.level_label)}</h3>
+      ${missNote}
       <p class="advice">${esc(d.advice)}</p>
 
       <h3 class="sub">规则命中</h3>
@@ -237,10 +267,10 @@ async function showDetail(sid) {
 
       <h3 class="sub">学期表现</h3>
       <dl class="meta-list">
-        <dt>一 / 二学期均分</dt><dd class="mono">${d.sem1_avg} → ${d.sem2_avg}</dd>
-        <dt>一 / 二学期通过率</dt><dd class="mono">${d.sem1_pass_rate}% → ${d.sem2_pass_rate}%</dd>
-        <dt>两学期累计未通过</dt><dd class="mono">${d.failed_courses_total} 门</dd>
-        <dt>均分趋势</dt><dd>${d.trend === "declining" ? "下滑（二学期低于一学期 0.5 分以上）" : "平稳"}</dd>
+        <dt>一 / 二学期均分</dt><dd class="mono">${num(d.sem1_avg)} → ${num(d.sem2_avg)}</dd>
+        <dt>一 / 二学期通过率</dt><dd class="mono">${num(d.sem1_pass_rate, "%")} → ${num(d.sem2_pass_rate, "%")}</dd>
+        <dt>两学期累计未通过</dt><dd class="mono">${num(d.failed_courses_total, " 门")}</dd>
+        <dt>均分趋势</dt><dd>${d.trend === "declining" ? "下滑（二学期低于一学期 0.5 分以上）" : (d.trend ? "平稳" : "—")}</dd>
       </dl>
 
       ${courseBlock}
@@ -264,6 +294,9 @@ async function showDetail(sid) {
 }));
 $("exportBtn").addEventListener("click", () => {
   window.location = "/desk/export.csv?" + query().toString();
+});
+$("ddataset").addEventListener("change", () => {
+  window.location = "/desk?ds=" + encodeURIComponent($("ddataset").value);
 });
 
 loadList();

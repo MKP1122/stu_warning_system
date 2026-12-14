@@ -490,6 +490,18 @@
 .rule-hit { color: rgba(233, 236, 243, 0.95); }
 .rule-hit .rule-flag:last-child { color: var(--accent); }
 .rule-miss { color: rgba(151, 161, 179, 0.55); }
+.rule-unknown { color: rgba(233, 176, 90, 0.9); }
+.rule-unknown .rule-flag:last-child { color: #e9b05a; }
+
+.warn {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 2px solid #e9b05a;
+  background: rgba(233, 176, 90, 0.08);
+  color: #e9b05a;
+  font-size: 13px;
+  border-radius: 0 6px 6px 0;
+}
 
 .advice {
   margin: 2px 0 14px;
@@ -501,6 +513,18 @@
   line-height: 1.7;
   color: rgba(233, 236, 243, 0.92);
 }
+
+/* `hidden` 属性会被 .stack / .card 之类的 display 规则覆盖，统一定死 */
+[hidden] { display: none !important; }
+
+/* ==================================================================
+   语料页：首屏构成标签云
+   ================================================================== */
+.facet-block + .facet-block { margin-top: 14px; }
+.facet-label { margin: 0 0 7px; font-size: 12px; color: var(--muted); }
+.chip-btn { font: inherit; cursor: pointer; }
+.chip-btn:hover { border-color: var(--accent); color: var(--text); }
+.filter-acts { display: inline-flex; gap: 8px; }
 
 /* ==================================================================
    窄屏

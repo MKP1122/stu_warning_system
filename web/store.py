@@ -15,6 +15,7 @@ from data.corpus import CORPUS_PATH, load_corpus
 from data.qa_rag import QA_PATH, load_qa
 from data.warnings import LEVEL_CN, LEVEL_COLORS, LEVEL_ORDER, WARNING_LEVELS
 from resolution_engine import classify_profile
+from rules import engine as rule_engine
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results", "rag")
@@ -22,6 +23,8 @@ METRICS_CSV = os.path.join(RESULTS, "metrics.csv")
 RUNS_DIR = os.path.join(RESULTS, "runs")
 FIGURES_DIR = os.path.join(ROOT, "results", "figures", "live")
 STUDENTS_JSON = os.path.join(ROOT, "data", "students_real.json")
+DATASETS_DIR = os.path.join(ROOT, "data", "datasets")
+DATASETS_INDEX = os.path.join(DATASETS_DIR, "index.json")
 
 DEFAULT_MODE = "C"
 DEFAULT_GROUP = "C"
@@ -34,24 +37,14 @@ TYPE_LABEL = {"A": "画像事实", "B": "规则查询", "C": "多跳判定",
 DOC_LABEL = {"profile": "学生画像", "rule": "制度条款", "case": "判级案例",
              "program": "培养方案", "noise": "噪声"}
 
-#: 判级规则的中文表述，与 resolution_engine 的一阶规则一一对应（只做展示，不改口径）
-RULE_SPEC = [
-    ("R1", "RED", "挂科门数 ≥ 2"),
-    ("R2", "RED", "绩点 < 2.5 且缺勤率 > 20%（且不满足 R3）"),
-    ("R3", "ORANGE", "挂 1 门且挂科学分 ≥ 6"),
-    ("R4", "YELLOW", "绩点 < 2.5 且（缺勤率 > 10% 或均分下滑）"),
-    ("R5", "BLUE", "绩点 < 3.0 且（缺勤率 > 10% 或均分下滑）"),
-    ("R6", "NORMAL", "以上均未触发"),
-]
+#: 判级规则清单与处置建议直接取自规则集（rules/default.rules.json）。
+#: 每次渲染现读（规则集按 mtime 缓存），运行中改 JSON 不必重启服务。
+def rule_rows():
+    return [(r["id"], r["level"], r["text"]) for r in rule_engine.rule_spec()]
 
-#: 分级处置建议（业务动作，不是推理结论）
-DESK_ADVICE = {
-    "RED": "3 日内辅导员约谈并联系家长，同步教务锁定重修名单，纳入一级学业帮扶，双周回访。",
-    "ORANGE": "一周内约谈，核查高学分课程（≥6 学分）重修安排，指定学习小组并每周签到。",
-    "YELLOW": "两周内约谈，督促补考重修，按周跟踪缺勤与作业提交，期中后再复算一次。",
-    "BLUE": "纳入常规关注名单，推送学业辅导资源，期末前复算一次即可。",
-    "NORMAL": "无需干预，保持每学期常规复算。",
-}
+
+def advice_map():
+    return rule_engine.advice()
 
 
 # ------------------------------------------------------------------ 缓存骨架
@@ -273,75 +266,164 @@ def figures():
 
 
 # ------------------------------------------------------- 预警工作台（业务口径）
-_desk_cache = {"key": None, "rows": None, "by_sid": None, "info": None}
+#: 判级要用的字段；全表都没有才算出「缺失」，避免个别空值被误报
+_LEVEL_NEED = ("gpa", "failed_courses", "failed_credits", "absence_rate", "trend")
+
+
+def datasets():
+    """索引里的数据集清单；文件不存在的也列出来，标 exists=False。"""
+    try:
+        with open(DATASETS_INDEX, encoding="utf-8") as f:
+            idx = json.load(f)
+    except (OSError, ValueError):
+        return []
+    out = []
+    for d in idx.get("datasets") or []:
+        item = dict(d)
+        item["exists"] = os.path.exists(os.path.join(ROOT, d.get("path") or ""))
+        out.append(item)
+    return out
+
+
+def default_dataset_id():
+    try:
+        with open(DATASETS_INDEX, encoding="utf-8") as f:
+            idx = json.load(f)
+    except (OSError, ValueError):
+        return "uci697"
+    return idx.get("default") or ((idx.get("datasets") or [{}])[0].get("id")) or "uci697"
+
+
+def dataset(dataset_id=None):
+    """按 id 取数据集元信息；指定的不存在就回落默认，不抛异常。"""
+    all_ds = datasets()
+    want = dataset_id or default_dataset_id()
+    hit = next((d for d in all_ds if d.get("id") == want and d.get("exists")), None)
+    if hit is None:
+        hit = next((d for d in all_ds if d.get("exists")), None)
+    if hit is None:
+        return {"id": "uci697", "name": "UCI #697 · 内置基线",
+                "path": "data/students_real.json", "source": "",
+                "exists": os.path.exists(STUDENTS_JSON), "fallback": True}
+    return hit
+
+
+_desk_cache = {}
+
+
+#: 缺字段时的兜底等级：既不判红也不判正常，单列一档交给人工补数据
+UNKNOWN_LEVEL = {"code": "UNKNOWN", "cn": "待补", "label": "数据不足，无法判级",
+                 "color": "#8b95a7"}
+LEVEL_META = dict((c, {"code": c, "cn": LEVEL_CN[c], "label": WARNING_LEVELS[c],
+                       "color": LEVEL_COLORS[c]}) for c in LEVEL_ORDER)
+LEVEL_META["UNKNOWN"] = dict(UNKNOWN_LEVEL)
+_LEVEL_ORDER = {c: i for i, c in enumerate(list(LEVEL_ORDER) + ["UNKNOWN"])}
 
 
 def desk_rules(s):
-    """逐条判断 6 条规则是否命中，并给出实际生效条款（最严重优先）。"""
-    gpa = float(s.get("gpa") or 0)
-    ab = float(s.get("absence_rate") or 0)
-    fc = int(s.get("failed_courses") or 0)
-    fcr = int(s.get("failed_credits") or 0)
-    bad_trend = s.get("trend") == "declining"
-    orange = fc == 1 and fcr >= 6
-    hits = {
-        "R1": fc >= 2,
-        "R2": gpa < 2.5 and ab > 0.20 and not orange,
-        "R3": orange,
-        "R4": gpa < 2.5 and (ab > 0.10 or bad_trend),
-        "R5": gpa < 3.0 and (ab > 0.10 or bad_trend),
-    }
-    basis = next((k for k, _, _ in RULE_SPEC if hits.get(k)), "R6")
-    hits["R6"] = basis == "R6"
-    return basis, [{"key": k, "level": lv, "text": t, "hit": bool(hits.get(k))}
-                   for k, lv, t in RULE_SPEC]
+    """逐条给出规则状态；真值与「因缺字段判不了」都来自规则集。"""
+    res = rule_engine.evaluate(s)
+    basis = res["basis"]
+    out = []
+    for r in rule_engine.rule_spec():
+        rid = r["id"]
+        if rid in (res.get("undecidable") or []):
+            state = "unknown"
+        elif res["hits"].get(rid):
+            state = "hit"
+        else:
+            state = "miss"
+        out.append({"key": rid, "level": r["level"], "text": r["text"], "state": state})
+    return basis, out
 
 
-def desk():
-    """全量学生档案 + 规则复算等级，按文件 mtime 缓存（4424 人判级一次约几十毫秒）。"""
-    key = stat_key(STUDENTS_JSON)
-    if _desk_cache["key"] == key and _desk_cache["rows"] is not None:
-        return _desk_cache
+def missing_of(s):
+    """该学生缺哪些判级字段（整表缺列与个别空值都算）。"""
+    return [f for f in _LEVEL_NEED if (s or {}).get(f) in (None, "")]
 
+
+def level_of(s):
+    """复算等级；判不了（缺字段且缺的是更严重条款要用的）就返回 UNKNOWN，不按 0 兜底。"""
+    return rule_engine.evaluate(s)["level"] or "UNKNOWN"
+
+
+def desk(dataset_id=None):
+    """某数据集的全量档案 + 规则复算等级，按 dataset_id + mtime 缓存。
+
+    不传 dataset_id 时用索引里的默认数据集，行为与改造前一致。
+    """
+    ds = dataset(dataset_id)
+    path = os.path.join(ROOT, ds.get("path") or "")
+    key = tuple([ds["id"]] + list(stat_key(path)))
+    cached = _desk_cache.get(ds["id"])
+    if cached and cached["key"] == key and cached["rows"] is not None:
+        return cached
+
+    raw, meta = {}, {}
     try:
-        with open(STUDENTS_JSON, encoding="utf-8") as f:
-            raw = json.load(f).get("students") or {}
+        with open(path, encoding="utf-8") as f:
+            payload = json.load(f)
+        if isinstance(payload, list):          # 也接受裸记录数组：[{sid, gpa, ...}, ...]
+            payload = {"students": {r.get("sid"): r for r in payload if r.get("sid")}}
+        raw = payload.get("students") or {}
+        meta = payload.get("meta") or {}
     except (OSError, ValueError):
-        raw = {}
+        pass
 
     rows, by_sid = [], {}
     for sid, s in raw.items():
-        level = classify_profile(s)
+        level = level_of(s)
         by_sid[sid] = s
+        # 缺值保留 None（页面显示 —），不用 0 冒充真实数据
+        gpa = None if s.get("gpa") in (None, "") else round(float(s["gpa"]), 2)
+        fc = None if s.get("failed_courses") in (None, "") else int(s["failed_courses"])
+        fcr = None if s.get("failed_credits") in (None, "") else int(s["failed_credits"])
+        ab = None if s.get("absence_rate") in (None, "") else round(100.0 * float(s["absence_rate"]), 1)
         rows.append({
             "sid": sid,
             "level": level,
-            "gpa": round(float(s.get("gpa") or 0), 2),
-            "failed_courses": int(s.get("failed_courses") or 0),
-            "failed_credits": int(s.get("failed_credits") or 0),
-            "absence": round(100.0 * float(s.get("absence_rate") or 0), 1),
+            "gpa": gpa,
+            "failed_courses": fc,
+            "failed_credits": fcr,
+            "absence": ab,
             "trend": s.get("trend"),
             "major": s.get("major") or "—",
             "dataset_level": s.get("dataset_level"),
+            "missing": missing_of(s),
         })
-    # 严重度优先；同级内挂科多的在前，再按绩点从低到高
-    rows.sort(key=lambda r: (LEVEL_ORDER.index(r["level"]), -r["failed_courses"],
-                             r["gpa"], r["sid"]))
+    # 严重度优先；同级内挂科多的在前，再按绩点从低到高；待补数据的排最后
+    rows.sort(key=lambda r: (
+        _LEVEL_ORDER.get(r["level"], 9),
+        r["failed_courses"] is None, -(r["failed_courses"] or 0),   # 缺值只影响排序位次
+        r["gpa"] is None, r["gpa"] if r["gpa"] is not None else 0.0,
+        r["sid"]))
 
     counts = Counter(r["level"] for r in rows)
-    agree = sum(1 for r in rows if r["level"] == by_sid[r["sid"]].get("dataset_level"))
+    # 判级字段是整体缺失还是个别空值，只看「全表都没有」才算缺
+    missing = [f for f in _LEVEL_NEED
+               if raw and all(s.get(f) in (None, "") for s in raw.values())]
+    has_label = any(s.get("dataset_level") for s in raw.values())
+    agree = sum(1 for r in rows if r["level"] == by_sid[r["sid"]].get("dataset_level")) \
+        if has_label else None
     total = len(rows) or 1
     info = {
+        "id": ds["id"],
+        "name": ds.get("name") or ds["id"],
+        "source": ds.get("source") or "",
+        "imported_at": meta.get("imported_at") or ds.get("imported_at"),
         "total": len(rows),
         "agree": agree,
-        "agree_pct": pct(agree, len(rows)),
-        "by_level": [{"code": c, "cn": LEVEL_CN[c], "label": WARNING_LEVELS[c],
-                      "color": LEVEL_COLORS[c], "n": counts.get(c, 0),
-                      "pct": pct(counts.get(c, 0), total)} for c in LEVEL_ORDER],
+        "agree_pct": pct(agree, len(rows)) if agree is not None else None,
+        "missing_fields": missing,
+        "fallback": bool(ds.get("fallback")),
+        "by_level": [dict(LEVEL_META[c], n=counts.get(c, 0), pct=pct(counts.get(c, 0), total))
+                     for c in list(LEVEL_ORDER) + ["UNKNOWN"] if c != "UNKNOWN" or counts.get(c)],
+        "unknown_n": counts.get("UNKNOWN", 0),
         "majors": [(m, n) for m, n in Counter(r["major"] for r in rows).most_common()],
     }
-    _desk_cache.update(key=key, rows=rows, by_sid=by_sid, info=info)
-    return _desk_cache
+    cache = {"key": key, "rows": rows, "by_sid": by_sid, "info": info}
+    _desk_cache[ds["id"]] = cache
+    return cache
 
 
 def desk_filter(rows, level="", major="", q=""):

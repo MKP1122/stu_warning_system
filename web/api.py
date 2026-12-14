@@ -6,7 +6,6 @@ from collections import Counter
 import pipeline
 from data.warnings import LEVEL_COLORS, WARNING_LEVELS
 from flask import Blueprint, jsonify, request
-from resolution_engine import classify_profile
 
 from web import store
 from web.context import LOCK, STATE, get_context
@@ -38,7 +37,8 @@ def api_desk():
         offset = max(0, int(request.args.get("offset", 0)))
     except ValueError:
         limit, offset = 60, 0
-    rows = store.desk_filter(store.desk()["rows"], request.args.get("level", "").strip(),
+    rows = store.desk_filter(store.desk(request.args.get("ds", "").strip() or None)["rows"],
+                             request.args.get("level", "").strip(),
                              request.args.get("major", "").strip(),
                              request.args.get("q", "").strip())
     return jsonify({
@@ -51,36 +51,43 @@ def api_desk():
 @bp.route("/api/desk/<sid>")
 def api_desk_case(sid):
     """个案接口：画像 + 逐条规则命中情况 + 处置建议 + 数据集标注对照。"""
-    cache = store.desk()
+    cache = store.desk(request.args.get("ds", "").strip() or None)
     s = cache["by_sid"].get(sid) or cache["by_sid"].get(sid.upper())
     if s is None:
         return jsonify({"error": "学号不存在：%s" % sid}), 404
 
-    level = classify_profile(s)
+    level = store.level_of(s)
     basis, rules = store.desk_rules(s)
+    meta = store.LEVEL_META.get(level) or store.LEVEL_META["UNKNOWN"]
+    missing = store.missing_of(s)
     dataset_level = s.get("dataset_level")
     return jsonify({
         "sid": s.get("sid"),
         "level": level,
-        "level_label": WARNING_LEVELS.get(level, ""),
-        "color": LEVEL_COLORS.get(level),
+        "level_label": meta["label"],
+        "color": meta["color"],
         "basis": basis,
         "rules": rules,
-        "advice": store.DESK_ADVICE.get(level, ""),
+        "missing": missing,
+        "advice": store.advice_map().get(level, "判级字段不全，先补齐数据再按等级处置。"
+                                         if level == "UNKNOWN" else ""),
         "major": s.get("major"),
         "study_mode": s.get("study_mode"),
         "age": s.get("age"),
         "fees_paid": s.get("fees_paid"),
-        "gpa": round(float(s.get("gpa") or 0), 2),
+        "gpa": None if s.get("gpa") in (None, "") else round(float(s["gpa"]), 2),
         "failed_courses": s.get("failed_courses"),
         "failed_credits": s.get("failed_credits"),
         "failed_courses_total": s.get("failed_courses_total"),
-        "absence": round(100.0 * float(s.get("absence_rate") or 0), 1),
+        "absence": None if s.get("absence_rate") in (None, "")
+        else round(100.0 * float(s["absence_rate"]), 1),
         "trend": s.get("trend"),
         "sem1_avg": s.get("sem1_avg"),
         "sem2_avg": s.get("sem2_avg"),
-        "sem1_pass_rate": round(100.0 * float(s.get("sem1_pass_rate") or 0), 1),
-        "sem2_pass_rate": round(100.0 * float(s.get("sem2_pass_rate") or 0), 1),
+        "sem1_pass_rate": (round(100.0 * float(s["sem1_pass_rate"]), 1)
+                           if s.get("sem1_pass_rate") is not None else None),
+        "sem2_pass_rate": (round(100.0 * float(s["sem2_pass_rate"]), 1)
+                           if s.get("sem2_pass_rate") is not None else None),
         "courses": s.get("courses") or {},
         "dataset": {
             "level": dataset_level,

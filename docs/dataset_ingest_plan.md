@@ -2,7 +2,7 @@
 
 > 目标：导入新数据集后，系统能自动产出对应的学业预警名单与个案处置建议，而不依赖当前这一份数据。
 >
-> 状态：**P0、P1 已实施**（通用导入 + 多数据集切换；阈值与规则结构外置到 `rules/default.rules.json`，`build_kb` 的归结子句由该规则集编译；缺字段判「待补」不兜底成 0），P2/P3 仍为方案。`data/students.py` 未改：工作台走 `web/store.py` 自己的读取，不经 `STUDENTS` 单例。
+> 状态：**P0、P1、P2 已实施**（通用导入 + 多数据集切换；阈值与规则结构外置到 `rules/default.rules.json`，`build_kb` 的归结子句由该规则集编译；缺字段判「待补」不兜底成 0；批次快照 + `/import` 上传页。升降级对比按需求取消，只留快照），P3 仍为方案。`data/students.py` 未改：工作台走 `web/store.py` 自己的读取，不经 `STUDENTS` 单例。
 
 ---
 
@@ -78,14 +78,14 @@ data/datasets/index.json                    # 可用数据集索引
 
 - `data/datasets/index.json` 登记多数据集；`web/store.py` 的 `desk(dataset_id)` 参数化，缓存键 = `dataset_id + mtime`
 - 每次导入生成**预警批次快照**：`results/batches/<dataset_id>/<timestamp>.json`，内容为 `sid → level → 命中条款`
-- 批次对比能力：等级迁移矩阵（上批 × 本批）、新增红级名单、解除预警名单
+- 快照只记录当时的复算结果，供追溯与留档；**不做升降级对比**（原计划的上批 × 本批迁移矩阵、新增红级 / 解除预警名单已取消）
 - 服务端当前数据集由 `--dataset` / 环境变量决定，页面顶部显示来源
 
 ### Layer 4 · 页面
 
 - `/desk?ds=<id>` 顶部增加数据集切换下拉，展示来源与缺失字段警告
 - 新增 `/import`：上传 → 自动猜列 → 映射确认表（含预览）→ 试跑前 20 人看判级结果 → 确认入库 → 跳转工作台
-- `/desk` 增加「批次对比」卡片（迁移矩阵 + 新进/退出名单）
+- `/desk` 增加「批次快照」卡片（手动存一版 + 最近几版清单），不做对比
 
 ---
 
@@ -95,7 +95,7 @@ data/datasets/index.json                    # 可用数据集索引
 |---|---|---|---|---|
 | P0 | 通用 CSV 导入 + 映射文件 + 多数据集切换 + 工作台按 ds 出名单 | ~360 行 | ~150 行 | `ingest/*` 5 个文件；`web/store.py`、`web/pages.py`、`web/api.py`、`desk.html` |
 | P1 | 规则集外置，阈值可配 | ~150 行 | ~80 行 | `rules/engine.py` + `default.rules.json`；`classify_profile`、`build_kb` |
-| P2 | 批次快照 + 升降级对比 + `/import` 上传页 | ~450 行 | ~150 行 | `web/batches.py`、`templates/import.html`（前端交互占约 250 行） |
+| P2 | 批次快照 + `/import` 上传页（**已实施**：`web/batches.py` 存 `results/batches/<ds>/<时间戳>.json`，工作台只列快照清单；`web/imports.py` + `templates/import.html` 走「上传 → 对齐映射 → 校验试跑 → 入库并生成快照」，落盘与索引复用 `ingest/writer.py`，与 CLI 同一套口径；升降级对比已按需求取消） | ~450 行 | ~150 行 | `web/batches.py`、`web/imports.py`、`ingest/writer.py`、`templates/import.html` |
 | P3 | 语料 / 题库按数据集重建 | ~150 行 | ~100 行 | `data/corpus.py`、`data/qa_rag.py` |
 | 合计 | | ~1100 行 | ~480 行 | |
 

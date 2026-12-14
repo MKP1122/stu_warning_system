@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.log
+data/uploads/
 
 # 本地环境
 .venv/

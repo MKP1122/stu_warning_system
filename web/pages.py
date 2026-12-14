@@ -3,7 +3,8 @@
 import csv
 import io
 
-from flask import Blueprint, current_app, render_template, request, send_from_directory
+from flask import (Blueprint, current_app, render_template, request,
+                   send_from_directory)
 
 from data.warnings import LEVEL_COLORS, WARNING_LEVELS
 
@@ -61,7 +62,8 @@ def desk_page():
     return render_template("desk.html", **base(
         "desk", desk=store.desk(cur["id"])["info"], rules=store.rule_rows(),
         advice=store.advice_map(), level_labels=WARNING_LEVELS,
-        level_colors=LEVEL_COLORS, datasets=store.datasets(), cur_ds=cur["id"]))
+        level_colors=LEVEL_COLORS, datasets=store.datasets(), cur_ds=cur["id"],
+        imported=request.args.get("imported", "").strip()))
 
 
 @bp.route("/desk/export.csv")

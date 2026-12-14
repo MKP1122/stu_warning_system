@@ -14,7 +14,7 @@
 | 4 混合召回与重排（test nDCG@5 0.949，B 组 0.716） | ✅ 完成 |
 | 5 门与校验（检出 F1 0.812，CFR 0，门按 ROC 工作点重标） | ✅ 完成 |
 | 6 实验编排与落盘（七组无空缺，重跑逐位一致） | ✅ 完成 |
-| 7 页面（`app.py` 装配 + `web/` 四模块 + 6 页模板，问答与工作台都走既有模块） | ✅ 完成 |
+| 7 页面（`app.py` 装配 + `web/` 六模块 + 7 页模板，问答与工作台都走既有模块） | ✅ 完成 |
 | 8 业务化（数据集导入 `ingest/`、判级阈值与规则外置 `rules/`、归结子句由规则集编译） | ✅ 完成 |
 
 ## 二、环境要求
@@ -58,18 +58,27 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 **越界值或认不出的枚举取值默认中断导入（退出码 4）**，先修数据或映射；确认就是要按原值入库再加 `--force`。写入后 `/desk?ds=ds_2026` 即可看到该数据集的名单，默认数据集仍是 `uci697`（`data/students_real.json`，判级基线不变）。
 数据集文件支持两种写法：`{"meta": …, "students": {"学号": {…}}}`，或直接一个记录数组 `[{sid, gpa, …}, …]`。
 
-页面拆成六个，一个页面一件事：
+网页上的 `/import` 与 CLI 走同一套 `ingest` 函数（`apply_mapping` / `validate` / `write_dataset`），所以映射写法、
+枚举归一、越界阻断三处口径完全一致，区别只在出错时：CLI 打在控制台，网页把映射与校验报告回填到表单让你改。
+上传的临时表格放在 `data/uploads/`（`<token>__<原文件名>`），入库成功即删；中途放弃或被校验拦下的保留 12 小时，
+下一次上传时按 mtime 清掉，不会在里面堆垃圾。
+
+页面拆成七个，一个页面一件事：
 
 | 路由 | 页面 | 内容 |
 | --- | --- | --- |
 | `/` | 概览 | 四个规模数字、八步流水线、语料与题目分布、三条主要结论 |
 | `/desk` | 工作台 | 4424 人按规则复算 5 级、五档分布、筛选名单、个案卡（处置建议 / 命中条款）、导出 CSV |
+| `/import` | 导入 | 上传 CSV/TSV/XLSX/JSON → 猜列名映射（可手改 transform）→ 校验 + 试跑前 20 人判级 → 入库并留一版判级存档 |
 | `/ask` | 问答 | 提问 + 切实验组 + 回答卡（门证据 / 引用）；mock 下首屏自动跑一条示例，live 不跑（会烧 token） |
 | `/corpus` | 语料 | 520 片段按类型/主题/语言/版本/噪声筛，看正文、结构化字段、三元组、别名 |
 | `/qa` | 题库 | 420 题按六类挑，看 gold 怎么由规则复算得出；test 题可直接送去评测页回看 |
 | `/runs` | 评测 | 七组主指标（8 列，完整 11 列可展开）、总览图 + 六张折叠图、七组开关对照（MODE_SPEC）、按题号回看 |
 
 另有两条辅助路由：`/desk/export.csv` 导出当前筛选名单、`/figures/<name>` 出评测图。
+
+导入页走的是服务端表单（`/import/upload`、`/import/preview`、`/import/commit`），不是 JSON 接口，
+因此接口数不变；三步之间靠一个随机 token 在 `data/uploads/` 里找上一轮的临时表格。
 
 接口 11 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
 `GET /api/corpus/<doc_id>`、`GET /api/qa`、`GET /api/qa/<qid>`、`GET /api/stats`、`GET /api/health`、
@@ -123,17 +132,41 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 与数据集原标注一致率 2218/4424（50.1%），差异来自口径不同（原标注按二学期通过率/学期均分/欠费），不代表错判；
 个案卡上的「原标注」标签只作对照。
 
+### 导入留档（`results/batches/`）
+
+每次从 `/import` 入库一版新数据，顺手把**当时的全量判级结论**存一份。只写不读，页面里没有入口，
+不做升降级对比，也不参与判级——要看当前等级永远走工作台。
+
+- **内容**：每个学号一条 `level` / `basis`（生效条款）/ `hits`（命中条款）。不存原始字段：
+  原始表在 `data/datasets/<id>/students.json`，存档只留结论。
+- **路径**：`results/batches/<dataset_id>/<YYYYMMDDTHHMMSS>.json`，4424 人一份约 0.28 MB，文件名即先后。
+- **什么时候存**：只在 `/import` 入库成功后自动存一版（`trigger: import`）；走 `python -m ingest` 的 CLI 不存。
+- **去重**：与最新一份内容完全相同就不写——同一份数据反复导入不会堆出一串一样的文件；同一秒内多次保存加 `-2` 后缀。
+- **耗时**：4424 人存一版约 420 ms，算在入库那一步里，用户感知不到。
+- **怎么读**：没有界面。需要回看时直接读目录：
+
+```
+python -c "import json,glob,collections;p=sorted(glob.glob('results/batches/*/*.json'))[-1];d=json.load(open(p,encoding='utf-8'));print(p,d['created_at'],collections.Counter(v['level'] for v in d['students'].values()))"
+```
+
+- **局限**：不记规则集版本，改了阈值之后旧存档归因不到具体规则；只留结论不留原始字段，所以**不是**回滚手段——
+  覆盖同名数据集时 `students.json` 是原地重写、旧表不留副本；也没有份数上限，长期导入要自己清 `results/batches/`。
+
+`results/batches/` 现在是空的（还没存过）。
+
 ## 四、目录结构
 
 ```
 student_warning_system/
-├── app.py                   # 第 7 步页面：装配 Flask + 注册两个蓝图，只解析启动参数
+├── app.py                   # 第 7 步页面：装配 Flask + 注册三个蓝图，只解析启动参数
 ├── web/                     # 页面与接口的实现（契约见第三节）
 │   ├── store.py             # 语料/题库/指标/学生档案读取 + mtime 缓存 + 工作台判级
 │   ├── context.py           # 推理上下文懒建、页面公共上下文
+│   ├── batches.py           # 导入留档（results/batches/<ds>），入库后自动存一版，无页面入口
+│   ├── imports.py           # /import 上传页：上传 → 映射 → 校验试跑 → 入库
 │   ├── pages.py             # 页面路由：/ /ask /corpus /qa /runs /desk + 导出 + 图
 │   └── api.py               # 11 个 JSON 接口
-├── templates/               # base.html 共用导航，overview / desk / ask / corpus / qa / runs 各一页
+├── templates/               # base.html 共用导航，overview / desk / import / ask / corpus / qa / runs 各一页
 ├── static/base.css          # 组件层：卡片、表单、标签、表格、门证据条
 ├── static/pages.css         # 版面层：问答两栏、概览 KPI、语料/题库分栏、工作台分栏
 ├── experiments.py           # 唯一实验入口：七组、--live、CSV/明细落盘
@@ -151,6 +184,7 @@ student_warning_system/
 │   ├── mapping.py           # 列名 → 标准字段；transform：div / mul / int / expr / declining_if / map；枚举取值归一
 │   ├── schema.py            # 标准字段定义、列名别名、ENUM_ALIASES（下滑→declining 等）
 │   ├── validate.py          # 缺失 / 越界 / 重复学号 / 枚举异常，出报告并判是否阻断
+│   ├── writer.py            # 落盘 data/datasets/<id>/students.json + 维护索引（CLI 与 /import 共用）
 │   └── __main__.py          # CLI：python -m ingest --file x.csv --dataset ds_2026
 ├── data/
 │   ├── students_real.json   # 4424 名真实学生（tools/ 脚本从 Excel 生成）
@@ -161,6 +195,7 @@ student_warning_system/
 │   ├── qa_rag.py / .json    # ★ RAG 问答集：A~E 320 + F 反事实 100
 │   ├── profile_subset.json  # 200 张哈希脱敏画像（五档各 40）
 │   ├── datasets/index.json  # 数据集索引：default 指向 students_real.json，新数据集登记在案
+│   ├── uploads/             # /import 的临时表格（入库即删，没走完的 12 小时后清）
 │   └── langpacks/zh_en.tsv  # 术语表：120 行 4 列（中文/英文/缩写/主题）
 ├── tools/import_students_xlsx.py  # Excel → JSON；--sample 200 --seed 7 出画像子集
 ├── tools/probe_c4_live.py   # C4（去门）live 定点探针 + 重建 C4_live 全表（见第九节末）
@@ -186,7 +221,8 @@ student_warning_system/
 │   └── figures.py           # 读 metrics.csv 重绘 7 张图 → results/figures/live/
 └── results/
     ├── rag/                 # metrics.csv、runs/*.json、encoder.npz、rerank.json、ablation.json
-    └── figures/live/        # fig1~fig7，评测页直接引用，随 metrics.csv 重绘
+    ├── figures/live/        # fig1~fig7，评测页直接引用，随 metrics.csv 重绘
+    └── batches/<ds>/        # 导入留档（sid → 等级 → 条款），只写不读，回看时直接读目录
 ```
 
 ## 五、核心模块与实现落点
@@ -515,7 +551,7 @@ python experiments.py --groups B --live --n 40 --tag probe
 
 ## 十一、已知缺口
 
-1. **页面只在 mock 上验过**：`python app.py` 的十一个接口都用 mock 跑通（六个页面、七组可切换、片段/题目浏览、题号回看、工作台筛选与导出都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。
+1. **页面只在 mock 上验过**：`python app.py` 的十一个接口都用 mock 跑通（七个页面、七组可切换、片段/题目浏览、题号回看、工作台筛选与导出、导入四步与入库留档都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。导入页只用 7 行构造表走过一遍（上传 → 映射 → 试跑 → 入库），千行以上的 xlsx 与「表头有重名列」这类情况没压过。
 2. **门的判据在 F 类上偏低**：反事实题的证据结构是「画像 + 案例 + 条款」，术语覆盖天然低，可信质量与「证据缺失」同档。重标后 test 上只误拒 1 道 F 题，但要让门在 F 类上稳定工作，得换证据源（答案侧冲突），不是调阈值。
 3. **候选证据源两个都无效**：`type_consistency`（AUC 0.465）与 `purity`（AUC 0.501）对「有无答案」没有信息，已记录在 `gate_calib.json`，不要再用。
 4. **λ1 / λ2 对检索没有影响**：`python -m eval.tune_lam` 在 3×3 网格上跑了 9 次 24 轮训练，9 组 dev 指标逐位相同（nDCG 0.9715 / MRR 0.9688 / 无学号 R@5 0.9524，极差 0.0000），只有最优轮次落在 8 / 11 / 24 轮上不同。原第 6 步的 GA 已删除：它要搜的 4 个基因里，τ_keep / keep_n 早被 `rerank.calibrate` 穷举，λ1 / λ2 本身不可分，搜不出东西。

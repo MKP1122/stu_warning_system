@@ -5,6 +5,8 @@
 
     web/store.py    语料 / 题库 / 指标 / 学生档案的读取与缓存
     web/context.py  推理上下文（懒建）与页面公共上下文
+    web/batches.py  导入留档：把某次导入后的全量判级结论存一份（只写不读）
+    web/imports.py  /import 上传页：上传 → 映射 → 试跑 → 入库
     web/pages.py    页面路由：/ /ask /corpus /qa /runs /desk /desk/export.csv
     web/api.py      JSON 接口：/api/ask /api/metrics /api/desk ...
 
@@ -20,10 +22,13 @@ from flask import Flask
 
 from web.api import bp as api_bp
 from web.context import STATE, get_context
+from web.imports import bp as imports_bp
 from web.pages import bp as pages_bp
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
 app.json.ensure_ascii = False
+# 上传表格走 /import，限制体积免得一个误传的大文件把内存吃满
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 # 演示页改样式时希望刷新就生效：Jinja 默认会缓存编译后的模板，非 debug 下
 # 改了 html 不重启看不到，排查起来很费劲，这里直接打开自动重载。
 app.config["TEMPLATES_AUTO_RELOAD"] = True
@@ -31,6 +36,7 @@ app.jinja_env.auto_reload = True
 
 app.register_blueprint(pages_bp)
 app.register_blueprint(api_bp)
+app.register_blueprint(imports_bp)
 
 
 def main(argv=None):

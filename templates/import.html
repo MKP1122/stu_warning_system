@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% block title %}导入数据集{% endblock %}
+
+{% block body %}
+<header class="hero">
+  <p class="kicker">数据接入 · 通用导入</p>
+  <h1>上传表格，对齐列映射，试跑判级，再入库</h1>
+  <p class="lede">
+    列名与推导公式不写死在代码里：先把外表的列对到内部标准字段（可加 <code>div:5</code>、
+    <code>expr:</code> 这类 transform），校验报告过一遍，再看前 20 人的判级是否合理，最后才落盘。
+    入库后会顺手存一版判级存档（<code>results/batches/</code>），只在需要回看时读目录，页面上没有入口。
+  </p>
+  <div class="chips">
+    <span class="chip{% if step == 'upload' %} chip-mode{% endif %}">1 上传</span>
+    <span class="chip{% if step == 'map' %} chip-mode{% endif %}">2 对齐列映射</span>
+    <span class="chip{% if step == 'preview' %} chip-mode{% endif %}">3 校验 + 试跑判级</span>
+    <span class="chip chip-quiet">4 入库并留一版存档</span>
+  </div>
+</header>
+
+<main class="wrap stack">
+
+  {% if error %}
+  <section class="card">
+    <p class="warn">{{ error }}</p>
+  </section>
+  {% endif %}
+
+  {% if step == 'upload' %}
+  <section class="card">
+    <div class="card-head">
+      <h2>1 · 选择文件</h2>
+      <span class="mono muted">CSV / TSV / XLSX / JSON</span>
+    </div>
+    <form method="post" action="/import/upload" enctype="multipart/form-data">
+      <div class="filters">
+        <label class="field field-search">
+          <span class="field-label">表格文件（第一行是表头）</span>
+          <input type="file" name="file" required accept=".csv,.tsv,.txt,.xlsx,.xlsm,.json"
+                 style="color: var(--muted); font-size: 12.5px;">
+        </label>
+        <label class="field">
+          <span class="field-label">数据集 id（英文 / 数字 / 下划线）</span>
+          <input type="text" name="dataset" required pattern="[A-Za-z0-9_\-]{1,40}"
+                 placeholder="ds_2026" value="{{ form.dataset if form else '' }}">
+        </label>
+        <label class="field">
+          <span class="field-label">显示名</span>
+          <input type="text" name="name" placeholder="2026 级学业预警"
+                 value="{{ form.name if form else '' }}">
+        </label>
+        <label class="field">
+          <span class="field-label">数据来源说明（可空）</span>
+          <input type="text" name="source" placeholder="教务系统导出 / 学院报送"
+                 value="{{ form.source if form else '' }}">
+        </label>
+      </div>
+      <div class="filter-foot">
+        <span>上传后先按列名猜一份映射，猜不中的列留空由你手工指定。</span>
+        <button class="btn-primary" type="submit">上传并猜列名</button>
+      </div>
+    </form>
+    <p class="hint">
+      已有数据集：{% for d in datasets %}<span class="chip chip-quiet">{{ d.name }}{% if d.rows %} · {{ d.rows }} 人{% endif %}</span> {% endfor %}
+      同名数据集默认不覆盖，命名时注意区分批次。
+    </p>
+  </section>
+
+  {% elif step == 'map' %}
+  <section class="card">
+    <div class="card-head">
+      <h2>2 · 对齐列映射</h2>
+      <span class="mono muted">{{ filename }} · {{ rows }} 行 · {{ headers|length }} 列</span>
+    </div>
+    <form method="post" action="/import/preview">
+      <input type="hidden" name="token" value="{{ token }}">
+      <input type="hidden" name="filename" value="{{ filename }}">
+      <input type="hidden" name="dataset" value="{{ dataset }}">
+      <input type="hidden" name="name" value="{{ name }}">
+      <input type="hidden" name="source" value="{{ source }}">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="left">内部字段</th>
+              <th class="left">来自哪一列</th>
+              <th class="left">transform</th>
+              <th class="left">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in fields %}
+            {% set spec = (mapping.get(f.field) or {}) if mapping else {} %}
+            <tr>
+              <td class="mono">{{ f.field }}{% if f.required %} *{% endif %}<br><span class="muted">{{ f.label }}</span></td>
+              <td class="left">
+                <select name="col_{{ f.field }}">
+                  <option value="">不导入</option>
+                  {% for h in headers %}
+                  <option value="{{ h }}"{% if spec.get('from') == h %} selected{% endif %}>{{ h }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td class="left">
+                <input type="text" name="tf_{{ f.field }}" value="{{ spec.get('transform') or '' }}"
+                       placeholder="可空">
+              </td>
+              <td class="left muted">{{ f.hint }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">{{ transform_hint }}</p>
+
+      <h3 class="sub">原始数据预览（前 {{ preview|length }} 行）</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>{% for h in headers %}<th class="left">{{ h }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for row in preview %}
+            <tr>{% for h in headers %}<td class="left">{{ row.get(h) }}</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="filter-foot">
+        <a class="btn-quiet" href="/import" style="text-decoration: none;">重新上传</a>
+        <button class="btn-primary" type="submit">校验并试跑前 20 人</button>
+      </div>
+    </form>
+  </section>
+
+  {% else %}
+  <section class="card">
+    <div class="card-head">
+      <h2>3 · 校验报告</h2>
+      <span class="mono muted">{{ filename }} · {{ report.rows }} 行有效记录</span>
+    </div>
+    <div class="chips">
+      <span class="chip">{{ report.rows }} 条记录</span>
+      <span class="chip{% if report.duplicate_sids %} chip-bad{% else %} chip-quiet{% endif %}">学号重复 {{ report.duplicate_sids|length }}</span>
+      <span class="chip{% if report.missing_sid %} chip-bad{% else %} chip-quiet{% endif %}">学号为空 {{ report.missing_sid }}</span>
+      <span class="chip{% if report.out_of_range %} chip-warn{% else %} chip-quiet{% endif %}">越界 {{ report.out_of_range|length }}</span>
+      <span class="chip{% if report.bad_enums %} chip-warn{% else %} chip-quiet{% endif %}">枚举异常 {{ report.bad_enums|length }}</span>
+      {% if report.missing_level_fields %}
+      <span class="chip chip-bad">缺判级字段 {{ report.missing_level_fields|join(" / ") }}</span>
+      {% endif %}
+    </div>
+
+    <h3 class="sub">字段填充率</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th class="left">字段</th><th>填充率</th><th class="left">映射</th></tr></thead>
+        <tbody>
+          {% for f in fields %}
+          {% if f.field in report.fill_rate %}
+          {% set spec = mapping.get(f.field) or {} %}
+          <tr>
+            <td class="mono">{{ f.field }}</td>
+            <td>{{ report.fill_rate[f.field] }}%</td>
+            <td class="left muted">
+              {% if spec.get('from') %}{{ spec.get('from') }}{% if spec.get('transform') %} → {{ spec.get('transform') }}{% endif %}{% else %}未映射{% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if report.warnings %}
+    <h3 class="sub">警告</h3>
+    <ul class="rule-list">
+      {% for w in report.warnings %}<li class="rule-unknown"><span class="rule-text">{{ w }}</span></li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if row_errors %}
+    <h3 class="sub">无法转换的行（共 {{ row_error_total }} 行，列前 {{ row_errors|length }}）</h3>
+    <ul class="rule-list">
+      {% for e in row_errors %}
+      <li><span class="rule-flag mono">第 {{ e.line }} 行</span><span class="rule-text">{{ e.problems|join("；") }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>试跑判级 · 前 {{ sample|length }} 人</h2>
+      <span class="mono muted">口径与工作台一致（rules/default.rules.json）</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="left">学号</th><th>等级</th><th>绩点</th><th>挂科门数</th>
+            <th>挂科学分</th><th>缺勤率</th><th>趋势</th><th class="left">命中条款</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in sample %}
+          <tr>
+            <td class="mono">{{ r.sid }}</td>
+            <td style="color: {{ r.color }}">{{ r.cn }}</td>
+            <td class="mono">{{ r.gpa }}</td>
+            <td class="mono">{{ r.failed_courses }}</td>
+            <td class="mono">{{ r.failed_credits }}</td>
+            <td class="mono">{{ r.absence }}</td>
+            <td>{{ r.trend }}</td>
+            <td class="left mono">
+              {% if r.hits %}{{ r.hits|join(" / ") }}{% else %}—{% endif %}
+              {% if r.unknown %}<span class="muted">（{{ r.unknown|join(" / ") }} 缺字段判不了）</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if not sample %}<p class="empty">没有可试跑的记录。</p>{% endif %}
+    <p class="hint">试跑只判前 {{ 20 }} 人，不写任何文件；等级「待补」表示该行缺判级字段，不会被当成正常。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>4 · 确认入库</h2>
+      <span class="mono muted">{{ dataset }}</span>
+    </div>
+    <form method="post" action="/import/commit">
+      <input type="hidden" name="token" value="{{ token }}">
+      <input type="hidden" name="filename" value="{{ filename }}">
+      <input type="hidden" name="dataset" value="{{ dataset }}">
+      <input type="hidden" name="name" value="{{ name }}">
+      <input type="hidden" name="source" value="{{ source }}">
+      <input type="hidden" name="mapping_json" value="{{ mapping_json }}">
+      <div class="filters">
+        <label class="field">
+          <span class="field-label">入库动作</span>
+          <span class="chip chip-quiet">写 data/datasets/{{ dataset }}/students.json 并登记索引</span>
+        </label>
+        <label class="field">
+          <span class="field-label">入库后</span>
+          <span class="chip chip-quiet">自动留一版判级存档，跳转工作台</span>
+        </label>
+        {% if datasets|selectattr("id", "equalto", dataset)|list %}
+        <label class="field">
+          <span class="field-label">同名数据集已存在</span>
+          <span><input type="checkbox" name="overwrite" value="1"> 覆盖 {{ dataset }}</span>
+        </label>
+        {% endif %}
+        {% if blocking %}
+        <label class="field">
+          <span class="field-label">存在越界值 / 枚举异常</span>
+          <span><input type="checkbox" name="force" value="1"> 强制按原值入库（默认拦下）</span>
+        </label>
+        {% endif %}
+      </div>
+      <div class="filter-foot">
+        <a class="btn-quiet" href="/import" style="text-decoration: none;">放弃并重新上传</a>
+        <button class="btn-primary" type="submit">确认入库</button>
+      </div>
+    </form>
+  </section>
+  {% endif %}
+
+</main>
+{% endblock %}

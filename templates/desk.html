@@ -12,6 +12,9 @@
   <div class="chips">
     <span class="chip">{{ desk.name }}</span>
     <span class="chip">{{ desk.total }} 名学生</span>
+    {% if imported %}
+    <span class="chip chip-ok">已导入 {{ imported }}，并留了一版判级存档</span>
+    {% endif %}
     {% for lv in desk.by_level %}
     <span class="chip" style="color: {{ lv.color }}; border-color: {{ lv.color }}66">{{ lv.cn }} {{ lv.n }}</span>
     {% endfor %}

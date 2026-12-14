@@ -4,11 +4,8 @@ import argparse
 import json
 import os
 import sys
-import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATASETS_DIR = os.path.join(ROOT, "data", "datasets")
-INDEX_PATH = os.path.join(DATASETS_DIR, "index.json")
 
 sys.path.insert(0, ROOT)
 
@@ -16,23 +13,7 @@ from ingest.mapping import apply_mapping, guess_mapping            # noqa: E402
 from ingest.reader import read_table                               # noqa: E402
 from ingest.schema import ALIASES, LEVEL_FIELDS                    # noqa: E402
 from ingest.validate import summary, validate                      # noqa: E402
-
-
-def load_index():
-    try:
-        with open(INDEX_PATH, encoding="utf-8") as f:
-            idx = json.load(f)
-    except (OSError, ValueError):
-        idx = {"default": None, "datasets": []}
-    idx.setdefault("datasets", [])
-    return idx
-
-
-def save_index(idx):
-    os.makedirs(DATASETS_DIR, exist_ok=True)
-    with open(INDEX_PATH, "w", encoding="utf-8") as f:
-        json.dump(idx, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+from ingest.writer import write_dataset                            # noqa: E402
 
 
 def main(argv=None):
@@ -90,44 +71,10 @@ def main(argv=None):
         print("先改数据或映射；确认就是要按原值入库，再加 --force 重跑。")
         return 4
 
-    ds_dir = os.path.join(DATASETS_DIR, args.dataset)
-    os.makedirs(ds_dir, exist_ok=True)
-    payload = {
-        "meta": {
-            "dataset": args.dataset,
-            "name": args.name or args.dataset,
-            "source": args.source or os.path.basename(args.file),
-            "rows": len(records),
-            "imported_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-            "source_file": os.path.basename(args.file),
-            "source_headers": headers,
-            "mapping": mapping,
-            "missing_level_fields": report["missing_level_fields"],
-            "report": report,
-        },
-        "students": {},
-    }
-    for rec in records:
-        sid = str(rec["sid"]).strip()
-        rec["sid"] = sid
-        payload["students"][sid] = rec
-    with open(os.path.join(ds_dir, "students.json"), "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
-
-    idx = load_index()
-    entry = {
-        "id": args.dataset,
-        "name": args.name or args.dataset,
-        "path": "data/datasets/%s/students.json" % args.dataset,
-        "source": args.source or os.path.basename(args.file),
-        "rows": len(records),
-        "imported_at": payload["meta"]["imported_at"],
-        "missing_level_fields": report["missing_level_fields"],
-    }
-    idx["datasets"] = [d for d in idx["datasets"] if d.get("id") != args.dataset] + [entry]
-    if not idx.get("default"):
-        idx["default"] = args.dataset
-    save_index(idx)
+    write_dataset(args.dataset, records, name=args.name or args.dataset,
+                  source=args.source or os.path.basename(args.file),
+                  source_file=os.path.basename(args.file),
+                  headers=headers, mapping=mapping, report=report)
 
     print("\n写入 data/datasets/%s/students.json（%d 人）" % (args.dataset, len(records)))
     print("索引已更新，工作台地址：/desk?ds=%s" % args.dataset)

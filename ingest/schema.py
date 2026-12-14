@@ -32,18 +32,8 @@ FIELD_SPEC = {
 #: 认不出的值不猜、原样保留，由 validate 报 bad_enums 并阻断导入
 ENUM_ALIASES = {
     "trend": {
-        "declining": ("下滑", "下降", "变差", "退步", "走低", "降低", "负增长",
-                      "down", "worse", "decreasing", "decrease", "drop", "dropping"),
-        "stable": ("平稳", "稳定", "持平", "不变", "正常", "无变化", "上升", "提高", "改善",
-                   "steady", "flat", "same", "unchanged", "up", "improve", "improving"),
-    },
-}
-
-#: 枚举取值归一：外部表常写中文（「下滑」「平稳」），这里映射到内部取值
-ENUM_ALIASES = {
-    "trend": {
-        "下滑": "declining", "下降": "declining", "走低": "declining", "declining": "declining",
-        "平稳": "stable", "稳定": "stable", "持平": "stable", "stable": "stable",
+        "declining": ("下滑", "下降", "走低", "declining"),
+        "stable": ("平稳", "稳定", "持平", "stable"),
     },
 }
 

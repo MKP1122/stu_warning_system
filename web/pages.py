@@ -38,18 +38,24 @@ def ask_page():
 
 @bp.route("/corpus")
 def corpus_page():
-    return render_template("corpus.html", **base("corpus", stats=store.meta()))
+    cur = store.dataset(request.args.get("ds", "").strip() or None)
+    return render_template("corpus.html", **base(
+        "corpus", stats=store.meta(cur["id"]), datasets=store.dataset_options(),
+        cur_ds=cur["id"]))
 
 
 @bp.route("/qa")
 def qa_page():
-    return render_template("qa.html", **base("qa", stats=store.meta()))
+    cur = store.dataset(request.args.get("ds", "").strip() or None)
+    return render_template("qa.html", **base(
+        "qa", stats=store.meta(cur["id"]), datasets=store.dataset_options(),
+        cur_ds=cur["id"], is_base=cur["id"] == store.default_dataset_id()))
 
 
 @bp.route("/runs")
 def runs_page():
     return render_template("runs.html", **base(
-        "runs", modes=store.modes(), mode_specs=store.mode_specs(),
+        "runs", modes=store.modes(),
         default_mode=store.DEFAULT_GROUP, figures=store.figures()))
 
 

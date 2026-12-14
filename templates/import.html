@@ -12,7 +12,7 @@
   </p>
   <div class="chips">
     <span class="chip{% if step == 'upload' %} chip-mode{% endif %}">1 上传</span>
-    <span class="chip{% if step == 'map' %} chip-mode{% endif %}">2 对齐列映射</span>
+    <span class="chip{% if step == 'map' %} chip-mode{% endif %}">2 确认字段映射</span>
     <span class="chip{% if step == 'preview' %} chip-mode{% endif %}">3 校验 + 试跑判级</span>
     <span class="chip chip-quiet">4 入库并留一版存档</span>
   </div>
@@ -33,7 +33,7 @@
       <span class="mono muted">CSV / TSV / XLSX / JSON</span>
     </div>
     <form method="post" action="/import/upload" enctype="multipart/form-data">
-      <div class="filters">
+      <div class="filters filters-import">
         <label class="field field-search">
           <span class="field-label">表格文件（第一行是表头）</span>
           <input type="file" name="file" required accept=".csv,.tsv,.txt,.xlsx,.xlsm,.json"
@@ -56,8 +56,8 @@
         </label>
       </div>
       <div class="filter-foot">
-        <span>上传后先按列名猜一份映射，猜不中的列留空由你手工指定。</span>
-        <button class="btn-primary" type="submit">上传并猜列名</button>
+        <span>上传后自动按表头对一次字段；对不上或对错的，下一步用下拉改。</span>
+        <button class="btn-primary" type="submit">上传</button>
       </div>
     </form>
     <p class="hint">
@@ -69,7 +69,7 @@
   {% elif step == 'map' %}
   <section class="card">
     <div class="card-head">
-      <h2>2 · 对齐列映射</h2>
+      <h2>2 · 确认字段映射</h2>
       <span class="mono muted">{{ filename }} · {{ rows }} 行 · {{ headers|length }} 列</span>
     </div>
     <form method="post" action="/import/preview">
@@ -78,6 +78,7 @@
       <input type="hidden" name="dataset" value="{{ dataset }}">
       <input type="hidden" name="name" value="{{ name }}">
       <input type="hidden" name="source" value="{{ source }}">
+      <p class="hint">表头已自动对过一轮，下拉里带选中项的就是对上的；对不上或对错的，直接改下拉。</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead>

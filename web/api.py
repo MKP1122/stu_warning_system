@@ -25,7 +25,7 @@ def health():
 
 @bp.route("/api/stats")
 def api_stats():
-    return jsonify(store.meta())
+    return jsonify(store.meta(request.args.get("ds", "").strip() or None))
 
 
 # ------------------------------------------------------------------ 工作台
@@ -116,7 +116,7 @@ def api_corpus():
     f_q = (request.args.get("q") or "").strip().lower()
 
     rows = []
-    for d in store.docs():
+    for d in store.docs(request.args.get("ds", "").strip() or None):
         if f_type and d.get("type") != f_type:
             continue
         if f_topic and (d.get("topic") or "") != f_topic:
@@ -144,12 +144,13 @@ def api_corpus():
 
 @bp.route("/api/corpus/<doc_id>")
 def api_corpus_doc(doc_id):
-    doc = next((d for d in store.docs() if d.get("doc_id") == doc_id), None)
+    ds = request.args.get("ds", "").strip() or None
+    doc = next((d for d in store.docs(ds) if d.get("doc_id") == doc_id), None)
     if doc is None:
         return jsonify({"error": "没有这个片段：%s" % doc_id}), 404
     out = dict(doc)
     out["noise"] = bool(doc.get("noise"))
-    out["referenced_by"] = store.doc_ref_counts().get(doc_id, 0)
+    out["referenced_by"] = store.doc_ref_counts(ds).get(doc_id, 0)
     return jsonify(out)
 
 
@@ -168,7 +169,7 @@ def api_qa():
     f_q = (request.args.get("q") or "").strip().lower()
 
     rows = []
-    for it in store.items():
+    for it in store.items(request.args.get("ds", "").strip() or None):
         if f_type and it.get("type") != f_type:
             continue
         if f_split and it.get("split") != f_split:
@@ -192,7 +193,8 @@ def api_qa():
 
 @bp.route("/api/qa/<qid>")
 def api_qa_item(qid):
-    it = next((x for x in store.items() if x.get("id") == qid), None)
+    it = next((x for x in store.items(request.args.get("ds", "").strip() or None)
+               if x.get("id") == qid), None)
     if it is None:
         return jsonify({"error": "没有这道题：%s" % qid}), 404
     out = dict(it)

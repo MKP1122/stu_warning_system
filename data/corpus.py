@@ -67,6 +67,61 @@ from rules import engine as rule_engine  # noqa: E402
 CORPUS_PATH = os.path.join(HERE, "corpus.json")
 PROFILE_PATH = os.path.join(HERE, "profile_subset.json")
 TERMS_PATH = os.path.join(HERE, "langpacks", "zh_en.tsv")
+# 与 web/store.py、ingest/writer.py 同一目标：<项目根>/data/datasets（HERE 已是 data/）
+DATASETS_DIR = os.path.join(os.path.dirname(HERE), "data", "datasets")
+
+
+def dataset_paths(dataset_id):
+    """某数据集的三份产物路径：(corpus, qa, students)。"""
+    base = os.path.join(DATASETS_DIR, dataset_id)
+    return (os.path.join(base, "corpus.json"), os.path.join(base, "qa.json"),
+            os.path.join(base, "students.json"))
+
+
+def mask_sid(dataset_id, sid):
+    """学号脱敏：同一数据集重跑得到同一批 P- 号，跨数据集不可对照。"""
+    raw = ("%s|%s" % (dataset_id, sid)).encode("utf-8")
+    return "P-" + hashlib.sha256(raw).hexdigest()[:10]
+
+
+def load_dataset_profiles(dataset_id):
+    """把 data/datasets/<id>/students.json 投影成画像列表（与 profile_subset 同构）。
+
+    判级要用的四项缺任何一项就跳过该生：语料里不能出现「按 0 兜底」的画像卡，
+    否则语料正文与判级口径会各说各话。
+    """
+    _c, _q, students_path = dataset_paths(dataset_id)
+    if not os.path.exists(students_path):
+        raise RuntimeError("缺少 %s。先导入该数据集（/import 或 python -m ingest）。"
+                           % students_path)
+    with open(students_path, encoding="utf-8") as f:
+        payload = json.load(f)
+    raw = payload.get("students") or {}
+    if isinstance(raw, list):                 # 也接受裸记录数组
+        raw = {r.get("sid"): r for r in raw if r.get("sid")}
+
+    profiles, skipped = [], 0
+    for sid, s in sorted(raw.items()):
+        if not sid or any(not isinstance(s.get(k), (int, float))
+                          for k in ("gpa", "failed_courses", "absence_rate")):
+            skipped += 1
+            continue
+        p = {
+            "sid": mask_sid(dataset_id, sid),
+            "gpa": float(s["gpa"]),
+            "failed_courses": int(s["failed_courses"]),
+            "failed_credits": int(s.get("failed_credits") or 0),
+            "absence_rate": float(s["absence_rate"]),
+            "trend": s.get("trend") or "stable",
+            "courses": s.get("courses") if isinstance(s.get("courses"), dict) else {},
+        }
+        for k in ("sem1_avg", "sem2_avg"):    # 有就带上，趋势证据能写进正文
+            if isinstance(s.get(k), (int, float)):
+                p[k] = float(s[k])
+        profiles.append(p)
+    if skipped:
+        print("[WARN] %d 名学生缺判级字段，未进语料" % skipped)
+    return profiles
 
 LEVELS = ("RED", "ORANGE", "YELLOW", "BLUE", "NORMAL")
 LEVEL_CN = {"RED": "红色预警", "ORANGE": "橙色预警", "YELLOW": "黄色预警",
@@ -1117,9 +1172,15 @@ REQUIRED_KEYS = ("doc_id", "type", "lang", "title", "text", "fields", "triples",
                  "topic", "noise", "conflict_with", "version", "aliases", "split")
 
 
-def check(corpus, terms=None, verbose=True):
-    """逐条校验并返回失败列表（空列表 = 全过）。"""
+def check(corpus, terms=None, verbose=True, profiles=None):
+    """逐条校验并返回失败列表（空列表 = 全过）。
+
+    profiles 只在「按数据集重建」时传入，用于第 7 项可复现校验；
+    此时数量口径取 meta.type_targets（实际生成数），噪声比不再按 0.37 卡。
+    """
     terms = terms if terms is not None else load_terms()
+    is_dataset = bool(corpus["meta"].get("dataset"))
+    expect = corpus["meta"].get("type_targets") or TYPE_TARGET
     docs = corpus["docs"]
     by_id = {d["doc_id"]: d for d in docs}
     failures = []
@@ -1157,7 +1218,7 @@ def check(corpus, terms=None, verbose=True):
 
     # 3) 数量与噪声
     counts = Counter(d["type"] for d in docs)
-    for t, target in TYPE_TARGET.items():
+    for t, target in expect.items():
         got = counts.get(t, 0)
         if abs(got - target) > TYPE_TOLERANCE:
             fail("%s 数量 %d 超出 %d±%d" % (t, got, target, TYPE_TOLERANCE))
@@ -1181,7 +1242,9 @@ def check(corpus, terms=None, verbose=True):
 
     clean_n = len(docs) - len(noise)
     ratio = len(noise) / float(clean_n) if clean_n else 0
-    if not (0.34 <= ratio <= 0.40):
+    # 噪声卡只挂规章 / 培养方案卡，与数据集无关；小数据集的干净片段少，
+    # 噪声比必然偏离 0.37，这一项只对内置基线卡。
+    if not is_dataset and not (0.34 <= ratio <= 0.40):
         fail("噪声比 %.3f 不在 0.34~0.40" % ratio)
     for k, target in NOISE_MIX.items():
         got = sum(1 for d in noise if d["fields"].get("noise_kind") == k)
@@ -1253,14 +1316,20 @@ def check(corpus, terms=None, verbose=True):
                 fail("%s 与它描述的学生不在同一 split" % d["doc_id"])
 
     # 7) 可复现：同 seed 重跑摘要一致
-    rebuilt = build_corpus(load_profiles()[1], seed=corpus["meta"]["seed"],
+    if profiles is None:
+        profiles = load_profiles()[1]
+    rebuilt = build_corpus(profiles, seed=corpus["meta"]["seed"],
                            rules=SIMPLE_RULES, kg_pairs=load_kg_pairs(),
                            terms=terms)
-    if corpus_digest(rebuilt) != corpus_digest(corpus):
+    if is_dataset:      # meta 已被 main 改写（dataset / type_targets），只比对片段本体
+        same = corpus_digest(rebuilt["docs"]) == corpus_digest(docs)
+    else:
+        same = corpus_digest(rebuilt) == corpus_digest(corpus)
+    if not same:
         fail("同 seed 重建后摘要不一致（语料不可复现）")
 
     if verbose:
-        _report(corpus, three_ok)
+        _report(corpus, three_ok, expect)
         if failures:
             print("\n[FAIL] %d 项未通过：" % len(failures))
             for item in failures[:40]:
@@ -1272,15 +1341,19 @@ def check(corpus, terms=None, verbose=True):
     return failures
 
 
-def _report(corpus, three_ok):
+def _report(corpus, three_ok, expect=None):
     meta = corpus["meta"]
+    expect = expect or TYPE_TARGET
     print("=" * 72)
     print("语料层自检")
     print("=" * 72)
+    if meta.get("dataset"):
+        print("数据集：%s（按该数据集重建）" % meta["dataset"])
     print("片段 %d 条 ｜ 干净 %d ｜ 噪声 %d ｜ 噪声比 %.3f（目标 0.37）"
           % (meta["n_docs"], meta["n_clean"], meta["n_noise"], meta["noise_ratio"]))
     for t in ("rule", "program", "profile", "case", "noise"):
-        print("  %-8s %4d / 目标 %d" % (t, meta["type_counts"][t], TYPE_TARGET[t]))
+        print("  %-8s %4d / 目标 %d" % (t, meta["type_counts"].get(t, 0),
+                                        expect.get(t, 0)))
     print("噪声构成：" + " ".join("%s=%d" % (k, v) for k, v in meta["noise_mix"].items()))
     print("语言分布：" + " ".join("%s=%d" % (k, v) for k, v in meta["lang_counts"].items()))
     print("划分：" + " ".join("%s=%d" % (k, v) for k, v in meta["split_counts"].items())
@@ -1298,24 +1371,42 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="生成 / 校验 RAG 语料层")
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--out", default=CORPUS_PATH)
+    ap.add_argument("--out", default="", help="输出路径，默认 data/corpus.json")
+    ap.add_argument("--dataset", default="",
+                    help="按数据集重建：读 data/datasets/<id>/students.json，"
+                         "产物写同目录 corpus.json")
     args = ap.parse_args(argv)
 
+    ds = (args.dataset or "").strip()
     terms = load_terms()
-    _meta, profiles = load_profiles()
+    if ds:
+        out = args.out or dataset_paths(ds)[0]
+        profiles = load_dataset_profiles(ds)
+    else:
+        out = args.out or CORPUS_PATH
+        _meta, profiles = load_profiles()
+
     if args.check:
-        corpus = load_corpus(args.out)
+        corpus = load_corpus(out)
         if corpus["meta"]["seed"] != args.seed:
             print("[WARN] 磁盘语料 seed=%d，命令行 seed=%d" % (corpus["meta"]["seed"], args.seed))
-        failures = check(corpus, terms=terms)
+        failures = check(corpus, terms=terms, profiles=profiles)
         return 1 if failures else 0
 
     corpus = build_corpus(profiles, rules=SIMPLE_RULES,
                           kg_pairs=load_kg_pairs(), terms=terms, seed=args.seed)
-    save_corpus(corpus, args.out)
+    if ds:
+        # 数量口径跟着数据集走：画像 / 案例随人数变，规章 / 方案 / 噪声不变
+        counts = Counter(d["type"] for d in corpus["docs"])
+        corpus["meta"]["dataset"] = ds
+        corpus["meta"]["type_targets"] = {t: counts.get(t, 0) for t in TYPE_TARGET}
+        corpus["meta"]["notes"].append(
+            "本语料由数据集 %s 重建，学号按 dataset|sid 哈希，不同数据集之间不可对照。" % ds)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+    save_corpus(corpus, out)
     print("已写入 %s（%.1f KB，seed=%d）"
-          % (args.out, os.path.getsize(args.out) / 1024.0, args.seed))
-    failures = check(corpus, terms=terms)
+          % (out, os.path.getsize(out) / 1024.0, args.seed))
+    failures = check(corpus, terms=terms, profiles=profiles)
     return 1 if failures else 0
 
 

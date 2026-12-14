@@ -53,8 +53,8 @@ import sys
 from collections import Counter, defaultdict
 
 from .corpus import (LEVELS, LEVEL_CN, LEVEL_COND, SPLIT_RATIO,
-                     _stable_int as stable_int, level_of, load_corpus,
-                     load_terms, reason_of,
+                     _stable_int as stable_int, dataset_paths, level_of,
+                     load_corpus, load_terms, reason_of,
                      split_doc_level)   # 重导出：划分的唯一实现在 corpus.py
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -234,10 +234,10 @@ def perturb(qa_item, field, delta, extra=None):
 # --------------------------------------------------------------------------
 # 3. 各类题目
 # --------------------------------------------------------------------------
-def _a_items(idx, seed=7):
+def _a_items(idx, seed=7, quota=None):
     """A 画像事实：学生卡上的四个可观测事实，每名被抽中的学生出 4 题。"""
     items = []
-    for split, count in SPLIT_QUOTA["A"].items():
+    for split, count in (quota or SPLIT_QUOTA["A"]).items():
         pool = idx.students_by_split[split]
         n_students = count // len(A_FIELDS)
         if n_students > len(pool):
@@ -290,10 +290,10 @@ def _b_items(idx):
     return items
 
 
-def _c_items(idx, seed=7):
+def _c_items(idx, seed=7, quota=None):
     """C 多跳判定：画像 + 同 split 的等级阈值卡，两段证据缺一不可。"""
     items = []
-    for split, count in SPLIT_QUOTA["C"].items():
+    for split, count in (quota or SPLIT_QUOTA["C"]).items():
         pool = [d for d in idx.students_by_split[split]
                 if d["fields"]["sid"] not in idx.case_owners]
         if count > len(pool):
@@ -511,8 +511,32 @@ def _f_items(idx):
 # --------------------------------------------------------------------------
 # 4. 组装
 # --------------------------------------------------------------------------
-def build_qa(corpus=None, profiles=None, terms=None, seed=7):
-    """生成 420 道题（A~E 320 + F 100），返回 {"meta", "items"}。"""
+def scaled_quotas(corpus):
+    """按语料里实际的画像卡收缩 A / C 配额（规章 / 方案 / 噪声与数据集无关）。
+
+    内置基线 200 名学生时算出来的就是 SPLIT_QUOTA 原值，所以默认路径不变；
+    换一份 20 人的数据集时，A / C 按可用人数出题，不会因为配额不够直接抛错。
+    """
+    students, owners = Counter(), Counter()
+    for d in corpus["docs"]:
+        f = d.get("fields") or {}
+        if d["type"] == "profile" and f.get("role") == "student":
+            students[d["split"]] += 1
+        elif d["type"] == "case" and f.get("sid"):
+            owners[d["split"]] += 1          # 案例卡的 split 跟随它描述的学生
+    qa_q, qc_q = {}, {}
+    for split, want in SPLIT_QUOTA["A"].items():
+        qa_q[split] = min(want, len(A_FIELDS) * students.get(split, 0))
+    for split, want in SPLIT_QUOTA["C"].items():
+        qc_q[split] = max(0, min(want, students.get(split, 0) - owners.get(split, 0)))
+    return {"A": qa_q, "C": qc_q}
+
+
+def build_qa(corpus=None, profiles=None, terms=None, seed=7, quotas=None):
+    """生成 420 道题（A~E 320 + F 100），返回 {"meta", "items"}。
+
+    quotas 为 None 时用内置配额；按数据集重建时传 scaled_quotas(corpus)。
+    """
     corpus = corpus if corpus is not None else load_corpus()
     terms = terms if terms is not None else load_terms()
     idx = _Index(corpus, seed=seed)
@@ -524,9 +548,9 @@ def build_qa(corpus=None, profiles=None, terms=None, seed=7):
             raise AssertionError("反事实档案 %s 被判成 %s" % (level, got))
 
     items = []
-    items += _a_items(idx, seed)
+    items += _a_items(idx, seed, quota=(quotas or {}).get("A"))
     items += _b_items(idx)
-    items += _c_items(idx, seed)
+    items += _c_items(idx, seed, quota=(quotas or {}).get("C"))
     items += _d_items(idx)
     items += _e_items(idx, terms)
     items += _f_items(idx)
@@ -601,7 +625,7 @@ def qa_digest(qa):
 # --------------------------------------------------------------------------
 # 5. 校验
 # --------------------------------------------------------------------------
-def check(qa, corpus, verbose=True):
+def check(qa, corpus, verbose=True, quotas=None):
     """逐条校验并返回失败列表（空列表 = 全过）。"""
     items = qa["items"]
     by_id = {d["doc_id"]: d for d in corpus["docs"]}
@@ -610,15 +634,17 @@ def check(qa, corpus, verbose=True):
     def fail(msg):
         failures.append(msg)
 
-    # 1) 六类数量
+    # 1) 六类数量（按数据集重建时以 meta.type_targets 为准，即实际可出的题数）
+    targets = qa["meta"].get("type_targets") or QA_TARGETS
     counts = Counter(x["type"] for x in items)
-    for t, target in QA_TARGETS.items():
+    for t, target in targets.items():
         if counts.get(t, 0) != target:
             fail("%s 类 %d 题 ≠ 目标 %d" % (t, counts.get(t, 0), target))
-    if qa["meta"]["n_total"] != sum(QA_TARGETS.values()):
-        fail("总题数 %d ≠ %d" % (qa["meta"]["n_total"], sum(QA_TARGETS.values())))
-    if qa["meta"]["n_base"] != N_BASE:
-        fail("基础题 %d ≠ %d" % (qa["meta"]["n_base"], N_BASE))
+    if qa["meta"]["n_total"] != sum(targets.values()):
+        fail("总题数 %d ≠ %d" % (qa["meta"]["n_total"], sum(targets.values())))
+    if qa["meta"]["n_base"] != sum(targets.get(t, 0) for t in BASE_TYPES):
+        fail("基础题 %d ≠ %d" % (qa["meta"]["n_base"],
+                                 sum(targets.get(t, 0) for t in BASE_TYPES)))
 
     # 2) id / 题面 / 答案
     dup_ids = [k for k, v in Counter(x["id"] for x in items).items() if v > 1]
@@ -709,9 +735,14 @@ def check(qa, corpus, verbose=True):
     if set(langs) != {"en", "mix"}:
         fail("E 类提问语言不全是 en/mix：%s" % dict(langs))
 
-    # 8) 可复现
-    rebuilt = build_qa(corpus=corpus, terms=load_terms(), seed=qa["meta"]["seed"])
-    if qa_digest(rebuilt) != qa_digest(qa):
+    # 8) 可复现（按数据集重建时 meta 会被改写，只比对题目本体）
+    rebuilt = build_qa(corpus=corpus, terms=load_terms(), seed=qa["meta"]["seed"],
+                       quotas=quotas)
+    if qa["meta"].get("dataset"):
+        same = qa_digest(rebuilt["items"]) == qa_digest(items)
+    else:
+        same = qa_digest(rebuilt) == qa_digest(qa)
+    if not same:
         fail("同 seed 重建后摘要不一致（问答集不可复现）")
 
     if verbose:
@@ -729,14 +760,17 @@ def check(qa, corpus, verbose=True):
 
 def _report(qa):
     meta = qa["meta"]
+    targets = meta.get("type_targets") or QA_TARGETS
     print("=" * 72)
     print("问答集自检")
     print("=" * 72)
+    if meta.get("dataset"):
+        print("数据集：%s（按该数据集重建，题量随可用画像卡收缩）" % meta["dataset"])
     print("题数 %d ｜ 基础 A~E %d ｜ 反事实 F %d"
           % (meta["n_total"], meta["n_base"], meta["n_counterfactual"]))
     for t in ("A", "B", "C", "D", "E", "F"):
         print("  %s %-6s %4d / 目标 %d"
-              % (t, TOPIC[t], meta["type_counts"][t], QA_TARGETS[t]))
+              % (t, TOPIC[t], meta["type_counts"][t], targets.get(t, 0)))
     print("划分：" + " ".join("%s=%d" % (k, v) for k, v in meta["split_counts"].items()))
     print("提问语言：" + " ".join("%s=%d" % (k, v) for k, v in meta["lang_counts"].items()))
 
@@ -748,21 +782,35 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="生成 / 校验 RAG 问答集")
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--out", default=QA_PATH)
+    ap.add_argument("--out", default="", help="输出路径，默认 data/qa_rag.json")
+    ap.add_argument("--dataset", default="",
+                    help="按数据集重建：读 data/datasets/<id>/corpus.json，"
+                         "产物写同目录 qa.json")
     args = ap.parse_args(argv)
 
-    corpus = load_corpus()
+    ds = (args.dataset or "").strip()
+    if ds:
+        out = args.out or dataset_paths(ds)[1]
+        corpus = load_corpus(dataset_paths(ds)[0])
+    else:
+        out = args.out or QA_PATH
+        corpus = load_corpus()
     terms = load_terms()
     if args.check:
-        qa = load_qa(args.out)
-        failures = check(qa, corpus)
+        qa = load_qa(out)
+        failures = check(qa, corpus, quotas=scaled_quotas(corpus) if ds else None)
         return 1 if failures else 0
 
-    qa = build_qa(corpus=corpus, terms=terms, seed=args.seed)
-    save_qa(qa, args.out)
+    qa = build_qa(corpus=corpus, terms=terms, seed=args.seed,
+                  quotas=scaled_quotas(corpus) if ds else None)
+    if ds:
+        qa["meta"]["dataset"] = ds
+        qa["meta"]["type_targets"] = dict(qa["meta"]["type_counts"])
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+    save_qa(qa, out)
     print("已写入 %s（%.1f KB，seed=%d）"
-          % (args.out, os.path.getsize(args.out) / 1024.0, args.seed))
-    failures = check(qa, corpus)
+          % (out, os.path.getsize(out) / 1024.0, args.seed))
+    failures = check(qa, corpus, quotas=scaled_quotas(corpus) if ds else None)
     return 1 if failures else 0
 
 

@@ -63,7 +63,7 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 上传的临时表格放在 `data/uploads/`（`<token>__<原文件名>`），入库成功即删；中途放弃或被校验拦下的保留 12 小时，
 下一次上传时按 mtime 清掉，不会在里面堆垃圾。
 
-页面拆成七个，一个页面一件事：
+页面拆成六个，一个页面一件事（`/qa` 题库页保留，但不进导航）：
 
 | 路由 | 页面 | 内容 |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 | `/import` | 导入 | 上传 CSV/TSV/XLSX/JSON → 猜列名映射（可手改 transform）→ 校验 + 试跑前 20 人判级 → 入库并留一版判级存档 |
 | `/ask` | 问答 | 提问 + 切实验组 + 回答卡（门证据 / 引用）；mock 下首屏自动跑一条示例，live 不跑（会烧 token） |
 | `/corpus` | 语料 | 520 片段按类型/主题/语言/版本/噪声筛，看正文、结构化字段、三元组、别名 |
-| `/qa` | 题库 | 420 题按六类挑，看 gold 怎么由规则复算得出；test 题可直接送去评测页回看 |
+| `/qa` | 题库（不在导航） | 420 题按六类挑，看 gold 怎么由规则复算得出；test 题可送去评测页回看。入口已从导航撤下：评测页自带题号输入框（`#qid`），按题号回看与这里重复；深链 `/qa?id=<题号>` 与 `/api/qa` 照旧可用 |
 | `/runs` | 评测 | 七组主指标（8 列，完整 11 列可展开）、总览图 + 六张折叠图、七组开关对照（MODE_SPEC）、按题号回看 |
 
 另有两条辅助路由：`/desk/export.csv` 导出当前筛选名单、`/figures/<name>` 出评测图。
@@ -195,6 +195,7 @@ student_warning_system/
 │   ├── qa_rag.py / .json    # ★ RAG 问答集：A~E 320 + F 反事实 100
 │   ├── profile_subset.json  # 200 张哈希脱敏画像（五档各 40）
 │   ├── datasets/index.json  # 数据集索引：default 指向 students_real.json，新数据集登记在案
+│   ├── datasets/<id>/       # 该数据集本地产物：students.json +（可选）corpus.json / qa.json，见第七节末
 │   ├── uploads/             # /import 的临时表格（入库即删，没走完的 12 小时后清）
 │   └── langpacks/zh_en.tsv  # 术语表：120 行 4 列（中文/英文/缩写/主题）
 ├── tools/import_students_xlsx.py  # Excel → JSON；--sample 200 --seed 7 出画像子集
@@ -271,6 +272,19 @@ student_warning_system/
 1. **320 与 420 不自洽**：取 320 = A~E 带标注基础题（D 类 40 即「人工仅 40」），F 类 100 题由 test 画像自动派生、不需人工标注，因此 `n_base=320 / n_counterfactual=100 / n_total=420` 同时成立。
 2. **等级阈值卡 15 张**（5 级 × 校级条例 / 学院细则 / 学生手册），三份分别固定到 train / dev / test，否则每个 split 凑不齐五级阈值。
 3. **画像卡不写等级，但必须写趋势的证据**：等级是规则引擎的结论，只写在 `profile_subset.json` 与案例卡里，C 类才是真的「画像 + 阈值」两跳。同时画像正文必须写两学期均分与差值：等级条款写的是「学期均分下滑超过 0.5 分」，只给 `trend` 布尔值时，模型从片段里复算不出这条分支（标准答案里那个幅度在片段中根本不存在），只能编造幅度或拒答。补上之后，100 道 C 题的 gold 里每个数字都能在所引片段中找到，`factcheck` 对其全部判 SUPPORT。
+
+**按数据集重建（换数据不换源码）**
+
+```
+python -m data.corpus --dataset ds_2026     # 读 data/datasets/ds_2026/students.json → 同目录 corpus.json
+python -m data.qa_rag --dataset ds_2026     # 读同目录 corpus.json → 同目录 qa.json
+```
+
+- 画像由 `students.json` 投影而来，学号统一 `P-<sha256(dataset|学号)[:10]>`；缺绩点 / 挂科门数 / 缺勤率的学生跳过，不按 0 兜底。
+- 规章 60 / 培养方案 45 / 噪声 140 与数据集无关；画像 = 人数 + 20 张汇总，案例 = 每级最多 11 人，A / C 题量按实际人数收缩（`scaled_quotas`），F 题量 = test 人数 × 2。
+- 数量口径写进 `meta.type_targets`（即实际生成数），`--check` 以它为准；噪声比 0.37 只对内置基线卡。
+- `/corpus?ds=`、`/qa?ds=` 按 `?ds=` 找该数据集本地产物，没有就回落全局 `data/corpus.json` / `data/qa_rag.json`，页面下拉会标「未重建」；不带 `--dataset` 时行为与改造前一致，评测链路不重跑。
+- 题号只在各自数据集内唯一，问答与评测两条链路又都钉在全局基线上，所以**非默认数据集下 `/qa` 不放出「在问答页试这题」「看它在各组的实跑结果」两个入口**（改为一行说明），`/runs` 也标注「只对默认基线实跑」。
 
 ## 八、步骤三：双语对比编码器
 

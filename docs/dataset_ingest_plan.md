@@ -2,7 +2,7 @@
 
 > 目标：导入新数据集后，系统能自动产出对应的学业预警名单与个案处置建议，而不依赖当前这一份数据。
 >
-> 状态：**P0、P1、P2 已实施**（通用导入 + 多数据集切换；阈值与规则结构外置到 `rules/default.rules.json`，`build_kb` 的归结子句由该规则集编译；缺字段判「待补」不兜底成 0；批次快照 + `/import` 上传页。升降级对比按需求取消，只留快照），P3 仍为方案。`data/students.py` 未改：工作台走 `web/store.py` 自己的读取，不经 `STUDENTS` 单例。
+> 状态：**P0 ~ P3 已实施**（通用导入 + 多数据集切换；阈值与规则结构外置到 `rules/default.rules.json`，`build_kb` 的归结子句由该规则集编译；缺字段判「待补」不兜底成 0；批次快照 + `/import` 上传页；语料 / 题库可按数据集重建并在页面跟随。升降级对比按需求取消，只留快照）。`data/students.py` 未改：工作台走 `web/store.py` 自己的读取，不经 `STUDENTS` 单例。
 
 ---
 
@@ -96,10 +96,22 @@ data/datasets/index.json                    # 可用数据集索引
 | P0 | 通用 CSV 导入 + 映射文件 + 多数据集切换 + 工作台按 ds 出名单 | ~360 行 | ~150 行 | `ingest/*` 5 个文件；`web/store.py`、`web/pages.py`、`web/api.py`、`desk.html` |
 | P1 | 规则集外置，阈值可配 | ~150 行 | ~80 行 | `rules/engine.py` + `default.rules.json`；`classify_profile`、`build_kb` |
 | P2 | 批次快照 + `/import` 上传页（**已实施**：`web/batches.py` 存 `results/batches/<ds>/<时间戳>.json`，工作台只列快照清单；`web/imports.py` + `templates/import.html` 走「上传 → 对齐映射 → 校验试跑 → 入库并生成快照」，落盘与索引复用 `ingest/writer.py`，与 CLI 同一套口径；升降级对比已按需求取消） | ~450 行 | ~150 行 | `web/batches.py`、`web/imports.py`、`ingest/writer.py`、`templates/import.html` |
-| P3 | 语料 / 题库按数据集重建 | ~150 行 | ~100 行 | `data/corpus.py`、`data/qa_rag.py` |
+| P3 | 语料 / 题库按数据集重建（**已实施**：`python -m data.corpus --dataset <id>` 读 `data/datasets/<id>/students.json` 投影画像、写同目录 `corpus.json`；`python -m data.qa_rag --dataset <id>` 读该目录 `corpus.json`、写 `qa.json`。A / C 配额按实际人数收缩，规章 / 培养方案 / 噪声卡与数据集无关保持原样；`web/store.py` 的 `docs()/items()/meta()` 按 `?ds=` 解析本地产物，没有则回落全局 `data/corpus.json`、`data/qa_rag.json`，`/corpus`、`/qa` 页面加数据集下拉；评测链路不重跑） | ~150 行 | ~100 行 | `data/corpus.py`、`data/qa_rag.py`、`web/store.py`、`web/api.py`、`web/pages.py`、`templates/corpus.html`、`templates/qa.html` |
 | 合计 | | ~1100 行 | ~480 行 | |
 
 参考量级：现有 `app.py` + `web/` 约 760 行，全做相当于 Web 层翻一倍多；只做 P0 约 500 行。
+
+**P3 用法（按数据集重建语料 / 题库）**
+
+```
+python -m data.corpus --dataset ds_2026     # → data/datasets/ds_2026/corpus.json
+python -m data.qa_rag --dataset ds_2026     # → data/datasets/ds_2026/qa.json
+```
+
+- 画像从 `students.json` 投影：学号统一 `P-<sha256(dataset|学号)[:10]>`，缺绩点 / 挂科门数 / 缺勤率的学生不进语料（不按 0 兜底）。
+- 规章 60 / 培养方案 45 / 噪声 140 与数据集无关；画像 = 人数 + 20 张汇总，案例 = 每级最多 11 人，A / C 题量按实际人数收缩，F 题量 = test 人数 × 2。
+- 该数据集尚未重建时，`/corpus?ds=`、`/qa?ds=` 回落全局产物，页面下拉标「未重建」。
+- 不带 `--dataset` 时行为与改造前完全一致（仍是 `data/corpus.json`、`data/qa_rag.json`）。
 
 **最小验证版（~150 行）**：`tools/import_dataset.py` 只接受固定 6 列 CSV（`sid,gpa,failed_courses,failed_credits,absence_rate,trend`），写入 `data/datasets/<id>/students.json`；`store.desk()` 加 `dataset_id` 参数 + 工作台下拉。不动规则、不做导入页、不做批次，即可演示「换一份数据，工作台立即出对应名单」。
 

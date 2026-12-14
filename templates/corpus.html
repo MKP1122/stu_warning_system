@@ -4,13 +4,13 @@
 {% block body %}
 <header class="hero">
   <p class="kicker">检索语料</p>
-  <h1>520 个片段，都是判级的证据材料</h1>
+  <h1>{{ stats.doc_count }} 个片段，都是判级的证据材料</h1>
   <p class="lede">
     学生画像卡给数值，制度条款给阈值，判级案例给「哪条触发哪级」的成品解说，培养方案和知识点只作背景。
     另有 140 张噪声卡，全部指向真实存在的干净片段且与其同 split——它们考的是抗干扰，不是随机捣乱。
   </p>
   <div class="chips">
-    <span class="chip">{{ doc_count }} 片段</span>
+    <span class="chip">{{ stats.doc_count }} 片段</span>
     <span class="chip chip-ok">{{ stats.clean }} 干净</span>
     <span class="chip chip-bad">{{ stats.noise }} 噪声</span>
     <span class="chip chip-quiet">{{ stats.alias }} 条别名索引</span>
@@ -25,6 +25,14 @@
       <span class="mono muted" id="countLine">—</span>
     </div>
     <div class="filters">
+      <label class="field">
+        <span class="field-label">数据集</span>
+        <select id="fds">
+          {% for d in datasets %}
+          <option value="{{ d.id }}" {% if d.id == cur_ds %}selected{% endif %}>{{ d.name }}{% if d.has_local %} · 本数据集{% elif d.is_default %} · 全局基线{% else %} · 未重建{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
       <label class="field field-search">
         <span class="field-label">关键词</span>
         <input id="fq" type="search" placeholder="标题或正文，例如 申诉 / 缺勤率 / GPA">
@@ -162,6 +170,14 @@ const FILTERS = { q: "fq", type: "ftype", topic: "ftopic", lang: "flang", versio
 const TYPE_WORD = { profile: "学生画像", rule: "制度条款", case: "判级案例", program: "培养方案", noise: "噪声" };
 const SAMPLE_TYPES = ["profile", "rule", "case", "program", "noise"];
 
+// 数据集跟随：页面按 ?ds= 切换，接口带同一个 ds，服务端没有本地产物会回落全局
+const DS = "{{ cur_ds }}";
+const TOTAL = {{ stats.doc_count }};
+function withDs(url) {
+  if (!DS) return url;
+  return url + (url.indexOf("?") >= 0 ? "&" : "?") + "ds=" + encodeURIComponent(DS);
+}
+
 let activeId = null;
 let browseAll = false;
 
@@ -248,7 +264,7 @@ async function showDetail(docId, inSearch) {
   bodyEl.hidden = false;
   bodyEl.innerHTML = `<p class="empty">加载中…</p>`;
   try {
-    const res = await fetch("/api/corpus/" + encodeURIComponent(docId));
+    const res = await fetch(withDs("/api/corpus/" + encodeURIComponent(docId)));
     const d = await res.json();
     if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
     bodyEl.innerHTML = renderDetail(d);
@@ -266,7 +282,7 @@ function bindItems(scope, inSearch) {
 // ---------------------------------------------------------------- 首屏示例
 async function loadSamples() {
   const parts = await Promise.all(SAMPLE_TYPES.map((t) =>
-    fetch("/api/corpus?type=" + encodeURIComponent(t) + "&limit=1")
+    fetch(withDs("/api/corpus?type=" + encodeURIComponent(t) + "&limit=1"))
       .then((r) => r.json())
       .catch(() => null)));
   const rows = parts.filter((d) => d && d.rows && d.rows.length).map((d) => d.rows[0]);
@@ -288,10 +304,10 @@ async function loadList() {
   p.set("limit", "200");
   $("docList").innerHTML = `<li class="empty">加载中…</li>`;
   try {
-    const res = await fetch("/api/corpus?" + p.toString());
+    const res = await fetch(withDs("/api/corpus?" + p.toString()));
     const d = await res.json();
     if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
-    $("countLine").textContent = "命中 " + d.total + " / {{ doc_count }}";
+    $("countLine").textContent = "命中 " + d.total + " / " + TOTAL;
     $("listMeta").textContent = "显示前 " + d.rows.length + " 条";
     if (!d.rows.length) {
       $("docList").innerHTML = `<li class="empty">没有符合条件的片段。</li>`;
@@ -344,6 +360,10 @@ document.querySelectorAll(".chip-btn").forEach((btn) => {
 $("fall").addEventListener("click", () => {
   browseAll = true;
   syncMode();
+});
+
+$("fds").addEventListener("change", () => {
+  location.href = "/corpus?ds=" + encodeURIComponent($("fds").value);
 });
 
 $("freset").addEventListener("click", () => {

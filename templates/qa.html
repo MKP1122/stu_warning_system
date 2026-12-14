@@ -4,14 +4,14 @@
 {% block body %}
 <header class="hero">
   <p class="kicker">问答集</p>
-  <h1>420 道题，标准答案都由规则引擎复算得出</h1>
+  <h1>{{ stats.item_count }} 道题，标准答案都由规则引擎复算得出</h1>
   <p class="lede">
     没有人手标 gold。画像卡给数值，<code>resolution_engine.classify_profile</code> 算出等级，
     <code>corpus.reason_of</code> 再把「哪条触发哪级」写成解说——所以标准答案不会随标注漂移，
     同一道题在任何一组实验里的 gold 都是同一个。
   </p>
   <div class="chips">
-    <span class="chip">{{ item_count }} 题</span>
+    <span class="chip">{{ stats.item_count }} 题</span>
     <span class="chip chip-quiet">六类 A~F</span>
     <span class="chip chip-quiet">F 类只用 test 学生派生</span>
     <span class="chip chip-quiet">train / dev / test 三切分</span>
@@ -26,12 +26,20 @@
       <span class="mono muted" id="countLine">—</span>
     </div>
     <div class="tabs" id="tabs">
-      <button class="tab is-active" data-type="">全部<span class="n">{{ item_count }}</span></button>
+      <button class="tab is-active" data-type="">全部<span class="n">{{ stats.item_count }}</span></button>
       {% for t in stats.qa_types %}
       <button class="tab" data-type="{{ t.key }}">{{ t.key }} · {{ t.label }}<span class="n">{{ t.n }}</span></button>
       {% endfor %}
     </div>
     <div class="filters">
+      <label class="field">
+        <span class="field-label">数据集</span>
+        <select id="fds">
+          {% for d in datasets %}
+          <option value="{{ d.id }}" {% if d.id == cur_ds %}selected{% endif %}>{{ d.name }}{% if d.has_local %} · 本数据集{% elif d.is_default %} · 全局基线{% else %} · 未重建{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
       <label class="field field-search">
         <span class="field-label">搜题</span>
         <input id="fq" type="search" placeholder="题号或题干，例如 F033 / 黄色预警">
@@ -88,6 +96,16 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
 let activeType = "";
 let activeId = null;
 
+// 数据集跟随：页面按 ?ds= 切换，接口带同一个 ds，没有本地方案时服务端回落全局
+const DS = "{{ cur_ds }}";
+const TOTAL = {{ stats.item_count }};
+// 问答 / 评测两条链路只认默认基线：非默认数据集下不放出这两个入口
+const IS_BASE = {{ 'true' if is_base else 'false' }};
+function withDs(url) {
+  if (!DS) return url;
+  return url + (url.indexOf("?") >= 0 ? "&" : "?") + "ds=" + encodeURIComponent(DS);
+}
+
 const TYPE_LABEL = {
   A: "画像事实", B: "规则查询", C: "多跳判定",
   D: "边界对比", E: "跨语言", F: "反事实",
@@ -103,10 +121,10 @@ async function loadList() {
 
   $("qList").innerHTML = `<li class="empty">加载中…</li>`;
   try {
-    const res = await fetch("/api/qa?" + p.toString());
+    const res = await fetch(withDs("/api/qa?" + p.toString()));
     const d = await res.json();
     if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
-    $("countLine").textContent = "命中 " + d.total + " / {{ item_count }}";
+    $("countLine").textContent = "命中 " + d.total + " / " + TOTAL;
     $("listMeta").textContent = "显示前 " + d.rows.length + " 条";
     if (!d.rows.length) {
       $("qList").innerHTML = `<li class="empty">没有符合条件的题。</li>`;
@@ -144,7 +162,7 @@ async function showDetail(qid) {
   $("detailBody").hidden = false;
   $("detailBody").innerHTML = `<p class="empty">加载中…</p>`;
   try {
-    const res = await fetch("/api/qa/" + encodeURIComponent(qid));
+    const res = await fetch(withDs("/api/qa/" + encodeURIComponent(qid)));
     const d = await res.json();
     if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
     const prof = d.profile
@@ -172,6 +190,7 @@ async function showDetail(qid) {
         <dt>语言</dt><dd>${esc(d.lang)}</dd>
       </dl>
       ${prof}
+      ${IS_BASE ? `
       <div class="act-row">
         <a href="/ask?q=${encodeURIComponent(d.question)}">在问答页试这题</a>
         ${d.split === "test"
@@ -180,7 +199,10 @@ async function showDetail(qid) {
       </div>
       ${d.split === "test" ? "" :
         `<p class="hint">七组只跑 test 的 180 道题；这道题在 ${esc(d.split)}，所以没有现成的实跑记录，
-         但可以在问答页直接问一次。</p>`}`;
+         但可以在问答页直接问一次。</p>`}` : `
+      <p class="hint">问答与评测只对默认基线生效（全局 <code>data/corpus.json</code> 与
+        <code>results/rag</code>，题号也按那份编号）。这份数据集的题号与全局会撞号，
+        所以这里不给试问 / 实跑入口；要跑请先把该数据集设为默认基线并重跑评测。</p>`}`;
   } catch (err) {
     $("detailBody").innerHTML = `<p class="empty">${esc(err.message)}</p>`;
   }
@@ -197,6 +219,9 @@ document.querySelectorAll("#tabs .tab").forEach((b) => {
 
 ["fsplit", "ftopic"].forEach((id) => $(id).addEventListener("change", loadList));
 $("fq").addEventListener("input", loadList);
+$("fds").addEventListener("change", () => {
+  location.href = "/qa?ds=" + encodeURIComponent($("fds").value);
+});
 
 loadList();
 

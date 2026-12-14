@@ -63,25 +63,45 @@ def pct(n, top):
     return round(100.0 * n / top, 1) if top else 0.0
 
 
-_corpus_cache = {"key": None, "docs": None}
-_qa_cache = {"key": None, "items": None}
-_meta_cache = {"key": None, "value": None}
+_corpus_cache = {}
+_qa_cache = {}
+_meta_cache = {}
 
 
-def docs():
-    key = stat_key(CORPUS_PATH)
-    if _corpus_cache["key"] != key:
-        _corpus_cache["docs"] = load_corpus()["docs"]
-        _corpus_cache["key"] = key
-    return _corpus_cache["docs"]
+def dataset_asset(dataset_id, name):
+    """数据集本地产物路径；没有该产物就返回 None，由调用方回落全局基线。"""
+    if not dataset_id:
+        return None
+    path = os.path.join(DATASETS_DIR, dataset_id, name)
+    return path if os.path.exists(path) else None
 
 
-def items():
-    key = stat_key(QA_PATH)
-    if _qa_cache["key"] != key:
-        _qa_cache["items"] = load_qa()["items"]
-        _qa_cache["key"] = key
-    return _qa_cache["items"]
+def corpus_path(dataset_id=None):
+    return dataset_asset(dataset_id, "corpus.json") or CORPUS_PATH
+
+
+def qa_path(dataset_id=None):
+    return dataset_asset(dataset_id, "qa.json") or QA_PATH
+
+
+def docs(dataset_id=None):
+    path = corpus_path(dataset_id)
+    key = stat_key(path)
+    cache = _corpus_cache.get(path)
+    if cache is None or cache["key"] != key:
+        cache = {"key": key, "docs": load_corpus(path)["docs"]}
+        _corpus_cache[path] = cache
+    return cache["docs"]
+
+
+def items(dataset_id=None):
+    path = qa_path(dataset_id)
+    key = stat_key(path)
+    cache = _qa_cache.get(path)
+    if cache is None or cache["key"] != key:
+        cache = {"key": key, "items": load_qa(path)["items"]}
+        _qa_cache[path] = cache
+    return cache["items"]
 
 
 def students_count():
@@ -93,13 +113,16 @@ def students_count():
 
 
 # -------------------------------------------------------------------- 概览
-def meta():
-    key = stat_key(CORPUS_PATH, QA_PATH)
-    if _meta_cache["key"] == key and _meta_cache["value"] is not None:
-        return _meta_cache["value"]
+def meta(dataset_id=None):
+    """语料 / 题库概览；dataset_id 有本地产物时算这一份，否则回落全局基线。"""
+    cpath, qpath = corpus_path(dataset_id), qa_path(dataset_id)
+    key = tuple([cpath, qpath] + list(stat_key(cpath, qpath)))
+    cached = _meta_cache.get((cpath, qpath))
+    if cached is not None and cached["key"] == key:
+        return cached["value"]
 
-    all_docs = docs()
-    all_items = items()
+    all_docs = docs(dataset_id)
+    all_items = items(dataset_id)
 
     by_type = Counter(d["type"] for d in all_docs)
     by_topic = Counter(d.get("topic") or "—" for d in all_docs)
@@ -109,7 +132,7 @@ def meta():
     noise = len(all_docs) - clean
     alias = 0
     try:
-        alias = len(load_corpus().get("alias_index") or {})
+        alias = len(load_corpus(cpath).get("alias_index") or {})
     except Exception:
         alias = 0
 
@@ -135,7 +158,8 @@ def meta():
         "clean": clean,
         "noise": noise,
         "alias": alias,
-        "students": students_count(),
+        "students": students_count() if not dataset_id else desk(dataset_id)["info"]["total"],
+        "dataset": dataset_id or "",
         "corpus_dist": corpus_dist,
         "qa_dist": qa_dist,
         "qa_types": [{"key": t, "label": TYPE_LABEL.get(t, ""), "n": by_qtype.get(t, 0)}
@@ -148,14 +172,14 @@ def meta():
             "version": dict(by_ver.most_common()),
         },
     }
-    _meta_cache.update(key=key, value=value)
+    _meta_cache[(cpath, qpath)] = {"key": key, "value": value}
     return value
 
 
-def doc_ref_counts():
-    """每个片段在 420 题里被当作 gold 文档引用的次数。"""
+def doc_ref_counts(dataset_id=None):
+    """每个片段在题库里被当作 gold 文档引用的次数。"""
     out = Counter()
-    for it in items():
+    for it in items(dataset_id):
         for doc_id in it.get("doc_ids") or []:
             out[doc_id] += 1
     return out
@@ -228,25 +252,6 @@ def modes():
     return out
 
 
-def mode_specs():
-    """七组的完整开关表，评测页用它解释「七组只差在哪」。"""
-    RETR = {"none": "不检索", "bm25": "BM25", "hybrid": "混合"}
-    out = []
-    for m in modes():
-        spec = pipeline.MODE_SPEC.get(m["value"]) or {}
-        out.append({
-            "value": m["value"], "label": m["label"],
-            "retrieval": RETR.get(spec.get("retrieval"), spec.get("retrieval") or "—"),
-            "rerank": bool(spec.get("rerank")),
-            "gate": bool(spec.get("gate")),
-            "check": bool(spec.get("check")),
-            "dense": spec.get("dense") or "trained",
-            # 原始值下发，中文标签交给模板判断，避免这里映射完模板再比一次图标
-            "graph": spec.get("graph") or "astar",
-        })
-    return out
-
-
 def figures():
     """评测图清单：标题与文件名一一对应，缺图直接跳过，页面不留破图。"""
     spec = [
@@ -292,6 +297,19 @@ def default_dataset_id():
     except (OSError, ValueError):
         return "uci697"
     return idx.get("default") or ((idx.get("datasets") or [{}])[0].get("id")) or "uci697"
+
+
+def dataset_options():
+    """语料 / 题库页的数据集下拉：只列真实存在的数据集，并标出产物来源。"""
+    default_id = default_dataset_id()
+    out = []
+    for d in datasets():
+        if not d.get("exists"):
+            continue
+        out.append({"id": d["id"], "name": d.get("name") or d["id"],
+                    "has_local": bool(dataset_asset(d["id"], "corpus.json")),
+                    "is_default": d["id"] == default_id})
+    return out
 
 
 def dataset(dataset_id=None):

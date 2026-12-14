@@ -7,11 +7,12 @@
   <h1>只切开关，走同一条代码路径</h1>
   <p class="lede">
     七组共用 <code>pipeline.answer()</code>，差异只在 <code>MODE_SPEC</code> 的六个开关。
-    这里只放区分度高的指标与主证据图，完整表格、其余图表和开关对照都收在下面。
+    这里只放区分度高的指标与主证据图，完整表格与其余图表收在下面。
   </p>
   <div class="chips">
     <span class="chip">test 180 题</span>
     <span class="chip chip-quiet">k = 3 · seed = 7</span>
+    <span class="chip chip-quiet">只对默认基线实跑：换数据集不重跑，?ds= 在这里不起作用</span>
     <span class="chip chip-quiet" id="metricsUpdated">—</span>
   </div>
 </header>
@@ -94,52 +95,6 @@
     {% else %}
     <p class="empty">还没有图表，先执行 <code>python -m eval.figures</code>。</p>
     {% endif %}
-  </section>
-
-  <section class="card">
-    <div class="card-head">
-      <h2>七组只差在哪</h2>
-      <span class="mono muted">pipeline.MODE_SPEC</span>
-    </div>
-    <p class="hint">
-      七组跑的是同一个 <code>pipeline.answer()</code>，差别只在 MODE_SPEC 的六个开关：检索入口、重排、门控、校验、编码器、图扩展。
-    </p>
-    <details class="fold">
-      <summary><span class="fold-open">展开七组开关对照表</span><span class="fold-close">收起七组开关对照表</span></summary>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th class="left">组</th>
-            <th class="left">说明</th>
-            <th>检索</th>
-            <th>重排</th>
-            <th>门</th>
-            <th>校验</th>
-            <th>编码器</th>
-            <th>图扩展</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for m in mode_specs %}
-          <tr>
-            <td class="left"><span class="mono">{{ m.value }}</span></td>
-            <td class="left">{{ m.label }}</td>
-            <td>{{ m.retrieval }}</td>
-            <td class="{{ 'switch-on' if m.rerank else 'switch-off' }}">{{ '开' if m.rerank else '关' }}</td>
-            <td class="{{ 'switch-on' if m.gate else 'switch-off' }}">{{ '开' if m.gate else '关' }}</td>
-            <td class="{{ 'switch-on' if m.check else 'switch-off' }}">{{ '开' if m.check else '关' }}</td>
-            <td class="{{ 'switch-off' if m.dense != 'trained' else 'switch-on' }}">{{ '训练' if m.dense == 'trained' else '随机' }}</td>
-            <td>{{ '定向扩展' if m.graph == 'astar' else 'BFS 全展开' }}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <p class="hint">
-      C3 的「随机」是压根不加载 <code>encoder.npz</code>，与「只关术语包」不是一回事：后者训练出的投影仍在，E 类照样命中。
-    </p>
-    </details>
   </section>
 
   <section class="card">

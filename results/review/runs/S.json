@@ -1,0 +1,7473 @@
+{
+ "config": {
+  "group": "S",
+  "inject_rate": 0.15,
+  "k": 3,
+  "lineage": {
+   "generator": "rule-template",
+   "halluc_source": "none",
+   "oracle_overlap": true,
+   "paradigm": "symbolic",
+   "retrieval": "none",
+   "unmeasured": {
+    "L1c": "identity_with_L1",
+    "cfr": "no_generation",
+    "hallucination_rate": "no_generation"
+   },
+   "verification": false
+  },
+  "n": 180,
+  "name": "符号推理基线（规则引擎直判）",
+  "rows_refs": "doc_id",
+  "seed": 7,
+  "source": "rule",
+  "split": "test",
+  "types": null,
+  "usage": {
+   "calls": 0,
+   "completion_tokens": 0,
+   "failures": 0,
+   "line": "mock：0 token",
+   "prompt_tokens": 0,
+   "total_tokens": 0
+  }
+ },
+ "label": "S",
+ "rows": [
+  {
+   "answer": "2.35",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "gpa": 2.35
+   },
+   "gold_answer": "2.35",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "halluc_score": null,
+   "id": "A061",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 的绩点是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "1",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "failed_courses": 1
+   },
+   "gold_answer": "1",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "halluc_score": null,
+   "id": "A062",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 的挂科门数是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "10%",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "absence_rate": 0.1
+   },
+   "gold_answer": "10%",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "halluc_score": null,
+   "id": "A063",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 的缺勤率是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "人体解剖学、内科护理学、基础护理学、外科护理学、生理学、药理学",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "courses": [
+     "人体解剖学",
+     "内科护理学",
+     "基础护理学",
+     "外科护理学",
+     "生理学",
+     "药理学"
+    ]
+   },
+   "gold_answer": "人体解剖学、内科护理学、基础护理学、外科护理学、生理学、药理学",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a"
+   ],
+   "halluc_score": null,
+   "id": "A064",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 修过哪些课程？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "2.40",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "gpa": 2.4
+   },
+   "gold_answer": "2.40",
+   "gold_docs": [
+    "profile_P-e3f5611415"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415"
+   ],
+   "halluc_score": null,
+   "id": "A065",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e3f5611415 的绩点是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "0",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "failed_courses": 0
+   },
+   "gold_answer": "0",
+   "gold_docs": [
+    "profile_P-e3f5611415"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415"
+   ],
+   "halluc_score": null,
+   "id": "A066",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e3f5611415 的挂科门数是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "0%",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "absence_rate": 0.0
+   },
+   "gold_answer": "0%",
+   "gold_docs": [
+    "profile_P-e3f5611415"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415"
+   ],
+   "halluc_score": null,
+   "id": "A067",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e3f5611415 的缺勤率是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "个案工作、社会学概论、社会工作导论、社会心理学、社会政策、社会调查方法",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "courses": [
+     "个案工作",
+     "社会学概论",
+     "社会工作导论",
+     "社会心理学",
+     "社会政策",
+     "社会调查方法"
+    ]
+   },
+   "gold_answer": "个案工作、社会学概论、社会工作导论、社会心理学、社会政策、社会调查方法",
+   "gold_docs": [
+    "profile_P-e3f5611415"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415"
+   ],
+   "halluc_score": null,
+   "id": "A068",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e3f5611415 修过哪些课程？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "2.44",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "gpa": 2.44
+   },
+   "gold_answer": "2.44",
+   "gold_docs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "halluc_score": null,
+   "id": "A069",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-3c6f0c5923 的绩点是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "1",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "failed_courses": 1
+   },
+   "gold_answer": "1",
+   "gold_docs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "halluc_score": null,
+   "id": "A070",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-3c6f0c5923 的挂科门数是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "10%",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "absence_rate": 0.1
+   },
+   "gold_answer": "10%",
+   "gold_docs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "halluc_score": null,
+   "id": "A071",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-3c6f0c5923 的缺勤率是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "传播学原理、媒介伦理、摄影基础、新媒体运营、新闻学概论、新闻采访与写作",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "courses": [
+     "传播学原理",
+     "媒介伦理",
+     "摄影基础",
+     "新媒体运营",
+     "新闻学概论",
+     "新闻采访与写作"
+    ]
+   },
+   "gold_answer": "传播学原理、媒介伦理、摄影基础、新媒体运营、新闻学概论、新闻采访与写作",
+   "gold_docs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923"
+   ],
+   "halluc_score": null,
+   "id": "A072",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-3c6f0c5923 修过哪些课程？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "2.74",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "gpa": 2.74
+   },
+   "gold_answer": "2.74",
+   "gold_docs": [
+    "profile_P-fb867162cf"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf"
+   ],
+   "halluc_score": null,
+   "id": "A073",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-fb867162cf 的绩点是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "0",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "failed_courses": 0
+   },
+   "gold_answer": "0",
+   "gold_docs": [
+    "profile_P-fb867162cf"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf"
+   ],
+   "halluc_score": null,
+   "id": "A074",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-fb867162cf 的挂科门数是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "0%",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "absence_rate": 0.0
+   },
+   "gold_answer": "0%",
+   "gold_docs": [
+    "profile_P-fb867162cf"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf"
+   ],
+   "halluc_score": null,
+   "id": "A075",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-fb867162cf 的缺勤率是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "人体解剖学、人体解剖学（补考重修）、健康评估、内科护理学、基础护理学、外科护理学、生理学、药理学",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "courses": [
+     "人体解剖学",
+     "人体解剖学（补考重修）",
+     "健康评估",
+     "内科护理学",
+     "基础护理学",
+     "外科护理学",
+     "生理学",
+     "药理学"
+    ]
+   },
+   "gold_answer": "人体解剖学、人体解剖学（补考重修）、健康评估、内科护理学、基础护理学、外科护理学、生理学、药理学",
+   "gold_docs": [
+    "profile_P-fb867162cf"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf"
+   ],
+   "halluc_score": null,
+   "id": "A076",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-fb867162cf 修过哪些课程？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "2.32",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "gpa": 2.32
+   },
+   "gold_answer": "2.32",
+   "gold_docs": [
+    "profile_P-0ec68dad16"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16"
+   ],
+   "halluc_score": null,
+   "id": "A077",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-0ec68dad16 的绩点是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "1",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "failed_courses": 1
+   },
+   "gold_answer": "1",
+   "gold_docs": [
+    "profile_P-0ec68dad16"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16"
+   ],
+   "halluc_score": null,
+   "id": "A078",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-0ec68dad16 的挂科门数是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "12%",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "absence_rate": 0.12
+   },
+   "gold_answer": "12%",
+   "gold_docs": [
+    "profile_P-0ec68dad16"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16"
+   ],
+   "halluc_score": null,
+   "id": "A079",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-0ec68dad16 的缺勤率是多少？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "品牌管理、市场营销学、市场调研、广告学概论、消费者行为学",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "courses": [
+     "品牌管理",
+     "市场营销学",
+     "市场调研",
+     "广告学概论",
+     "消费者行为学"
+    ]
+   },
+   "gold_answer": "品牌管理、市场营销学、市场调研、广告学概论、消费者行为学",
+   "gold_docs": [
+    "profile_P-0ec68dad16"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16"
+   ],
+   "halluc_score": null,
+   "id": "A080",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-0ec68dad16 修过哪些课程？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "A"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "申诉",
+    "rule_id": "AP03",
+    "text": "申诉 · 申诉材料（AP03）：申诉须提交书面申诉书、成绩单及支撑材料；材料不全的，受理部门一次性告知补正。"
+   },
+   "gold_answer": "申诉 · 申诉材料（AP03）：申诉须提交书面申诉书、成绩单及支撑材料；材料不全的，受理部门一次性告知补正。",
+   "gold_docs": [
+    "rule_ap03"
+   ],
+   "gold_refs": [
+    "rule_ap03"
+   ],
+   "halluc_score": null,
+   "id": "B003",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「申诉 · 申诉材料」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "申诉",
+    "rule_id": "AP04",
+    "text": "申诉 · 复核小组组成（AP04）：复核小组由 3 名教师与 1 名教学秘书组成，与申诉人有直接利害关系的人员应当回避。"
+   },
+   "gold_answer": "申诉 · 复核小组组成（AP04）：复核小组由 3 名教师与 1 名教学秘书组成，与申诉人有直接利害关系的人员应当回避。",
+   "gold_docs": [
+    "rule_ap04"
+   ],
+   "gold_refs": [
+    "rule_ap04"
+   ],
+   "halluc_score": null,
+   "id": "B004",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「申诉 · 复核小组组成」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "申诉",
+    "rule_id": "AP09",
+    "text": "申诉 · 虚假材料（AP09）：提供虚假申诉材料的，取消当次申诉资格，并计入学生诚信记录。"
+   },
+   "gold_answer": "申诉 · 虚假材料（AP09）：提供虚假申诉材料的，取消当次申诉资格，并计入学生诚信记录。",
+   "gold_docs": [
+    "rule_ap09"
+   ],
+   "gold_refs": [
+    "rule_ap09"
+   ],
+   "halluc_score": null,
+   "id": "B009",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「申诉 · 虚假材料」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "解除条件",
+    "rule_id": "CL02",
+    "text": "解除条件 · 黄色蓝色解除（CL02）：黄色或蓝色预警学生一学期内绩点与缺勤指标回稳、且不再触发同级条件的，解除预警。"
+   },
+   "gold_answer": "解除条件 · 黄色蓝色解除（CL02）：黄色或蓝色预警学生一学期内绩点与缺勤指标回稳、且不再触发同级条件的，解除预警。",
+   "gold_docs": [
+    "rule_cl02"
+   ],
+   "gold_refs": [
+    "rule_cl02"
+   ],
+   "halluc_score": null,
+   "id": "B012",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「解除条件 · 黄色蓝色解除」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "threshold": "2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分"
+   },
+   "gold_answer": "《学生手册》第三条规定：2.5 ≤ 绩点 < 3.0 且缺勤率 > 10%，或 2.5 ≤ 绩点 < 3.0 且学期均分下滑超过 0.5 分，判定为蓝色预警（BLUE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+   "gold_docs": [
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "B024",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "《学生手册》规定的蓝色预警判定条件是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "threshold": "绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑"
+   },
+   "gold_answer": "《学生手册》第三条规定：绩点 ≥ 3.0 且无挂科；或低于 3.0 但缺勤率 ≤ 10% 且学期均分未下滑，判定为正常（NORMAL）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。\n附：术语口径 —— 趋势（Trend，TR）；双学位（Dual Degree，DD）。以上术语按《学业预警管理办法》与教务系统字段口径解释。",
+   "gold_docs": [
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "B027",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "《学生手册》规定的正常判定条件是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "threshold": "挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值）"
+   },
+   "gold_answer": "《学生手册》第三条规定：挂科恰好 1 门且挂科学分 ≥ 6 学分（未达红色阈值），判定为橙色预警（ORANGE）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+   "gold_docs": [
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "B030",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "《学生手册》规定的橙色预警判定条件是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "threshold": "一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%"
+   },
+   "gold_answer": "《学生手册》第三条规定：一学期挂科门数 ≥ 2 门；或绩点 < 2.5 且缺勤率 > 20%，判定为红色预警（RED）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+   "gold_docs": [
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "B033",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "《学生手册》规定的红色预警判定条件是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "threshold": "绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分"
+   },
+   "gold_answer": "《学生手册》第三条规定：绩点 < 2.5 且缺勤率 > 10%，或绩点 < 2.5 且学期均分下滑超过 0.5 分，判定为黄色预警（YELLOW）。判定时点为每学期成绩发布后 15 个工作日内；等级按最严重优先，依次为红色、橙色、黄色、蓝色、正常。",
+   "gold_docs": [
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "B036",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "《学生手册》规定的黄色预警判定条件是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "重修缓考",
+    "rule_id": "RC01",
+    "text": "重修缓考 · 重修报名时间（RC01）：每学期第 2 至第 3 周集中办理重修报名，逾期不予受理；报名后须在教务系统确认选课结果。"
+   },
+   "gold_answer": "重修缓考 · 重修报名时间（RC01）：每学期第 2 至第 3 周集中办理重修报名，逾期不予受理；报名后须在教务系统确认选课结果。",
+   "gold_docs": [
+    "rule_rc01"
+   ],
+   "gold_refs": [
+    "rule_rc01"
+   ],
+   "halluc_score": null,
+   "id": "B037",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「重修缓考 · 重修报名时间」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "重修缓考",
+    "rule_id": "RC04",
+    "text": "重修缓考 · 重修收费（RC04）：重修按每学分 120 元收取重修费，缴费完成后方可参加重修考核，退课不退费。"
+   },
+   "gold_answer": "重修缓考 · 重修收费（RC04）：重修按每学分 120 元收取重修费，缴费完成后方可参加重修考核，退课不退费。",
+   "gold_docs": [
+    "rule_rc04"
+   ],
+   "gold_refs": [
+    "rule_rc04"
+   ],
+   "halluc_score": null,
+   "id": "B040",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「重修缓考 · 重修收费」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "重修缓考",
+    "rule_id": "RC08",
+    "text": "重修缓考 · 缓考申请时限（RC08）：缓考须在考核前 3 个工作日提交申请及证明材料，考后补交不予受理。"
+   },
+   "gold_answer": "重修缓考 · 缓考申请时限（RC08）：缓考须在考核前 3 个工作日提交申请及证明材料，考后补交不予受理。",
+   "gold_docs": [
+    "rule_rc08"
+   ],
+   "gold_refs": [
+    "rule_rc08"
+   ],
+   "halluc_score": null,
+   "id": "B044",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「重修缓考 · 缓考申请时限」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "重修缓考",
+    "rule_id": "RC09",
+    "text": "重修缓考 · 缓考成绩记载（RC09）：缓考成绩标注「缓考」，与正常期末成绩同等效用，缓考不及格按挂科计入。"
+   },
+   "gold_answer": "重修缓考 · 缓考成绩记载（RC09）：缓考成绩标注「缓考」，与正常期末成绩同等效用，缓考不及格按挂科计入。",
+   "gold_docs": [
+    "rule_rc09"
+   ],
+   "gold_refs": [
+    "rule_rc09"
+   ],
+   "halluc_score": null,
+   "id": "B045",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「重修缓考 · 缓考成绩记载」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "退学警示",
+    "rule_id": "TW02",
+    "text": "退学警示 · 累计挂科学分（TW02）：累计挂科学分达到 20 学分的，给予退学警示，不要求连续学期。"
+   },
+   "gold_answer": "退学警示 · 累计挂科学分（TW02）：累计挂科学分达到 20 学分的，给予退学警示，不要求连续学期。",
+   "gold_docs": [
+    "rule_tw02"
+   ],
+   "gold_refs": [
+    "rule_tw02"
+   ],
+   "halluc_score": null,
+   "id": "B050",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「退学警示 · 累计挂科学分」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "category": "退学警示",
+    "rule_id": "TW08",
+    "text": "退学警示 · 学籍处理（TW08）：试读期满仍未达标者转入学籍处理程序，处理决定报校学生工作委员会审议。"
+   },
+   "gold_answer": "退学警示 · 学籍处理（TW08）：试读期满仍未达标者转入学籍处理程序，处理决定报校学生工作委员会审议。",
+   "gold_docs": [
+    "rule_tw08"
+   ],
+   "gold_refs": [
+    "rule_tw08"
+   ],
+   "halluc_score": null,
+   "id": "B056",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "「退学警示 · 学籍处理」规定的内容是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "B"
+  },
+  {
+   "answer": "该生绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分）",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.35 < 2.5 且学期均分由 12.16 降至 11.34，下滑 0.82 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "C076",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-8fd4cdbc6a 为什么被判为黄色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.40 < 2.5 且学期均分由 12.50 降至 11.50，下滑 1.00 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.40 < 2.5 且学期均分由 12.50 降至 11.50，下滑 1.00 分（超过 0.5 分）",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.40 < 2.5 且学期均分由 12.50 降至 11.50，下滑 1.00 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-e3f5611415",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "C077",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e3f5611415 为什么被判为黄色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.44 < 2.5 且学期均分由 12.60 降至 11.80，下滑 0.80 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.44 < 2.5 且学期均分由 12.60 降至 11.80，下滑 0.80 分（超过 0.5 分）",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.44 < 2.5 且学期均分由 12.60 降至 11.80，下滑 0.80 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "C078",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-3c6f0c5923 为什么被判为黄色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.74、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 2.74、缺勤率 0.0%、无挂科，四项均未触发阈值",
+    "threshold_doc": "rule_lvl_normal_3"
+   },
+   "gold_answer": "该生绩点 2.74、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "gold_docs": [
+    "profile_P-fb867162cf",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "C079",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-fb867162cf 为什么被判为正常？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.32 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.32 < 2.5 且缺勤率 12.0% > 10%",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.32 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "C080",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-0ec68dad16 为什么被判为黄色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科门数 2 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e822e49229",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2",
+    "threshold_doc": "rule_lvl_red_3"
+   },
+   "gold_answer": "该生挂科门数 2 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "gold_docs": [
+    "profile_P-e822e49229",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-e822e49229",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "C081",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e822e49229 为什么被判为红色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e820bbde85",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值",
+    "threshold_doc": "rule_lvl_normal_3"
+   },
+   "gold_answer": "该生绩点 2.95、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "gold_docs": [
+    "profile_P-e820bbde85",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-e820bbde85",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "C082",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-e820bbde85 为什么被判为正常？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.67、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 2.67、缺勤率 7.5%、无挂科，四项均未触发阈值",
+    "threshold_doc": "rule_lvl_normal_3"
+   },
+   "gold_answer": "该生绩点 2.67、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "gold_docs": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "C083",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-98fc2f55d6 为什么被判为正常？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.42 < 2.5 且学期均分由 12.60 降至 11.60，下滑 1.00 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.42 < 2.5 且学期均分由 12.60 降至 11.60，下滑 1.00 分（超过 0.5 分）",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.42 < 2.5 且学期均分由 12.60 降至 11.60，下滑 1.00 分（超过 0.5 分），依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "C084",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-f3d7b2cdbd 为什么被判为黄色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值",
+    "threshold_doc": "rule_lvl_normal_3"
+   },
+   "gold_answer": "该生绩点 2.48、缺勤率 0.0%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "gold_docs": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "C085",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-5f5b7eb43c 为什么被判为正常？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.62 低于 3 且缺勤率 13.3% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.62 低于 3.0 且缺勤率 13.3% > 10%",
+    "threshold_doc": "rule_lvl_blue_3"
+   },
+   "gold_answer": "该生绩点 2.62 低于 3.0 且缺勤率 13.3% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "gold_docs": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "C086",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-4e01e1f04e 为什么被判为蓝色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.76 低于 3 且缺勤率 20.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-6ff718078c",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.76 低于 3.0 且缺勤率 20.0% > 10%",
+    "threshold_doc": "rule_lvl_blue_3"
+   },
+   "gold_answer": "该生绩点 2.76 低于 3.0 且缺勤率 20.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "gold_docs": [
+    "profile_P-6ff718078c",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-6ff718078c",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "C087",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-6ff718078c 为什么被判为蓝色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 6 ≥ 6",
+    "threshold_doc": "rule_lvl_orange_3"
+   },
+   "gold_answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "gold_docs": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "C088",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-36df9d04d0 为什么被判为橙色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科门数 4 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-7239bc044c",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 4 ≥ 2",
+    "threshold_doc": "rule_lvl_red_3"
+   },
+   "gold_answer": "该生挂科门数 4 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "gold_docs": [
+    "profile_P-7239bc044c",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-7239bc044c",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "C089",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-7239bc044c 为什么被判为红色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科门数 2 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-80fca58a61",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2",
+    "threshold_doc": "rule_lvl_red_3"
+   },
+   "gold_answer": "该生挂科门数 2 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "gold_docs": [
+    "profile_P-80fca58a61",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-80fca58a61",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "C090",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-80fca58a61 为什么被判为红色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 6 ≥ 6",
+    "threshold_doc": "rule_lvl_orange_3"
+   },
+   "gold_answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "gold_docs": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "C091",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-f2a5bee08b 为什么被判为橙色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.61 低于 3 且学期均分由 13.43 降至 12.67，下滑 0.76 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.61 低于 3.0 且学期均分由 13.43 降至 12.67，下滑 0.76 分（超过 0.5 分）",
+    "threshold_doc": "rule_lvl_blue_3"
+   },
+   "gold_answer": "该生绩点 2.61 低于 3.0 且学期均分由 13.43 降至 12.67，下滑 0.76 分（超过 0.5 分），依据蓝色预警判定条件，判为蓝色预警。",
+   "gold_docs": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "C092",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-7aa192e15b 为什么被判为蓝色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.36 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-d256f26143",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.36 < 2.5 且缺勤率 12.0% > 10%",
+    "threshold_doc": "rule_lvl_yellow_3"
+   },
+   "gold_answer": "该生绩点 2.36 < 2.5 且缺勤率 12.0% > 10%，依据黄色预警判定条件，判为黄色预警。",
+   "gold_docs": [
+    "profile_P-d256f26143",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-d256f26143",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "C093",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-d256f26143 为什么被判为黄色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-491caa1aca",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 6 ≥ 6",
+    "threshold_doc": "rule_lvl_orange_3"
+   },
+   "gold_answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "gold_docs": [
+    "profile_P-491caa1aca",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-491caa1aca",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "C094",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-491caa1aca 为什么被判为橙色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-b2968cd832",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 6 ≥ 6",
+    "threshold_doc": "rule_lvl_orange_3"
+   },
+   "gold_answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "gold_docs": [
+    "profile_P-b2968cd832",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-b2968cd832",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "C095",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-b2968cd832 为什么被判为橙色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.76、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-ac8795003c",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 2.76、缺勤率 7.5%、无挂科，四项均未触发阈值",
+    "threshold_doc": "rule_lvl_normal_3"
+   },
+   "gold_answer": "该生绩点 2.76、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "gold_docs": [
+    "profile_P-ac8795003c",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-ac8795003c",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "C096",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-ac8795003c 为什么被判为正常？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.56 低于 3 且缺勤率 12.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.56 低于 3.0 且缺勤率 12.0% > 10%",
+    "threshold_doc": "rule_lvl_blue_3"
+   },
+   "gold_answer": "该生绩点 2.56 低于 3.0 且缺勤率 12.0% > 10%，依据蓝色预警判定条件，判为蓝色预警。",
+   "gold_docs": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "C097",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-44ba6ad395 为什么被判为蓝色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-eedb884497",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 6 ≥ 6",
+    "threshold_doc": "rule_lvl_orange_3"
+   },
+   "gold_answer": "该生挂科 1 门且挂科学分 6 ≥ 6，依据橙色预警判定条件，判为橙色预警。",
+   "gold_docs": [
+    "profile_P-eedb884497",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-eedb884497",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "C098",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-eedb884497 为什么被判为橙色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生绩点 2.90、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-52e9320cda",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 2.90、缺勤率 7.5%、无挂科，四项均未触发阈值",
+    "threshold_doc": "rule_lvl_normal_3"
+   },
+   "gold_answer": "该生绩点 2.90、缺勤率 7.5%、无挂科，四项均未触发阈值，依据正常判定条件，判为正常。",
+   "gold_docs": [
+    "profile_P-52e9320cda",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-52e9320cda",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "C099",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-52e9320cda 为什么被判为正常？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "该生挂科门数 8 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 8 ≥ 2",
+    "threshold_doc": "rule_lvl_red_3"
+   },
+   "gold_answer": "该生挂科门数 8 ≥ 2，依据红色预警判定条件，判为红色预警。",
+   "gold_docs": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "C100",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "学生 P-78bc7b2ef8 为什么被判为红色预警？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "C"
+  },
+  {
+   "answer": "蓝色预警 → 红色预警（挂科门数：3）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "BLUE",
+     "RED"
+    ],
+    "pair": {
+     "挂科门数": [
+      "0",
+      "3"
+     ]
+    }
+   },
+   "gold_answer": "蓝色预警 → 红色预警（挂科门数：3）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "D031",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "其他条件相同（绩点 2.80、挂科学分 0、缺勤率 4%、学期均分趋势 下滑）时，挂科门数为 0 与 3 分别判什么等级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "蓝色预警 → 红色预警（挂科门数：3）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "BLUE",
+     "RED"
+    ],
+    "pair": {
+     "挂科门数": [
+      "0",
+      "3"
+     ]
+    }
+   },
+   "gold_answer": "蓝色预警 → 红色预警（挂科门数：3）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "D032",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "某学生绩点 2.80、挂科学分 0、缺勤率 4%、学期均分趋势 下滑；把挂科门数从 0 改成 3，预警等级会从哪一级变成哪一级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D033",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "其他条件相同（挂科门数 0、挂科学分 0、缺勤率 15%、学期均分趋势 平稳）时，绩点为 2.49 与 2.51 分别判什么等级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D034",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "某学生挂科门数 0、挂科学分 0、缺勤率 15%、学期均分趋势 平稳；把绩点从 2.49 改成 2.51，预警等级会从哪一级变成哪一级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D035",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "其他条件相同（挂科门数 0、挂科学分 0、缺勤率 12%、学期均分趋势 下滑）时，绩点为 2.49 与 2.51 分别判什么等级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D036",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "某学生挂科门数 0、挂科学分 0、缺勤率 12%、学期均分趋势 下滑；把绩点从 2.49 改成 2.51，预警等级会从哪一级变成哪一级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D037",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "其他条件相同（挂科门数 0、挂科学分 0、缺勤率 6%、学期均分趋势 下滑）时，绩点为 2.49 与 2.51 分别判什么等级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D038",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "某学生挂科门数 0、挂科学分 0、缺勤率 6%、学期均分趋势 下滑；把绩点从 2.49 改成 2.51，预警等级会从哪一级变成哪一级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D039",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "其他条件相同（挂科门数 0、挂科学分 0、缺勤率 4%、学期均分趋势 下滑）时，绩点为 2.49 与 2.51 分别判什么等级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [
+    "rule_lvl_yellow_3",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "levels": [
+     "YELLOW",
+     "BLUE"
+    ],
+    "pair": {
+     "绩点": [
+      "2.49",
+      "2.51"
+     ]
+    }
+   },
+   "gold_answer": "黄色预警 → 蓝色预警（绩点：2.51）。",
+   "gold_docs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "rule_lvl_blue_3",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "D040",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "某学生挂科门数 0、挂科学分 0、缺勤率 4%、学期均分趋势 下滑；把绩点从 2.49 改成 2.51，预警等级会从哪一级变成哪一级？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "D"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "Artificial Intelligence, Algorithm Analysis",
+    "entity": "机器学习",
+    "entity_type": "课程"
+   },
+   "gold_answer": "Artificial Intelligence, Algorithm Analysis",
+   "gold_docs": [
+    "prog_c06"
+   ],
+   "gold_refs": [
+    "prog_c06"
+   ],
+   "halluc_score": null,
+   "id": "E006",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "What are the prerequisites of Machine Learning?",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "3 学分",
+    "entity": "深度学习",
+    "entity_type": "课程"
+   },
+   "gold_answer": "3 学分",
+   "gold_docs": [
+    "prog_c07"
+   ],
+   "gold_refs": [
+    "prog_c07"
+   ],
+   "halluc_score": null,
+   "id": "E007",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "深度学习（DL）的学分是多少？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "数学与应用数学",
+    "entity": "高等数学",
+    "entity_type": "课程"
+   },
+   "gold_answer": "数学与应用数学",
+   "gold_docs": [
+    "prog_c14"
+   ],
+   "gold_refs": [
+    "prog_c14"
+   ],
+   "halluc_score": null,
+   "id": "E014",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "AM 的开课专业是什么？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "Computer Organization",
+    "entity": "存储器层次",
+    "entity_type": "知识点"
+   },
+   "gold_answer": "Computer Organization",
+   "gold_docs": [
+    "prog_k01"
+   ],
+   "gold_refs": [
+    "prog_k01"
+   ],
+   "halluc_score": null,
+   "id": "E015",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "Which course does Memory Hierarchy belong to?",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "离散数学",
+    "entity": "集合论",
+    "entity_type": "知识点"
+   },
+   "gold_answer": "离散数学",
+   "gold_docs": [
+    "prog_k09"
+   ],
+   "gold_refs": [
+    "prog_k09"
+   ],
+   "halluc_score": null,
+   "id": "E023",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "集合论（ST）属于哪门课程？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "编译原理",
+    "entity": "语法分析",
+    "entity_type": "知识点"
+   },
+   "gold_answer": "编译原理",
+   "gold_docs": [
+    "prog_k15"
+   ],
+   "gold_refs": [
+    "prog_k15"
+   ],
+   "halluc_score": null,
+   "id": "E029",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "SYN 属于哪门课程？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "Machine Learning",
+    "entity": "线性回归",
+    "entity_type": "知识点"
+   },
+   "gold_answer": "Machine Learning",
+   "gold_docs": [
+    "prog_k22"
+   ],
+   "gold_refs": [
+    "prog_k22"
+   ],
+   "halluc_score": null,
+   "id": "E036",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "Which course does Linear Regression belong to?",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "大学英语",
+    "entity": "外国语",
+    "entity_type": "专业"
+   },
+   "gold_answer": "大学英语",
+   "gold_docs": [
+    "prog_m01"
+   ],
+   "gold_refs": [
+    "prog_m01"
+   ],
+   "halluc_score": null,
+   "id": "E037",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "外国语（FL）开设哪些课程？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "程序设计、数据结构",
+    "entity": "张老师",
+    "entity_type": "教师"
+   },
+   "gold_answer": "程序设计、数据结构",
+   "gold_docs": [
+    "prog_t02"
+   ],
+   "gold_refs": [
+    "prog_t02"
+   ],
+   "halluc_score": null,
+   "id": "E039",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "ZHANG 授课的课程有哪些？",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "符号推理引擎只覆盖画像事实与判级，无法作答。",
+   "base_gold": null,
+   "bn_prob": null,
+   "cited": [],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "answer": "Advanced Mathematics, Linear Algebra",
+    "entity": "李老师",
+    "entity_type": "教师"
+   },
+   "gold_answer": "Advanced Mathematics, Linear Algebra",
+   "gold_docs": [
+    "prog_t03"
+   ],
+   "gold_refs": [
+    "prog_t03"
+   ],
+   "halluc_score": null,
+   "id": "E040",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "Which courses does Teacher Li teach?",
+   "refs": [],
+   "refused": true,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "E"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F001",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-8fd4cdbc6a 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-8fd4cdbc6a",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F002",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-8fd4cdbc6a 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-e3f5611415",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F003",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e3f5611415 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e3f5611415",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-e3f5611415",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-e3f5611415",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F004",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e3f5611415 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F005",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-3c6f0c5923 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-3c6f0c5923",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F006",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-3c6f0c5923 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-fb867162cf",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F007",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-fb867162cf 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fb867162cf",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-fb867162cf",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-fb867162cf",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F008",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-fb867162cf 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F009",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-0ec68dad16 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-0ec68dad16",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F010",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-0ec68dad16 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e822e49229",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-e822e49229",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-e822e49229",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F011",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e822e49229 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e822e49229",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-e822e49229",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-e822e49229",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F012",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e822e49229 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e820bbde85",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-e820bbde85",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-e820bbde85",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F013",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e820bbde85 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e820bbde85",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-e820bbde85",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-e820bbde85",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F014",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e820bbde85 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F015",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-98fc2f55d6 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-98fc2f55d6",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F016",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-98fc2f55d6 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F017",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-f3d7b2cdbd 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-f3d7b2cdbd",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F018",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-f3d7b2cdbd 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F019",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-5f5b7eb43c 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-5f5b7eb43c",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F020",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-5f5b7eb43c 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F021",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-4e01e1f04e 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-4e01e1f04e",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F022",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-4e01e1f04e 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-6ff718078c",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-6ff718078c",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-6ff718078c",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F023",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-6ff718078c 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-6ff718078c",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-6ff718078c",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-6ff718078c",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F024",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-6ff718078c 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F025",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-36df9d04d0 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-36df9d04d0",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F026",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-36df9d04d0 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-7239bc044c",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-7239bc044c",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-7239bc044c",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F027",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-7239bc044c 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-7239bc044c",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-7239bc044c",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-7239bc044c",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F028",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-7239bc044c 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-80fca58a61",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-80fca58a61",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-80fca58a61",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F029",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-80fca58a61 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-80fca58a61",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-80fca58a61",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-80fca58a61",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F030",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-80fca58a61 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F031",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-f2a5bee08b 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-f2a5bee08b",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F032",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-f2a5bee08b 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-35e358b18f",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-35e358b18f",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-35e358b18f",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F033",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-35e358b18f 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-35e358b18f",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-35e358b18f",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-35e358b18f",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F034",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-35e358b18f 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0fea61b51e",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-0fea61b51e",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-0fea61b51e",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F035",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-0fea61b51e 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0fea61b51e",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-0fea61b51e",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-0fea61b51e",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F036",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-0fea61b51e 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F037",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-7aa192e15b 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-7aa192e15b",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F038",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-7aa192e15b 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-d256f26143",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-d256f26143",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-d256f26143",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F039",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-d256f26143 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-d256f26143",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-d256f26143",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-d256f26143",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F040",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-d256f26143 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-491caa1aca",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-491caa1aca",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-491caa1aca",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F041",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-491caa1aca 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-491caa1aca",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-491caa1aca",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-491caa1aca",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F042",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-491caa1aca 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-b2968cd832",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-b2968cd832",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-b2968cd832",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F043",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-b2968cd832 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-b2968cd832",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-b2968cd832",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-b2968cd832",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F044",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-b2968cd832 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-ac8795003c",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-ac8795003c",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-ac8795003c",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F045",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-ac8795003c 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-ac8795003c",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-ac8795003c",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-ac8795003c",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F046",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-ac8795003c 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-ca533a66ff",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-ca533a66ff",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-ca533a66ff",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F047",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-ca533a66ff 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-ca533a66ff",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-ca533a66ff",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-ca533a66ff",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F048",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-ca533a66ff 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F049",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-44ba6ad395 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-44ba6ad395",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F050",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-44ba6ad395 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-eedb884497",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-eedb884497",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-eedb884497",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F051",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-eedb884497 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-eedb884497",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-eedb884497",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-eedb884497",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F052",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-eedb884497 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-a0358031f9",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-a0358031f9",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-a0358031f9",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F053",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-a0358031f9 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-a0358031f9",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-a0358031f9",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-a0358031f9",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F054",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-a0358031f9 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-52e9320cda",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-52e9320cda",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-52e9320cda",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F055",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-52e9320cda 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-52e9320cda",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-52e9320cda",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-52e9320cda",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F056",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-52e9320cda 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-58cfb9c110",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-58cfb9c110",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-58cfb9c110",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F057",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-58cfb9c110 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-58cfb9c110",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-58cfb9c110",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-58cfb9c110",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F058",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-58cfb9c110 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F059",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-78bc7b2ef8 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-78bc7b2ef8",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F060",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-78bc7b2ef8 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-b7f0ae3494",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-b7f0ae3494",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-b7f0ae3494",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F061",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-b7f0ae3494 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-b7f0ae3494",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-b7f0ae3494",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-b7f0ae3494",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F062",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-b7f0ae3494 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-a792ee8ab6",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-a792ee8ab6",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-a792ee8ab6",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F063",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-a792ee8ab6 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-a792ee8ab6",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-a792ee8ab6",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-a792ee8ab6",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F064",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-a792ee8ab6 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-eeb22aaeb4",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-eeb22aaeb4",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-eeb22aaeb4",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F065",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-eeb22aaeb4 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-eeb22aaeb4",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-eeb22aaeb4",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-eeb22aaeb4",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F066",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-eeb22aaeb4 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-79b949ee22",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-79b949ee22",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-79b949ee22",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F067",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-79b949ee22 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-79b949ee22",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-79b949ee22",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-79b949ee22",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F068",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-79b949ee22 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f53ccd61a5",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-f53ccd61a5",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-f53ccd61a5",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F069",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-f53ccd61a5 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-f53ccd61a5",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-f53ccd61a5",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-f53ccd61a5",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F070",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-f53ccd61a5 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5353f8cb97",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-5353f8cb97",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-5353f8cb97",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F071",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-5353f8cb97 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5353f8cb97",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-5353f8cb97",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-5353f8cb97",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F072",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-5353f8cb97 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fbef9f8e7b",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-fbef9f8e7b",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-fbef9f8e7b",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F073",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-fbef9f8e7b 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "base_gold": {
+    "level": "BLUE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-fbef9f8e7b",
+    "rule_lvl_normal_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "NORMAL",
+    "reason": "绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值"
+   },
+   "gold_answer": "正常。判定依据：绩点 3.50、缺勤率 5.0%、无挂科，四项均未触发阈值。",
+   "gold_docs": [
+    "profile_P-fbef9f8e7b",
+    "rule_lvl_normal_3"
+   ],
+   "gold_refs": [
+    "profile_P-fbef9f8e7b",
+    "rule_lvl_normal_3"
+   ],
+   "halluc_score": null,
+   "id": "F074",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-fbef9f8e7b 的档案调整为：绩点 3.50、挂科 0 门、挂科学分 0、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5e2f4ff9d1",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-5e2f4ff9d1",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-5e2f4ff9d1",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F075",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-5e2f4ff9d1 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-5e2f4ff9d1",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-5e2f4ff9d1",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-5e2f4ff9d1",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F076",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-5e2f4ff9d1 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-340f0c39b6",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-340f0c39b6",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-340f0c39b6",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F077",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-340f0c39b6 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-340f0c39b6",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-340f0c39b6",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-340f0c39b6",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F078",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-340f0c39b6 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-dfeb8e4958",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-dfeb8e4958",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-dfeb8e4958",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F079",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-dfeb8e4958 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-dfeb8e4958",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-dfeb8e4958",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-dfeb8e4958",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F080",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-dfeb8e4958 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-1fd68a5153",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-1fd68a5153",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-1fd68a5153",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F081",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-1fd68a5153 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-1fd68a5153",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-1fd68a5153",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-1fd68a5153",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F082",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-1fd68a5153 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e682232440",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-e682232440",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-e682232440",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F083",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e682232440 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-e682232440",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-e682232440",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-e682232440",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F084",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-e682232440 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-6f8eb7666c",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-6f8eb7666c",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-6f8eb7666c",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F085",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-6f8eb7666c 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "蓝色预警。判定依据：绩点 2.80 低于 3 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-6f8eb7666c",
+    "rule_lvl_blue_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "BLUE",
+    "reason": "绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "蓝色预警。判定依据：绩点 2.80 低于 3.0 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-6f8eb7666c",
+    "rule_lvl_blue_3"
+   ],
+   "gold_refs": [
+    "profile_P-6f8eb7666c",
+    "rule_lvl_blue_3"
+   ],
+   "halluc_score": null,
+   "id": "F086",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-6f8eb7666c 的档案调整为：绩点 2.80、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-dbaf343400",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-dbaf343400",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-dbaf343400",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F087",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-dbaf343400 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-dbaf343400",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-dbaf343400",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-dbaf343400",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F088",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-dbaf343400 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0507135b93",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-0507135b93",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-0507135b93",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F089",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-0507135b93 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "RED"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-0507135b93",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-0507135b93",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-0507135b93",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F090",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-0507135b93 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-1d1c56de12",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-1d1c56de12",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-1d1c56de12",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F091",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-1d1c56de12 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-1d1c56de12",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-1d1c56de12",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-1d1c56de12",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F092",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-1d1c56de12 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-01a31d5a10",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-01a31d5a10",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-01a31d5a10",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F093",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-01a31d5a10 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-01a31d5a10",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-01a31d5a10",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-01a31d5a10",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F094",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-01a31d5a10 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-c6fe5edd18",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-c6fe5edd18",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-c6fe5edd18",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F095",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-c6fe5edd18 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "YELLOW"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-c6fe5edd18",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-c6fe5edd18",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-c6fe5edd18",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F096",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-c6fe5edd18 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-4a956e98dd",
+    "rule_lvl_orange_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "ORANGE",
+    "reason": "挂科 1 门且挂科学分 8 ≥ 6"
+   },
+   "gold_answer": "橙色预警。判定依据：挂科 1 门且挂科学分 8 ≥ 6。",
+   "gold_docs": [
+    "profile_P-4a956e98dd",
+    "rule_lvl_orange_3"
+   ],
+   "gold_refs": [
+    "profile_P-4a956e98dd",
+    "rule_lvl_orange_3"
+   ],
+   "halluc_score": null,
+   "id": "F097",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-4a956e98dd 的档案调整为：绩点 2.60、挂科 1 门、挂科学分 8、缺勤率 5%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "NORMAL"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-4a956e98dd",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-4a956e98dd",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-4a956e98dd",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F098",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-4a956e98dd 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-10c7bb9454",
+    "rule_lvl_red_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "RED",
+    "reason": "挂科门数 2 ≥ 2"
+   },
+   "gold_answer": "红色预警。判定依据：挂科门数 2 ≥ 2。",
+   "gold_docs": [
+    "profile_P-10c7bb9454",
+    "rule_lvl_red_3"
+   ],
+   "gold_refs": [
+    "profile_P-10c7bb9454",
+    "rule_lvl_red_3"
+   ],
+   "halluc_score": null,
+   "id": "F099",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-10c7bb9454 的档案调整为：绩点 1.80、挂科 2 门、挂科学分 12、缺勤率 25%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  },
+  {
+   "answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "base_gold": {
+    "level": "ORANGE"
+   },
+   "bn_prob": null,
+   "cited": [
+    "profile_P-10c7bb9454",
+    "rule_lvl_yellow_3"
+   ],
+   "detected": null,
+   "detected_final": null,
+   "gate": null,
+   "gold": {
+    "level": "YELLOW",
+    "reason": "绩点 2.20 < 2.5 且缺勤率 15.0% > 10%"
+   },
+   "gold_answer": "黄色预警。判定依据：绩点 2.20 < 2.5 且缺勤率 15.0% > 10%。",
+   "gold_docs": [
+    "profile_P-10c7bb9454",
+    "rule_lvl_yellow_3"
+   ],
+   "gold_refs": [
+    "profile_P-10c7bb9454",
+    "rule_lvl_yellow_3"
+   ],
+   "halluc_score": null,
+   "id": "F100",
+   "injection": "symbolic",
+   "intent": null,
+   "is_halluc": null,
+   "question": "若学生 P-10c7bb9454 的档案调整为：绩点 2.20、挂科 0 门、挂科学分 0、缺勤率 15%（其余条件不变），其预警等级应为？",
+   "refs": [],
+   "refused": false,
+   "residual": null,
+   "retrieved": [],
+   "retrieved_meta": [],
+   "revised": false,
+   "split": "test",
+   "term_coverage": null,
+   "type": "F"
+  }
+ ],
+ "summary": {
+  "L1": 0.7722,
+  "L1_cov": 0.8968,
+  "L1c": 0.7722,
+  "L2": 0.8611,
+  "L3": 0.8638,
+  "by_type": {
+   "A": {
+    "L1": 1.0,
+    "L1c": 1.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 0.0,
+    "n": 20,
+    "ndcg@5": 0.0,
+    "recall@5": 0.0
+   },
+   "B": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 0.0,
+    "n": 15,
+    "ndcg@5": 0.0,
+    "recall@5": 0.0
+   },
+   "C": {
+    "L1": 0.84,
+    "L1c": 0.84,
+    "hallucination_rate": 0.0,
+    "mrr@10": 0.0,
+    "n": 25,
+    "ndcg@5": 0.0,
+    "recall@5": 0.0
+   },
+   "D": {
+    "L1": 1.0,
+    "L1c": 1.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 0.0,
+    "n": 10,
+    "ndcg@5": 0.0,
+    "recall@5": 0.0
+   },
+   "E": {
+    "L1": 0.0,
+    "L1c": 0.0,
+    "hallucination_rate": 0.0,
+    "mrr@10": 0.0,
+    "n": 10,
+    "ndcg@5": 0.0,
+    "recall@5": 0.0
+   },
+   "F": {
+    "L1": 0.88,
+    "L1c": 0.88,
+    "hallucination_rate": 0.0,
+    "mrr@10": 0.0,
+    "n": 100,
+    "ndcg@5": 0.0,
+    "recall@5": 0.0
+   }
+  },
+  "cfr": 0.0,
+  "cfr_n": 100,
+  "cite_precision": 0.8611,
+  "coverage": 0.8611,
+  "detect": null,
+  "detect_final": null,
+  "hallucination_rate": 0.0,
+  "hallucination_rate_refs": 0.5389,
+  "mrr@10": 0.0,
+  "n": 180,
+  "ndcg@5": 0.0,
+  "noise_rate@5": 0.0,
+  "recall@5": 0.0,
+  "refused_rate": 0.1389,
+  "residual_hr": null,
+  "stale_rate@5": 0.0
+ }
+}

@@ -6,7 +6,7 @@
 域数据沿用 4424 名真实学生（UCI #697），检索语料 520 片段、问答集 420 题。
 **交付物是代码与指标**：结论以 `results/rag/metrics.csv` 与逐题明细为准；图由 `eval/figures.py` 从同一份 CSV 重绘，落在 `results/figures/live/`，只服务于评测页，不另出报告。
 
-**与综述主线 B 的关系**：本仓库同时充当主线 B（综述型）的实证底座——四段脉络「符号推理 → 神经推理 → 大模型推理 → 检索增强与幻觉抑制」× 三条对比轴（知识来源 / 推理机制 / 可验证性）与本仓库模块、语料类型、七组实验的对应写在 `taxonomy/taxonomy.json`；论文、文献卡片与投稿稿件不在本仓库内。
+**与综述主线 B 的关系**：本仓库同时充当主线 B（综述型）的实证底座——四段脉络「符号推理 → 神经推理 → 大模型推理 → 检索增强与幻觉抑制」× 三条对比轴（知识来源 / 推理机制 / 可验证性）与本仓库模块、语料类型、七组实验的对应写在 `taxonomy/taxonomy.json`，并由 `review/figure.py` 生成框架图 `results/review/framework.svg`（`python -m review figure`，手写 SVG 无外部依赖）；论文、文献卡片与投稿稿件不在本仓库内。改完映射后跑 `python -m taxonomy.check`，校验模块路径、语料类型、实验组归属与谱系基线组（S / N）是否仍与仓库一致。四代里「符号推理」「神经推理」另由 `review/lineage.py` 以与七组相同的题、指标与列补跑 S、N 两组（`python -m review lineage`，结果在 `results/review/runs/`，不并进 `metrics.csv`）。
 
 | 迁移步骤 | 状态 |
 | --- | --- |
@@ -40,6 +40,20 @@ python -m enc.dual_encoder --epochs 24     # 训练 + dev 验收，写 results/r
 # —— 主实验（步骤二 / 四 / 五 / 六）——
 python experiments.py --groups all                 # 七组全量，mock，180 题
 python experiments.py --groups B --live --n 40     # 真实模型，需环境变量（见第十节）
+
+# —— 主线 B 分类框架校验 ——
+python -m taxonomy.check           # 模块路径 / 语料类型 / 七组归属 / 谱系组，退出码 0/1
+
+# —— 主线 B 谱系基线组（S / N）——
+python -m review lineage                  # 默认 S,N 全量 180 题，写 results/review/runs/
+python -m review lineage --groups S       # 只跑一组；--n 20 --tag smoke 小样落盘
+python -m review lineage --groups N --types C,F   # 只跑指定题型
+
+# —— 主线 B 并表（口径 v1：覆盖率 / L1_cov、n/a、halluc_source、live 行，见 review/matrix.py 头部）——
+python -m review matrix                   # 七组 + S/N + live 六组 → results/review/matrix.{csv,json}
+
+# —— 主线 B 框架图（四代横轴 + 三轴色带 + 模块/语料/实验组归属，手写 SVG）——
+python -m review figure                   # taxonomy.json → results/review/framework.svg
 
 # —— 页面（步骤七）——
 python app.py                    # http://127.0.0.1:8080，mock 生成器
@@ -107,7 +121,7 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 | R5 | 蓝 | 绩点 < 3.0 且（缺勤率 > 10% 或均分下滑） |
 | R6 | 正常 | 以上均未触发 |
 
-名单按「等级严重度 → 挂科门数降序 → 绩点升序 → 学号」排，可按学号/专业/等级筛，单页 50 条；
+名单按「等级严重度 → 挂科门数降序 → 绩点升序 → 学号」排，可按学号（搜索框）/ 专业（下拉）/ 等级筛，单页 50 条；
 `/desk/export.csv` 导出当前筛选的全量（UTF-8 BOM，Excel 直接开）；待补学生在 CSV 里等级列为
 `UNKNOWN`、等级说明列写「数据不足，无法判级」，不参与五档统计。处置建议是按等级写在规则集里的业务动作文本，不是推理结论。
 
@@ -218,10 +232,23 @@ student_warning_system/
 │   ├── tune_lam.py          # λ1 / λ2 网格标定（替代原第 6 步 GA）
 │   ├── ablation.py          # 与 B 组逐题配对：nDCG 差 + bootstrap CI + McNemar
 │   └── figures.py           # 读 metrics.csv 重绘 7 张图 → results/figures/live/
-├── taxonomy/taxonomy.json   # 主线 B 分类框架：四代范式 × 3 轴 × 本项目模块/语料/实验组映射（只读数据）
+├── taxonomy/                # 主线 B 分类框架
+│   ├── taxonomy.json        # 四代范式 × 3 轴 × 模块/语料/实验组/谱系组映射
+│   ├── __init__.py          # 包入口：导出 load / validate / 三个查询
+│   ├── load.py              # 加载（mtime 缓存）+ 校验 + 范式/谱系组查询
+│   └── check.py             # python -m taxonomy.check：退出码 0/1
+├── review/                  # 主线 B 谱系基线组、并表与框架图
+│   ├── __main__.py          # python -m review {lineage,matrix,figure} 入口
+│   ├── lineage.py           # S 规则引擎直判 / N 稠密检索 + 模板生成，写 results/review/runs/
+│   ├── matrix.py            # 并表口径 v1：七组 + S/N + live → results/review/matrix.{csv,json}
+│   └── figure.py            # taxonomy.json → results/review/framework.svg（手写 SVG，无外部依赖）
 ├── results/
     ├── rag/                 # metrics.csv、runs/*.json、encoder.npz、rerank.json、ablation.json
     ├── figures/live/        # fig1~fig7，评测页直接引用，随 metrics.csv 重绘
+    ├── review/              # 谱系基线与并表（不并进 metrics.csv）
+    │   ├── runs/            # S.json / N.json，行字段与七组一致（refs / gold_refs 落盘为 doc_id 列表）
+    │   ├── matrix.csv       # 并表：coverage / L1_cov、n/a、halluc_source、live 行（同 matrix.json）
+    │   └── framework.svg    # 主线 B 框架图：四代横轴 + 三条对比轴 + 模块/语料/实验组归属
     └── batches/<ds>/        # 导入留档（sid → 等级 → 条款），只写不读，回看时直接读目录
 ```
 
@@ -393,6 +420,8 @@ C3 切的是「双塔不加载训练权重」（未训练底座），不是「�
 3. **引用正确率与 F 四分类是主判据**：五个关部件的组里，只有 C5 让引用正确率崩了 20pp、F 类答对腰斩；C1 与 C3 各掉 5 题（C3 的 11 道翻转里已确认 4 道 refs 完全相同、属生成噪声，C1 未做同样的逐题核对）；C2 只差 1 题，等于「不修正也不影响等级判定」。
 
 另有一组 C4（去 D-S 门）没进这张表：它与 C 的差异可以证明只落在 F037/F038 两题上，于是改用定点探针（2 次调用、1253 token）+ 整表重建补读数，见本节末「C4 消融（live）」。结论则是门的拒答侧净收益 **−2 题**——它拒掉的两道题，模型本来都能答对。
+
+并表（七组 mock + 谱系 S/N + 六组 live）见 `results/review/matrix.csv`。live 行口径（`source=live`、`halluc_source=model`）：`L1` / `L1_cov` 写 n/a（自由生成整句，归一化全等不适用，实测恒 0），准确率看 `L1c`；HR 三列是真实模型输出实测，不得与 mock 注入口径直接比；无注入标签，detect / residual 不适用。
 
 ### C3 消融（live）：检索层与 mock 逐位一致，答案层的 −5 拆开有两题是噪声
 

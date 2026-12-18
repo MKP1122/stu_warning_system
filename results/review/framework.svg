@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1103" viewBox="0 0 1480 1103" role="img" aria-labelledby="fw-title fw-desc">
+<title id="fw-title">主线 B 统一分类框架：四段技术演进 × 三条对比轴 × 本项目实证映射</title>
+<desc id="fw-desc">四代范式从左到右排列，每列列出核心假设、知识来源与覆盖、本项目落点（模块 / 语料 / 实验组）、可验证性与局限；底部三条对比轴给出各轴取值。</desc>
+<rect x="0" y="0" width="1480" height="1103" fill="#ffffff"/>
+<text x="50" y="48" font-size="25" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">主线 B 统一分类框架：四段技术演进 × 三条对比轴 × 本项目实证映射</text>
+<text x="50" y="74" font-size="12.5" font-weight="400" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">taxonomy/taxonomy.json · mainline-b-taxonomy/1 · 2026-12-17</text>
+<text x="50" y="94" font-size="11.5" font-weight="400" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">技术演进（四代范式，左 → 右）</text>
+<line x1="50" y1="103" x2="1422" y2="103" stroke="#c9ced6" stroke-width="1.4"/>
+<path d="M 1430 103 L 1418 98 L 1418 108 Z" fill="#c9ced6"/>
+<g transform="translate(50,122)">
+<rect x="0.5" y="0.5" width="329" height="690" rx="10" fill="#ffffff" stroke="#d8dbe0"/>
+<path d="M 10 0 H 320 A 10 10 0 0 1 330 10 V 58 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#2f6f9f"/>
+<text x="18" y="28" font-size="20" font-weight="700" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">1 符号推理</text>
+<text x="18" y="47" font-size="11" font-weight="400" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif" fill-opacity="0.88">范式 1/4 · symbolic</text>
+<rect x="18" y="75" width="3" height="13" rx="1.5" fill="#2f6f9f"/>
+<text x="27" y="86" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">核心假设</text>
+<text x="18" y="106" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">知识可显式编码为条文、规则或本体，推理是可判定</text>
+<text x="18" y="124" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">的演绎、条款匹配或图搜索</text>
+<rect x="18" y="141" width="3" height="13" rx="1.5" fill="#2f6f9f"/>
+<text x="27" y="152" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">知识来源与覆盖</text>
+<text x="18" y="172" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">规章 / 培养方案条文（rule 60 段、program 45 段）</text>
+<rect x="18" y="189" width="3" height="13" rx="1.5" fill="#2f6f9f"/>
+<text x="27" y="200" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">本项目落点</text>
+<text x="18" y="220" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">代码模块</text>
+<text x="26" y="237" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">rules/engine.py</text>
+<text x="26" y="252" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">rules/default.rules.json</text>
+<text x="26" y="267" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">resolution_engine.py</text>
+<text x="26" y="282" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">search/intent_expand.py</text>
+<text x="26" y="297" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">search/bfs.py</text>
+<text x="26" y="312" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">search/graph.py</text>
+<text x="18" y="336" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">语料类型</text>
+<rect x="26" y="360" width="34.895" height="20" rx="5" fill="#2f6f9f" fill-opacity="0.12"/>
+<text x="33" y="374" font-size="10.5" font-weight="400" fill="#2f6f9f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">rule</text>
+<rect x="66.895" y="360" width="54.425" height="20" rx="5" fill="#2f6f9f" fill-opacity="0.12"/>
+<text x="73.895" y="374" font-size="10.5" font-weight="400" fill="#2f6f9f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">program</text>
+<text x="18" y="398" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">实验组（实线主组 · 虚线谱系/借用）</text>
+<rect x="26" y="422" width="180.45" height="20" rx="5" fill="#ffffff" stroke="#2f6f9f" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="34" y="436" font-size="11" font-weight="400" fill="#2f6f9f" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">S 符号推理基线（规则引擎直判）</text>
+<rect x="18" y="453" width="3" height="13" rx="1.5" fill="#2f6f9f"/>
+<text x="27" y="464" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">可验证性</text>
+<text x="18" y="484" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">命中哪条条款、依据哪些字段可逐条列出，等级由规</text>
+<text x="18" y="502" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">则复算</text>
+<rect x="18" y="519" width="3" height="13" rx="1.5" fill="#2f6f9f"/>
+<text x="27" y="530" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">局限</text>
+<text x="18" y="550" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">只覆盖可枚举条款；意图模糊或检索证据不足时自身</text>
+<text x="18" y="568" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">无法作答</text>
+</g>
+<g transform="translate(400,122)">
+<rect x="0.5" y="0.5" width="329" height="690" rx="10" fill="#ffffff" stroke="#d8dbe0"/>
+<path d="M 10 0 H 320 A 10 10 0 0 1 330 10 V 58 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#3f8f8a"/>
+<text x="18" y="28" font-size="20" font-weight="700" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">2 神经推理</text>
+<text x="18" y="47" font-size="11" font-weight="400" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif" fill-opacity="0.88">范式 2/4 · neural</text>
+<rect x="18" y="75" width="3" height="13" rx="1.5" fill="#3f8f8a"/>
+<text x="27" y="86" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">核心假设</text>
+<text x="18" y="106" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">从数据中学习隐式分布，用表示、概率或证据融合做</text>
+<text x="18" y="124" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">判别与推断</text>
+<rect x="18" y="141" width="3" height="13" rx="1.5" fill="#3f8f8a"/>
+<text x="27" y="152" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">知识来源与覆盖</text>
+<text x="18" y="172" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">学生画像卡片（profile 220 段）、案例卡（case</text>
+<text x="18" y="190" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">55 段）</text>
+<rect x="18" y="207" width="3" height="13" rx="1.5" fill="#3f8f8a"/>
+<text x="27" y="218" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">本项目落点</text>
+<text x="18" y="238" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">代码模块</text>
+<text x="26" y="255" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">enc/dual_encoder.py</text>
+<text x="26" y="270" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">enc/model.py</text>
+<text x="26" y="285" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">retrieve/dense.py</text>
+<text x="26" y="300" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">uncertainty_reasoning.py</text>
+<text x="18" y="324" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">语料类型</text>
+<rect x="26" y="348" width="50.015" height="20" rx="5" fill="#3f8f8a" fill-opacity="0.12"/>
+<text x="33" y="362" font-size="10.5" font-weight="400" fill="#3f8f8a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">profile</text>
+<rect x="82.015" y="348" width="37.1" height="20" rx="5" fill="#3f8f8a" fill-opacity="0.12"/>
+<text x="89.015" y="362" font-size="10.5" font-weight="400" fill="#3f8f8a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">case</text>
+<text x="18" y="386" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">实验组（实线主组 · 虚线谱系/借用）</text>
+<rect x="26" y="410" width="215.76" height="20" rx="5" fill="#ffffff" stroke="#3f8f8a" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="34" y="424" font-size="11" font-weight="400" fill="#3f8f8a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">N 神经推理基线（稠密检索 + 模板生成）</text>
+<rect x="26" y="434" width="124.9" height="20" rx="5" fill="#ffffff" stroke="#3f8f8a" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="34" y="448" font-size="11" font-weight="400" fill="#3f8f8a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">借用 C3 去编码器训练</text>
+<rect x="18" y="465" width="3" height="13" rx="1.5" fill="#3f8f8a"/>
+<text x="27" y="476" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">可验证性</text>
+<text x="18" y="496" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">参数隐式，不能逐句核验；必须外接规则或证据才有</text>
+<text x="18" y="514" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">可追溯性</text>
+<rect x="18" y="531" width="3" height="13" rx="1.5" fill="#3f8f8a"/>
+<text x="27" y="542" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">局限</text>
+<text x="18" y="562" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">需标注/训练数据，低资源域下校准难；错判无法给</text>
+<text x="18" y="580" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">出条款级解释</text>
+</g>
+<g transform="translate(750,122)">
+<rect x="0.5" y="0.5" width="329" height="690" rx="10" fill="#ffffff" stroke="#d8dbe0"/>
+<path d="M 10 0 H 320 A 10 10 0 0 1 330 10 V 58 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#7a5ba6"/>
+<text x="18" y="28" font-size="20" font-weight="700" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">3 大模型推理</text>
+<text x="18" y="47" font-size="11" font-weight="400" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif" fill-opacity="0.88">范式 3/4 · llm</text>
+<rect x="18" y="75" width="3" height="13" rx="1.5" fill="#7a5ba6"/>
+<text x="27" y="86" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">核心假设</text>
+<text x="18" y="106" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">预训练语料内化为参数知识，自回归生成即可完成理</text>
+<text x="18" y="124" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">解与问答</text>
+<rect x="18" y="141" width="3" height="13" rx="1.5" fill="#7a5ba6"/>
+<text x="27" y="152" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">知识来源与覆盖</text>
+<text x="18" y="172" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">问题文本直接生成答案，不接检索语料</text>
+<rect x="18" y="189" width="3" height="13" rx="1.5" fill="#7a5ba6"/>
+<text x="27" y="200" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">本项目落点</text>
+<text x="18" y="220" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">代码模块</text>
+<text x="26" y="237" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">llm/client.py</text>
+<text x="26" y="252" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">llm/generator.py</text>
+<text x="26" y="267" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">expert/rules.py</text>
+<text x="18" y="291" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">语料类型</text>
+<text x="26" y="329" font-size="11" font-weight="400" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">—（不接检索语料）</text>
+<text x="18" y="353" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">实验组（实线主组 · 虚线谱系/借用）</text>
+<rect x="26" y="377" width="125.45" height="20" rx="5" fill="#7a5ba6" fill-opacity="0.12"/>
+<text x="34" y="391" font-size="11" font-weight="400" fill="#7a5ba6" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">A 原生生成（无检索）</text>
+<rect x="18" y="408" width="3" height="13" rx="1.5" fill="#7a5ba6"/>
+<text x="27" y="419" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">可验证性</text>
+<text x="18" y="439" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">生成的数字与断言没有证据锚点，只能另起评估；本</text>
+<text x="18" y="457" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">仓库实测幻觉率与引用正确率即其代价</text>
+<rect x="18" y="474" width="3" height="13" rx="1.5" fill="#7a5ba6"/>
+<text x="27" y="485" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">局限</text>
+<text x="18" y="505" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">幻觉、时效、不可验证；低资源域术语与规章细节覆</text>
+<text x="18" y="523" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">盖不足</text>
+</g>
+<g transform="translate(1100,122)">
+<rect x="0.5" y="0.5" width="329" height="690" rx="10" fill="#ffffff" stroke="#d8dbe0"/>
+<path d="M 10 0 H 320 A 10 10 0 0 1 330 10 V 58 H 0 V 10 A 10 10 0 0 1 10 0 Z" fill="#c46a4a"/>
+<text x="18" y="28" font-size="20" font-weight="700" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">4 检索增强与幻觉抑制</text>
+<text x="18" y="47" font-size="11" font-weight="400" fill="#ffffff" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif" fill-opacity="0.88">范式 4/4 · rag</text>
+<rect x="18" y="75" width="3" height="13" rx="1.5" fill="#c46a4a"/>
+<text x="27" y="86" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">核心假设</text>
+<text x="18" y="106" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">先检索外部证据再生成，并用门控、事实一致性校验</text>
+<text x="18" y="124" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">与拒答把断言逐句锚回证据</text>
+<rect x="18" y="141" width="3" height="13" rx="1.5" fill="#c46a4a"/>
+<text x="27" y="152" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">知识来源与覆盖</text>
+<text x="18" y="172" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">全部 520 片段（另注入 noise 140 段测噪声鲁棒性）</text>
+<rect x="18" y="189" width="3" height="13" rx="1.5" fill="#c46a4a"/>
+<text x="27" y="200" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">本项目落点</text>
+<text x="18" y="220" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">代码模块</text>
+<text x="26" y="237" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">retrieve/bm25.py</text>
+<text x="26" y="252" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">retrieve/entity_key.py</text>
+<text x="26" y="267" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">retrieve/rerank.py</text>
+<text x="26" y="282" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">pipeline.py</text>
+<text x="26" y="297" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">verify/factcheck.py</text>
+<text x="26" y="312" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">verify/halluc_bn.py</text>
+<text x="26" y="327" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">eval/metrics.py</text>
+<text x="26" y="342" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">eval/gate_calib.py</text>
+<text x="26" y="357" font-size="11" font-weight="400" fill="#33414f" font-family="Consolas, 'Cascadia Mono', 'Courier New', monospace">eval/ablation.py</text>
+<text x="18" y="381" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">语料类型</text>
+<rect x="26" y="405" width="50.015" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="33" y="419" font-size="10.5" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">profile</text>
+<rect x="82.015" y="405" width="37.1" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="89.015" y="419" font-size="10.5" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">case</text>
+<rect x="125.115" y="405" width="34.895" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="132.115" y="419" font-size="10.5" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">rule</text>
+<rect x="166.01" y="405" width="54.425" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="173.01" y="419" font-size="10.5" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">program</text>
+<rect x="226.435" y="405" width="40.67" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="233.435" y="419" font-size="10.5" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">noise</text>
+<text x="18" y="443" font-size="10.5" font-weight="700" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">实验组（实线主组 · 虚线谱系/借用）</text>
+<rect x="26" y="467" width="103.45" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="34" y="481" font-size="11" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">B BM25 单语 RAG</text>
+<rect x="135.45" y="467" width="59.45" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="143.45" y="481" font-size="11" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">C 全框架</text>
+<rect x="200.9" y="467" width="88.27" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="208.9" y="481" font-size="11" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">C1 去对比重排</text>
+<rect x="26" y="491" width="121.27" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="34" y="505" font-size="11" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">C2 去事实一致性校验</text>
+<rect x="153.27" y="491" width="99.27" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="161.27" y="505" font-size="11" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">C3 去编码器训练</text>
+<rect x="26" y="515" width="167.36" height="20" rx="5" fill="#c46a4a" fill-opacity="0.12"/>
+<text x="34" y="529" font-size="11" font-weight="400" fill="#c46a4a" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">C5 BFS 全展开替意图定向扩展</text>
+<rect x="18" y="546" width="3" height="13" rx="1.5" fill="#c46a4a"/>
+<text x="27" y="557" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">可验证性</text>
+<text x="18" y="577" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">答案引用片段、门控判可答性、校验逐句复核，指标</text>
+<text x="18" y="595" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">含 L1/L1c/L2/L3、引用正确率、幻觉率、CFR</text>
+<rect x="18" y="612" width="3" height="13" rx="1.5" fill="#c46a4a"/>
+<text x="27" y="623" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">局限</text>
+<text x="18" y="643" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">依赖检索质量与证据覆盖；门与校验在证据缺失时只</text>
+<text x="18" y="661" font-size="12.5" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">能拒答/复检，不能凭空补答案</text>
+</g>
+<rect x="50" y="841" width="1380" height="158" rx="10" fill="#f6f7f9" stroke="#d8dbe0"/>
+<text x="74" y="871" font-size="14" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">三条对比轴</text>
+<rect x="74" y="888" width="3" height="14" rx="1.5" fill="#2f6f9f"/>
+<text x="84" y="899" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">知识来源</text>
+<text x="180" y="899" font-size="12" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">显式规则 / 本体（可读条文）  →  参数化表示（分布 / 向量）  →  检索语料（外部证据）</text>
+<rect x="74" y="920" width="3" height="14" rx="1.5" fill="#3f8f8a"/>
+<text x="84" y="931" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">推理机制</text>
+<text x="180" y="931" font-size="12" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">演绎与图搜索  →  概率推断与表示学习  →  自回归生成  →  检索 + 逐句校验</text>
+<rect x="74" y="952" width="3" height="14" rx="1.5" fill="#c46a4a"/>
+<text x="84" y="963" font-size="12.5" font-weight="700" fill="#1f2933" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">可验证性</text>
+<text x="180" y="963" font-size="12" font-weight="400" fill="#3e4a57" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">逐条条款可追溯、判级可复算  →  隐式分布，不可逐句核验  →  断言可回对证据片段</text>
+<text x="50" y="1025" font-size="11" font-weight="400" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">读法：实线胶囊为该范式主实验组（experiment_groups），虚线胶囊为谱系基线组（groups_planned，由 review/lineage.py 补跑）或借用组（borrowed_groups，前缀「借用」）。</text>
+<text x="50" y="1045" font-size="11" font-weight="400" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">本图由 python -m review figure 从 taxonomy/taxonomy.json 生成，不手改；改映射后先跑 python -m taxonomy.check 再重出图。</text>
+<text x="50" y="1065" font-size="11" font-weight="400" fill="#6b7683" font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif">实证来源：results/rag/metrics.csv（test 180 题，七组，同一条代码路径）；谱系基线见 results/review/runs/S.json、N.json（python -m review lineage）；框架图见 results/review/framework.svg（python -m review figure）</text>
+</svg>

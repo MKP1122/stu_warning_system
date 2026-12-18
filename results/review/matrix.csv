@@ -1,0 +1,16 @@
+﻿group,paradigm,source,n,coverage,recall@5,ndcg@5,L1,L1_cov,L1c,hallucination_rate,cfr,verification,halluc_source,oracle_overlap,notes
+S,symbolic,rule,180,0.8611,0.0,0.0,0.7722,0.8968,n/a,n/a,n/a,False,none,True,与 gold 同源，可验证性上界；L1c 为恒等值故不列；L1_cov 是拒答子集重算，仍可用；n/a: L1c(identity_with_L1); cfr(no_generation); hallucination_rate(no_generation)
+N,neural,mock,180,0.9944,0.9833,0.8077,0.7611,0.7654,0.8333,0.1611,0.02,False,injected,False,幻觉指标为 mock 注入口径
+A,llm,mock,180,0.1667,0.0,0.0,0.0,0.0,0.0056,0.1667,0.01,False,injected,False,幻觉指标为 mock 注入口径；覆盖率<0.50：大量拒答，准确率不可与满覆盖组直接比
+B,rag,mock,180,1.0,0.9556,0.7157,0.8278,0.8278,0.9389,0.1667,0.0,False,injected,False,幻觉指标为 mock 注入口径
+B_live,rag,live,180,0.3722,0.9556,0.7157,n/a,n/a,0.1222,0.0667,0.0,False,model,False,真实模型口径，勿与 mock 注入列直接比；无注入标签，检出/残留不适用；覆盖率<0.50：大量拒答，准确率不可与满覆盖组直接比；n/a: L1(free_form); L1_cov(free_form)
+C,rag,mock,180,0.9778,1.0,0.9487,0.8833,0.9034,0.8889,0.0,0.0,True,injected,False,幻觉指标为 mock 注入口径
+C_live,rag,live,180,0.9722,1.0,0.9487,n/a,n/a,0.1222,0.1056,0.0,True,model,False,真实模型口径，勿与 mock 注入列直接比；无注入标签，检出/残留不适用；n/a: L1(free_form); L1_cov(free_form)
+C1,rag,mock,180,0.9778,1.0,0.8673,0.8833,0.9034,0.8889,0.0,0.0,True,injected,False,幻觉指标为 mock 注入口径
+C1_live,rag,live,180,0.9,1.0,0.8673,n/a,n/a,0.1278,0.0944,0.01,True,model,False,真实模型口径，勿与 mock 注入列直接比；无注入标签，检出/残留不适用；n/a: L1(free_form); L1_cov(free_form)
+C2,rag,mock,180,0.9889,1.0,0.9487,0.8278,0.8371,0.9333,0.1556,0.0,False,injected,False,幻觉指标为 mock 注入口径
+C2_live,rag,live,180,0.95,1.0,0.9487,n/a,n/a,0.1222,0.1056,0.0,False,model,False,真实模型口径，勿与 mock 注入列直接比；无注入标签，检出/残留不适用；n/a: L1(free_form); L1_cov(free_form)
+C3,rag,mock,180,0.9833,1.0,0.9172,0.8833,0.8983,0.8889,0.0056,0.0,True,injected,False,幻觉指标为 mock 注入口径
+C3_live,rag,live,180,0.9,1.0,0.9172,n/a,n/a,0.1278,0.0833,0.01,True,model,False,真实模型口径，勿与 mock 注入列直接比；无注入标签，检出/残留不适用；n/a: L1(free_form); L1_cov(free_form)
+C5,rag,mock,180,0.9778,1.0,0.8726,0.8833,0.9034,0.8889,0.0,0.0,True,injected,False,幻觉指标为 mock 注入口径
+C5_live,rag,live,180,0.6889,1.0,0.8726,n/a,n/a,0.1222,0.0944,0.04,True,model,False,真实模型口径，勿与 mock 注入列直接比；无注入标签，检出/残留不适用；n/a: L1(free_form); L1_cov(free_form)

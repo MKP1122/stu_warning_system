@@ -452,5 +452,5 @@ def desk_filter(rows, level="", major="", q=""):
         out = [r for r in out if r["major"] == major]
     if q:
         ql = q.lower()
-        out = [r for r in out if ql in r["sid"].lower() or ql in str(r["major"]).lower()]
+        out = [r for r in out if ql in r["sid"].lower()]
     return out

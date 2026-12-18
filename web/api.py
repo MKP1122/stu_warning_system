@@ -31,7 +31,7 @@ def api_stats():
 # ------------------------------------------------------------------ 工作台
 @bp.route("/api/desk")
 def api_desk():
-    """名单接口：按等级 / 专业 / 关键词筛，返回计数与分页条目。"""
+    """名单接口：按等级 / 专业 / 学号筛，返回计数与分页条目。"""
     try:
         limit = max(1, min(int(request.args.get("limit", 60)), 300))
         offset = max(0, int(request.args.get("offset", 0)))

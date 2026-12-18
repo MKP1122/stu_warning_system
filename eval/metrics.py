@@ -479,6 +479,23 @@ def refused_rate(rows):
     return _r(sum(1 for r in rows if r.get("refused")) / float(len(rows))) if rows else None
 
 
+def coverage_stats(rows):
+    """覆盖率与选择性准确率（供并行对比表用，不改 summarize_rag 的原指标）。
+
+    coverage = 非拒答题数 / 总题数；L1_cov = 仅在非拒答子集上的 L1。
+    拒答判定取「refused 标记 或 答案命中拒答措辞（is_refusal）」任一，
+    因为 pipeline 的 refused 标记只覆盖门控拒答，像 A 组（无检索直接回
+    「未覆盖该问题」）标记为 False，只看标记会把覆盖率虚报成 1.0。
+    """
+    if not rows:
+        return None, None
+    answered = [r for r in rows if not r.get("refused")
+                and not is_refusal(r.get("answer"))]
+    coverage = _r(len(answered) / float(len(rows)))
+    l1_cov = accuracy_l1_l2_l3(answered)["L1"] if answered else None
+    return coverage, l1_cov
+
+
 def delta_hr(rows_before, rows_after):
     """修正增益：HR(未修正) − HR(修正后)，单位百分点。"""
     if not rows_before or not rows_after:

@@ -205,6 +205,12 @@
 
 .filters .field-search { grid-column: 1 / -1; }
 
+/* 工作台四个筛选项排一行：数据集 / 学号 / 预警等级 / 专业，省掉整行空白 */
+.filters-desk {
+  grid-template-columns: minmax(130px, 1.05fr) minmax(150px, 1.35fr) minmax(120px, 0.95fr) minmax(130px, 1.05fr);
+  gap: 8px 10px;
+}
+
 /* 导入页的四个框要放得下长标签（数据集 id / 来源说明），列宽放宽一档、间距也松一点 */
 .filters-import {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -483,6 +489,7 @@
   .fig-grid .fig:first-child { grid-column: auto; }
   .desk-bar-row { grid-template-columns: 126px 1fr 92px; }
   .desk-metrics { grid-template-columns: repeat(2, 1fr); }
+  .filters-desk { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 620px) {

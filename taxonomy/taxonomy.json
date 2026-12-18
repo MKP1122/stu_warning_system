@@ -35,6 +35,7 @@
       ],
       "corpus_types": ["rule", "program"],
       "experiment_groups": [],
+      "groups_planned": ["S"],
       "verifiability": "命中哪条条款、依据哪些字段可逐条列出，等级由规则复算",
       "limits": "只覆盖可枚举条款；意图模糊或检索证据不足时自身无法作答"
     },
@@ -50,7 +51,9 @@
         "uncertainty_reasoning.py"
       ],
       "corpus_types": ["profile", "case"],
-      "experiment_groups": ["C3"],
+      "experiment_groups": [],
+      "groups_planned": ["N"],
+      "borrowed_groups": ["C3"],
       "verifiability": "参数隐式，不能逐句核验；必须外接规则或证据才有可追溯性",
       "limits": "需标注/训练数据，低资源域下校准难；错判无法给出条款级解释"
     },
@@ -96,5 +99,19 @@
     "C3": {"name": "去编码器训练", "paradigm": "rag"},
     "C5": {"name": "BFS 全展开替意图定向扩展", "paradigm": "rag"}
   },
-  "evidence_source": "results/rag/metrics.csv（test 180 题，七组，同一条代码路径）"
+  "lineage_groups": {
+    "S": {
+      "name": "符号推理基线（规则引擎直判）",
+      "paradigm": "symbolic",
+      "source": "rule",
+      "modules": ["review/lineage.py"]
+    },
+    "N": {
+      "name": "神经推理基线（稠密检索 + 模板生成）",
+      "paradigm": "neural",
+      "source": "mock",
+      "modules": ["review/lineage.py"]
+    }
+  },
+  "evidence_source": "results/rag/metrics.csv（test 180 题，七组，同一条代码路径）；谱系基线见 results/review/runs/S.json、N.json（python -m review lineage）；框架图见 results/review/framework.svg（python -m review figure）"
 }

@@ -8,8 +8,6 @@
       `results/rag/halluc_bn.json` 则优先加载，`fit_hallucination()` 可用
       带标签数据重估 CPT（当前未启用）
     * 推断：朴素贝叶斯后验，超过 `config.params.BN_REVISE` 即强制复检
-
-学生风险 BN（预警等级的 5 级概率化推断）不在此处，见 `reasoning/bn.py`。
 """
 
 import json

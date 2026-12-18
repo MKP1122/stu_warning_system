@@ -4,8 +4,8 @@
 
 召回
 ----
-    BM25 top-20  ∪  双塔向量 top-20  ∪  DocGraph 2~3 跳收集（A* 意图先验）
-其中 A* 先验会额外把「问题能推出的等级」对应现行条款直接送进候选，
+    BM25 top-20  ∪  双塔向量 top-20  ∪  DocGraph 2~3 跳收集（意图定向扩展先验）
+其中意图定向扩展会额外把「问题能推出的等级」对应现行条款直接送进候选，
 补第 3 步已知缺口（F 类 97% 只召回画像 / 案例，召不回等级条款）。
 
 重排
@@ -47,7 +47,7 @@ from eval.equivalence import classify_rows, gold_classes             # noqa: E40
 from expert.rules import classify_intent                             # noqa: E402
 from retrieve import bm25                                            # noqa: E402
 from retrieve.entity_key import sid_of                               # noqa: E402
-from search import astar, bfs                                        # noqa: E402
+from search import intent_expand, bfs                               # noqa: E402
 
 OUT_DIR = os.path.join(ROOT, "results", "rag")
 RERANK_JSON = os.path.join(OUT_DIR, "rerank.json")
@@ -98,7 +98,7 @@ def _terms():
 
 
 # ---------------------------------------------------------------- 召回
-def collect_candidates(question, index, dense, doc_graph, graph_mode="astar",
+def collect_candidates(question, index, dense, doc_graph, graph_mode="intent",
                        split=None):
     """
     返回 (candidates, intent)。
@@ -120,13 +120,13 @@ def collect_candidates(question, index, dense, doc_graph, graph_mode="astar",
     if graph_mode == "bfs_full":
         graph_hits = bfs.collect(doc_graph, question, hops=HOPS, budget=BUDGET,
                                  intent=intent, use_intent=False)
-    elif graph_mode == "astar":
-        graph_hits = astar.collect_intent(doc_graph, question, hops=HOPS,
-                                          budget=BUDGET, intent=intent)
+    elif graph_mode == "intent":
+        graph_hits = intent_expand.collect_intent(doc_graph, question, hops=HOPS,
+                                                  budget=BUDGET, intent=intent)
     else:
         # 只有这两种取值（MODE_SPEC 的 graph 字段），传错就显式报错，
-        # 不静默退回 A*——否则消融组会悄悄跑成同一套逻辑。
-        raise ValueError("未知 graph_mode：%s（只接受 astar / bfs_full）" % graph_mode)
+        # 不静默退回 intent——否则消融组会悄悄跑成同一套逻辑。
+        raise ValueError("未知 graph_mode：%s（只接受 intent / bfs_full）" % graph_mode)
     for doc_id, score in graph_hits:
         candidates.setdefault(doc_id, {})["graph"] = score
 

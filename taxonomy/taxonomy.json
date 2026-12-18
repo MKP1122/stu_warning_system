@@ -1,0 +1,100 @@
+{
+  "schema": "mainline-b-taxonomy/1",
+  "date": "2026-12-17",
+  "scope": "主线 B（综述型）的统一分类框架：四段技术演进 × 三条对比轴 × 本项目实证映射",
+  "axes": [
+    {
+      "id": "knowledge_source",
+      "name": "知识来源",
+      "values": ["显式规则 / 本体（可读条文）", "参数化表示（分布 / 向量）", "检索语料（外部证据）"]
+    },
+    {
+      "id": "inference",
+      "name": "推理机制",
+      "values": ["演绎与图搜索", "概率推断与表示学习", "自回归生成", "检索 + 逐句校验"]
+    },
+    {
+      "id": "verifiability",
+      "name": "可验证性",
+      "values": ["逐条条款可追溯、判级可复算", "隐式分布，不可逐句核验", "断言可回对证据片段"]
+    }
+  ],
+  "paradigms": [
+    {
+      "id": "symbolic",
+      "era": "1 符号推理",
+      "assumption": "知识可显式编码为条文、规则或本体，推理是可判定的演绎、条款匹配或图搜索",
+      "coverage": "规章 / 培养方案条文（rule 60 段、program 45 段）",
+      "modules": [
+        "rules/engine.py",
+        "rules/default.rules.json",
+        "resolution_engine.py",
+        "search/intent_expand.py",
+        "search/bfs.py",
+        "search/graph.py"
+      ],
+      "corpus_types": ["rule", "program"],
+      "experiment_groups": [],
+      "verifiability": "命中哪条条款、依据哪些字段可逐条列出，等级由规则复算",
+      "limits": "只覆盖可枚举条款；意图模糊或检索证据不足时自身无法作答"
+    },
+    {
+      "id": "neural",
+      "era": "2 神经推理",
+      "assumption": "从数据中学习隐式分布，用表示、概率或证据融合做判别与推断",
+      "coverage": "学生画像卡片（profile 220 段）、案例卡（case 55 段）",
+      "modules": [
+        "enc/dual_encoder.py",
+        "enc/model.py",
+        "retrieve/dense.py",
+        "uncertainty_reasoning.py"
+      ],
+      "corpus_types": ["profile", "case"],
+      "experiment_groups": ["C3"],
+      "verifiability": "参数隐式，不能逐句核验；必须外接规则或证据才有可追溯性",
+      "limits": "需标注/训练数据，低资源域下校准难；错判无法给出条款级解释"
+    },
+    {
+      "id": "llm",
+      "era": "3 大模型推理",
+      "assumption": "预训练语料内化为参数知识，自回归生成即可完成理解与问答",
+      "coverage": "问题文本直接生成答案，不接检索语料",
+      "modules": ["llm/client.py", "llm/generator.py", "expert/rules.py"],
+      "corpus_types": [],
+      "experiment_groups": ["A"],
+      "verifiability": "生成的数字与断言没有证据锚点，只能另起评估；本仓库实测幻觉率与引用正确率即其代价",
+      "limits": "幻觉、时效、不可验证；低资源域术语与规章细节覆盖不足"
+    },
+    {
+      "id": "rag",
+      "era": "4 检索增强与幻觉抑制",
+      "assumption": "先检索外部证据再生成，并用门控、事实一致性校验与拒答把断言逐句锚回证据",
+      "coverage": "全部 520 片段（另注入 noise 140 段测噪声鲁棒性）",
+      "modules": [
+        "retrieve/bm25.py",
+        "retrieve/entity_key.py",
+        "retrieve/rerank.py",
+        "pipeline.py",
+        "verify/factcheck.py",
+        "verify/halluc_bn.py",
+        "eval/metrics.py",
+        "eval/gate_calib.py",
+        "eval/ablation.py"
+      ],
+      "corpus_types": ["profile", "case", "rule", "program", "noise"],
+      "experiment_groups": ["B", "C", "C1", "C2", "C3", "C5"],
+      "verifiability": "答案引用片段、门控判可答性、校验逐句复核，指标含 L1/L1c/L2/L3、引用正确率、幻觉率、CFR",
+      "limits": "依赖检索质量与证据覆盖；门与校验在证据缺失时只能拒答/复检，不能凭空补答案"
+    }
+  ],
+  "experiment_groups": {
+    "A": {"name": "原生生成（无检索）", "paradigm": "llm"},
+    "B": {"name": "BM25 单语 RAG", "paradigm": "rag"},
+    "C": {"name": "全框架", "paradigm": "rag"},
+    "C1": {"name": "去对比重排", "paradigm": "rag"},
+    "C2": {"name": "去事实一致性校验", "paradigm": "rag"},
+    "C3": {"name": "去编码器训练", "paradigm": "rag"},
+    "C5": {"name": "BFS 全展开替意图定向扩展", "paradigm": "rag"}
+  },
+  "evidence_source": "results/rag/metrics.csv（test 180 题，七组，同一条代码路径）"
+}

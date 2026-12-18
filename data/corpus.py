@@ -44,7 +44,7 @@
    两学期均分必须写进正文：等级条款写的是「学期均分下滑超过 0.5 分」，只给
    `trend` 布尔值的话，模型从片段里复算不出这条分支，只能编造幅度或拒答。
 3. **实号不进语料**：画像一律用 `P-<sha256(salt|学号)[:10]>`，姓名 / 专业 /
-   年龄 / 结局等字段不落盘（见 tools/import_students_xlsx.py 的 --sample）。
+   年龄 / 结局等字段不落盘。
 
 用法
 ----
@@ -437,9 +437,7 @@ def load_profiles(path=None):
     """读画像子集，返回 (meta, profiles)。"""
     path = path or PROFILE_PATH
     if not os.path.exists(path):
-        raise RuntimeError(
-            "缺少 %s。先运行：\n"
-            "    python tools/import_students_xlsx.py --sample 200 --seed 7" % path)
+        raise RuntimeError("缺少 %s（内置画像子集，需随仓库保留）" % path)
     with open(path, encoding="utf-8") as f:
         payload = json.load(f)
     return payload["meta"], payload["profiles"]

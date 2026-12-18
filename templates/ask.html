@@ -63,7 +63,7 @@
       <span class="mono muted" id="latency"></span>
     </div>
 
-    <p class="empty" id="answerEmpty">还没有提问。左边的示例可以直接点，也可以从题库页挑一道送过来。</p>
+    <p class="empty" id="answerEmpty">还没有提问。左边的示例可以直接点，或在输入框里自己写一道。</p>
 
     <div id="answerBody" hidden>
       <div class="chips" id="flags"></div>
@@ -260,7 +260,7 @@ document.querySelectorAll(".example").forEach((b) => {
   b.addEventListener("click", () => { $("q").value = b.dataset.q; $("q").focus(); });
 });
 
-// 深链：?q=问题&mode=C 直接跑一次；题库页也用这个把单题送过来
+// 深链：?q=问题&mode=C 直接跑一次
 const params = new URLSearchParams(location.search);
 if (params.get("q")) {
   $("q").value = params.get("q");

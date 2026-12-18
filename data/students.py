@@ -7,9 +7,8 @@
 
 1. ``STUDENTS`` —— 真实学业预警数据集（4424 名，来自 UCI #697 的学生辍学
    与学业成功预测数据集，见 ``data/students_real.json`` 与 ``DATASET_META``）。
-   预警推理（归结 / D-S / 贝叶斯网络）与 Web 页面全部基于它。
-   字段口径（映射与补齐规则）见 ``DATASET_META["mapping"]``，原始 Excel →
-   JSON 的转换在 ``tools/import_students_xlsx.py``。
+   预警推理（归结 / D-S 证据融合）与 Web 页面全部基于它。
+   字段口径（映射与补齐规则）见 ``DATASET_META["mapping"]``。
 
 2. ``KG_STUDENTS`` —— 从上述 4424 名真实学生里分层抽样接入知识图谱的一小批
    学生（学号、姓名、GPA、挂科门数、专业、标注档位全部来自真实数据）。
@@ -47,8 +46,7 @@
 不同，不要混用。
 
 导入时的 ``total_avg`` / ``no_eval_rate`` 只是推导 gpa / absence_rate 的中间量，
-不写入学生字典；原表的奖学金 / 欠款两列全项目无消费方，同样不写入（见
-``tools/import_students_xlsx.py``）。
+不写入学生字典；原表的奖学金 / 欠款两列全项目无消费方，导入转换时同样丢弃。
 """
 import json
 import os
@@ -58,8 +56,7 @@ _DATA_PATH = os.path.join(_HERE, "students_real.json")
 
 if not os.path.exists(_DATA_PATH):
     raise RuntimeError(
-        "缺少数据文件 data/students_real.json。\n"
-        "请先运行：python tools/import_students_xlsx.py --xlsx <数据集.xlsx>")
+        "缺少数据文件 data/students_real.json（uci697 内置基线，需随仓库保留）")
 
 with open(_DATA_PATH, encoding="utf-8") as _f:
     _PAYLOAD = json.load(_f)

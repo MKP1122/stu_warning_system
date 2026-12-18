@@ -173,14 +173,14 @@
 
     {% if report.warnings %}
     <h3 class="sub">警告</h3>
-    <ul class="rule-list">
+    <ul class="rule-list rule-list-plain">
       {% for w in report.warnings %}<li class="rule-unknown"><span class="rule-text">{{ w }}</span></li>{% endfor %}
     </ul>
     {% endif %}
 
     {% if row_errors %}
     <h3 class="sub">无法转换的行（共 {{ row_error_total }} 行，列前 {{ row_errors|length }}）</h3>
-    <ul class="rule-list">
+    <ul class="rule-list rule-list-plain">
       {% for e in row_errors %}
       <li><span class="rule-flag mono">第 {{ e.line }} 行</span><span class="rule-text">{{ e.problems|join("；") }}</span></li>
       {% endfor %}

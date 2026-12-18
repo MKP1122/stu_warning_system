@@ -25,7 +25,7 @@ def predict_levels(question, doc_by_id=None):
 
     - F 类「档案调整为…」与 D 类「X 为 a 与 b」：解析题面前提后用规则引擎判级；
     - A/C 类带学号：取该生画像卡字段判级。
-    这是 A* 意图先验的输入，也是重排「等级命中」特征的来源。
+    这是意图定向扩展的先验输入，也是重排「等级命中」特征的来源。
     """
     from llm.generator import _parse_stated_profile, _vary_pair
     from resolution_engine import classify_profile

@@ -361,7 +361,7 @@ def retrieval_gate(evidence):
       dense_top1      双塔 top1 余弦（0~1）
       rerank_top1     重排 top1 概率（0~1）
       term_coverage   问题术语被 top 片段覆盖的比例（0~1）
-      connectivity    证据链连通性（0~1；A* 收集到目标类型记 1，弱连通 0.4）
+      connectivity    证据链连通性（0~1；意图定向扩展收集到目标类型记 1，弱连通 0.4）
 
     返回 decision（可信 / 可疑 / 不可用）、冲突质量 K、逐源 mass 与 pignistic。
     `K > 0.4` 表示需要强制校验；`K > 0.6` 直接拒答（由 pipeline 执行）。

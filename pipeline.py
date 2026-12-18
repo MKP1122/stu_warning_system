@@ -5,7 +5,7 @@
     [0] 意图识别   expert/rules.py
     [1] 实体链接   retrieve/entity_key.py + DocGraph 别名
     [2] 混合召回   BM25 top20 ‖ 双塔 top20 ‖ DocGraph 2~3 跳
-    [3] 定向扩展   search/astar.py（A* 意图先验）/ search/bfs.py（全展开消融）
+    [3] 定向扩展   search/intent_expand.py（意图先验）/ search/bfs.py（全展开消融）
     [4] 融合重排   retrieve/rerank.py（12 维成对 logistic）
     [5] 可信度门   uncertainty_reasoning.retrieval_gate（四源 D-S）
     [6] 生成       llm/generator.py
@@ -94,22 +94,22 @@ MODE_INFO = {
 MODE_SPEC = {
     "A": dict(retrieval="none", rerank=False, gate=False, check=False,
               dense="trained",
-              graph="astar"),
+              graph="intent"),
     "B": dict(retrieval="bm25", rerank=False, gate=False, check=False,
               dense="trained",
-              graph="astar"),
+              graph="intent"),
     "C": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
               dense="trained",
-              graph="astar"),
+              graph="intent"),
     "C1": dict(retrieval="hybrid", rerank=False, gate=True, check=True,
                dense="trained",
-               graph="astar"),
+               graph="intent"),
     "C2": dict(retrieval="hybrid", rerank=True, gate=True, check=False,
                dense="trained",
-               graph="astar"),
+               graph="intent"),
     "C3": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
                dense="untrained",
-               graph="astar"),
+               graph="intent"),
     "C5": dict(retrieval="hybrid", rerank=True, gate=True, check=True,
                dense="trained",
                graph="bfs_full"),

@@ -300,7 +300,7 @@ def default_dataset_id():
 
 
 def dataset_options():
-    """语料 / 题库页的数据集下拉：只列真实存在的数据集，并标出产物来源。"""
+    """语料页的数据集下拉：只列真实存在的数据集，并标出产物来源。"""
     default_id = default_dataset_id()
     out = []
     for d in datasets():

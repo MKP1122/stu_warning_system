@@ -44,14 +44,6 @@ def corpus_page():
         cur_ds=cur["id"]))
 
 
-@bp.route("/qa")
-def qa_page():
-    cur = store.dataset(request.args.get("ds", "").strip() or None)
-    return render_template("qa.html", **base(
-        "qa", stats=store.meta(cur["id"]), datasets=store.dataset_options(),
-        cur_ds=cur["id"], is_base=cur["id"] == store.default_dataset_id()))
-
-
 @bp.route("/runs")
 def runs_page():
     return render_template("runs.html", **base(

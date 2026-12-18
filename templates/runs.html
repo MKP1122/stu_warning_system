@@ -271,7 +271,7 @@ $("qid").addEventListener("keydown", (e) => { if (e.key === "Enter") lookup(); }
 
 loadMetrics();
 
-// 深链：题库页把题号送过来，/runs?qid=F033
+// 深链：带题号进来直接回看，/runs?qid=F033
 const deep = new URLSearchParams(location.search);
 if (deep.get("qid")) {
   $("qid").value = deep.get("qid");

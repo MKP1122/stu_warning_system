@@ -154,54 +154,6 @@ def api_corpus_doc(doc_id):
     return jsonify(out)
 
 
-# -------------------------------------------------------------------- 题库
-@bp.route("/api/qa")
-def api_qa():
-    try:
-        limit = max(1, min(int(request.args.get("limit", 120)), 420))
-        offset = max(0, int(request.args.get("offset", 0)))
-    except ValueError:
-        return jsonify({"error": "limit / offset 必须是整数"}), 400
-
-    f_type = (request.args.get("type") or "").strip()
-    f_split = (request.args.get("split") or "").strip()
-    f_topic = (request.args.get("topic") or "").strip()
-    f_q = (request.args.get("q") or "").strip().lower()
-
-    rows = []
-    for it in store.items(request.args.get("ds", "").strip() or None):
-        if f_type and it.get("type") != f_type:
-            continue
-        if f_split and it.get("split") != f_split:
-            continue
-        if f_topic and (it.get("topic") or "") != f_topic:
-            continue
-        if f_q and f_q not in ("%s %s" % (it.get("id", ""), it.get("question", ""))).lower():
-            continue
-        rows.append(it)
-
-    # 列表不下发 answer / gold，减小体积也避免在列表里先看答案
-    return jsonify({
-        "total": len(rows),
-        "rows": [{"id": it.get("id"), "type": it.get("type"), "split": it.get("split"),
-                  "topic": it.get("topic"), "question": it.get("question"),
-                  "lang": it.get("lang")} for it in rows[offset:offset + limit]],
-        "offset": offset,
-        "limit": limit,
-    })
-
-
-@bp.route("/api/qa/<qid>")
-def api_qa_item(qid):
-    it = next((x for x in store.items(request.args.get("ds", "").strip() or None)
-               if x.get("id") == qid), None)
-    if it is None:
-        return jsonify({"error": "没有这道题：%s" % qid}), 404
-    out = dict(it)
-    out["type_label"] = store.TYPE_LABEL.get(it.get("type"), "")
-    return jsonify(out)
-
-
 # -------------------------------------------------------------------- 问答
 @bp.route("/api/ask", methods=["POST"])
 def api_ask():

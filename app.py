@@ -7,7 +7,7 @@
     web/context.py  推理上下文（懒建）与页面公共上下文
     web/batches.py  导入留档：把某次导入后的全量判级结论存一份（只写不读）
     web/imports.py  /import 上传页：上传 → 映射 → 试跑 → 入库
-    web/pages.py    页面路由：/ /ask /corpus /qa /runs /desk /desk/export.csv
+    web/pages.py    页面路由：/ /ask /corpus /runs /desk /desk/export.csv
     web/api.py      JSON 接口：/api/ask /api/metrics /api/desk ...
 
 三处刻意的取舍（说明保留在对应模块里）

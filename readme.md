@@ -6,6 +6,8 @@
 域数据沿用 4424 名真实学生（UCI #697），检索语料 520 片段、问答集 420 题。
 **交付物是代码与指标**：结论以 `results/rag/metrics.csv` 与逐题明细为准；图由 `eval/figures.py` 从同一份 CSV 重绘，落在 `results/figures/live/`，只服务于评测页，不另出报告。
 
+**与综述主线 B 的关系**：本仓库同时充当主线 B（综述型）的实证底座——四段脉络「符号推理 → 神经推理 → 大模型推理 → 检索增强与幻觉抑制」× 三条对比轴（知识来源 / 推理机制 / 可验证性）与本仓库模块、语料类型、七组实验的对应写在 `taxonomy/taxonomy.json`；论文、文献卡片与投稿稿件不在本仓库内。
+
 | 迁移步骤 | 状态 |
 | --- | --- |
 | 1 清仓与语料层（520 片段 + 420 题） | ✅ 完成 |
@@ -14,13 +16,13 @@
 | 4 混合召回与重排（test nDCG@5 0.949，B 组 0.716） | ✅ 完成 |
 | 5 门与校验（检出 F1 0.812，CFR 0，门按 ROC 工作点重标） | ✅ 完成 |
 | 6 实验编排与落盘（七组无空缺，重跑逐位一致） | ✅ 完成 |
-| 7 页面（`app.py` 装配 + `web/` 六模块 + 7 页模板，问答与工作台都走既有模块） | ✅ 完成 |
+| 7 页面（`app.py` 装配 + `web/` 六模块 + 6 页模板，问答与工作台都走既有模块） | ✅ 完成 |
 | 8 业务化（数据集导入 `ingest/`、判级阈值与规则外置 `rules/`、归结子句由规则集编译） | ✅ 完成 |
 
 ## 二、环境要求
 
 - Python 3.7+；对比式编码器需 numpy：`pip install -r requirements.txt`
-- 只有从 Excel 重新导入学生数据时才需要 pandas + openpyxl
+- 只有 `/import` 或 `python -m ingest` 读 `.xlsx` 时才需要 openpyxl（`pip install openpyxl`）；CSV / TSV / JSON 不需要
 
 ## 三、运行方法
 
@@ -63,7 +65,7 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 上传的临时表格放在 `data/uploads/`（`<token>__<原文件名>`），入库成功即删；中途放弃或被校验拦下的保留 12 小时，
 下一次上传时按 mtime 清掉，不会在里面堆垃圾。
 
-页面拆成六个，一个页面一件事（`/qa` 题库页保留，但不进导航）：
+页面拆成六个，一个页面一件事：
 
 | 路由 | 页面 | 内容 |
 | --- | --- | --- |
@@ -72,7 +74,6 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 | `/import` | 导入 | 上传 CSV/TSV/XLSX/JSON → 猜列名映射（可手改 transform）→ 校验 + 试跑前 20 人判级 → 入库并留一版判级存档 |
 | `/ask` | 问答 | 提问 + 切实验组 + 回答卡（门证据 / 引用）；mock 下首屏自动跑一条示例，live 不跑（会烧 token） |
 | `/corpus` | 语料 | 520 片段按类型/主题/语言/版本/噪声筛，看正文、结构化字段、三元组、别名 |
-| `/qa` | 题库（不在导航） | 420 题按六类挑，看 gold 怎么由规则复算得出；test 题可送去评测页回看。入口已从导航撤下：评测页自带题号输入框（`#qid`），按题号回看与这里重复；深链 `/qa?id=<题号>` 与 `/api/qa` 照旧可用 |
 | `/runs` | 评测 | 七组主指标（8 列，完整 11 列可展开）、总览图 + 六张折叠图、七组开关对照（MODE_SPEC）、按题号回看 |
 
 另有两条辅助路由：`/desk/export.csv` 导出当前筛选名单、`/figures/<name>` 出评测图。
@@ -80,8 +81,8 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 导入页走的是服务端表单（`/import/upload`、`/import/preview`、`/import/commit`），不是 JSON 接口，
 因此接口数不变；三步之间靠一个随机 token 在 `data/uploads/` 里找上一轮的临时表格。
 
-接口 11 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
-`GET /api/corpus/<doc_id>`、`GET /api/qa`、`GET /api/qa/<qid>`、`GET /api/stats`、`GET /api/health`、
+接口 9 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
+`GET /api/corpus/<doc_id>`、`GET /api/stats`、`GET /api/health`、
 `GET /api/desk`、`GET /api/desk/<sid>`。
 页面只负责排版，检索/门/校验/指标/判级全在既有模块里，这里不复制任何口径。
 
@@ -164,16 +165,14 @@ student_warning_system/
 │   ├── context.py           # 推理上下文懒建、页面公共上下文
 │   ├── batches.py           # 导入留档（results/batches/<ds>），入库后自动存一版，无页面入口
 │   ├── imports.py           # /import 上传页：上传 → 映射 → 校验试跑 → 入库
-│   ├── pages.py             # 页面路由：/ /ask /corpus /qa /runs /desk + 导出 + 图
-│   └── api.py               # 11 个 JSON 接口
-├── templates/               # base.html 共用导航，overview / desk / import / ask / corpus / qa / runs 各一页
+│   ├── pages.py             # 页面路由：/ /ask /corpus /runs /desk + 导出 + 图
+│   └── api.py               # 9 个 JSON 接口
+├── templates/               # base.html 共用导航，overview / desk / import / ask / corpus / runs 各一页
 ├── static/base.css          # 组件层：卡片、表单、标签、表格、门证据条
-├── static/pages.css         # 版面层：问答两栏、概览 KPI、语料/题库分栏、工作台分栏
+├── static/pages.css         # 版面层：问答两栏、概览 KPI、语料分栏、工作台分栏
 ├── experiments.py           # 唯一实验入口：七组、--live、CSV/明细落盘
 ├── pipeline.py              # 八步流水线编排：意图 → 实体链接 → 混合召回 → 定向扩展
 │                            #   → 融合重排 → 可信度门 → 生成 → 校验修正
-├── reasoning/               # 学生风险 BN（演示/报告对照，主链不调用）
-│   └── bn.py                # 5 级概率化推断：贝叶斯网络（朴素贝叶斯）
 ├── uncertainty_reasoning.py # 四源 D-S 证据融合（retrieval_gate）
 ├── resolution_engine.py     # 归结判级；规则子句由 rules/ 编译而来（阈值/结构唯一来源）
 ├── rules/                   # 判级规则集：阈值与规则结构放 JSON，代码只解释执行
@@ -198,7 +197,6 @@ student_warning_system/
 │   ├── datasets/<id>/       # 该数据集本地产物：students.json +（可选）corpus.json / qa.json，见第七节末
 │   ├── uploads/             # /import 的临时表格（入库即删，没走完的 12 小时后清）
 │   └── langpacks/zh_en.tsv  # 术语表：120 行 4 列（中文/英文/缩写/主题）
-├── tools/import_students_xlsx.py  # Excel → JSON；--sample 200 --seed 7 出画像子集
 ├── tools/probe_c4_live.py   # C4（去门）live 定点探针 + 重建 C4_live 全表（见第九节末）
 ├── enc/                     # 双语双塔：model（模型/特征）/ io（数据与 npz）/ train（训练）
 │   └── dual_encoder.py      # 对外门面：re-export + CLI（--train / --gradcheck / --help）
@@ -207,7 +205,7 @@ student_warning_system/
 │   ├── dense.py             # 双塔通道（读 results/rag/encoder.npz）
 │   ├── entity_key.py        # 学号实体键置顶
 │   └── rerank.py            # 12 维成对 logistic 重排（--train 拟合，dev 标定 tau_keep）
-├── search/                  # graph / astar / bfs（定向扩展用；state.py 已删）
+├── search/                  # graph / intent_expand / bfs（定向扩展用；state.py 已删）
 ├── expert/rules.py          # 意图分类与扩展先验
 ├── llm/client.py            # HTTP 文本通道（唯一对外出口）
 ├── llm/generator.py         # MockGenerator / LLMGenerator（注入对照与陈旧值）
@@ -220,7 +218,8 @@ student_warning_system/
 │   ├── tune_lam.py          # λ1 / λ2 网格标定（替代原第 6 步 GA）
 │   ├── ablation.py          # 与 B 组逐题配对：nDCG 差 + bootstrap CI + McNemar
 │   └── figures.py           # 读 metrics.csv 重绘 7 张图 → results/figures/live/
-└── results/
+├── taxonomy/taxonomy.json   # 主线 B 分类框架：四代范式 × 3 轴 × 本项目模块/语料/实验组映射（只读数据）
+├── results/
     ├── rag/                 # metrics.csv、runs/*.json、encoder.npz、rerank.json、ablation.json
     ├── figures/live/        # fig1~fig7，评测页直接引用，随 metrics.csv 重绘
     └── batches/<ds>/        # 导入留档（sid → 等级 → 条款），只写不读，回看时直接读目录
@@ -242,7 +241,7 @@ student_warning_system/
 
 ## 六、数据来源与口径
 
-数据来源：`Predict Students' Dropout and Academic Success`（UCI #697，4424 名学生、17 个专业、CC BY 4.0）。原始 Excel 由 `tools/import_students_xlsx.py` 转成 `data/students_real.json`，映射规则与缺字段补齐口径全部写在导出文件的 `meta` 里：
+数据来源：`Predict Students' Dropout and Academic Success`（UCI #697，4424 名学生、17 个专业、CC BY 4.0）。原始 Excel 已预先转为 `data/students_real.json`（一次性转换脚本 `tools/import_students_xlsx.py` 已删），映射规则与缺字段补齐口径全部写在导出文件的 `meta` 里：
 
 | 项目字段 | 来源 / 补法 |
 |----------|-------------|
@@ -255,7 +254,7 @@ student_warning_system/
 | `avg_drop` | `sem1_avg − sem2_avg`，即 `trend` 的依据：> 0.5 记 `declining` |
 | `name` | 源数据不含姓名，按学号确定性生成脱敏化名 |
 
-`dataset_level`（原表按通过率/学期均分/欠费判的等级）用于 KG 分层抽样的分档，另在工作台里作为「口径对照」显式展示：`/api/desk` 每行带 `dataset_level`，个案卡渲染成「原标注 …」标签、并给出与规则复算的一致率。`outcome`（事后标签）同样只在工作台露出——个案卡一行「事后结果（仅作校验，不参与推理）」、导出 CSV 的「事后结果」列。两者都不进检索语料、不进问答 gold、不进 `pipeline.answer()` 的任何一步，概览/问答/语料/题库/评测五页完全不出现。`dataset_level_raw`、`dataset_reason`、`study_mode`、`fees_paid`、`admission_grade`、`sem1_pass_rate`、`sem2_pass_rate`、`failed_courses_total` 则仍无消费方，保留只为原始映射可追溯。
+`dataset_level`（原表按通过率/学期均分/欠费判的等级）用于 KG 分层抽样的分档，另在工作台里作为「口径对照」显式展示：`/api/desk` 每行带 `dataset_level`，个案卡渲染成「原标注 …」标签、并给出与规则复算的一致率。`outcome`（事后标签）同样只在工作台露出——个案卡一行「事后结果（仅作校验，不参与推理）」、导出 CSV 的「事后结果」列。两者都不进检索语料、不进问答 gold、不进 `pipeline.answer()` 的任何一步，概览/问答/语料/评测四页完全不出现。`dataset_level_raw`、`dataset_reason`、`study_mode`、`fees_paid`、`admission_grade`、`sem1_pass_rate`、`sem2_pass_rate`、`failed_courses_total` 则仍无消费方，保留只为原始映射可追溯。
 
 除压缩后的真实学生表外，语料与题目全部自建：规则 60（15 条等级阈值 + 45 条细则）、培养方案 45（来自 `data/kg.py`）、画像 220、案例 55、噪声 140、术语表 120 行手写；题目 A80/B60/C100 模板生成、D40 人工撰写、E40 术语表轮换、F100 由 test 画像扰动后重算 gold。
 
@@ -283,8 +282,8 @@ python -m data.qa_rag --dataset ds_2026     # 读同目录 corpus.json → 同�
 - 画像由 `students.json` 投影而来，学号统一 `P-<sha256(dataset|学号)[:10]>`；缺绩点 / 挂科门数 / 缺勤率的学生跳过，不按 0 兜底。
 - 规章 60 / 培养方案 45 / 噪声 140 与数据集无关；画像 = 人数 + 20 张汇总，案例 = 每级最多 11 人，A / C 题量按实际人数收缩（`scaled_quotas`），F 题量 = test 人数 × 2。
 - 数量口径写进 `meta.type_targets`（即实际生成数），`--check` 以它为准；噪声比 0.37 只对内置基线卡。
-- `/corpus?ds=`、`/qa?ds=` 按 `?ds=` 找该数据集本地产物，没有就回落全局 `data/corpus.json` / `data/qa_rag.json`，页面下拉会标「未重建」；不带 `--dataset` 时行为与改造前一致，评测链路不重跑。
-- 题号只在各自数据集内唯一，问答与评测两条链路又都钉在全局基线上，所以**非默认数据集下 `/qa` 不放出「在问答页试这题」「看它在各组的实跑结果」两个入口**（改为一行说明），`/runs` 也标注「只对默认基线实跑」。
+- `/corpus?ds=` 按 `?ds=` 找该数据集本地产物，没有就回落全局 `data/corpus.json`，页面下拉会标「未重建」；不带 `--dataset` 时行为与改造前一致，评测链路不重跑。
+- 题号只在各自数据集内唯一，问答与评测两条链路又都钉在全局基线上；原 `/qa` 题库页与 `/api/qa*` 已删除，非默认数据集的题库只落盘 `qa.json`、不进任何页面，`/runs` 也标注「只对默认基线实跑」。
 
 ## 八、步骤三：双语对比编码器
 
@@ -310,7 +309,7 @@ dev 48 题（等价类口径，最优轮 8）：
 
 **步骤四**（`retrieve/rerank.py --train`，dev 标定）：
 
-> 命名说明（2026-12）：`search/astar.py` 里的「A* 定向扩展」**没有 f = g + h，也不是单目标路径搜索**，实质是「BFS 收集 + 意图先验 + 等级条款注入」，与 `bfs.collect` 共用 `DocGraph.collect`，差别只是 `use_intent` / `inject_levels` 两个开关。真正起作用的是最后一步 `DocGraph.inject_level_clauses()`：问题能推出等级时，把该等级的现行条款直接送进候选。原因是 F 类题干只有「绩点 2.20、缺勤 15%」这类数字、没有「黄色预警」字样，BM25 与双塔都检索不到对应条款，只能由规则引擎从数值推出等级再按等级取条款。隔离实测：只关掉注入、其余偏置保留，100 道 F 题里候选含齐推出等级条款的从 **100 道掉到 5 道**；C5 把两者都关掉后 F 类 nDCG −13.7pp、引用正确率 −33.5pp（见本节 C5 消融）。
+> 改名说明（2026-12-17）：`search/astar.py` 已改名 `search/intent_expand.py`（函数 `collect_intent` 不变；`MODE_SPEC` 的 `graph` 取值 `astar`→`intent`）。原名带「A*」但实现**没有 f = g + h，也不是单目标路径搜索**，实质是「BFS 收集 + 意图先验 + 等级条款注入」，与 `bfs.collect` 共用 `DocGraph.collect`，差别只是 `use_intent` / `inject_levels` 两个开关。真正起作用的是最后一步 `DocGraph.inject_level_clauses()`：问题能推出等级时，把该等级的现行条款直接送进候选。原因是 F 类题干只有「绩点 2.20、缺勤 15%」这类数字、没有「黄色预警」字样，BM25 与双塔都检索不到对应条款，只能由规则引擎从数值推出等级再按等级取条款。隔离实测：只关掉注入、其余偏置保留，100 道 F 题里候选含齐推出等级条款的从 **100 道掉到 5 道**；C5 把两者都关掉后 F 类 nDCG −13.7pp、引用正确率 −33.5pp（见本节 C5 消融）。
 
 | 通道 | R@5 | MRR@10 | nDCG@5 |
 | --- | --- | --- | --- |
@@ -419,7 +418,7 @@ C3 的检索不经过生成器，所以 live 的分型 nDCG 与 mock 表里那�
 
 ### C1 消融（live）：对比重排的价值全在 F 类
 
-C1 只关对比重排，其余与 C 同路。旧产物做在「F 类剔除画像卡」和「砍 BN 门」之前（F 类 100 题里 74 题的证据还带着画像卡），已归档 `probe/C1_live_oldrules.json`；2026-12-10 用当前规则同批重跑 180 题（`deepseek-v4.1-flash-1017`，178 次调用 / 12.6 万 token，失败 0，与 `C_live` 同一提示词与温度）。
+C1 只关对比重排，其余与 C 同路。旧产物做在「F 类剔除画像卡」和「砍 BN 门」之前（F 类 100 题里 74 题的证据还带着画像卡），该旧口径快照已清理；2026-12-10 用当前规则同批重跑 180 题（`deepseek-v4.1-flash-1017`，178 次调用 / 12.6 万 token，失败 0，与 `C_live` 同一提示词与温度）。
 
 | 指标（live 180） | C 全框架 | C1 去对比重排 | 差 |
 | --- | --- | --- | --- |
@@ -565,11 +564,11 @@ python experiments.py --groups B --live --n 40 --tag probe
 
 ## 十一、已知缺口
 
-1. **页面只在 mock 上验过**：`python app.py` 的十一个接口都用 mock 跑通（七个页面、七组可切换、片段/题目浏览、题号回看、工作台筛选与导出、导入四步与入库留档都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。导入页只用 7 行构造表走过一遍（上传 → 映射 → 试跑 → 入库），千行以上的 xlsx 与「表头有重名列」这类情况没压过。
+1. **页面只在 mock 上验过**：`python app.py` 的九个接口都用 mock 跑通（六个页面、七组可切换、片段浏览、题号回看、工作台筛选与导出、导入四步与入库留档都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。导入页只用 7 行构造表走过一遍（上传 → 映射 → 试跑 → 入库），千行以上的 xlsx 与「表头有重名列」这类情况没压过。
 2. **门的判据在 F 类上偏低**：反事实题的证据结构是「画像 + 案例 + 条款」，术语覆盖天然低，可信质量与「证据缺失」同档。重标后 test 上只误拒 1 道 F 题，但要让门在 F 类上稳定工作，得换证据源（答案侧冲突），不是调阈值。
 3. **候选证据源两个都无效**：`type_consistency`（AUC 0.465）与 `purity`（AUC 0.501）对「有无答案」没有信息，已记录在 `gate_calib.json`，不要再用。
 4. **λ1 / λ2 对检索没有影响**：`python -m eval.tune_lam` 在 3×3 网格上跑了 9 次 24 轮训练，9 组 dev 指标逐位相同（nDCG 0.9715 / MRR 0.9688 / 无学号 R@5 0.9524，极差 0.0000），只有最优轮次落在 8 / 11 / 24 轮上不同。原第 6 步的 GA 已删除：它要搜的 4 个基因里，τ_keep / keep_n 早被 `rerank.calibrate` 穷举，λ1 / λ2 本身不可分，搜不出东西。
-5. **live 已跑 B / C / C1 / C2 / C3 / C5 六组全量**：各 180 题（百炼 `deepseek-v4.1-flash-1017`，2026-12），合计约 76 万 token。A 组不跑——它是「无检索」，refs 为空时生成器直接回拒答、不发请求，live 没有基线价值。归档一处，不进 CSV：`probe/` 存旧快照 + 旧等级识别口径下的 `C_live_c180`（与 `C_live` 同组不同口径，留着会让 CSV 出现同名两行）、旧规则版的 `C1_live_oldrules`（F 类 74 题证据还带画像卡，2026-12-10 已按当前规则重跑替换）和几个 F 类定向探针。补两学期均分之前跑的那批零星小样（`B_live_probe`、`B_live_smoke` / `smoke2`、`C_live_smoke3`）gold 口径已变、无对照价值，已清理。
+5. **live 已跑 B / C / C1 / C2 / C3 / C5 六组全量**：各 180 题（百炼 `deepseek-v4.1-flash-1017`，2026-12），合计约 76 万 token。A 组不跑——它是「无检索」，refs 为空时生成器直接回拒答、不发请求，live 没有基线价值。归档一处，不进 CSV：`probe/` 只保留 C4 的定向探针与对比表（`C4_live_f037_f038.json`、`C4_live_table.md`）；旧口径快照（旧等级识别口径 `C_live_c180`、旧规则版 `C1_live_oldrules`、`C_live_check` 及几个 F 类 fixprobe 小样）已清理。补两学期均分之前跑的那批零星小样（`B_live_probe`、`B_live_smoke` / `smoke2`、`C_live_smoke3`）gold 口径已变、无对照价值，已清理。
 6. **编码器与重排权重都已在新语料上重标，端到端反而略降**。重训编码器（24 轮，最优轮 8，dev 综合分 0.9642——与重训前同分，但重训前要到第 19 轮才到顶），再在新稠密分布上重标重排（`train_pairs` 8773→8548，12 维权重全部移位：dense_rank 0.589→0.713、entity_exact 0.857→0.909、length −0.198→−0.278）。结果 C 组 nDCG@5 0.955→0.949、噪声率@5 0.031→0.047、L1 0.889→0.878。归因是清楚的：B 组（纯 BM25，不经过编码器）逐位未变，C 组除 F 类外五类 nDCG 仍为 1.000，降幅全部落在 F 类（0.908）。这不是「重训训坏了」——旧权重在旧语料上评出的 0.955 本来就不可比；可比的是同一份新语料上 C（训练）0.949 与 C3（未训练底座）0.917 的 0.032 差距仍然存在，编码器价值的方向没变。
 
 7. **`temperature=0` 不等于确定**：C 与 C3 有 61 题的 refs 逐条相同，其中 49 题答案不同（80%）；F 类 11 道翻转里有 4 道 refs 完全一致。百炼端点上的 DeepSeek 每次生成仍有可观测随机性，因此 live 单次运行的组间差在 2~3 题量级内不可解读。读 F 类差距时必须先看 refs 是否相同，相同就当噪声。

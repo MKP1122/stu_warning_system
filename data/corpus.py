@@ -154,17 +154,24 @@ ABSENT_ANY = _PARAMS.get("ABSENT_ANY", 0.10)
 FAIL_MANY = _PARAMS.get("FAIL_MANY", 2)
 ORANGE_CREDITS = _PARAMS.get("ORANGE_CREDITS", 6)
 
+#: 绩点阈值统一写成一位小数（3.0 而不是 3），与已落盘语料的正文保持一致；
+#: 缺勤率仍走 %g（20 而不是 20.0），别混用
+def _gpa(v):
+    return "%.1f" % v
+
+
 #: 五级判定条件（等级阈值卡的正文、C 类标准答案都从这里取，只有一处定义）
 LEVEL_COND = {
-    "RED": "一学期挂科门数 ≥ %d 门；或绩点 < %g 且缺勤率 > %g%%"
-           % (FAIL_MANY, GPA_LOW, ABSENT_HIGH * 100),
+    "RED": "一学期挂科门数 ≥ %d 门；或绩点 < %s 且缺勤率 > %g%%"
+           % (FAIL_MANY, _gpa(GPA_LOW), ABSENT_HIGH * 100),
     "ORANGE": "挂科恰好 1 门且挂科学分 ≥ %d 学分（未达红色阈值）" % ORANGE_CREDITS,
-    "YELLOW": "绩点 < %g 且缺勤率 > %g%%，或绩点 < %g 且学期均分下滑超过 0.5 分"
-              % (GPA_LOW, ABSENT_ANY * 100, GPA_LOW),
-    "BLUE": "%g ≤ 绩点 < %g 且缺勤率 > %g%%，或 %g ≤ 绩点 < %g 且学期均分下滑超过 0.5 分"
-            % (GPA_LOW, GPA_BELOW_AVG, ABSENT_ANY * 100, GPA_LOW, GPA_BELOW_AVG),
-    "NORMAL": "绩点 ≥ %g 且无挂科；或低于 %g 但缺勤率 ≤ %g%% 且学期均分未下滑"
-              % (GPA_BELOW_AVG, GPA_BELOW_AVG, ABSENT_ANY * 100),
+    "YELLOW": "绩点 < %s 且缺勤率 > %g%%，或绩点 < %s 且学期均分下滑超过 0.5 分"
+              % (_gpa(GPA_LOW), ABSENT_ANY * 100, _gpa(GPA_LOW)),
+    "BLUE": "%s ≤ 绩点 < %s 且缺勤率 > %g%%，或 %s ≤ 绩点 < %s 且学期均分下滑超过 0.5 分"
+            % (_gpa(GPA_LOW), _gpa(GPA_BELOW_AVG), ABSENT_ANY * 100,
+               _gpa(GPA_LOW), _gpa(GPA_BELOW_AVG)),
+    "NORMAL": "绩点 ≥ %s 且无挂科；或低于 %s 但缺勤率 ≤ %g%% 且学期均分未下滑"
+              % (_gpa(GPA_BELOW_AVG), _gpa(GPA_BELOW_AVG), ABSENT_ANY * 100),
 }
 LEVEL_EN = {"RED": "Red Warning", "ORANGE": "Orange Warning",
             "YELLOW": "Yellow Warning", "BLUE": "Blue Warning",
@@ -349,8 +356,8 @@ def _reason(profile, level):
             gpa, GPA_LOW, "缺勤率 %.1f%% > %g%%" % (ab * 100, ABSENT_ANY * 100)
             if ab > ABSENT_ANY else _trend_clause(profile))
     if gpa < GPA_BELOW_AVG and (ab > ABSENT_ANY or declining):
-        return "绩点 %.2f 低于 %g 且%s" % (
-            gpa, GPA_BELOW_AVG, "缺勤率 %.1f%% > %g%%" % (ab * 100, ABSENT_ANY * 100)
+        return "绩点 %.2f 低于 %s 且%s" % (
+            gpa, _gpa(GPA_BELOW_AVG), "缺勤率 %.1f%% > %g%%" % (ab * 100, ABSENT_ANY * 100)
             if ab > ABSENT_ANY else _trend_clause(profile))
     return "绩点 %.2f、缺勤率 %.1f%%、无挂科，四项均未触发阈值" % (gpa, ab * 100)
 

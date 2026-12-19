@@ -18,6 +18,21 @@
   "notes"
  ],
  "conventions": {
+  "corrections": [
+   {
+    "after": {
+     "L1": 0.8611,
+     "L1_cov": 1.0
+    },
+    "before": {
+     "L1": 0.7722,
+     "L1_cov": 0.8968
+    },
+    "date": "2026-12-19",
+    "group": "S",
+    "reason": "语料阈值文案原按 %g 输出「低于 3」，而 gold 与已落盘语料是「低于 3.0」，S 组模板直出的答案因此被判错；data/corpus.py 的 _gpa() 统一为一位小数后重建结果与磁盘语料逐条一致（0 条正文差异），S 组重跑即与 gold 逐字相同。属文案口径更正，非模型能力变化；results/rag/ 七组基线与 metrics.csv 未受影响。"
+   }
+  ],
   "coverage": "coverage = 非拒答题数 / 总题数（refused 标记或拒答措辞任一即拒答）；L1 为全量分母原指标；L1_cov 为仅非拒答子集上的 L1（选择性准确率）",
   "date": "2026-12-18",
   "halluc_source": {
@@ -38,8 +53,8 @@
  },
  "rows": [
   {
-   "L1": 0.7722,
-   "L1_cov": 0.8968,
+   "L1": 0.8611,
+   "L1_cov": 1.0,
    "L1c": "n/a",
    "cfr": "n/a",
    "coverage": 0.8611,

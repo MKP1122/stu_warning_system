@@ -1,5 +1,5 @@
 ﻿group,paradigm,source,n,coverage,recall@5,ndcg@5,L1,L1_cov,L1c,hallucination_rate,cfr,verification,halluc_source,oracle_overlap,notes
-S,symbolic,rule,180,0.8611,0.0,0.0,0.7722,0.8968,n/a,n/a,n/a,False,none,True,与 gold 同源，可验证性上界；L1c 为恒等值故不列；L1_cov 是拒答子集重算，仍可用；n/a: L1c(identity_with_L1); cfr(no_generation); hallucination_rate(no_generation)
+S,symbolic,rule,180,0.8611,0.0,0.0,0.8611,1.0,n/a,n/a,n/a,False,none,True,与 gold 同源，可验证性上界；L1c 为恒等值故不列；L1_cov 是拒答子集重算，仍可用；n/a: L1c(identity_with_L1); cfr(no_generation); hallucination_rate(no_generation)
 N,neural,mock,180,0.9944,0.9833,0.8077,0.7611,0.7654,0.8333,0.1611,0.02,False,injected,False,幻觉指标为 mock 注入口径
 A,llm,mock,180,0.1667,0.0,0.0,0.0,0.0,0.0056,0.1667,0.01,False,injected,False,幻觉指标为 mock 注入口径；覆盖率<0.50：大量拒答，准确率不可与满覆盖组直接比
 B,rag,mock,180,1.0,0.9556,0.7157,0.8278,0.8278,0.9389,0.1667,0.0,False,injected,False,幻觉指标为 mock 注入口径

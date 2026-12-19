@@ -11,6 +11,7 @@
 import ast
 import json
 import os
+import sys
 from functools import lru_cache
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -220,3 +221,72 @@ def advice(rs=None):
 
 def threshold(name, default=None, rs=None):
     return ((rs or ruleset()).get("params") or {}).get(name, default)
+
+
+def check(rs=None):
+    """规则集的 JSON 级校验：表达式之外再查结构与一致性，返回错误清单。
+
+    `validate` 只保证每条表达式能编译、等级在 levels 里；这里补上
+    「id 不重复、每个等级都有处置建议、阈值都是数值」三条，供自检入口调用。
+    """
+    rs = rs if isinstance(rs, dict) else ruleset(rs)
+    validate(rs)
+    errors = []
+    levels = rs.get("levels") or []
+    if not levels:
+        errors.append("规则集缺 levels")
+    if not rs.get("rules"):
+        errors.append("规则集缺 rules")
+    ids = [r.get("id") for r in rs.get("rules") or []]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        errors.append("规则 id 重复：%s" % ", ".join(dup))
+    advice = rs.get("advice") or {}
+    lack = [lv for lv in levels if not (advice.get(lv) or "").strip()]
+    if lack:
+        errors.append("缺少处置建议的等级：%s" % ", ".join(lack))
+    extra = [lv for lv in advice if lv not in levels]
+    if extra:
+        errors.append("处置建议里有 levels 之外的等级：%s" % ", ".join(extra))
+    bad = [k for k, v in (rs.get("params") or {}).items()
+           if isinstance(v, bool) or not isinstance(v, (int, float))]
+    if bad:
+        errors.append("阈值参数不是数值：%s" % ", ".join(sorted(bad)))
+    return errors
+
+
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in ("-h", "--help"):
+        print("用法：python -m rules.engine --check [规则集.json]")
+        return 0
+    if args and args[0] != "--check":
+        print("未知参数：%s（用法：python -m rules.engine --check [规则集.json]）" % args[0])
+        return 2
+    if len(args) > 2:
+        print("用法：python -m rules.engine --check [规则集.json]")
+        return 2
+    path = args[1] if len(args) > 1 else None
+    try:
+        rs = ruleset(path)
+        errors = check(rs)
+    except (OSError, ValueError) as exc:
+        print("规则集校验失败：%s" % exc)
+        return 1
+    if errors:
+        print("规则集校验失败：%d 处" % len(errors))
+        for err in errors:
+            print("  - %s" % err)
+        return 1
+    print("规则集校验通过：%s（%d 条规则 / %d 个等级 / %d 个阈值）"
+          % (rs.get("id", "?"), len(rs.get("rules") or []),
+             len(rs.get("levels") or []), len(rs.get("params") or {})))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+    raise SystemExit(main())

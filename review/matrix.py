@@ -113,6 +113,19 @@ CONVENTIONS = {
                     "满覆盖组直接比」（按 coverage = 非拒答占比计算）" % LOW_COVERAGE,
     "unmeasured_notes": "原因码（config.lineage.unmeasured 的值）若在 REASON_NOTES 里，"
                         "notes 追加对应解释，不按组名判断",
+    "corrections": [
+        {
+            "date": "2026-12-19",
+            "group": "S",
+            "before": {"L1": 0.7722, "L1_cov": 0.8968},
+            "after": {"L1": 0.8611, "L1_cov": 1.0},
+            "reason": "语料阈值文案原按 %g 输出「低于 3」，而 gold 与已落盘语料是"
+                      "「低于 3.0」，S 组模板直出的答案因此被判错；data/corpus.py 的 "
+                      "_gpa() 统一为一位小数后重建结果与磁盘语料逐条一致（0 条正文"
+                      "差异），S 组重跑即与 gold 逐字相同。属文案口径更正，非模型能力"
+                      "变化；results/rag/ 七组基线与 metrics.csv 未受影响。",
+        },
+    ],
 }
 
 #: 原因码 → 补充说明：解释为什么某个相关列仍有值

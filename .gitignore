@@ -1,7 +1,8 @@
-﻿﻿# 运行产物
+﻿﻿﻿﻿# 运行产物
 __pycache__/
 *.py[cod]
 *.log
+.pytest_cache/
 data/uploads/
 
 # 本地环境
@@ -11,3 +12,6 @@ venv/
 
 # 本地工具
 .workbuddy/
+
+# 白板/画板工具导出的视图缓存（内容是图片引用，非设计正文）
+*.miora

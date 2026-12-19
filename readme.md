@@ -29,6 +29,11 @@
 ```bash
 cd D:\student_warning_system
 
+# —— 一键自检（规则集 / 语料 / 题库 / 分类框架，四项只读，答辩用这条）——
+python -m selfcheck              # 逐项 OK/FAIL + 汇总，全绿退出 0
+python -m selfcheck -v           # 同时打印每步完整输出（默认只在失败时打印）
+python -m pytest -q              # 回归测试：taxonomy / matrix / 导入与入库 / selfcheck / 演示脚本
+
 # —— 语料层与问答集（步骤一）——
 python -m data.corpus --check    # 520 片段：干净 380 + 噪声 140
 python -m data.qa_rag --check    # 420 题：A~E 320 + 反事实 F 100
@@ -70,6 +75,26 @@ $env:WARN_RULES = "D:\student_warning_system\rules\school_b.json"
 python -c "from resolution_engine import classify_profile; print(classify_profile({'gpa':2.6,'absence_rate':0.15,'failed_courses':0,'failed_credits':0,'trend':'stable'}))"
 ```
 
+### 命令速查表
+
+| 层次 | 用途 | 命令 | 产物或落点 | 自检方式 |
+| --- | --- | --- | --- | --- |
+| 数据与接入 | 规则集 | `python -m rules.engine --check` | 只读 `rules/default.rules.json` | 退出 0 通过、1 结构错误、2 参数错误 |
+| 数据与接入 | 外部表导入 | `python -m ingest --file 新表.csv --dataset ds_2026 --name "2026 级" --auto` | `data/datasets/<id>/students.json`、`data/datasets/index.json` | 去 `--auto` 只出映射不落盘；`--dry-run`（配 `--auto`/`--map`）只报告；越界/枚举异常退出 4 |
+| 数据与接入 | 语料 | `python -m data.corpus --check`（重建加 `--dataset ds_2026`） | `data/corpus.json`；数据集版 `data/datasets/<id>/corpus.json` | `--check` 只读，退出 0 通过、1 不一致 |
+| 数据与接入 | 题库 | `python -m data.qa_rag --check`（重建加 `--dataset ds_2026`） | `data/qa_rag.json`；数据集版 `data/datasets/<id>/qa.json` | 同语料，`--dataset` 读该集 `corpus.json` |
+| 数据与接入 | 统一自检 | `python -m selfcheck` | 只读汇总规则集 / 语料 / 题库 / 分类框架四项 | 退出 0 全绿、1 有失败、2 参数错误 |
+| 数据与接入 | 回归测试 | `python -m pytest -q` | `tests/`（不残留数据与 `results/`；演示用例会临时建/删测试数据集并逐字节还原索引） | pytest 退出 0 |
+| 实验与主线 B | 七组实验 | `python experiments.py --groups all`（live：`--live --n 40 --tag ...`） | `results/rag/metrics.csv`、`results/rag/runs/<组>.json` | 重跑同命令逐位一致（seed=7）；live 配置缺失退出 2 |
+| 实验与主线 B | 编码器 | `python -m enc.dual_encoder --gradcheck`（只读对拍）/ `--epochs 24`（训练） | 仅训练写 `results/rag/encoder.{npz,json}` | `--gradcheck` 退出 0；训练 dev 验收不过退出 1 |
+| 实验与主线 B | 谱系基线 S/N | `python -m review lineage`（`--groups S` 单跑） | `results/review/runs/{S,N}.json` | `python -m pytest -q`（`test_matrix` 核对行集合与 S 行 `n/a` 列） |
+| 实验与主线 B | 并表 | `python -m review matrix` | `results/review/matrix.{csv,json}` | `python -m pytest -q` 核对行集合与 `n/a` 列 |
+| 实验与主线 B | 框架图 | `python -m review figure` | `results/review/framework.svg` | 先校验 `taxonomy.json`，失败退出 1；另可 `python -m taxonomy.check` |
+| 实验与主线 B | 分类框架校验 | `python -m taxonomy.check` | 只读 `taxonomy/taxonomy.json` | 退出 0 通过、1 有错误、2 参数错误 |
+| 页面与演示 | 页面 | `python app.py`（mock）/ `python app.py --live` | `http://127.0.0.1:8080`（六页 + `/api/*`） | `/api/health` 与六页 200；`--live` 缺 `LLM_API_KEY` 启动即报错 |
+| 页面与演示 | 演示脚本 | `python -m tools.demo_p3`（默认清理）；`--keep` 保留，`--dataset <id>` 改名 | 默认 id 为 `demo_p3`：`data/datasets/demo_p3/`（`students.json` / `corpus.json` / `qa.json`，仅 `--keep`） | 脚本内校验 `/corpus` `/desk` 跟随 `?ds=`、`/ask` 200（该页暂不消费 `?ds=`）；退出 0 成功、1 步骤失败、2 参数/重名；`--keep` 后看 `/desk?ds=demo_p3` |
+| 页面与演示 | 自检明细 | `python -m selfcheck -v` | 只读，逐项打印四项完整输出 | 退出码同 `python -m selfcheck` |
+
 导入把「列名 → 内部字段」交给映射（`--map` 或按列名猜），公式写成 transform（`div:5`、`expr:0.6*(1-a)+0.4*b`、`declining_if:lt:-0.5`），枚举取值按 `ENUM_ALIASES` 归一（「下滑」→`declining`）。
 **越界值或认不出的枚举取值默认中断导入（退出码 4）**，先修数据或映射；确认就是要按原值入库再加 `--force`。写入后 `/desk?ds=ds_2026` 即可看到该数据集的名单，默认数据集仍是 `uci697`（`data/students_real.json`，判级基线不变）。
 数据集文件支持两种写法：`{"meta": …, "students": {"学号": {…}}}`，或直接一个记录数组 `[{sid, gpa, …}, …]`。
@@ -88,7 +113,7 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 | `/import` | 导入 | 上传 CSV/TSV/XLSX/JSON → 猜列名映射（可手改 transform）→ 校验 + 试跑前 20 人判级 → 入库并留一版判级存档 |
 | `/ask` | 问答 | 提问 + 切实验组 + 回答卡（门证据 / 引用）；mock 下首屏自动跑一条示例，live 不跑（会烧 token） |
 | `/corpus` | 语料 | 520 片段按类型/主题/语言/版本/噪声筛，看正文、结构化字段、三元组、别名 |
-| `/runs` | 评测 | 七组主指标（8 列，完整 11 列可展开）、总览图 + 六张折叠图、七组开关对照（MODE_SPEC）、按题号回看 |
+| `/runs` | 评测 | 七组主指标（8 列，完整 11 列可展开）、总览图 + 六张折叠图、按题号回看（题号直接定位到 `results/rag/runs/` 的逐题明细） |
 
 另有两条辅助路由：`/desk/export.csv` 导出当前筛选名单、`/figures/<name>` 出评测图。
 
@@ -174,6 +199,8 @@ python -c "import json,glob,collections;p=sorted(glob.glob('results/batches/*/*.
 ```
 student_warning_system/
 ├── app.py                   # 第 7 步页面：装配 Flask + 注册三个蓝图，只解析启动参数
+├── selfcheck.py             # 统一自检入口：python -m selfcheck，四项只读校验汇成绿/红清单
+├── tests/                   # pytest 回归：taxonomy / matrix / 导入试跑与入库 / selfcheck
 ├── web/                     # 页面与接口的实现（契约见第三节）
 │   ├── store.py             # 语料/题库/指标/学生档案读取 + mtime 缓存 + 工作台判级
 │   ├── context.py           # 推理上下文懒建、页面公共上下文
@@ -191,7 +218,7 @@ student_warning_system/
 ├── resolution_engine.py     # 归结判级；规则子句由 rules/ 编译而来（阈值/结构唯一来源）
 ├── rules/                   # 判级规则集：阈值与规则结构放 JSON，代码只解释执行
 │   ├── default.rules.json   # 7 个属性谓词 + 6 条规则 + 5 级处置建议 + params 阈值表
-│   └── engine.py            # 表达式 AST 白名单校验、加载即校验、按 mtime 缓存；$WARN_RULES 换口径；缺字段依赖自动推导
+│   └── engine.py            # 表达式 AST 白名单校验、加载即校验、按 mtime 缓存；$WARN_RULES 换口径；缺字段依赖自动推导；--check 校验 JSON 结构
 ├── ingest/                  # 外部学生表 → 工作台可用的数据集（P0：导入 + 映射 + 校验）
 │   ├── reader.py            # csv / xlsx / json 读取，编码探测（utf-8 / gbk）
 │   ├── mapping.py           # 列名 → 标准字段；transform：div / mul / int / expr / declining_if / map；枚举取值归一
@@ -212,6 +239,7 @@ student_warning_system/
 │   ├── uploads/             # /import 的临时表格（入库即删，没走完的 12 小时后清）
 │   └── langpacks/zh_en.tsv  # 术语表：120 行 4 列（中文/英文/缩写/主题）
 ├── tools/probe_c4_live.py   # C4（去门）live 定点探针 + 重建 C4_live 全表（见第九节末）
+├── tools/demo_p3.py         # 演示脚本：造小样 → --dataset 重建 → 页面跟随；默认跑完清理，--keep 保留数据集 demo_p3
 ├── enc/                     # 双语双塔：model（模型/特征）/ io（数据与 npz）/ train（训练）
 │   └── dual_encoder.py      # 对外门面：re-export + CLI（--train / --gradcheck / --help）
 ├── retrieve/
@@ -310,7 +338,7 @@ python -m data.qa_rag --dataset ds_2026     # 读同目录 corpus.json → 同�
 - 规章 60 / 培养方案 45 / 噪声 140 与数据集无关；画像 = 人数 + 20 张汇总，案例 = 每级最多 11 人，A / C 题量按实际人数收缩（`scaled_quotas`），F 题量 = test 人数 × 2。
 - 数量口径写进 `meta.type_targets`（即实际生成数），`--check` 以它为准；噪声比 0.37 只对内置基线卡。
 - `/corpus?ds=` 按 `?ds=` 找该数据集本地产物，没有就回落全局 `data/corpus.json`，页面下拉会标「未重建」；不带 `--dataset` 时行为与改造前一致，评测链路不重跑。
-- 题号只在各自数据集内唯一，问答与评测两条链路又都钉在全局基线上；原 `/qa` 题库页与 `/api/qa*` 已删除，非默认数据集的题库只落盘 `qa.json`、不进任何页面，`/runs` 也标注「只对默认基线实跑」。
+- 题号只在各自数据集内唯一，问答与评测两条链路又都钉在全局基线上；原 `/qa` 题库页与 `/api/qa*` 已删除，题库因此没有独立页面，只作两件事：`/runs` 按题号回看的题源、概览「题目构成」的统计来源。非默认数据集的题库只落盘 `qa.json`、不进任何页面，`/runs` 也标注「只对默认基线实跑」。
 
 ## 八、步骤三：双语对比编码器
 
@@ -575,6 +603,12 @@ python tools/probe_c4_live.py --reconstruct  # 0 token，重建并刷新 metrics
 读数：两道题关掉门后都给出了正确等级（F037「黄色预警（YELLOW）」、F038「正常（NORMAL）」），于是 F 类答对 97→99、拒答 3→1，引用正确率 0.898→0.909、L3 0.3294→0.3323；检索层（R@5 / nDCG / 噪声率）与 HR、CFR 逐位不动——差异只在门这一层，检索与校验的输入完全相同。L1 / L1c / L2 三列也没动，不是答案错，而是真实模型的一句话答案（中位 39 字）装不下 gold 里「绩点 2.20 < 2.5 且缺勤率 15.0% > 10%」这类长句：L1 全等对 live 恒为 0、L2 要点覆盖停在 0.47，能读出区别的只有 L3、引用正确率与 F 类四分类。
 
 结论：mock 下「门无区分度」的结论在 live 下方向不变，机制更清楚——门在当前题集上的全部实际作用就是拒掉 2 道本来能答对的题，净收益 **−2 题**。恢复整组 C4 没有意义（12.6 万 token 换这 2 题），但它值得作为「门的适用边界」的证据留着：一个在 180 题里只触发 2 次、且两次都判错的门，不该被写成框架的主要贡献；门真正在起作用的是 `force_check` 那条「标可疑、送复检」的路径（C 组 36 题），而这条路径的收益要靠事实校验与 `revise()` 实现，不在门本身。
+
+### 9.x 口径更正记录（只改语义口径与文案，不动数据）
+
+| 日期 | 对象 | 变化 | 原因 |
+| --- | --- | --- | --- |
+| 2026-12-19 | S 组（符号推理基线） | L1 0.7722 → 0.8611，L1_cov 0.8968 → 1.0000 | 语料阈值文案原先按 `%g` 输出「低于 3」，而 gold 与已落盘语料写的是「低于 3.0」，S 组模板直出的答案被判错。`data/corpus.py` 引入 `_gpa()` 统一为一位小数后，重建结果与磁盘语料**逐条一致（0 条正文差异）**，S 组重跑即与 gold 逐字相同。这是文案口径更正，**不是模型能力变化**；`results/rag/` 七组基线与 `metrics.csv` 未受影响。 |
 
 ## 十、真实 LLM（可选）
 

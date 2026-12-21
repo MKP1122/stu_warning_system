@@ -1,0 +1,225 @@
+低资源语义对比式检索增强生成框架
+——以学业预警为例的四代范式实证对比
+
+学    院:       数学与信息学院（软件学院）
+专    业:        软件工程
+姓    名:        叶辅骐
+学    号:        202425910225
+指导教师:       王美华    职称   副教授
+Github网址：     https://github.com/MKP1122/stu_warning_system.git
+拟投期刊：       （无，按课程论文格式撰写）
+提交日期:       2026 年 12 月 21 日
+
+低资源语义对比式检索增强生成框架
+——以学业预警为例的四代范式实证对比
+
+叶辅骐
+
+摘 要
+
+低资源场景下，学业预警既要覆盖意图模糊、证据不足的问题，又要让每个等级判断可追溯、可复算，这与纯规则引擎覆盖窄、纯大模型生成幻觉不可控两个极端形成矛盾。本文以四代范式演进为主线，用知识来源、推理机制、可验证性三条对比轴统一衡量符号推理、神经推理、大模型推理与检索增强及幻觉抑制，并把这一分类框架落到可运行的实证底座上：复用同一批 420 道题（评测用 test 180 题）、520 片段检索语料与 4424 名真实学生，先以规则直判的 S 组与稠密检索加模板生成的 N 组标定两端，再以七组实验（A 原生生成、B BM25 单语 RAG、C 全框架及 C1/C2/C3/C5 各关一个部件）做消融，并补六组真实模型 live 结果。实验表明：全框架 C 组在覆盖率 0.978 下取得 L1 0.883、nDCG@5 0.949，幻觉率 0（均为 mock 注入口径）；去掉事实一致性校验的 C2 组幻觉率回到 0.156、L1 降至 0.828，检索层差异在三个种子上逐位稳定，而答案层 L1 在种子间会翻向。研究进一步区分了覆盖率与选择性准确率、n/a 与 0、mock 注入与真实模型三种幻觉口径，指出低资源条件下收益主要来自可验证的检索排序与校验闭环，而非模型参数量；同时给出框架图、并表与四项自检构成的可复现工具链。全部代码与产物见 https://github.com/MKP1122/stu_warning_system.git。
+
+关键字：检索增强生成；语义约束；四代范式；幻觉抑制；学业预警；低资源
+
+
+一、背景与目标
+
+学业预警是高校教学管理中的基础工作：需要在学期过程中尽早识别有学业风险的学生，按等级分流处置，而不是等到期末补救。等级一旦给出，还要能回答依据哪条规章、哪几个字段、如何复算。这一要求决定了预警系统不能只追求判得准，还要判得清楚、判得可查。
+
+现实中两条常见路线各有短板。规则引擎把校级条例、学院细则与学生手册里的阈值写成显式条款，命中哪条、依据哪些字段可以逐条列出，等级也能由规则复算，可解释性最好；但它只覆盖可枚举的条款，遇到意图模糊或证据不足的问题自身无法作答，覆盖面窄。纯大模型生成路线则相反：把规章细节内化为参数知识后自回归作答，看似覆盖更广，但生成的数字与断言没有证据锚点，只能另起评估，幻觉、时效与低资源域术语覆盖不足是其在预警场景下的固有代价。介于两者之间的神经方法从数据中学习隐式分布，能缓解覆盖问题，却参数隐式、不能逐句核验，错判给不出条款级解释，低资源域下校准也难。本项目的条件正是低资源：没有大规模标注，算力限于 CPU，语料与题目需要自建。矛盾由此集中——既要覆盖，又要可核验，还要在有限标注与算力下做得到。
+
+为把这一矛盾讲清楚，本文采用一条四代范式演进主线，并用三条对比轴统一衡量。四代划分及术语严格取自仓库的 taxonomy/taxonomy.json，不另立标准。第一代符号推理，核心假设是知识可显式编码为条文、规则或本体，推理是可判定的演绎、条款匹配或图搜索；知识来源为显式规则与本体，覆盖规章与培养方案条文（rule 60 段、program 45 段）；推理机制为演绎与图搜索；可验证性上命中条款与依据字段可逐条列出、等级由规则复算；局限是只覆盖可枚举条款。第二代神经推理，假设从数据中学习隐式分布，用表示、概率或证据融合做判别与推断；知识来源为参数化表示，覆盖学生画像卡片（profile 220 段）与案例卡（case 55 段）；推理机制为概率推断与表示学习；参数隐式不可逐句核验，必须外接规则或证据才有可追溯性，且需标注或训练数据、低资源域校准难。第三代大模型推理，假设预训练语料内化为参数知识、自回归生成即可完成理解与问答，不接检索语料；推理机制为自回归生成；生成的数字与断言没有证据锚点，本仓库实测的幻觉率与引用正确率即其代价。第四代检索增强与幻觉抑制，假设先检索外部证据再生成，并用门控、事实一致性校验与拒答把断言逐句锚回证据；知识来源为检索语料，覆盖全部 520 片段（其中 noise 140 段用于测噪声鲁棒性）；推理机制为检索加逐句校验；答案可引用片段、门控判可答性、校验逐句复核。三条对比轴即知识来源、推理机制、可验证性，其取值序列写在同一份分类框架中，并由 review/figure.py 生成框架图 results/review/framework.svg。需要说明，这四代是分析视角，不是本项目发明的代际；本文所做的，是把它们放进同一套可运行的实验里比较。
+
+研究目标因此收敛为三件事。第一，统一题目与口径：四代范式共用同一份 test 180 题题库、同一套指标与同一条代码路径，避免各代在不同题目上各说各话。第二，构建可对照的实证底座：以谱系基线 S（符号推理基线，规则引擎直判）与 N（神经推理基线，稠密检索加模板生成）标定两端，再以七组实验 A（原生生成，无检索）、B（BM25 单语 RAG）、C（全框架）、C1（去对比重排）、C2（去事实一致性校验）、C3（去编码器训练）、C5（BFS 全展开替意图定向扩展）做消融，并补六组 live 结果（B/C/C1/C2/C3/C5）；S 与 N 由 review/lineage.py 用相同题目、指标与列补跑，单独落盘，不并入 metrics.csv。第三，给出可复现、可核查的对比框架：框架图、并表与指标同源，一键自检与回归测试守住口径。
+
+本文贡献有三点，均为工程实证层面的整理，不作理论创新声称：其一，把四代范式与三条对比轴映射到具体模块、语料类型与实验组，形成一份可校验的分类框架；其二，在同一题库、同一指标、同一代码路径上给出七组消融与两条谱系基线的对照结果，并区分 mock 注入口径与 live 真实模型口径，避免混读；其三，把复算与核查做成工具链——分类框架校验、统一自检、并表与框架图均可从仓库重跑。
+
+二、相关技术与工具准备
+
+2.1 编程语言与环境
+
+Python 3.13.9，在 Git Bash 下以 python -m 方式调用各模块。运行依赖仅 Flask 与 numpy：requirements.txt 声明 flask>=2.0,<4、numpy>=2.1,<3；读取 .xlsx 时才另需 openpyxl，CSV、TSV、JSON 不需要。编码器为纯 CPU 实现，无需 GPU 与新增深度学习框架。Flask 只承担六页 Web 界面的装配，检索、判级、门控与指标计算都在既有模块内，页面不复制任何口径。
+
+2.2 核心组件
+
+按范式归属，组件分为几类。符号侧有规则引擎（rules/engine.py 校验规则集结构与表达式，resolution_engine.py 负责归结判级，阈值与规则写在 rules/default.rules.json）与图搜索及意图扩展（search/graph.py、search/intent_expand.py、search/bfs.py），用于条款匹配与可复算判级。神经侧有稠密编码（enc/dual_encoder.py，双语双塔、多正样本 InfoNCE，哈希到 8192 桶后投影到 128 维）与 D-S 证据融合门（uncertainty_reasoning.py 的 retrieval_gate）。检索增强侧有 BM25 词面通道（retrieve/bm25.py）、实体键置顶（retrieve/entity_key.py）与 12 维成对 logistic 对比重排（retrieve/rerank.py）；生成与校验由 pipeline.py 编排，verify/factcheck.py 做断言级符号归结与语义余弦复核，verify/halluc_bn.py 以五源证据估幻觉概率并触发强制复检（BN_REVISE=0.10），门阈值按 dev 的 ROC 工作点标定为 K>0.30 且 OK<0.75。生成有两条路径：MockGenerator 按片段拼答案并注入对照与陈旧值，用于可复现的机制验证；LLMGenerator 经 llm/client.py 请求真实模型，仅此一处对外调用，配置缺失即显式报错、不回退 mock。七组实验由 experiments.py 统一编排，只在 MODE_SPEC 中切开关。
+
+2.3 数据来源与划分
+
+默认数据集 uci697，来自 UCI 的 697 号数据集《Predict Students' Dropout and Academic Success》，共 4424 名学生、17 个专业；原始 Excel 已转为 data/students_real.json，字段映射与缺字段口径写在产物 meta 中。检索语料共 520 片段，构成如下（列间为制表符）：
+
+类型	数量	说明
+rule	60	规章，含 15 条等级阈值与 45 条细则
+program	45	培养方案，来自领域图谱
+profile	220	学生画像卡片
+case	55	案例卡
+noise	140	噪声卡，带 conflict_with 标注
+
+题库 420 题，分 A80、B60、C100、D40、E40、F100 六类，按 train 192 / dev 48 / test 180 划分；评测一律用 test 180 题，doc 级划分保证 train 与 test 的 doc_id 零交集。另配 120 行中英术语表用于同义条款归一。系统提供六个页面（概览、工作台、导入、问答、语料、评测）与十个 JSON 接口，问答与评测都走同一条 pipeline；概览页可按数据集切换计数，评测页另列 S / N 谱系基线对照。
+
+2.4 可复现工具与评价指标
+
+复现入口收敛在一条命令上：python -m selfcheck 串起 rules.engine --check、data.corpus --check、data.qa_rag --check、taxonomy.check 四项只读自检，全绿退出 0；python -m pytest -q 跑 taxonomy 一致性、并表行集合与 n/a 列、导入试跑与入库、selfcheck 本身的回归。分类框架由 python -m taxonomy.check 校验模块路径、语料类型、实验组与谱系组归属；python -m review figure 从框架生成 results/review/framework.svg，同一份输入重出逐位一致。指标口径统一在 eval/metrics.py：检索层看 recall@5、nDCG@5、噪声率@5，答案层看 L1、L1c、L2、L3 与引用正确率，幻觉侧看幻觉率、CFR 与检出 F1；框架图的对比口径同样列有 L1、L1c、L2、L3、引用正确率、幻觉率与 CFR。live 行为自由生成，L1 与 L1_cov 记 n/a，准确率看 L1c，且不得与 mock 注入口径直接比较。数据落在 results/rag/metrics.csv（七组及 live）、results/review/runs/S.json 与 N.json（谱系基线）、results/review/matrix.csv（并表）。本章只交代口径与来源，具体数值对比留待第四章。
+
+三、算法设计与实现
+
+3.1 框架总览
+
+taxonomy/taxonomy.json 给出主线 B 的骨架：四代范式（符号推理、神经推理、大模型推理、检索增强与幻觉抑制）乘三条对比轴（知识来源为显式规则/本体、参数化表示、检索语料；推理机制为演绎与图搜索、概率推断与表示学习、自回归生成、检索加逐句校验；可验证性为逐条可追溯、隐式不可核验、断言回对证据）。四代的语料覆盖依次为规章 60 段与培养方案 45 段、画像 220 段与案例 55 段、问题文本直接生成、全部 520 片段（含噪声 140 段）。本仓库把四代放进同一批题目、同一套指标比较：符号代 S 组直判，神经代 N 组与借用的 C3 组，大模型代 A 组，RAG 代 B/C/C1/C2/C3/C5 六组，术语与模块归属照 taxonomy.json，不另立第二套口径。
+
+框架图 results/review/framework.svg 由 review/figure.py 从 taxonomy.json 生成，无时间戳、重出逐位一致：横轴自左向右四列，每列写核心假设、知识来源与语料覆盖、模块与实验组落点、可验证性与局限；实线胶囊为主实验组，虚线胶囊为谱系计划组或借用组；底部三条色带依次列出三轴取值。
+
+3.2 统一评测管线与七组消融
+
+七组共用 pipeline.py 八步：意图识别（expert/rules.py）、实体链接（retrieve/entity_key.py）、混合召回（BM25 top20 并联双塔 top20 并联 DocGraph 2 至 3 跳）、定向扩展（search/intent_expand.py）、融合重排（retrieve/rerank.py）、可信度门（uncertainty_reasoning.retrieval_gate）、生成（llm/generator.py）、校验修正（verify/factcheck.py）。ContrastiveRAG.answer 只按 mode 查 MODE_SPEC 切开关，七组同一路径、seed=7 重跑逐位一致。
+
+A 原生生成（无检索）：retrieval=none，不召回、无重排、无门、无校验，纯参数知识作答。B BM25 单语 RAG：retrieval=bm25，仅标准 BM25 单语召回（中文 1 至 3 gram、英文词，去复数 s），无同义扩展与别名表，也无重排、门与校验。C 全框架：hybrid 混合召回加对比重排加 D-S 门加事实校验，四开关全开。C1 去对比重排：rerank=False，重排退化为 fuse 融合，门与校验保留。C2 去事实一致性校验：check=False，其余同 C，用于观察校验环节的净贡献。C3 去编码器训练：dense=untrained，双塔不加载 encoder.npz、退回随机初始化底座。C5 用 BFS 全展开替意图定向扩展：graph=bfs_full，search/bfs.py 按跳数与预算无意图全展开，替代 search/intent_expand.py 的意图先验与等级条款注入。MODE_SPEC 只切开关、不改流程，未落地分支不再静默降级，组间差异可归因到被关掉的单一环节。
+
+3.3 谱系基线 S 与 N
+
+符号与神经两代不进 MODE_SPEC，由 review/lineage.py 补同口径基线，共用同一批 test 题、eval.metrics.summarize_rag 指标与 CSV 列。
+
+S 不检索、不调模型：只读题目自带 profile 与 profile_a,b，用 data.corpus.reason_of 取判定链，等级由 resolution_engine.classify_profile 按 rules/default.rules.json 复算（阈值只有 JSON 一处），模板作答；与 gold 同源，故给的是可验证性上界（oracle_overlap=True），B 类规章与 E 类培养方案事实显式拒答。其模板答案与 gold 逐字相同，L1c 恒等于 L1 并非能力估计。N 只用 DenseChannel 全库余弦 top-k 检索（同划分片段）加 MockGenerator 模板作答，不做混合召回、重排、D-S 门与修正，factcheck 仅事后评估；生成器如实标为 MockGenerator，不冒充独立神经生成模型。两组 summary 另给 coverage 与 L1_cov，避免高拒答组拿全量 L1 直接比。
+
+S 不入管线的原因：它必须读题目内 profile，而七组刻意不接触 gold 同源画像（只用检索 refs），塞进管线会打破逐位一致并引入同源泄漏；N 单一稠密通道无可切开关，独立实现更清楚。
+
+3.4 关键机制
+
+一是意图定向扩展。第 4 步不是旧 A 星搜索，没有 f 等于 g 加 h 的路径代价，search/intent_expand.py 只做收集：BFS 扩展时按意图的类型命中、关系命中、等级命中加分，并把问题可推出的等级对应的现行条款直接注入候选，补 F 类召不回等级条款的缺口；与 bfs.collect 共用 DocGraph.collect、接口一致，便于 C5 切换。关掉等级注入，F 类候选含齐条款的题数由 100 掉到 5。
+
+二是对比式重排。retrieve/rerank.py 用十二维特征（BM25 分、余弦、两种名次、类型匹配、术语命中、字段完备度、版本现行、实体精确命中、长度、非噪声、双通道共现）训练成对 logistic；权重只在 train 拟合，dev 标定 tau_keep 与 keep_n，负样本配对过期条例与噪声卡。
+
+三是 D-S 证据门。uncertainty_reasoning.retrieval_gate 把双塔分档、重排分档、术语覆盖率、连通性四源折成 mass，用 Dempster 规则融合，输出可信、可疑、不可用及冲突质量 K 与 pignistic 概率；拒答判据只有 gate_refuse（K 超阈值且 OK 低于阈值才拒，OK 越低越易拒），K 超可疑阈值则 force_check 强制复检，阈值由 eval/gate_calib.py 在 dev 标定。
+
+四是幻觉 BN 事后打标。verify/halluc_bn.py 用 top1 档位、通过档位、跨语言、跳数、D-S 判决五特征经朴素贝叶斯后验估 P(幻觉)，超 BN_REVISE（0.10）触发复检。参数默认取内置 CPT，若存在 results/rag/halluc_bn.json 则优先加载，fit_hallucination 可用带标签数据重估但当前未启用。原先另设的拒答档 BN_REFUSE=0.40 从未触发过：C 组的 bn_prob 上界只有 0.133，够不着阈值；B 组虽有 4 题越过 0.40，但 gate=False 时判决不为可疑，条件不成立。该档已裁撤，现只保留 BN_REVISE=0.10 的强制复检触发，BN 的定位从第二道门改为复检触发器。其定位是提示哪些答案值得复检，不是独立拒答。
+
+五是 mock 与 live 双路径。MockGenerator 只读 refs 与问题、不读 gold，按 seed 与问题哈希注入 stale_value、wrong_relation、unsupported 三型幻觉；live 由 llm/client.py 建真实模型客户端，LLMGenerator 空 refs 直接拒答不发请求，默认关思考模式、temp=0 保可复现。
+
+六是事实校验开关。verify/factcheck.py 做符号、阈值、语义三层三值判定：符号层完备字段直接与画像卡比对、等级 claim 用 classify_profile 复算，阈值层取全部现行等级条款，语义层 bigram 余弦 s_max 不小于 0.55。halluc_score 为（1.0 乘冲突数加 0.5 乘无依据数加 0.2 乘部分数）除以断言数，超 TAU_HALLUC（0.34）触发定向改写：可定位的数值冲突替换为正确值，其余冲突或无依据句整句删除，删空即拒答。只有 MODE_SPEC.check=True 才执行修正或拒答，但检测器对七组都评估，便于横向比对检出率。
+
+3.5 口径与可复现
+
+review/matrix.py 的 CONVENTIONS 固化并表口径 v1，只读既有产物、不跑模型、不改 metrics.csv，其约定有四项。覆盖率 coverage 等于非拒答题数除以总题数，L1_cov 仅非拒答子集上的 L1，L1 保留全量分母原指标；高拒答组两列并排报，A 组与 B_live 因 coverage 低于 0.5 自动追加大量拒答提示。坑在于：拒答取 refused 标记或答案命中拒答措辞任一，因标记只覆盖门控拒答，A 组回未覆盖该问题时标记为 False，只看标记会把覆盖率虚报成 1.0；拒答文本常照抄条款含等级词，只按等级词判定会把无法作答误记成断言等级。没测写 n/a，不写 0 或恒等值：S 无生成无校验，L1c 恒等于 L1、hallucination_rate 与 cfr 的 0 是没测，由 config.lineage.unmeasured 声明列到原因码，矩阵照抄、写错列名报错。幻觉指标带 halluc_source 限定：injected 为 mock 注入（七组与 N），model 为 live 真实模型，none 为无生成（S，列 n/a），两者不得跨口径比。live 行按 taxonomy.experiment_groups 自动收录存在的 live 产物（当前 B/C/C1/C2/C3/C5，A 不跑 live、C4_live 为去门探针不入表），其 L1 与 L1_cov 写 n/a：自由生成整句，归一化全等不适用且实测恒 0，0 是口径产物非错误率，准确率看 L1c 宽松包含口径；无注入标签，检出与残留不适用；模型名不入产物 config，矩阵不臆造。如矩阵中 C 组 mock 行 L1 为 0.8833，C_live 行 L1 为 n/a、L1c 为 0.1222，第四章详述。
+
+python -m selfcheck 只读汇总规则集、语料、题库、分类框架四项，全绿退出 0；python -m pytest -q 回归 taxonomy、矩阵行集合与 S 行 n/a 列、导入与入库、selfcheck 与演示脚本，演示用例临时建删测试数据集并逐字节还原索引、不残留 results/。配合固定 seed=7、blake2b 哈希、逐位一致 npz 存取与无时间戳 SVG，重跑逐位一致。
+
+四、测试结果与分析
+
+4.1 测试环境
+
+本章所有实验在同一台低资源机器上完成，不依赖 GPU。解释器为 Python 3.13.9（Anaconda 发行版），Web 层用 Flask，数值计算仅需 numpy，依赖清单只有 flask>=2.0,<4 与 numpy>=2.1,<3 两行；对比式双塔从零训练，纯 CPU 24 轮约 30 秒即可收敛。所谓低资源包含三层含义：不调用外部预训练权重、不依赖商业检索服务、不做大规模人工标注——判级仍由规则引擎承担，检索与生成只在学业预警域内做语义约束。
+
+数据沿用 UCI 数据集 697 的 4424 名真实学生，检索语料 520 片段（干净 380、噪声 140），问答集 420 题，按 train 192、dev 48、test 180 划分；dev 用于轮次与门的标定，test 180 题是所有主表的唯一评测集。mock 七组统一 k=3、seed=7、注入率 0.15；live 六组各 180 题，用同一模型快照、同一提示词与温度，合计约 76 万 token（readme 记录的归档口径）。全部指标由 eval/metrics.py 一次算齐，控制台、metrics.csv 与逐题 JSON 同源，不经二次转录。评测从命令层统一编排，mock 与 live 分走两条产物路径：前者写入 results/rag/metrics.csv 与 runs 明细，后者只追加 live 行，两者在并表中用 source 列区分，避免把注入口径与真实口径混算。
+
+4.2 评价指标
+
+（1）coverage 是非拒答题数占总题数的比例，拒答判定取 refused 标记或答案命中拒答措辞任一，避免把无检索时回「未覆盖」的组虚报成满覆盖。（2）L1 是归一化全等准确率，分母为全部 180 题，拒答记错，七组原指标口径不动。（3）L1_cov 是只在非拒答子集上重算的 L1，即选择性准确率；它与 L1 并排报，专门服务高拒答组。（4）L1c 问的是 gold 归一化后是否被答案包含，是宽松包含口径，为自由生成的 live 准备。（5）recall@5 与 nDCG@5 先经等价类压缩再算，前者看 top-5 是否覆盖 gold 证据，后者看排序位置质量；nDCG 对顺序敏感，是本章最稳的判别量。（6）hallucination_rate（HR）是至少一条数值断言在权威集中找不到依据的答案占比，权威集为 gold_answer 加题干加 gold_refs。（7）cfr 是反事实幻觉率，分母固定为 F 题总数 100，分子只算非拒答、出现原等级且未出现正确等级的题。（8）detect_p / detect_r / detect_f1 是在注入标签上对模型原始输出的幻觉检出精确率、召回率与 F1，衡量检测器本身；修正后文本另看 residual_hr，二者不可混用。
+
+三条阅读约定必须遵守。第一，n/a 表示没测或口径不适用，不是 0；S 组无生成环节，L1c、HR、cfr 写 n/a，把 0 填进去等于凭空宣称零幻觉。第二，halluc_source 分 none、injected、model 三类：injected 是 mock 注入口径，model 是真实模型口径，两者不是同一个量，不可横向比大小；live 无注入标签，detect 与 residual_hr 不适用。第三，live 自由生成的 L1 与 L1_cov 写 n/a，原因是归一化全等口径不适用且实测恒 0，这个 0 是口径产物而非错误率，live 的准确率一律看 L1c。以上口径以 review/matrix.py 的 CONVENTIONS 与 eval/metrics.py 为唯一权威。这些指标按检索层、答案层、幻觉层、门与校验层分组：检索层看证据是否找对、排对，答案层看最终文本是否命中要点，幻觉层看数值断言是否有依据，门与校验层看拒答与修正是否真正改善了对外文本。四层各司其职，不能拿一层的改善替代另一层的结论。
+
+4.3 结果分析
+
+表 1 从 matrix.csv 的 15 行中取 10 行代表性结果，列为 group、paradigm、source、coverage、L1、L1_cov、L1c、HR、cfr、halluc_source，列间以制表符分隔。完整 15 行见 results/review/matrix.csv。
+
+表名：表 1  代表性实验结果对比（15 行中取 10 行）
+group	paradigm	source	coverage	L1	L1_cov	L1c	HR	cfr	halluc_source
+S	symbolic	rule	0.8611	0.8611	1.0	n/a	n/a	n/a	none
+N	neural	mock	0.9944	0.7611	0.7654	0.8333	0.1611	0.02	injected
+A	llm	mock	0.1667	0.0	0.0	0.0056	0.1667	0.01	injected
+B	rag	mock	1.0	0.8278	0.8278	0.9389	0.1667	0.0	injected
+C	rag	mock	0.9778	0.8833	0.9034	0.8889	0.0	0.0	injected
+C1	rag	mock	0.9778	0.8833	0.9034	0.8889	0.0	0.0	injected
+C2	rag	mock	0.9889	0.8278	0.8371	0.9333	0.1556	0.0	injected
+C3	rag	mock	0.9833	0.8833	0.8983	0.8889	0.0056	0.0	injected
+C5	rag	mock	0.9778	0.8833	0.9034	0.8889	0.0	0.0	injected
+B_live	rag	live	0.3722	n/a	n/a	0.1222	0.0667	0.0	model
+
+注：n/a 表示未测或口径不适用，不是 0；S 无生成与校验，L1c、HR、cfr 记 n/a，live 自由生成的 L1、L1_cov 亦记 n/a。source 中 mock 为按 seed 注入的对照口径，injected 指该列的幻觉来自注入标签、model 指来自真实模型，两者不可横向比较。coverage 为非拒答题数占比，L1_cov 仅在非拒答子集上重算；高拒答组须与 coverage 成对读。数据来源 results/review/matrix.csv，口径见 review/matrix.py 的 CONVENTIONS。
+
+先看上界与不可比组。S 组是符号规则直出，与 gold 同源，coverage 0.8611、L1 0.8611、L1_cov 1.0，即只要作答就全对；其 L1c、HR、cfr 均为 n/a，给的是可验证性上界而非生成质量。A 组无检索，coverage 只有 0.1667、L1 为 0.0，绝大多数题回「未覆盖」；把它的 L1 与满覆盖组并列会得出错误结论，必须先看 coverage 再看准确率。四组放在一起看，覆盖率与准确率必须成对读：S 的 L1_cov 为 1.0 但 coverage 只有 0.8611，A 的 coverage 为 0.1667 而 L1 为 0.0，N 与 B 接近满覆盖却仍有 HR 0.1611 与 0.1667。单看任何一列都会给出偏颇的排序，这也是并表坚持两列并排报的原因。与之相对，N 组稠密检索 coverage 0.9944、recall@5 0.9833、nDCG@5 0.8077，但 HR 仍有 0.1611，说明检索到位并不自动消除幻觉。B 组 BM25 单语 coverage 1.0、recall@5 0.9556，nDCG@5 只有 0.7157，HR 0.1667，排序质量是短板。
+
+再看全框架与消融。C 组 coverage 0.9778、L1 0.8833、L1_cov 0.9034、recall@5 1.0、nDCG@5 0.9487、HR 0.0，在保持高覆盖的同时把幻觉压到 0，是全框架结果。C1 去掉对比重排后 coverage 与 L1 不变（0.9778、0.8833），nDCG@5 从 0.9487 降到 0.8673，说明重排的主要贡献在证据排序而不在答案文本。C2 去掉事实一致性校验后 nDCG@5 仍为 0.9487、coverage 升到 0.9889，但 HR 从 0.0 升到 0.1556，L1 从 0.8833 掉到 0.8278，是校验管幻觉、不管检索的直接证据。C3 不加载训练权重时 nDCG@5 为 0.9172，低于 C 的 0.9487，HR 仅 0.0056，说明对比编码器的收益集中在排序层。C5 把意图定向扩展换成 BFS 全展开后 nDCG@5 0.8726、L1 仍 0.8833、HR 仍 0.0，代价是引用正确率从 C 的 0.9167 降到 0.7306（见 metrics.csv），定向扩展的价值体现在引用精度而非最终等级。
+
+live 组给出真实模型下的边界。B_live coverage 只有 0.3722，命中低覆盖提示，L1 与 L1_cov 均为 n/a、L1c 0.1222；C5_live coverage 0.6889、L1c 同为 0.1222，这个 0.1222 主要是模板拒答句被宽松口径命中，值得逐题复看，不能当成真实答对率。live 的 HR 是模型口径：C_live 0.1056、C5_live 0.0944、B_live 0.0667，与 injected 列的 0.0、0.1667 不可直接比。逐题分布与消融对比另见 results/figures/live/ 下的 fig1（总览）、fig2（相对 C 的差值）、fig3（分题型）、fig4（mock 与 live 对照）、fig5（校验效果）、fig6（题量分布）、fig7（门灵敏度）七张图。
+
+表 2 列出七组 mock 的配对统计检验，数据取自 results/rag/metrics.csv；delta_ndcg_B 为相对 B 组的 nDCG@5 差，ci_low 与 ci_high 为区间下界与上界，mcnemar_p 为配对检验 p 值。
+
+表名：表 2  七组 mock 配对统计检验
+run	recall@5	ndcg@5	delta_ndcg_B	ci_low	ci_high	mcnemar_p
+A	0.0	0.0	-0.715655	-0.749234	-0.680556	1.0
+B	0.9556	0.7157	基线	（空）	（空）	（空）
+C	1.0	0.9487	0.233095	0.199126	0.26871	0.0
+C1	1.0	0.8673	0.151655	0.116445	0.188915	0.0
+C2	1.0	0.9487	0.233095	0.199126	0.26871	1.0
+C3	1.0	0.9172	0.201516	0.166258	0.236707	0.0
+C5	1.0	0.8726	0.156922	0.118787	0.198296	0.0
+
+注：delta_ndcg_B 为相对 B 组的 nDCG@5 差，B 作为基线其 delta 与区间在源表中为空，不以 0 填充；ci_low、ci_high 为 bootstrap 区间下界与上界，mcnemar_p 为 Mcnemar 配对检验 p 值。数据取自 results/rag/metrics.csv，检验口径见 eval/ablation.py。
+
+C 组相对 B 的差为 0.233095，区间下界 0.199126、上界 0.26871，不含 0，McNemar p 为 0.0；C1、C3、C5 的区间分别为 0.116445 至 0.188915、0.166258 至 0.236707、0.118787 至 0.198296，p 均为 0.0，说明检索层的组间差异在配对检验下稳定。C2 的区间与 C 相同而 p 为 1.0，此处不据此单独下结论，检验的配对口径以 metrics.csv 为准。B 组是基线，delta 与区间在源表中为空，不以 0 填充。
+
+把结果放回四代乘三轴的框架：知识来源上，S 用规则、N 用稠密向量、A 用大模型内生知识、C 系列用检索片段加事实校验；推理机制上，依次是直判、检索、生成、约束生成；可验证性上，S 是上界、N 无门、C 有门且检测 F1 为 0.8116（detect_p 0.7、detect_r 0.9655）。实证支持的结论是：低资源条件下，收益主要来自可验证的检索排序与校验闭环，而不是模型参数量。
+
+结果可信性。selfcheck 四项自检 4/4 通过，pytest 回归 12 条通过；产物可复现，framework.svg 两次生成的 sha 一致，七组实验同命令重跑逐位一致，results/rag 基线未改动；并表中的 n/a 列由 pytest 中的 test_matrix 核对。因此本章数字均可从落盘产物逐字追溯，无人工转录。
+
+五、问题与改进思路
+
+本章问题均来自本仓库作为主线 B 实证底座的真实改造，依据见 docs/refactor_plan.md 与 results/review/matrix.csv，口径实现见 review/matrix.py 的 CONVENTIONS。
+
+5.1 实践中遇到的问题与解决办法
+
+1. 覆盖率口径陷阱：拒答落在措辞里而非标记里。现象：按 refused 标记统计时 A 组覆盖率接近 1.0，与大量「未覆盖」答复矛盾。定位：A 组无检索片段，生成器直接回「未覆盖、无法作答」，这些答案 refused 标记为空，只认标记就把文字拒答当成正常答案。处理：把 coverage 定义为非拒答题数占比，规定 refused 标记命中或答案命中拒答措辞任一即算拒答，实现在 eval.metrics.coverage_stats 并写入 CONVENTIONS 落盘。结果：A 组覆盖率由 1.0 校正为 0.167，L1 归零不再被误读为满覆盖组；同口径下 S 0.861、B 1.0、C 0.978 才可比较。
+
+2. 等级阈值文案漂移：格式符毁掉逐字对齐。现象：符号基线 S 组模板答案与 gold 不符，16 道 C/F 题判错，L1 仅 0.7722、L1_cov 0.8968。定位：磁盘语料写「低于 3.0」，data/corpus.py 用 %g 输出成「低于 3」，重建语料与落盘语料正文不一致，S 组复述错误文案被判错，属文案口径而非推理能力问题。处理：回退格式，新增 _gpa() 统一按一位小数输出绩点阈值，缺勤率仍用 %g，不改语料与历史基线。结果：重建与磁盘语料逐条一致（0 条差异），S 组 16 题对齐 gold，L1 升至 0.8611、L1_cov 升至 1.0000，七组 mock 基线与 metrics.csv 未受影响。
+
+3. 低覆盖率下的不可比：先核对覆盖率再读准确率。现象：A 组 coverage 0.167、B_live 0.372，全量分母 L1 分别为 0.0 与 n/a，易被读成准确率极低。定位：两组大量拒答，拒答记错会压低全量 L1，覆盖率不足一半时全量 L1 与满覆盖组并非同一统计量，不能直接排序。处理：阈值提为常量 LOW_COVERAGE=0.5 写入 CONVENTIONS，低于该值的行在 notes 自动追加「大量拒答，准确率不可与满覆盖组直接比」，并把 coverage 与选择性准确率 L1_cov 并排报告，后者只在非拒答子集上算。结果：A 与 B_live 两行自动带提示，其余组不出现。
+
+4. 幻觉指标三种来源不可直接比：并列不等于同类。现象：hallucination_rate 一列同时出现 0.1611（N）、0.1667（B/A）、0.0（C）、0.0667（B_live）、0.1056（C_live），直接排名会得出 C 零幻觉、B_live 最安全的错误结论。定位：数字分属三种口径——injected 是 mock 按注入率人为植入，非真实幻觉；model 是 live 输出中至少一条数值断言找不到依据的答案占比，权威集取 gold 答案、题干与 gold 引用（或题干加检索片段）；none 是无生成环节（S 组）。且没测不等于零：S 组 L1c、HR、cfr 及 live 组 L1、L1_cov 写 n/a 而非 0.0。处理：新增 halluc_source 列标注来源，notes 写清边界，unmeasured 声明的列写 n/a 且列名不在 COLUMNS 内直接报错，live 行准确率改看 L1c。结果：三种口径被显式隔离，C5_live 的 CFR 0.04 被识别为否定句误判而非真实复述旧等级，跨口径比较被禁止。
+
+5.2 后续实验与优化方向建议
+
+短期（低风险，定点探针即可，不动基线）。复看 C5_live 拒答：coverage 0.689 取自 matrix.csv 当前口径，按 readme 归档读数 F 类答对 49/100、拒答 46；归档表与当前并表的拒答判定口径不同，当前产物 F 类 100 题中 refused 标记仅 2 题、答案含拒答措辞 45 题，两组不可混作一组复核；建议按 C4 定点探针只重跑异常 F 题，核对等级条款注入是否被 BFS 展开稀释。补多数据集导入回归防线：现有 12 条 pytest 覆盖 taxonomy、matrix、导入入库、selfcheck 与演示，但导入只在 7 行构造表走过，应把千行表格与重名列纳入 test_imports，只加测试不碰数据。
+
+中期（中风险，需改口径与产物）。建 live 可验证性：六组 live 的 L1 与 L1_cov 全为 n/a，准确率只能靠 L1c 与 F 类四分类，建议引入断言级指标（参照 FActScore 细粒度事实切分），把整句是否等于 gold 改为关键数值断言能否被检索片段支持；风险中等，提示词、校验与评估口径都要动，须留旧口径快照。换门的证据源：C4_live 门只命中 F037/F038 两题、净收益有限，拒答侧净收益负 2 题，type_consistency 与 purity 的 AUC 仅 0.465 与 0.501，建议从证据侧质量改为答案侧冲突，风险中偏高。
+
+长期（高风险，需重建基线）。多数据集与跨校导入后 gold 口径与默认基线不同，results/rag/ 只对默认集有意义，跨集数字不可比，需为每套数据建独立评测链；种子方差、temperature 不为确定、修正器缺陷都会放大差异。N 组 refs 瘦身已把 N.json 由 1.49 MB 压到 366 KB、S.json 由 633 KB 压到 199 KB，后续应把只存 doc_id 推广到全部产物并保留逐位回归校验，风险中等。
+
+六、结论
+
+6.1 全程回顾
+
+四代范式对比框架分五层落地：taxonomy/taxonomy.json 定义符号推理、神经推理、大模型推理、检索增强与幻觉抑制四代范式，及知识来源、推理机制、可验证性三条轴与模块、语料、实验组、谱系组的映射；review/lineage.py 以与七组相同的题、指标与列补跑 S（规则引擎直判）与 N（稠密检索加模板生成）；review/matrix.py 把七组 mock 消融、六组 live 与 S/N 并成同口径的 matrix.csv 与 matrix.json；review/figure.py 生成框架图 framework.svg；experiments.py 跑七组消融（A 原生生成、B BM25 单语、C 全框架及 C1/C2/C3/C5 各关一个部件），--live 再跑六组真实模型。复现入口：python -m selfcheck 做四项只读自检，python -m pytest -q 跑 12 条回归，python -m taxonomy.check 校验映射，python -m review matrix 与 figure 重生成并表和图。整套链路只读既有产物，不重跑模型即可复核数字。
+
+6.2 提炼收获
+
+第一，对比口径比单点分数更重要。同一 hallucination_rate 列藏着三种不可比的量，同一 L1 在覆盖率 0.167 与 1.0 下也不是同一统计量。先把口径写进 CONVENTIONS 再谈排名，否则所谓改进可能只是文案漂移或口径切换。C 与 B 的 nDCG 差 23 个百分点且检索层三个种子零波动，才是可引用的主判据，L1 组间差则受种子影响会翻向。
+
+第二，可验证性上界与实测要分开。S 与 gold 同源，oracle_overlap 为真，L1 0.861 是上界而非模型能力；live 自由生成 L1 全为 n/a，实测只能看 L1c 与 F 类四分类。把上界当成绩、把 n/a 当零都会误读。
+
+第三，检索加校验的收益与代价要同时记账。按 readme 记录的改口径前 live 归档读数，不依赖预训练模型的双塔在 dev 上 nDCG 达 0.972，配合等级条款注入与事实校验，使 F 类答对从 B 组 0/100 升到 C 组 97/100、引用正确率 0.898；代价是重排把邻近干扰项一起抬高（噪声率 0.018 升至 0.047）、修正器引入畸形文本（C 组 29 道修正题里 16 道中招，约 55%），门的拒答侧净收益为负 2 题。口径修正后数字见 results/rag/matrix.csv，当前 C_live 的 L1c 为 0.1222、B_live 的 coverage 为 0.3722，与归档表的答对率不是同一统计口径，不可与归档值直接比。收益要按 F 四分类读，不能只看单一 L1。
+
+6.3 不足与局限
+
+其一，mock 注入不是真实幻觉，按注入率人为植入只能证明校验机制在脏数据上有效；live 真实模型很少编数字，C2 去掉校验后 HR 仍为 0.106，校验几乎不改判。其二，live 自由生成下 L1 不适用：六组 live 的 L1 与 L1_cov 全写 n/a，当前产物实测 C_live 答案中位 56 字、C3_live 62.5 字，仍装不下 gold 里绩点 2.20 小于 2.5 且缺勤率 15.0% 大于 10% 这类长句；temperature 为零不保证确定，引用与答案并非一一对应，同 references 下答案仍可能不同，故单次组间差在两到三题量级内不可解读。其三，单一数据集：语料与题目均围绕 UCI 697 的 4424 名学生自建，规则阈值与 gold 同源，跨校跨专业泛化未验证，原标注与规则复算一致率仅 50.1%，只作口径对照。其四，S 只是上界而非可从零达到的成绩，N 组为稠密检索加模板生成，与真实自由生成仍有距离。
+
+参 考 文 献
+
+Lewis, P., Perez, E., Piktus, A., et al. Retrieval-augmented generation for knowledge-intensive NLP tasks[C]. Advances in Neural Information Processing Systems (NeurIPS), 2020, 33: 9459-9474.
+
+Karpukhin, V., Oğuz, B., Min, S., et al. Dense passage retrieval for open-domain question answering[C]. Proceedings of EMNLP, 2020: 6769-6781.
+
+Robertson, S. E., Walker, S. Some simple effective approximations to the 2-Poisson model for probabilistic weighted retrieval[C]. Proceedings of SIGIR, 1994: 232-241.
+
+Dempster, A. P. A generalization of Bayesian inference[J]. Journal of the Royal Statistical Society: Series B, 1968, 30: 205-247.
+
+Shafer, G. A mathematical theory of evidence[M]. Princeton: Princeton University Press, 1976.
+
+Ji, Z., Lee, N., Frieske, R., et al. Survey of hallucination in natural language generation[J]. ACM Computing Surveys, 2023, 55(12).
+
+Asai, A., Wu, Z., Wang, Y., et al. Self-RAG: Learning to retrieve, generate, and critique through self-reflection[C]. The Twelfth International Conference on Learning Representations (ICLR), 2024.
+
+Min, S., Krishna, K., Lyu, X., et al. FActScore: Fine-grained atomic evaluation of factual precision in long form text generation[C]. Proceedings of EMNLP, 2023: 12076-12100.
+
+Howard, E., et al. Contrasting prediction methods for early warning systems at undergraduate level[J]. The Internet and Higher Education, 2018.
+
+叶辅骐. 低资源语义对比式检索增强生成框架源码[EB/OL]. https://github.com/MKP1122/stu_warning_system.git, 2026.

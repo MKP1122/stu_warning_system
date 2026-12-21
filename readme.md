@@ -120,9 +120,9 @@ python -c "from resolution_engine import classify_profile; print(classify_profil
 导入页走的是服务端表单（`/import/upload`、`/import/preview`、`/import/commit`），不是 JSON 接口，
 因此接口数不变；三步之间靠一个随机 token 在 `data/uploads/` 里找上一轮的临时表格。
 
-接口 9 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
+接口 10 个：`POST /api/ask`、`GET /api/metrics`、`GET /api/case/<qid>`、`GET /api/corpus`、
 `GET /api/corpus/<doc_id>`、`GET /api/stats`、`GET /api/health`、
-`GET /api/desk`、`GET /api/desk/<sid>`。
+`GET /api/desk`、`GET /api/desk/<sid>`、`GET /api/review`（S / N 谱系基线，取自 matrix.csv）。
 页面只负责排版，检索/门/校验/指标/判级全在既有模块里，这里不复制任何口径。
 
 - `experiments.py` 是唯一实验入口（`--groups A,B,C,C1,C2,C3,C5,all` / `--live` / `--tag`），控制台一张表、`results/rag/metrics.csv` 同源、逐题明细落 `results/rag/runs/<run>.json`。
@@ -207,7 +207,7 @@ student_warning_system/
 │   ├── batches.py           # 导入留档（results/batches/<ds>），入库后自动存一版，无页面入口
 │   ├── imports.py           # /import 上传页：上传 → 映射 → 校验试跑 → 入库
 │   ├── pages.py             # 页面路由：/ /ask /corpus /runs /desk + 导出 + 图
-│   └── api.py               # 9 个 JSON 接口
+│   └── api.py               # 10 个 JSON 接口
 ├── templates/               # base.html 共用导航，overview / desk / import / ask / corpus / runs 各一页
 ├── static/base.css          # 组件层：卡片、表单、标签、表格、门证据条
 ├── static/pages.css         # 版面层：问答两栏、概览 KPI、语料分栏、工作台分栏
@@ -627,7 +627,7 @@ python experiments.py --groups B --live --n 40 --tag probe
 
 ## 十一、已知缺口
 
-1. **页面只在 mock 上验过**：`python app.py` 的九个接口都用 mock 跑通（六个页面、七组可切换、片段浏览、题号回看、工作台筛选与导出、导入四步与入库留档都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。导入页只用 7 行构造表走过一遍（上传 → 映射 → 试跑 → 入库），千行以上的 xlsx 与「表头有重名列」这类情况没压过。
+1. **页面只在 mock 上验过**：`python app.py` 的十个接口都用 mock 跑通（六个页面、七组可切换、片段浏览、题号回看、工作台筛选与导出、导入四步与入库留档都可用），但 `--live` 分支没有真 key 实测过；它复用 `pipeline` 同一条路径，风险只在 token 用量与延迟展示。另外 `/ask` 在 mock 下首屏会自动跑一条示例，进页面就有内容，那是 mock 造的答案而不是真实模型输出（`--live` 下不自动跑，避免自动消耗真实 token）。导入页只用 7 行构造表走过一遍（上传 → 映射 → 试跑 → 入库），千行以上的 xlsx 与「表头有重名列」这类情况没压过。
 2. **门的判据在 F 类上偏低**：反事实题的证据结构是「画像 + 案例 + 条款」，术语覆盖天然低，可信质量与「证据缺失」同档。重标后 test 上只误拒 1 道 F 题，但要让门在 F 类上稳定工作，得换证据源（答案侧冲突），不是调阈值。
 3. **候选证据源两个都无效**：`type_consistency`（AUC 0.465）与 `purity`（AUC 0.501）对「有无答案」没有信息，已记录在 `gate_calib.json`，不要再用。
 4. **λ1 / λ2 对检索没有影响**：`python -m eval.tune_lam` 在 3×3 网格上跑了 9 次 24 轮训练，9 组 dev 指标逐位相同（nDCG 0.9715 / MRR 0.9688 / 无学号 R@5 0.9524，极差 0.0000），只有最优轮次落在 8 / 11 / 24 轮上不同。原第 6 步的 GA 已删除：它要搜的 4 个基因里，τ_keep / keep_n 早被 `rerank.calibrate` 穷举，λ1 / λ2 本身不可分，搜不出东西。

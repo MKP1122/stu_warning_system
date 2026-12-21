@@ -217,6 +217,20 @@
   gap: 14px;
 }
 
+/* 概览页的数据集下拉：全局 select 去掉了原生箭头（base.css appearance: none），
+   单独补一个箭头并提亮一档，否则在深色卡片上只剩一块看不清边界的黑条 */
+.ds-picker select {
+  padding-right: 34px;
+  border-color: rgba(255, 255, 255, 0.20);
+  background-color: rgba(28, 32, 41, 0.92);
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23aab2c0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 8px;
+}
+
+.ds-picker select:hover { border-color: rgba(255, 255, 255, 0.32); }
+
 .filter-foot {
   display: flex;
   align-items: center;

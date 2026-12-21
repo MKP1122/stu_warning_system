@@ -3,14 +3,15 @@
 
 {% block body %}
 <header class="hero">
-  <p class="kicker">七组消融</p>
+  <p class="kicker">七组消融 + 两组谱系基线</p>
   <h1>只切开关，走同一条代码路径</h1>
   <p class="lede">
-    七组共用 <code>pipeline.answer()</code>，差异只在 <code>MODE_SPEC</code> 的六个开关。
-    这里只放区分度高的指标与主证据图，完整表格与其余图表收在下面。
+    七组共用 <code>pipeline.answer()</code>，差异只在 <code>MODE_SPEC</code> 的六个开关；
+    谱系基线 S / N 是另一套独立实现，只做并表对照。
+    这里只放区分度高的指标与主证据图，其余图表收在下面。
   </p>
   <div class="chips">
-    <span class="chip">test 180 题</span>
+    <span class="chip" id="testCount">test 题数读取中</span>
     <span class="chip chip-quiet">k = 3 · seed = 7</span>
     <span class="chip chip-quiet">只对默认基线实跑：换数据集不重跑，?ds= 在这里不起作用</span>
     <span class="chip chip-quiet" id="metricsUpdated">—</span>
@@ -31,24 +32,27 @@
       </table>
     </div>
     <p class="hint">
-      主表只留五列有区分度的指标；<code>L1</code> 在 live 恒为 0、检出 F1 全空、R@5 只有 1.000 / 0.956 两档，收进完整表。
-      逐组优先取 live 行，没跑过 live 的组才回落 mock。
+      主表只留五列有区分度的指标；<code>L1</code> 在 live 恒为 0、检出 F1 全空、R@5 只有 1.000 / 0.956 两档，
+      噪声率与 CFR 也基本不动，这几列不再单独展示。逐组优先取 live 行，没跑过 live 的组才回落 mock。
     </p>
-    <details class="fold">
-      <summary><span class="fold-open">展开完整指标表（11 列）</span><span class="fold-close">收起完整指标表</span></summary>
-      <div class="table-wrap">
-        <table class="data-table" id="metricsFull">
-          <thead></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="legend-row">
-        <span>R@5 / nDCG@5 走等价类（同义条款同正类）</span>
-        <span>噪声率按原始文档算</span>
-        <span>检出 F1 取 <code>detected_final</code>，即修正/拒答后的残留</span>
-        <span>CSV 里另有 B_dev / B_live 两行，不混入七组</span>
-      </div>
-    </details>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>谱系基线（S / N）</h2>
+      <span class="mono muted" id="lineageMeta">—</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="lineageTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint">
+      S 是符号（规则 + BM25）谱系，N 是神经（稠密 + 交叉编码）谱系，两者不复用 <code>pipeline.answer()</code>，
+      只在这里并表对照，不参与上面的七组消融排序。<code>n/a</code> 表示该谱系本身不产出这一项，
+      与「跑了但为 0」不是一回事，因此原样保留。
+    </p>
   </section>
 
   <section class="card">
@@ -71,7 +75,7 @@
       {% endfor %}
     </div>
     <p class="hint">
-      主图是七组四层指标的总览，字小可点开原图；其余六张（消融代价、题型热力图、mock 对照、校验链路、
+      主图是六个可检索组（A 组无检索，不进图）的四层指标总览，字小可点开原图；其余六张（消融代价、题型热力图、mock 对照、校验链路、
       逐题分布、门控分辨率）可按需展开。重新生成执行 <code>python -m eval.figures</code>。
     </p>
     {% if figures|length > 1 %}
@@ -117,6 +121,11 @@
       </label>
       <button id="lookup" type="button">查询</button>
     </div>
+    <p class="hint">
+      题号前缀即题型：<code>A001–A080</code> 画像事实 · <code>B001–B060</code> 规则查询 ·
+      <code>C001–C100</code> 多跳判定 · <code>D001–D040</code> 边界对比 · <code>E001–E040</code> 跨语言 ·
+      <code>F001–F100</code> 反事实；test 合计 180 题。只能回看七组，谱系基线 S / N 没有逐题产物。
+    </p>
     <div id="caseBody" class="case-body">
       <p class="empty">输入题号看它在某一组的实跑结果：答案、gold、门判决、注入与残留。</p>
     </div>
@@ -136,16 +145,18 @@ const COLS_MAIN = [
   ["hallucination_rate", "幻觉率 HR"], ["refused_rate", "拒答率"],
 ];
 
-const COLS_FULL = [
-  ["run", "组"], ["source", "来源"], ["n", "n"], ["recall@5", "R@5"], ["ndcg@5", "nDCG@5"],
-  ["noise_rate@5", "噪声"], ["L1", "L1"], ["hallucination_rate", "HR"],
-  ["cfr", "CFR"], ["refused_rate", "拒答"], ["detect_final_f1", "检出F1"],
-];
-
 const NUMERIC = ["recall@5", "ndcg@5", "noise_rate@5", "L1", "L2", "cite_precision",
                  "hallucination_rate", "cfr", "refused_rate", "detect_final_f1"];
 
 const GROUPS = ["A", "B", "C", "C1", "C2", "C3", "C5"];
+
+// 谱系基线：只有 S / N 两行，列与七组不同，单独渲染
+const LINEAGE_COLS = [
+  ["group", "组", "raw"], ["paradigm", "谱系", "raw"], ["source", "来源", "raw"],
+  ["n", "n", "raw"], ["coverage", "覆盖", "num"], ["L1", "L1", "num"],
+  ["L1_cov", "L1 覆盖", "num"], ["hallucination_rate", "幻觉率", "num"],
+  ["halluc_source", "幻觉来源", "raw"], ["notes", "备注", "raw"],
+];
 
 // 每组只留一行：C_live 优先于 C；没跑过 live 的组才回落 mock。
 // metrics.csv 里 live 行带 _live 后缀，这里按下划线前缀归一后对齐 GROUPS 顺序。
@@ -179,6 +190,13 @@ function pct(v) {
   if (v === null || v === undefined || v === "") return "—";
   const n = Number(v);
   return Number.isFinite(n) ? (n * 100).toFixed(1) + "%" : "—";
+}
+
+// 谱系基线专用：非数字（如 n/a）原样保留，不能像 num() 那样折成「—」
+function fmtKeep(v, digits) {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  return Number.isFinite(n) ? n.toFixed(digits) : String(v);
 }
 
 async function fetchJSON(url) {
@@ -215,13 +233,50 @@ async function loadMetrics() {
     }
     window.__modeLabels = d.mode_labels || {};
     renderTable("metricsTable", COLS_MAIN, rows);
-    renderTable("metricsFull", COLS_FULL, rows);
     const live = rows.filter((r) => r.source === "live").map((r) => r.run);
     const stamp = "更新 " + (d.updated || "—");
     $("metricsMeta").textContent = live.length ? live.length + " 组 live" : "全部 mock";
     $("metricsUpdated").textContent = live.length ? stamp + " · " + live.length + " 组 live" : stamp + " · 全部 mock";
+    const ns = (d.rows || []).map((r) => Number(r.n)).filter((n) => Number.isFinite(n) && n > 0);
+    if (ns.length) $("testCount").textContent = "test " + Math.max.apply(null, ns) + " 题";
   } catch (err) {
     $("metricsMeta").textContent = "指标读取失败：" + err.message;
+    $("testCount").textContent = "test 题数未知";
+  }
+}
+
+function renderLineage(rows) {
+  const table = $("lineageTable");
+  table.querySelector("thead").innerHTML =
+    "<tr>" + LINEAGE_COLS.map(([, label], i) =>
+      `<th class="${i === 0 ? "left" : ""}">${esc(label)}</th>`).join("") + "</tr>";
+  table.querySelector("tbody").innerHTML = rows.map((r) => {
+    const cells = LINEAGE_COLS.map(([key, , type], i) => {
+      const v = type === "num" ? fmtKeep(r[key], 3) : (r[key] == null ? "" : String(r[key]));
+      const cls = i === 0 ? "left mono" : (key === "notes" ? "notes" : "mono");
+      const style = key === "notes"
+        ? ' style="white-space:normal;max-width:340px;font-size:11.5px;color:var(--muted);line-height:1.5"'
+        : "";
+      return `<td class="${cls}"${style} data-col="${esc(key)}">${esc(v === "" ? "—" : v)}</td>`;
+    }).join("");
+    return `<tr data-group="${esc(r.group)}">${cells}</tr>`;
+  }).join("");
+}
+
+async function loadLineage() {
+  try {
+    const d = await fetchJSON("/api/review");
+    const rows = d.rows || [];
+    if (!rows.length) {
+      $("lineageTable").querySelector("tbody").innerHTML =
+        `<tr><td class="empty">还没有谱系基线，先跑 python -m review。</td></tr>`;
+      $("lineageMeta").textContent = "无数据";
+      return;
+    }
+    renderLineage(rows);
+    $("lineageMeta").textContent = rows.length + " 行 · matrix.csv";
+  } catch (err) {
+    $("lineageMeta").textContent = "谱系基线读取失败：" + err.message;
   }
 }
 
@@ -270,6 +325,7 @@ $("lookup").addEventListener("click", lookup);
 $("qid").addEventListener("keydown", (e) => { if (e.key === "Enter") lookup(); });
 
 loadMetrics();
+loadLineage();
 
 // 深链：带题号进来直接回看，/runs?qid=F033
 const deep = new URLSearchParams(location.search);

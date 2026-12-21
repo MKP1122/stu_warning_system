@@ -16,7 +16,12 @@ bp = Blueprint("pages", __name__)
 
 @bp.route("/")
 def overview():
-    return render_template("overview.html", **base("overview", stats=store.meta()))
+    # 概览的计数与来源跟着数据集走：带 ?ds= 时展示该数据集，缺省用默认数据集
+    cur = store.dataset(request.args.get("ds", "").strip() or None)
+    return render_template("overview.html", **base(
+        "overview", stats=store.meta(cur["id"]),
+        dataset_name=cur.get("name") or cur["id"],
+        datasets=store.datasets(), cur_ds=cur["id"]))
 
 
 @bp.route("/ask")

@@ -13,12 +13,30 @@
   <div class="chips">
     <span class="chip">{{ doc_count }} 个片段</span>
     <span class="chip">{{ item_count }} 道题</span>
-    <span class="chip">7 组实验</span>
+    <span class="chip">7 组消融 + 2 谱系基线</span>
     <span class="chip chip-quiet">k = 3 · seed = 7 · 注入率 0.15</span>
   </div>
 </header>
 
 <main class="wrap stack">
+
+  <section class="card">
+    <div class="card-head">
+      <h2>数据集</h2>
+      <span class="mono muted">切换后，来源与片段 / 题目计数一起变</span>
+    </div>
+    <div class="filters filters-import">
+      <label class="field ds-picker">
+        <span class="field-label">当前数据集</span>
+        <select id="odataset">
+          {% for d in datasets %}
+          <option value="{{ d.id }}"{% if d.id == cur_ds %} selected{% endif %}>{{ d.name }}{% if d.rows %} · {{ d.rows }} 人{% endif %}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <p class="hint">片段与题目数取自该数据集自己的语料 / 题库；未重建的会回落到全局基线，工作台与导入页的名单不受这里影响。</p>
+  </section>
 
   <div class="kpi-grid">
     <div class="kpi">
@@ -29,7 +47,7 @@
     <div class="kpi">
       <span class="kpi-k">问答集</span>
       <span class="kpi-v">{{ item_count }}</span>
-      <span class="kpi-sub">题 · 六类 A~F，F 类由 test 画像派生</span>
+      <span class="kpi-sub">题 · 六类 A~F，F 类由 test 画像派生；无独立页面，按题号在<a href="/runs">评测页</a>回看</span>
     </div>
     <div class="kpi">
       <span class="kpi-k">判级框架</span>
@@ -39,7 +57,7 @@
     <div class="kpi">
       <span class="kpi-k">学生档案</span>
       <span class="kpi-v">{{ stats.students }}</span>
-      <span class="kpi-sub">名真实学生（UCI #697），学号已哈希</span>
+      <span class="kpi-sub">名真实学生（{{ dataset_name }}），学号已哈希</span>
     </div>
   </div>
 
@@ -53,16 +71,18 @@
     <div class="steps">
       <div class="step"><span class="step-no">01</span><span class="step-name">意图识别</span><span class="step-mod">expert/rules.py</span></div>
       <div class="step"><span class="step-no">02</span><span class="step-name">实体链接</span><span class="step-mod">retrieve/entity_key.py</span></div>
-      <div class="step"><span class="step-no">03</span><span class="step-name">混合召回</span><span class="step-mod">bm25 + dense</span></div>
-      <div class="step"><span class="step-no">04</span><span class="step-name">定向扩展</span><span class="step-mod">search/intent_expand.py</span></div>
+      <div class="step"><span class="step-no">03</span><span class="step-name">混合召回</span><span class="step-mod">bm25 ‖ dense ‖ docgraph</span></div>
+      <div class="step"><span class="step-no">04</span><span class="step-name">定向扩展</span><span class="step-mod">intent_expand / bfs(C5)</span></div>
       <div class="step"><span class="step-no">05</span><span class="step-name">融合重排</span><span class="step-mod">retrieve/rerank.py</span></div>
       <div class="step"><span class="step-no">06</span><span class="step-name">可信度门</span><span class="step-mod">uncertainty_reasoning</span></div>
       <div class="step"><span class="step-no">07</span><span class="step-name">生成</span><span class="step-mod">llm/generator.py</span></div>
-      <div class="step"><span class="step-no">08</span><span class="step-name">校验修正</span><span class="step-mod">verify/factcheck.py</span></div>
+      <div class="step"><span class="step-no">08</span><span class="step-name">校验修正</span><span class="step-mod">factcheck + halluc_bn</span></div>
     </div>
     <p class="hint">
       第 6 步用四源证据做 D-S 合成，判「可信 / 可疑 / 不可用」；第 8 步三值判定
-      SUPPORT / CONTRADICT / UNVERIFIED，冲突句替换或删除，删空即拒答。七组只切第 3~8 步的开关。
+      SUPPORT / CONTRADICT / UNVERIFIED，冲突句替换或删除，删空即拒答。
+      第 8 步另有朴素贝叶斯复检（阈值 0.10），只决定要不要强制复检，不做独立拒答。
+      七组只切第 3~8 步的开关。
     </p>
     </details>
   </section>
@@ -73,7 +93,7 @@
     <section class="card">
       <div class="card-head">
         <h2>语料构成</h2>
-        <span class="mono muted">520 片段</span>
+        <span class="mono muted">{{ doc_count }} 片段</span>
       </div>
       <div class="dist">
         {% for row in stats.corpus_dist %}
@@ -90,7 +110,7 @@
     <section class="card">
       <div class="card-head">
         <h2>题目构成</h2>
-        <span class="mono muted">420 题</span>
+        <span class="mono muted">{{ item_count }} 题</span>
       </div>
       <div class="dist">
         {% for row in stats.qa_dist %}
@@ -115,7 +135,7 @@
       <div class="finding">
         <span class="finding-h">全框架在 test 上的检索质量</span>
         <span class="finding-v" id="fC">—</span>
-        <p class="finding-p">C 组 nDCG@5（等价类口径）与 R@5。混合召回 + 12 维重排 + 图扩展叠起来的效果。</p>
+        <p class="finding-p">C 组 nDCG@5（等价类口径）与 R@5。混合召回 + 12 维重排 + DocGraph 意图先验扩展叠起来的效果。</p>
       </div>
       <div class="finding">
         <span class="finding-h">去掉编码器训练后</span>
@@ -138,6 +158,10 @@
 const $ = (id) => document.getElementById(id);
 const num = (v, d) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)))
   ? "—" : Number(v).toFixed(d);
+
+$("odataset").addEventListener("change", () => {
+  window.location = "/?ds=" + encodeURIComponent($("odataset").value);
+});
 
 fetch("/api/metrics").then((r) => r.json()).then((d) => {
   const rows = d.rows || [];

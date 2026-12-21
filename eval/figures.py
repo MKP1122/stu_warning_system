@@ -108,7 +108,7 @@ def _bar_labels(ax, bars, fmt="{:.1%}", dy=0.012, rotation=0, fontsize=8.0, text
 
 
 def fig_overview(rows):
-    """六组 live 主指标 2×2 总览。
+    """六个可检索组（A 组无检索，不出图）的 live 主指标 2×2 总览。
 
     四块指标的量级差一个数量级：检索 / 答案 / 引用都在 0~1，幻觉率只有
     0.6%~10.6%。共用 0~100% 的轴会把幻觉率那 12 根柱压成贴底线的一条、
@@ -156,7 +156,7 @@ def fig_overview(rows):
             ax.legend(fontsize=7.6, loc="upper center", frameon=False, ncol=2,
                       handlelength=1.2, columnspacing=1.0, borderpad=0.2)
 
-    fig.suptitle("真实 API 跑批：六组端到端指标（test 180 题）",
+    fig.suptitle("真实 API 跑批：六个可检索组的端到端指标（test 180 题）",
                  fontsize=12.5, y=0.985)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     return fig, "fig1_live_overview.png"
@@ -549,7 +549,7 @@ def fig_gate_sensitivity(rows):
 
     runs 里没有逐条 rerank 相似度，只有分档后的 gate.pignistic，而它在 C 组
     只取到 4 个离散值（0.004 / 0.033 / 0.203 / 0.253），扫阈值只会得到阶梯，
-    所以按「档位」看：左图给每档题数与真实引用错误率，右图给六组的分档构成。
+    所以按「档位」看：左图给每档题数与真实引用错误率，右图给六个可检索组的分档构成。
 
     注意：这正是门控的实际分辨率——阈值只能落在 3 个边界上，做不到连续调节。
     """
@@ -588,7 +588,7 @@ def fig_gate_sensitivity(rows):
     ax2.grid(False)
     ax.set_title("C 组：可疑质量分档 vs 真实引用错误", fontsize=10.5, pad=6)
 
-    # 右：六组落在同一组分档里的比例
+    # 右：六个可检索组落在同一组分档里的比例
     ax = axes[1]
     cuts = [0.01, 0.05]      # 没有任何题落在 5%~20%，该档不画，避免图例出现空档
     names = ["<1%", "1~5%", "≥20%"]
@@ -618,7 +618,7 @@ def fig_gate_sensitivity(rows):
     ax.set_xticklabels([LABELS[g] for g in GROUPS], fontsize=8)
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
     ax.set_ylim(0, 1.0)
-    ax.set_title("六组：可疑质量的档位构成", fontsize=10.5, pad=6)
+    ax.set_title("六个可检索组：可疑质量的档位构成", fontsize=10.5, pad=6)
 
     fig.suptitle("真实 API 跑批：门控阈值的实际分辨率（无逐条相似度，仅分档质量）",
                  fontsize=12, y=0.98)

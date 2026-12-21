@@ -20,6 +20,7 @@ from rules import engine as rule_engine
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULTS = os.path.join(ROOT, "results", "rag")
 METRICS_CSV = os.path.join(RESULTS, "metrics.csv")
+REVIEW_MATRIX = os.path.join(ROOT, "results", "review", "matrix.csv")
 RUNS_DIR = os.path.join(RESULTS, "runs")
 FIGURES_DIR = os.path.join(ROOT, "results", "figures", "live")
 STUDENTS_JSON = os.path.join(ROOT, "data", "students_real.json")
@@ -66,6 +67,7 @@ def pct(n, top):
 _corpus_cache = {}
 _qa_cache = {}
 _meta_cache = {}
+_review_cache = {}
 
 
 def dataset_asset(dataset_id, name):
@@ -102,6 +104,27 @@ def items(dataset_id=None):
         cache = {"key": key, "items": load_qa(path)["items"]}
         _qa_cache[path] = cache
     return cache["items"]
+
+
+def review_matrix():
+    """谱系基线（S / N）并表：只取 results/review/matrix.csv 里属于两条谱系的行。
+
+    matrix.csv 同时并了七组消融，它们的 paradigm 是 llm / rag；
+    谱系基线的 paradigm 只有 symbolic / neural 两种，据此过滤。
+    """
+    key = stat_key(REVIEW_MATRIX)
+    cache = _review_cache.get(REVIEW_MATRIX)
+    if cache is None or cache["key"] != key:
+        rows = []
+        try:
+            with open(REVIEW_MATRIX, encoding="utf-8-sig") as f:
+                rows = [r for r in csv.DictReader(f)
+                        if (r.get("paradigm") or "").strip() in ("symbolic", "neural")]
+        except (OSError, ValueError):
+            rows = []
+        cache = {"key": key, "rows": rows}
+        _review_cache[REVIEW_MATRIX] = cache
+    return cache["rows"]
 
 
 def students_count():

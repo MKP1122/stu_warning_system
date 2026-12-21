@@ -238,6 +238,12 @@ def api_metrics():
     return jsonify(data)
 
 
+@bp.route("/api/review")
+def api_review():
+    """谱系基线（S / N）两行，取自 results/review/matrix.csv。"""
+    return jsonify({"rows": store.review_matrix()})
+
+
 @bp.route("/api/case/<qid>")
 def api_case(qid):
     group = (request.args.get("group") or store.DEFAULT_GROUP).strip()

@@ -164,7 +164,7 @@ C 组相对 B 的差为 0.233095，区间下界 0.199126、上界 0.26871，不�
 
 五、问题与改进思路
 
-本章问题均来自本仓库作为主线 B 实证底座的真实改造，依据见 docs/refactor_plan.md 与 results/review/matrix.csv，口径实现见 review/matrix.py 的 CONVENTIONS。
+本章问题均来自本仓库作为主线 B 实证底座的真实改造，依据见 results/review/matrix.csv，口径实现见 review/matrix.py 的 CONVENTIONS。
 
 5.1 实践中遇到的问题与解决办法
 
